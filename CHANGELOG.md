@@ -27,6 +27,23 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 #### translations
 - set the language of a workspace from bp admin ([#6](https://github.com/busypeopleapp/cli/issues/6)) ([81c4cc5](https://github.com/busypeopleapp/cli/commit/81c4cc56be1c31c919de45dc11bdca54c8817b99))
 
+### Fix
+
+#### documentation
+- load the zsh completion on Debian and Ubuntu ([#8](https://github.com/busypeopleapp/cli/issues/8)) ([96460ee](https://github.com/busypeopleapp/cli/commit/96460ee399f4fad1fbafbc8743f0a851de5eb271))
+
+#### foundation
+- load the zsh completion on Debian and Ubuntu ([#8](https://github.com/busypeopleapp/cli/issues/8)) ([96460ee](https://github.com/busypeopleapp/cli/commit/96460ee399f4fad1fbafbc8743f0a851de5eb271))
+
+#### packaging
+- load the zsh completion on Debian and Ubuntu ([#8](https://github.com/busypeopleapp/cli/issues/8)) ([96460ee](https://github.com/busypeopleapp/cli/commit/96460ee399f4fad1fbafbc8743f0a851de5eb271))
+
+#### tooling
+- load the zsh completion on Debian and Ubuntu ([#8](https://github.com/busypeopleapp/cli/issues/8)) ([96460ee](https://github.com/busypeopleapp/cli/commit/96460ee399f4fad1fbafbc8743f0a851de5eb271))
+
+#### translations
+- load the zsh completion on Debian and Ubuntu ([#8](https://github.com/busypeopleapp/cli/issues/8)) ([96460ee](https://github.com/busypeopleapp/cli/commit/96460ee399f4fad1fbafbc8743f0a851de5eb271))
+
 
 <a name="v0.1.2"></a>
 
