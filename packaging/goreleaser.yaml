@@ -2,8 +2,9 @@
 # without publishing; the publish workflow releases a v1.2.3 tag.
 #
 # bp.exe is signed by sign-windows.sh, and the rpm packages with the key of
-# signing-key.sh, when their settings are there. The macOS notarization and
-# the SBOM are still to add.
+# signing-key.sh, when their settings are there. The macOS binaries are
+# released unsigned: their signature and notarization, and the SBOM, are still
+# to add.
 version: 2
 
 project_name: bp

@@ -1,6 +1,6 @@
 # Publishes a release when its tag (v1.2.3) is pushed by the release
 # workflow: GoReleaser builds bp for every platform, the archives, the deb
-# and rpm packages, the checksums and the SBOM, and creates the GitHub
+# and rpm packages and the checksums, and creates the GitHub
 # release with the changelog section of the tag as its notes, then each file
 # gets an attestation that this workflow built it. Before that, the
 # tag must be on main, and bp must depend on releases only of our other
@@ -14,8 +14,9 @@
 # way once it has the secrets GPG_SIGNING_KEY and GPG_PASSPHRASE. See
 # packaging/README.md.
 #
-# The macOS notarization and the package channels (apt/rpm repository,
-# Homebrew tap, winget, Scoop, AUR) are not wired yet.
+# The macOS binaries are released unsigned: their signature and notarization,
+# and the package channels (apt/rpm repository, Homebrew tap, winget, Scoop,
+# AUR), are not wired yet.
 name: Publish
 
 on:
