@@ -36,9 +36,9 @@ cd cli
 make install   # builds bp into $GOBIN
 ```
 
-~~`go install busypeople.tech/cli/cmd/bp@latest`~~: not available yet. Go refuses to install a module whose `go.mod` has a `replace`, and bp uses a [patched copy of glow](third_party/glow/README.md) that way. `busypeople.tech/cli` doesn't point to this repository yet either, and there is no release to install.
+~~`go install busypeople.tech/cli/cmd/bp@latest`~~: not available yet. Go refuses to install a module whose `go.mod` has a `replace`, and bp uses a [patched copy of glow](third_party/glow/README.md) that way. `busypeople.tech/cli` doesn't point to this repository yet either.
 
-The first release will have files for Linux (archives, deb and signed rpm packages), Windows (archives with a signed `bp.exe`) and macOS (archives). The package channels (apt and rpm repositories, Homebrew, winget, Scoop, AUR) come later.
+Each [release](https://github.com/busypeopleapp/cli/releases/latest) has files for Linux (archives, deb and signed rpm packages), Windows (archives with a signed `bp.exe`) and macOS (archives). The package channels (apt and rpm repositories, Homebrew, winget, Scoop, AUR) come later.
 
 The macOS binary is not signed by Apple yet, so macOS blocks it when a browser downloaded it. Check its attestation (below), then allow it:
 
