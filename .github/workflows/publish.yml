@@ -10,8 +10,9 @@
 # token (no secret), once the `release` environment has the variables
 # AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID,
 # AZURE_SIGNING_ENDPOINT, AZURE_SIGNING_ACCOUNT and AZURE_SIGNING_PROFILE;
-# until then it is released unsigned. The rpm packages are signed the same
-# way once it has the secrets GPG_SIGNING_KEY and GPG_PASSPHRASE. See
+# until then it is released unsigned. The rpm packages and the checksums are
+# signed the same way once it has the secrets GPG_SIGNING_KEY and
+# GPG_PASSPHRASE, with the key of packaging/busypeople.asc only. See
 # packaging/README.md.
 #
 # The macOS binaries are released unsigned: their signature and notarization,
@@ -89,7 +90,7 @@ jobs:
             echo "jsign=$jsign"
             echo "token=$token"
           } >> "$GITHUB_OUTPUT"
-      - name: Prepare the signing of the rpm packages
+      - name: Prepare the signing of the rpm packages and the checksums
         id: gpg
         env:
           GPG_SIGNING_KEY: ${{ secrets.GPG_SIGNING_KEY }}
@@ -98,12 +99,19 @@ jobs:
           key="$RUNNER_TEMP/signing.asc"
           packaging/signing-key.sh "$key"
           if [ -f "$key" ]; then
+            # Users check the signatures with the public key we publish.
+            fingerprints() { gpg --batch --show-keys --with-colons "$1" | awk -F: '/^fpr/ { print $10 }' | sort; }
+            fingerprints "$key" > "$RUNNER_TEMP/signing.txt"
+            fingerprints packaging/busypeople.asc > "$RUNNER_TEMP/published.txt"
+            if [ ! -s "$RUNNER_TEMP/signing.txt" ] || [ -n "$(comm -23 "$RUNNER_TEMP/signing.txt" "$RUNNER_TEMP/published.txt")" ]; then
+              echo "GPG_SIGNING_KEY is not in packaging/busypeople.asc: export the public key again"; exit 1
+            fi
             echo "key=$key" >> "$GITHUB_OUTPUT"
           fi
       - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         with:
           version: '~> v2'
-          args: release --clean -f packaging/goreleaser.yaml --release-notes ${{ runner.temp }}/release-notes.md
+          args: release --clean ${{ steps.gpg.outputs.key == '' && '--skip=sign' || '' }} -f packaging/goreleaser.yaml --release-notes ${{ runner.temp }}/release-notes.md
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # For packaging/sign-windows.sh: without the token, it signs nothing.
@@ -112,7 +120,7 @@ jobs:
           AZURE_SIGNING_ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
           AZURE_SIGNING_ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
           AZURE_SIGNING_PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
-          # Without this file, the rpm packages are not signed.
+          # Without this file, the rpm packages and the checksums are not signed.
           GPG_KEY_FILE: ${{ steps.gpg.outputs.key }}
       - name: Remove the signing key
         if: always()
@@ -127,4 +135,4 @@ jobs:
             dist/*.zip
             dist/*.deb
             dist/*.rpm
-            dist/checksums.txt
+            dist/checksums.txt*

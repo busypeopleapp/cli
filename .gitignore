@@ -17,6 +17,7 @@ locales/**/*.mo
 /man/
 /third_party_licenses/
 
-# GPG keys (packaging/signing-key.sh): never commit one
+# GPG keys (packaging/signing-key.sh): never commit one, but for the public key
 *.asc
 *.gpg
+!/packaging/busypeople.asc
