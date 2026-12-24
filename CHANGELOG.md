@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Feat
+
+#### documentation
+- set the language of a workspace from bp admin ([#6](https://github.com/busypeopleapp/cli/issues/6)) ([81c4cc5](https://github.com/busypeopleapp/cli/commit/81c4cc56be1c31c919de45dc11bdca54c8817b99))
+
+#### foundation
+- set the language of a workspace from bp admin ([#6](https://github.com/busypeopleapp/cli/issues/6)) ([81c4cc5](https://github.com/busypeopleapp/cli/commit/81c4cc56be1c31c919de45dc11bdca54c8817b99))
+
+#### translations
+- set the language of a workspace from bp admin ([#6](https://github.com/busypeopleapp/cli/issues/6)) ([81c4cc5](https://github.com/busypeopleapp/cli/commit/81c4cc56be1c31c919de45dc11bdca54c8817b99))
+
+
 <a name="v0.1.2"></a>
 
 ## [v0.1.2] - 2026-12-24
