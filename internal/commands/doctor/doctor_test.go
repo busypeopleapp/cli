@@ -123,6 +123,41 @@ func TestCompletionShells(t *testing.T) {
 	assert.Equal(t, "skipped", checks["completion.shell"].Status)
 }
 
+// testdata/zsh stands in for zsh: it prints the folders of FPATH.
+func TestZshFpath(t *testing.T) {
+	t.Parallel()
+	if runtime.GOOS == "windows" {
+		t.Skip("testdata/zsh is a shell script")
+	}
+	zsh, err := filepath.Abs(filepath.Join("testdata", "zsh"))
+	require.NoError(t, err)
+	installed, other := t.TempDir(), t.TempDir()
+	require.NoError(t, os.WriteFile(filepath.Join(installed, "_bp"), nil, 0o600))
+
+	for _, name := range []string{"zsh", "oh-my-zsh"} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			env := healthy(t)
+			env["SHELL"] = zsh
+			require.NoError(t, os.WriteFile(filepath.Join(env["HOME"], ".zshrc"), nil, 0o600))
+			if name == "oh-my-zsh" {
+				env["ZSH"] = t.TempDir()
+				require.NoError(t, os.WriteFile(filepath.Join(env["ZSH"], "oh-my-zsh.sh"), nil, 0o600))
+			}
+
+			env["FPATH"] = other
+			_, checks, _ := run(t, env)
+			assert.Equal(t, "warning", checks["completion.shell"].Status)
+			assert.Contains(t, checks["completion.shell"].Hint, "bp completion zsh")
+
+			env["FPATH"] = other + ":" + installed
+			_, checks, _ = run(t, env)
+			assert.Equal(t, "ok", checks["completion.shell"].Status)
+			assert.Contains(t, checks["completion.shell"].Detail, filepath.Join(installed, "_bp"))
+		})
+	}
+}
+
 func TestNoImages(t *testing.T) {
 	t.Parallel()
 	_, checks, _ := run(t, healthy(t), "--no-images")

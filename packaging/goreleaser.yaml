@@ -72,6 +72,11 @@ nfpms:
         dst: /usr/share/bash-completion/completions/bp
       - src: completions/bp.zsh
         dst: /usr/share/zsh/site-functions/_bp
+        packager: rpm
+      # zsh on Debian and Ubuntu doesn't read site-functions of /usr/share.
+      - src: completions/bp.zsh
+        dst: /usr/share/zsh/vendor-completions/_bp
+        packager: deb
       - src: completions/bp.fish
         dst: /usr/share/fish/vendor_completions.d/bp.fish
       - src: man/*.1.gz

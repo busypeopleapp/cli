@@ -47,7 +47,7 @@ func run(ctx context.Context, st *app.State) error {
 	}
 	groups = append(groups, d.remote(ctx)...)
 	groups = append(groups, []output.CheckGroup{
-		{Title: loc.Get("Completion"), Checks: []output.Check{d.completion()}},
+		{Title: loc.Get("Completion"), Checks: []output.Check{d.completion(ctx)}},
 		{Title: loc.Get("Terminal"), Checks: []output.Check{d.output(), d.colors(), d.size(), d.images(ctx)}},
 		{Title: loc.Get("Tools"), Checks: []output.Check{d.editor(), d.pager(), d.skill()}},
 	}...)

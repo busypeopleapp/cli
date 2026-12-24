@@ -89,10 +89,22 @@ install() {
 	fi
 }
 
+# Run in the containers: zsh, as it comes, must load the completion that the
+# package installed, and bp doctor must find it.
+# shellcheck disable=SC2016 # expanded by the zsh of the container
+zsh_check='
+	loaded="$(zsh -fc "autoload -Uz compinit; compinit -u -D; print -r -- \"\${_comps[bp]}\"")"
+	if [ "${loaded}" != _bp ]; then echo "zsh does not load the completion"; exit 1; fi
+	SHELL="$(command -v zsh)" bp -n doctor | tee /tmp/doctor.txt
+	grep -q "^completion.shell[[:space:]]*ok[[:space:]]" /tmp/doctor.txt
+'
+
 echo ">> Installing bp"
-# Only our repository: nothing else is needed, nor downloaded.
+# Only from our repository: bp needs nothing else. zsh comes after it, from
+# the repositories of the system.
 install debian debian:stable-slim '
-	rm -rf /etc/apt/sources.list /etc/apt/sources.list.d/*
+	mkdir /tmp/sources
+	mv /etc/apt/sources.list.d/* /tmp/sources/
 	mkdir -p /etc/apt/keyrings
 	cp /repository/deb/busypeople.sources /etc/apt/sources.list.d/
 
@@ -103,7 +115,11 @@ install debian debian:stable-slim '
 	apt-get -o APT::Update::Error-Mode=any update
 	apt-get install --yes bp
 	bp version
-' &
+
+	mv /tmp/sources/* /etc/apt/sources.list.d/
+	apt-get update
+	apt-get install --yes --no-install-recommends zsh
+'"${zsh_check}" &
 debian=$!
 install fedora fedora:latest '
 	cp /repository/rpm/busypeople.repo /etc/yum.repos.d/
@@ -114,7 +130,9 @@ install fedora fedora:latest '
 	cp /repository/rpm/busypeople.repo /etc/yum.repos.d/
 	dnf --repo=busypeople install --assumeyes bp
 	bp version
-' &
+
+	dnf install --assumeyes zsh
+'"${zsh_check}" &
 fedora=$!
 
 failed=0
