@@ -113,6 +113,25 @@ func (o *opened) workspaceByID(ctx context.Context, id uuid.UUID, deleted *bool,
 		func(w workspace) (uuid.UUID, []string) { return w.Id, nil }, notFound)
 }
 
+// withLocale is w with its language, which the server gives in its list
+// alone, not with a workspace read by its id; w as is when it is deleted,
+// or when the server gives none.
+func (o *opened) withLocale(ctx context.Context, w workspace) (workspace, error) {
+	if w.Locale != nil || w.DeletedAt != nil {
+		return w, nil
+	}
+	list, err := o.workspaces(ctx, api.WorkspacesGetParams{Slug: &w.Slug, Deleted: new(false)}, everything())
+	if err != nil {
+		return w, err
+	}
+	for _, listed := range list {
+		if listed.Id == w.Id {
+			w.Locale = listed.Locale
+		}
+	}
+	return w, nil
+}
+
 // users reads the users query asks for.
 func (o *opened) users(
 	ctx context.Context, query api.UsersGetParams, opts paging.Options,

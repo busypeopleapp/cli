@@ -150,12 +150,8 @@ func (o *opened) askAccount(ctx context.Context, env tui.Env, u user) (accountCh
 	yes, no := strconv.FormatBool(true), strconv.FormatBool(false)
 	active, admin := strconv.FormatBool(u.Active), strconv.FormatBool(u.InstanceAdmin)
 	locale, zone := u.Locale, deref(u.TimeZone)
-	languages := []tui.Option[string]{}
-	for _, code := range i18n.Supported() {
-		languages = append(languages, tui.Option[string]{Label: code, Value: code})
-	}
 	fields := []tui.FormField{
-		{Title: loc.Get("Language"), Value: &locale, Options: languages},
+		{Title: loc.Get("Language"), Value: &locale, Options: languages()},
 		{Title: loc.Get("Time zone, such as Europe/Paris (optional)"), Value: &zone},
 	}
 	mine, err := o.mine(ctx, u)
@@ -191,6 +187,15 @@ func (o *opened) askAccount(ctx context.Context, env tui.Env, u user) (accountCh
 		c.zone = &zone
 	}
 	return c, nil
+}
+
+// languages are the choices of a language in a form.
+func languages() []tui.Option[string] {
+	var options []tui.Option[string]
+	for _, code := range i18n.Supported() {
+		options = append(options, tui.Option[string]{Label: code, Value: code})
+	}
+	return options
 }
 
 // mine tells whether u is the user of the session.

@@ -67,20 +67,26 @@ func (o *opened) workspacesView(
 	}.Show(ctx, env, found)
 }
 
-// createIn asks for the name of a workspace and creates it, with what the
+// createIn asks for the name and language of a workspace and creates it, with what the
 // server gives by default: e changes the rest.
 func (o *opened) createIn(ctx context.Context, env tui.Env, _ workspace) (string, error) {
 	loc := o.st.Locale
 	var in api.WorkspacesPostInput
-	var slug string
+	var slug, locale string
 	if err := tui.Form(ctx, env, []tui.FormField{
 		{Title: loc.Get("Name"), Value: &in.Name, Required: true},
 		{Title: loc.Get("Slug (optional, made from the name)"), Value: &slug},
+		{Title: loc.Get("Language"), Value: &locale, Options: append(
+			[]tui.Option[string]{{Label: loc.Get("(the default language)"), Value: ""}}, languages()...,
+		)},
 	}); err != nil {
 		return "", err //nolint:wrapcheck // An aborted form, as is.
 	}
 	if slug != "" {
 		in.Slug = &slug
+	}
+	if locale != "" {
+		in.Locale = new(api.WorkspacesPostInputLocale(locale))
 	}
 	w, err := o.post(ctx, in)
 	if err != nil {

@@ -62,7 +62,7 @@ func TestShow(t *testing.T) {
 	f := instance(t)
 	for _, ref := range []string{"design", "Design", designID} {
 		stdout := ok(t, f, "show", ref)
-		for _, want := range []string{designID, "https://design.example.com", "Pro", "files", "active"} {
+		for _, want := range []string{designID, "https://design.example.com", "Pro", "files", "active", "fr_FR"} {
 			assert.Contains(t, stdout, want, ref)
 		}
 	}
@@ -164,6 +164,26 @@ func TestUpdate(t *testing.T) {
 	fails(t, f, exitcode.Forbidden, "update", "sold", "--name", "Mine")
 	fails(t, f, exitcode.NotFound, "update", "old", "--name", "New")
 	assert.Len(t, sent(f, http.MethodPatch), 3)
+}
+
+func TestLocale(t *testing.T) {
+	t.Parallel()
+	f := instance(t)
+	made := workspace(designID, "design", "Design")
+	made["locale"] = "fr_FR"
+	f.Answer("POST /workspaces", 201, made)
+	f.Answer("PATCH /workspaces/{id}", 200, made)
+	assert.Contains(t, ok(t, f, "create", "Design", "--locale", "fr_FR", "--json"), `"locale"`)
+	assert.JSONEq(t, `{"name":"Design","locale":"fr_FR","plan":null,"storage":null}`, sent(f, http.MethodPost)[0])
+	assert.Contains(t, says(t, f, "update", "design", "--locale", "en_US"), "Design changed")
+	assert.JSONEq(t, `{"description":null,"locale":"en_US","plan":null,"storage":null}`, sent(f, http.MethodPatch)[0])
+
+	before := len(changes(f))
+	for _, locale := range []string{"", "xx_XX"} {
+		fails(t, f, exitcode.Usage, "create", "Design", "--locale", locale)
+		fails(t, f, exitcode.Usage, "update", "design", "--locale", locale)
+	}
+	assert.Len(t, changes(f), before)
 }
 
 func TestEmptyDescription(t *testing.T) {
@@ -316,6 +336,8 @@ func TestCompletion(t *testing.T) {
 		"none":              {"update", "design", "--plan"},
 		"files":             {"create", "New", "--storage"},
 		"read-only":         {"update", "design", "--state"},
+		"fr_FR":             {"update", "design", "--locale"},
+		"en_US":             {"create", "New", "--locale"},
 		"ada@example.com\n": {"create", "New", "--owner"},
 	} {
 		assert.Contains(t, ok(t, f, append(args, "--generate-shell-completion")...), want, args)
@@ -356,7 +378,7 @@ func managedPlan() object {
 
 // instance is the administration of an instance with three workspaces:
 // Design, with ada, its admin, and bob; Old, deleted; and Sold, managed
-// elsewhere. ada, an administrator of the instance, has a name in it, bob
+// elsewhere. Only the list gives their language, as the server does. ada, an administrator of the instance, has a name in it, bob
 // none; gone left Design, nina is invited, and a bot deploys. The user of
 // the session is none of them.
 func instance(t *testing.T, more ...app.CommandFunc) *testhelpers.SignedIn {
@@ -369,6 +391,8 @@ func instance(t *testing.T, more ...app.CommandFunc) *testhelpers.SignedIn {
 	design, old, sold := workspace(designID, "design", "Design"), workspace(oldID, "old", "Old"),
 		workspace(soldID, "sold", "Sold")
 	design["plan"], design["storage"] = planID, storageID
+	byID := maps.Clone(design)
+	design["locale"] = "fr_FR"
 	old["deleted_at"] = "2026-12-01T10:00:00Z"
 	sold["managed"], sold["state"] = true, "read_only"
 	inUse, deleted := object{"list": []object{design, sold}}, object{"list": []object{old}}
@@ -383,7 +407,7 @@ func instance(t *testing.T, more ...app.CommandFunc) *testhelpers.SignedIn {
 		}
 	})
 	f.Answer("GET /workspaces/{id}", 404, object{"type": "NotFound"})
-	f.Answer("GET /workspaces/"+designID, 200, design)
+	f.Answer("GET /workspaces/"+designID, 200, byID)
 	f.Answer("GET /plans", 200, object{"list": []object{proPlan(), managedPlan()}})
 	f.Answer("GET /plans/features", 200, object{"list": []object{
 		{"key": "chats", "title": "Chats"}, {"key": "guests", "title": "Guests", "description": "People from outside"},

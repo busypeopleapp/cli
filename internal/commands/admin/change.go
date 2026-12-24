@@ -14,6 +14,7 @@ import (
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
 	"busypeople.tech/cli/internal/exitcode"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/tui"
 )
 
@@ -79,6 +80,12 @@ func workspaceCreateCommand(st *app.State) *cli.Command {
 			&cli.StringFlag{Name: flagPlan, Usage: loc.Get("its `plan`; none by default, so no limit")},
 			&cli.StringFlag{Name: flagStorage, Usage: loc.Get("the `storage` of its files")},
 			&cli.BoolFlag{Name: flagNoStorage, Usage: loc.Get("no storage, even when the instance has a default one")},
+			&cli.StringFlag{
+				Name: flagLocale,
+				Usage: loc.Get(
+					"its `language`, such as fr_FR: that of the accounts made when inviting people to it; en_US by default",
+				),
+			},
 			&cli.StringFlag{Name: flagOwner, Usage: loc.Get("the `user` who becomes its admin")},
 			&cli.StringFlag{Name: flagFirstName, Usage: loc.Get("the first `name` of --owner there")},
 			&cli.StringFlag{Name: flagLastName, Usage: loc.Get("the last `name` of --owner there")},
@@ -86,6 +93,9 @@ func workspaceCreateCommand(st *app.State) *cli.Command {
 		Action: func(ctx context.Context, cmd *cli.Command) error {
 			if cmd.Bool(flagNoStorage) && cmd.IsSet(flagStorage) {
 				return app.UsageError{Err: loc.Errorf("give --storage or --no-storage, not both")}
+			}
+			if err := checkLocale(st, cmd); err != nil {
+				return err
 			}
 			args, err := st.Args(
 				ctx,
@@ -100,6 +110,12 @@ func workspaceCreateCommand(st *app.State) *cli.Command {
 					Complete: storageOrNone(st),
 					None:     loc.Get("(the default one, if any)"),
 					Skip:     func(cmd *cli.Command) bool { return cmd.Bool(flagNoStorage) },
+				},
+				app.Field{
+					Title:    loc.Get("Language"),
+					Flag:     flagLocale,
+					Complete: complete.Words(i18n.Supported()...),
+					None:     loc.Get("(the default language)"),
 				},
 				app.Field{Title: loc.Get("Email of its admin (optional)"), Flag: flagOwner},
 			)
@@ -121,6 +137,7 @@ func workspaceCreateCommand(st *app.State) *cli.Command {
 		},
 	}, complete.Spec{Flags: map[string]complete.Func{
 		flagPlan: completePlans(st), flagStorage: completeStorages(st), flagOwner: completeUsers(st),
+		flagLocale: complete.Words(i18n.Supported()...),
 	}})
 }
 
@@ -133,6 +150,9 @@ func (o *opened) draft(ctx context.Context, cmd *cli.Command, name string) (*dra
 	}
 	if text := strings.TrimSpace(cmd.String(flagDescription)); text != "" {
 		d.in.Description = &text
+	}
+	if locale := cmd.String(flagLocale); locale != "" {
+		d.in.Locale = new(api.WorkspacesPostInputLocale(locale))
 	}
 	if ref := cmd.String(flagPlan); ref != "" && ref != none {
 		p, err := o.plan(ctx, ref)
@@ -209,9 +229,11 @@ func (o *opened) post(ctx context.Context, in api.WorkspacesPostInput) (*workspa
 func workspaceUpdateCommand(st *app.State) *cli.Command {
 	loc := st.Locale
 	return complete.Set(&cli.Command{
-		Name:      cmdUpdate,
-		Aliases:   []string{aliasEdit},
-		Usage:     loc.Get("Change a workspace: its name, its address, its plan, what its members may do"),
+		Name:    cmdUpdate,
+		Aliases: []string{aliasEdit},
+		Usage: loc.Get(
+			"Change a workspace: its name, its address, its language, its plan, what its members may do",
+		),
 		ArgsUsage: loc.Get("<workspace>"),
 		Description: loc.Get(
 			"Only what is given changes; an empty description clears it. A new slug changes the address: the links to the old one break. A storage is only given to a workspace that has none, for good. Read-only, the members read and export but change nothing; locked, they can only leave with their data; both ask first (--yes in scripts). Without a flag in the interactive mode, a form has them all.",
@@ -222,6 +244,12 @@ func workspaceUpdateCommand(st *app.State) *cli.Command {
 			&cli.StringFlag{Name: flagDescription, Usage: loc.Get("its `description`")},
 			&cli.StringFlag{Name: flagPlan, Usage: loc.Get("its `plan`, or none")},
 			&cli.StringFlag{Name: flagStorage, Usage: loc.Get("the `storage` of its files, when it has none")},
+			&cli.StringFlag{
+				Name: flagLocale,
+				Usage: loc.Get(
+					"its `language`, such as fr_FR: that of the accounts made when inviting people to it",
+				),
+			},
 			&cli.StringFlag{
 				Name: flagState, Usage: loc.Get("what its members may do: a `state`, active, read-only or locked"),
 			},
@@ -234,7 +262,7 @@ func workspaceUpdateCommand(st *app.State) *cli.Command {
 			given := slices.ContainsFunc(changeFlags, cmd.IsSet)
 			if !given && !views {
 				return app.UsageError{Err: loc.Errorf(
-					"nothing to change: give --name, --slug, --description, --plan, --storage or --state",
+					"nothing to change: give --name, --slug, --description, --plan, --storage, --locale or --state",
 				)}
 			}
 			o, w, err := openWorkspace(ctx, st, cmd, new(false))
@@ -267,13 +295,14 @@ func workspaceUpdateCommand(st *app.State) *cli.Command {
 		Flags: map[string]complete.Func{
 			flagPlan:    complete.Union(complete.Words(none), completePlans(st)),
 			flagStorage: completeStorages(st),
+			flagLocale:  complete.Words(i18n.Supported()...),
 			flagState:   complete.Words(stateActive, stateReadOnly, stateLocked),
 		},
 	})
 }
 
 // changeFlags are the flags of bp admin workspaces update.
-var changeFlags = []string{flagName, flagSlug, flagDescription, flagPlan, flagStorage, flagState}
+var changeFlags = []string{flagName, flagSlug, flagDescription, flagPlan, flagStorage, flagLocale, flagState}
 
 // checkChanges refuses the wrong values of the flags: only the description
 // can be empty, which clears it.
@@ -282,6 +311,9 @@ func checkChanges(st *app.State, cmd *cli.Command) error {
 		if flag != flagDescription && cmd.IsSet(flag) && strings.TrimSpace(cmd.String(flag)) == "" {
 			return app.UsageError{Err: st.Locale.Errorf("--%s can't be empty", flag)}
 		}
+	}
+	if err := checkLocale(st, cmd); err != nil {
+		return err
 	}
 	if _, ok := states[cmd.String(flagState)]; cmd.IsSet(flagState) && !ok {
 		return app.UsageError{Err: st.Locale.Errorf("--%s takes one of: %s", flagState,
@@ -321,6 +353,9 @@ func (o *opened) changesOf(ctx context.Context, cmd *cli.Command) (*api.Workspac
 		}
 		in.Storage = &s.Id
 	}
+	if locale := cmd.String(flagLocale); locale != "" {
+		in.Locale = new(api.WorkspacesPatchIDInputLocale(locale))
+	}
 	if state, ok := states[cmd.String(flagState)]; ok {
 		in.State = &state
 	}
@@ -347,6 +382,10 @@ func (o *opened) setPlan(ctx context.Context, in *api.WorkspacesPatchIDInput, re
 // askChanges asks for everything that changes in w, and returns what did.
 func (o *opened) askChanges(ctx context.Context, env tui.Env, w workspace) (*api.WorkspacesPatchIDInput, error) {
 	loc := o.st.Locale
+	w, err := o.withLocale(ctx, w)
+	if err != nil {
+		return nil, err
+	}
 	plans, err := o.plans(ctx)
 	if err != nil {
 		return nil, err
@@ -359,7 +398,7 @@ func (o *opened) askChanges(ctx context.Context, env tui.Env, w workspace) (*api
 	for _, p := range plans {
 		planOptions = append(planOptions, tui.Option[string]{Label: p.Name, Value: p.Id.String()})
 	}
-	name, slug, description, state := w.Name, w.Slug, w.Description, w.State
+	name, slug, description, state, locale := w.Name, w.Slug, w.Description, w.State, deref(w.Locale)
 	fields := []tui.FormField{
 		{Title: loc.Get("Name"), Value: &name, Required: true},
 		{
@@ -381,6 +420,9 @@ func (o *opened) askChanges(ctx context.Context, env tui.Env, w workspace) (*api
 			{Label: loc.Get("nothing but leave with their data"), Value: string(api.WorkspacesPatchIDInputStateLocked)},
 		}},
 	}
+	if w.Locale != nil {
+		fields = append(fields, tui.FormField{Title: loc.Get("Language"), Value: &locale, Options: languages()})
+	}
 	if w.Storage == nil {
 		storages, errStorages := o.storages(ctx)
 		if errStorages != nil {
@@ -395,12 +437,12 @@ func (o *opened) askChanges(ctx context.Context, env tui.Env, w workspace) (*api
 	if err = tui.Form(ctx, env, fields); err != nil {
 		return nil, err //nolint:wrapcheck // An aborted form, as is.
 	}
-	return changesFrom(w, answers{name, slug, description, planID, storageID, state}), nil
+	return changesFrom(w, answers{name, slug, description, planID, storageID, state, locale}), nil
 }
 
 // answers are those of the form of a workspace: its plan by id, or none,
 // and its storage by id, or empty.
-type answers struct{ name, slug, description, plan, storage, state string }
+type answers struct{ name, slug, description, plan, storage, state, locale string }
 
 // changesFrom are the answers that differ from w.
 func changesFrom(w workspace, a answers) *api.WorkspacesPatchIDInput {
@@ -422,6 +464,9 @@ func changesFrom(w workspace, a answers) *api.WorkspacesPatchIDInput {
 	}
 	if chosen, errStorage := uuid.Parse(a.storage); errStorage == nil {
 		in.Storage = &chosen
+	}
+	if a.locale != deref(w.Locale) {
+		in.Locale = new(api.WorkspacesPatchIDInputLocale(a.locale))
 	}
 	if a.state != w.State {
 		in.State = new(api.WorkspacesPatchIDInputState(a.state))

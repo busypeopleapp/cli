@@ -65,13 +65,14 @@ Nobody is in it at first, not even who creates it: --owner adds a user of the in
 | `--plan <plan>` | its plan; none by default, so no limit |
 | `--storage <storage>` | the storage of its files |
 | `--no-storage` | no storage, even when the instance has a default one |
+| `--locale <language>` | its language, such as fr_FR: that of the accounts made when inviting people to it; en_US by default |
 | `--owner <user>` | the user who becomes its admin |
 | `--first-name <name>` | the first name of --owner there |
 | `--last-name <name>` | the last name of --owner there |
 
 ## bp admin workspaces update (edit)
 
-Change a workspace: its name, its address, its plan, what its members may do
+Change a workspace: its name, its address, its language, its plan, what its members may do
 
 ```sh
 bp admin workspaces update [options] <workspace>
@@ -88,6 +89,7 @@ Only what is given changes; an empty description clears it. A new slug changes t
 | `--description <description>` | its description |
 | `--plan <plan>` | its plan, or none |
 | `--storage <storage>` | the storage of its files, when it has none |
+| `--locale <language>` | its language, such as fr_FR: that of the accounts made when inviting people to it |
 | `--state <state>` | what its members may do: a state, active, read-only or locked |
 
 ## bp admin workspaces delete (rm)
