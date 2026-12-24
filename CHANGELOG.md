@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+<a name="v0.1.3"></a>
+
+## [v0.1.3] - 2026-12-24
+
 ### Docs
 
 #### documentation
@@ -43,7 +47,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 #### translations
 - load the zsh completion on Debian and Ubuntu ([#8](https://github.com/busypeopleapp/cli/issues/8)) ([96460ee](https://github.com/busypeopleapp/cli/commit/96460ee399f4fad1fbafbc8743f0a851de5eb271))
-
 
 <a name="v0.1.2"></a>
 
@@ -100,6 +103,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Feat
 - first version ([b0855ce](https://github.com/busypeopleapp/cli/commit/b0855ceb59bd6dc85980f2059b805df405942c92))
 
-[Unreleased]: https://github.com/busypeopleapp/cli/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/busypeopleapp/cli/compare/v0.1.3...HEAD
+[v0.1.3]: https://github.com/busypeopleapp/cli/compare/v0.1.2...v0.1.3
 [v0.1.2]: https://github.com/busypeopleapp/cli/compare/v0.1.1...v0.1.2
 [v0.1.1]: https://github.com/busypeopleapp/cli/compare/v0.1.0...v0.1.1
