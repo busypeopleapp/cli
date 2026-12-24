@@ -1,0 +1,34 @@
+# Changelog
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
+and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
+
+<a name="unreleased"></a>
+
+## [Unreleased]
+
+<a name="v0.1.0"></a>
+
+## v0.1.0 - 2026-12-24
+
+### Ci
+
+#### tooling
+- run the release bot's workflows in their own environment ([#1](https://github.com/busypeopleapp/cli/issues/1)) ([ac6ed42](https://github.com/busypeopleapp/cli/commit/ac6ed424a60f31632b5bab70b88fcd3037303a16))
+
+### Docs
+
+#### documentation
+- say what the first release holds, with unsigned macOS binaries ([#2](https://github.com/busypeopleapp/cli/issues/2)) ([254753d](https://github.com/busypeopleapp/cli/commit/254753d1d0c1ac548896bf5a9709541ff4643f35))
+
+#### packaging
+- say what the first release holds, with unsigned macOS binaries ([#2](https://github.com/busypeopleapp/cli/issues/2)) ([254753d](https://github.com/busypeopleapp/cli/commit/254753d1d0c1ac548896bf5a9709541ff4643f35))
+
+#### tooling
+- say what the first release holds, with unsigned macOS binaries ([#2](https://github.com/busypeopleapp/cli/issues/2)) ([254753d](https://github.com/busypeopleapp/cli/commit/254753d1d0c1ac548896bf5a9709541ff4643f35))
+
+### Feat
+- first version ([b0855ce](https://github.com/busypeopleapp/cli/commit/b0855ceb59bd6dc85980f2059b805df405942c92))
+
+[Unreleased]: https://github.com/busypeopleapp/cli/compare/v0.1.0...HEAD
