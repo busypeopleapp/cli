@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+<a name="v0.1.2"></a>
+
+## [v0.1.2] - 2026-12-24
+
 ### Feat
 
 #### documentation
@@ -26,7 +30,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 #### packaging
 - publish the release notes with the release ([#4](https://github.com/busypeopleapp/cli/issues/4)) ([2d37ca6](https://github.com/busypeopleapp/cli/commit/2d37ca6fcbded31ab921d1a0e32434a99aee1f0b))
-
 
 <a name="v0.1.1"></a>
 
@@ -60,5 +63,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Feat
 - first version ([b0855ce](https://github.com/busypeopleapp/cli/commit/b0855ceb59bd6dc85980f2059b805df405942c92))
 
-[Unreleased]: https://github.com/busypeopleapp/cli/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/busypeopleapp/cli/compare/v0.1.2...HEAD
+[v0.1.2]: https://github.com/busypeopleapp/cli/compare/v0.1.1...v0.1.2
 [v0.1.1]: https://github.com/busypeopleapp/cli/compare/v0.1.0...v0.1.1
