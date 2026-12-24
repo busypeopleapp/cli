@@ -38,7 +38,26 @@ make install   # builds bp into $GOBIN
 
 ~~`go install busypeople.tech/cli/cmd/bp@latest`~~: not available yet. Go refuses to install a module whose `go.mod` has a `replace`, and bp uses a [patched copy of glow](third_party/glow/README.md) that way. `busypeople.tech/cli` doesn't point to this repository yet either.
 
-Each [release](https://github.com/busypeopleapp/cli/releases/latest) has files for Linux (archives, deb and signed rpm packages), Windows (archives with a signed `bp.exe`) and macOS (archives). The package channels (apt and rpm repositories, Homebrew, winget, Scoop, AUR) come later.
+Each [release](https://github.com/busypeopleapp/cli/releases/latest) has files for Linux (archives, deb and signed rpm packages), Windows (archives with a signed `bp.exe`) and macOS (archives). Homebrew, winget, Scoop and AUR come later.
+
+On Linux, the apt and rpm repositories of [packages.busypeople.app](https://packages.busypeople.app) install bp, and update it with the rest of the system. A new release is there within a few hours.
+
+Debian and Ubuntu:
+
+```sh
+sudo install -d /etc/apt/keyrings
+sudo curl -fsSL -o /etc/apt/keyrings/busypeople.asc https://packages.busypeople.app/busypeople.asc
+sudo curl -fsSL -o /etc/apt/sources.list.d/busypeople.sources https://packages.busypeople.app/deb/busypeople.sources
+sudo apt update
+sudo apt install bp
+```
+
+Fedora:
+
+```sh
+sudo curl -fsSL -o /etc/yum.repos.d/busypeople.repo https://packages.busypeople.app/rpm/busypeople.repo
+sudo dnf install bp
+```
 
 The macOS binary is not signed by Apple yet, so macOS blocks it when a browser downloaded it. Check its attestation (below), then allow it:
 
