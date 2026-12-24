@@ -8,6 +8,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Docs
+
+#### documentation
+- install bp from the apt and rpm repositories ([#7](https://github.com/busypeopleapp/cli/issues/7)) ([90d5ffa](https://github.com/busypeopleapp/cli/commit/90d5ffac36542cd9c79b1bfcabe1a6eff653f858))
+
+#### tooling
+- install bp from the apt and rpm repositories ([#7](https://github.com/busypeopleapp/cli/issues/7)) ([90d5ffa](https://github.com/busypeopleapp/cli/commit/90d5ffac36542cd9c79b1bfcabe1a6eff653f858))
+
 ### Feat
 
 #### documentation
