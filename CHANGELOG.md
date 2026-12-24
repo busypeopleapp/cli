@@ -8,11 +8,14 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+<a name="v0.1.1"></a>
+
+## [v0.1.1] - 2026-12-24
+
 ### Ci
 
 #### tooling
 - write the release notes outside the checkout ([#3](https://github.com/busypeopleapp/cli/issues/3)) ([0502fbd](https://github.com/busypeopleapp/cli/commit/0502fbda9705a002d8d4b0bcc80bc1b70b126e0f))
-
 
 <a name="v0.1.0"></a>
 
@@ -37,4 +40,5 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Feat
 - first version ([b0855ce](https://github.com/busypeopleapp/cli/commit/b0855ceb59bd6dc85980f2059b805df405942c92))
 
-[Unreleased]: https://github.com/busypeopleapp/cli/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/busypeopleapp/cli/compare/v0.1.1...HEAD
+[v0.1.1]: https://github.com/busypeopleapp/cli/compare/v0.1.0...v0.1.1
