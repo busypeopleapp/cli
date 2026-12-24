@@ -168,9 +168,8 @@ checksum:
 snapshot:
   version_template: '{{ incpatch .Version }}-next'
 
-changelog:
-  # The release notes come from CHANGELOG.md (make release-notes).
-  disable: true
+# No `changelog: disable`: GoReleaser would also ignore the notes the publish
+# workflow gives it (--release-notes, from make release-notes).
 
 release:
   github:
