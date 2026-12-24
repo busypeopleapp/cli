@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 10:39+0100\n"
+"POT-Creation-Date: 2026-12-24 15:55+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Locale: Nobody <nobody@nomail.com>\n"
 "Language-Team: LANGUAGE <i18n@busypeople.email>\n"
@@ -432,7 +432,7 @@ msgstr ""
 msgid "%s added to your calendars"
 msgstr ""
 
-#: internal/commands/admin/change.go:439
+#: internal/commands/admin/change.go:484
 msgid "%s already has a storage, which can't change"
 msgstr ""
 
@@ -521,14 +521,14 @@ msgid ""
 msgstr ""
 
 #: internal/commands/admin/accounts.go:126
-#: internal/commands/admin/change.go:263
+#: internal/commands/admin/change.go:291
 #: internal/commands/admin/planbody.go:507
 #: internal/commands/admin/plans.go:435
 #: internal/commands/admin/settings.go:365
 #: internal/commands/admin/storages.go:455
 #: internal/commands/admin/storages.go:646
-#: internal/commands/admin/view.go:104
-#: internal/commands/admin/view.go:287
+#: internal/commands/admin/view.go:110
+#: internal/commands/admin/view.go:293
 #: internal/commands/chats/edit.go:130
 #: internal/commands/groups/change.go:169
 #: internal/commands/groups/view.go:76
@@ -631,7 +631,7 @@ msgstr ""
 msgid "%s has a new link"
 msgstr ""
 
-#: internal/commands/admin/view.go:166
+#: internal/commands/admin/view.go:172
 #: internal/commands/members/view.go:41
 msgid "%s has a new link, shown when this list closes"
 msgstr ""
@@ -652,7 +652,7 @@ msgstr ""
 msgid "%s has no rendition"
 msgstr ""
 
-#: internal/commands/admin/accounts.go:347
+#: internal/commands/admin/accounts.go:352
 msgid "%s has no second factor anymore"
 msgstr ""
 
@@ -783,7 +783,7 @@ msgstr ""
 msgid "%s is managed outside the instance: it can't be changed nor deleted here"
 msgstr ""
 
-#: internal/commands/admin/change.go:299
+#: internal/commands/admin/change.go:331
 msgid "%s is managed outside the instance: it can't be changed, deleted nor restored here"
 msgstr ""
 
@@ -1168,7 +1168,7 @@ msgstr ""
 msgid "%s shows in your views"
 msgstr ""
 
-#: internal/commands/admin/accounts.go:321
+#: internal/commands/admin/accounts.go:326
 #: internal/commands/members/change.go:275
 msgid "%s signed out: %d session ended"
 msgid_plural "%s signed out: %d sessions ended"
@@ -1449,8 +1449,8 @@ msgstr ""
 
 #: internal/app/form.go:130
 #: internal/blocks/widgets.go:234
-#: internal/commands/admin/change.go:358
-#: internal/commands/admin/change.go:389
+#: internal/commands/admin/change.go:397
+#: internal/commands/admin/change.go:431
 #: internal/commands/admin/storages.go:665
 msgid "(none)"
 msgstr ""
@@ -1459,7 +1459,12 @@ msgstr ""
 msgid "(required)"
 msgstr ""
 
-#: internal/commands/admin/change.go:101
+#: internal/commands/admin/change.go:118
+#: internal/commands/admin/view.go:80
+msgid "(the default language)"
+msgstr ""
+
+#: internal/commands/admin/change.go:111
 msgid "(the default one, if any)"
 msgstr ""
 
@@ -1543,7 +1548,7 @@ msgstr ""
 msgid "- you stop being an admin of the project"
 msgstr ""
 
-#: internal/commands/admin/change.go:283
+#: internal/commands/admin/change.go:312
 #: internal/commands/admin/storages.go:423
 msgid "--%s can't be empty"
 msgstr ""
@@ -1560,7 +1565,7 @@ msgstr ""
 msgid "--%s takes a day, such as 2026-12-31, tomorrow, friday or +2w"
 msgstr ""
 
-#: internal/commands/admin/change.go:287
+#: internal/commands/admin/change.go:319
 #: internal/commands/admin/storages.go:91
 #: internal/commands/admin/usercreate.go:148
 #: internal/commands/admin/users.go:91
@@ -1661,7 +1666,7 @@ msgstr ""
 msgid "--first-name and --last-name are for one person: give each as \"Ada Lovelace <ada@example.com>\""
 msgstr ""
 
-#: internal/commands/admin/change.go:157
+#: internal/commands/admin/change.go:177
 msgid "--first-name and --last-name go with --owner"
 msgstr ""
 
@@ -2137,7 +2142,7 @@ msgstr ""
 msgid "<milestone>"
 msgstr ""
 
-#: internal/commands/admin/change.go:69
+#: internal/commands/admin/change.go:70
 #: internal/commands/admin/plans.go:304
 #: internal/commands/alias/alias.go:123
 #: internal/commands/calendar/manage.go:102
@@ -2408,7 +2413,7 @@ msgstr ""
 msgid "<user> [workspace]"
 msgstr ""
 
-#: internal/commands/admin/accounts.go:260
+#: internal/commands/admin/accounts.go:265
 msgid "<user>..."
 msgstr ""
 
@@ -2423,7 +2428,7 @@ msgstr ""
 msgid "<words...>"
 msgstr ""
 
-#: internal/commands/admin/change.go:215
+#: internal/commands/admin/change.go:237
 #: internal/commands/admin/members.go:67
 #: internal/commands/admin/workspaces.go:159
 #: internal/commands/auth/sessions.go:81
@@ -2440,7 +2445,7 @@ msgstr ""
 msgid "<workspace> <user>..."
 msgstr ""
 
-#: internal/commands/admin/change.go:522
+#: internal/commands/admin/change.go:567
 msgid "<workspace>..."
 msgstr ""
 
@@ -2577,7 +2582,7 @@ msgstr ""
 msgid "A milestone is a goal of the project that tasks work toward, with an optional due date. It is named by its name (case ignored) or id, in the project of --project or the default-project preference. Milestones must be turned on in the project (bp p update --milestones)."
 msgstr ""
 
-#: internal/commands/admin/change.go:369
+#: internal/commands/admin/change.go:408
 msgid "A new one changes the address: the links to the old one break."
 msgstr ""
 
@@ -2771,7 +2776,7 @@ msgstr ""
 msgid "Access:"
 msgstr ""
 
-#: internal/commands/admin/accounts.go:167
+#: internal/commands/admin/accounts.go:163
 #: internal/commands/admin/users.go:225
 msgid "Account"
 msgstr ""
@@ -2905,7 +2910,7 @@ msgstr ""
 msgid "Added by"
 msgstr ""
 
-#: internal/commands/admin/workspaces.go:181
+#: internal/commands/admin/workspaces.go:185
 #: internal/commands/workspace/workspace.go:122
 msgid "Address"
 msgstr ""
@@ -3040,7 +3045,7 @@ msgstr ""
 msgid "Archived"
 msgstr ""
 
-#: internal/commands/admin/change.go:503
+#: internal/commands/admin/change.go:548
 msgid "As they were, with their members, data and files. bp adm ws ls --deleted lists them."
 msgstr ""
 
@@ -3133,7 +3138,7 @@ msgstr ""
 msgid "Bring archived tasks back"
 msgstr ""
 
-#: internal/commands/admin/change.go:502
+#: internal/commands/admin/change.go:547
 msgid "Bring back deleted workspaces"
 msgstr ""
 
@@ -3379,8 +3384,8 @@ msgstr ""
 msgid "Change a task's fields or description"
 msgstr ""
 
-#: internal/commands/admin/change.go:214
-msgid "Change a workspace: its name, its address, its plan, what its members may do"
+#: internal/commands/admin/change.go:234
+msgid "Change a workspace: its name, its address, its language, its plan, what its members may do"
 msgstr ""
 
 #: internal/commands/events/edit.go:188
@@ -3759,7 +3764,7 @@ msgstr ""
 msgid "Create a user, in one or more workspaces, and invite them"
 msgstr ""
 
-#: internal/commands/admin/change.go:68
+#: internal/commands/admin/change.go:69
 msgid "Create a workspace"
 msgstr ""
 
@@ -3942,7 +3947,7 @@ msgstr[1] ""
 msgid "Delete %s? No workspace has it."
 msgstr ""
 
-#: internal/commands/admin/change.go:482
+#: internal/commands/admin/change.go:527
 msgid "Delete %s? The members lose access at once. It can be restored for %d day, then everything in it is deleted for good."
 msgid_plural "Delete %s? The members lose access at once. It can be restored for %d days, then everything in it is deleted for good."
 msgstr[0] ""
@@ -4146,11 +4151,11 @@ msgstr[1] ""
 msgid "Delete the task %s %s?"
 msgstr ""
 
-#: internal/commands/admin/change.go:473
+#: internal/commands/admin/change.go:518
 msgid "Delete workspaces, which can be restored for a while"
 msgstr ""
 
-#: internal/commands/admin/workspaces.go:200
+#: internal/commands/admin/workspaces.go:207
 msgid "Deleted"
 msgstr ""
 
@@ -4160,7 +4165,7 @@ msgstr ""
 
 #: internal/commands/admin/plans.go:229
 #: internal/commands/admin/settings.go:219
-#: internal/commands/admin/workspaces.go:184
+#: internal/commands/admin/workspaces.go:188
 #: internal/commands/api/routes.go:153
 #: internal/commands/api/routes.go:190
 #: internal/commands/api/routes.go:214
@@ -4178,8 +4183,8 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
-#: internal/commands/admin/change.go:95
-#: internal/commands/admin/change.go:373
+#: internal/commands/admin/change.go:105
+#: internal/commands/admin/change.go:412
 #: internal/commands/admin/planbody.go:359
 #: internal/commands/chats/edit.go:47
 #: internal/commands/groups/change.go:107
@@ -4207,7 +4212,7 @@ msgstr ""
 msgid "Directory"
 msgstr ""
 
-#: internal/commands/admin/accounts.go:227
+#: internal/commands/admin/accounts.go:232
 msgid "Disable %s? Their sessions end, and they can't sign in."
 msgstr ""
 
@@ -4367,11 +4372,11 @@ msgstr ""
 msgid "Email claim"
 msgstr ""
 
-#: internal/commands/admin/change.go:104
+#: internal/commands/admin/change.go:120
 msgid "Email of its admin (optional)"
 msgstr ""
 
-#: internal/commands/admin/view.go:183
+#: internal/commands/admin/view.go:189
 msgid "Email of the user to add"
 msgstr ""
 
@@ -4436,7 +4441,7 @@ msgstr ""
 msgid "End the sessions of members in the workspace"
 msgstr ""
 
-#: internal/commands/admin/accounts.go:298
+#: internal/commands/admin/accounts.go:303
 msgid "End the sessions of users, in every workspace"
 msgstr ""
 
@@ -4749,7 +4754,7 @@ msgstr ""
 msgid "Give %s back its default value?"
 msgstr ""
 
-#: internal/commands/admin/change.go:443
+#: internal/commands/admin/change.go:488
 msgid "Give %s this storage? It can't be changed afterwards."
 msgstr ""
 
@@ -4862,7 +4867,7 @@ msgstr ""
 #: internal/commands/admin/plans.go:225
 #: internal/commands/admin/storages.go:194
 #: internal/commands/admin/users.go:217
-#: internal/commands/admin/workspaces.go:178
+#: internal/commands/admin/workspaces.go:182
 #: internal/commands/calendar/calendar.go:162
 #: internal/commands/calendar/calendar.go:243
 #: internal/commands/calendar/sync.go:110
@@ -5283,8 +5288,12 @@ msgstr ""
 msgid "Labels"
 msgstr ""
 
-#: internal/commands/admin/accounts.go:158
+#: internal/commands/admin/accounts.go:154
+#: internal/commands/admin/change.go:115
+#: internal/commands/admin/change.go:424
 #: internal/commands/admin/users.go:227
+#: internal/commands/admin/view.go:79
+#: internal/commands/admin/workspaces.go:191
 #: internal/commands/me/me.go:156
 msgid "Language"
 msgstr ""
@@ -5736,7 +5745,7 @@ msgstr ""
 msgid "Loading..."
 msgstr ""
 
-#: internal/commands/admin/change.go:452
+#: internal/commands/admin/change.go:497
 msgid "Lock %s? Its members can no longer open anything in it, only leave with their data."
 msgstr ""
 
@@ -5809,7 +5818,7 @@ msgstr ""
 msgid "Made"
 msgstr ""
 
-#: internal/commands/admin/view.go:151
+#: internal/commands/admin/view.go:157
 #: internal/commands/members/view.go:91
 msgid "Make %s an admin of the workspace?"
 msgstr ""
@@ -5818,7 +5827,7 @@ msgstr ""
 msgid "Make %s an instance admin? They manage all its workspaces, users and settings."
 msgstr ""
 
-#: internal/commands/admin/change.go:449
+#: internal/commands/admin/change.go:494
 msgid "Make %s read-only? Its members can still read and export, but change nothing."
 msgstr ""
 
@@ -5986,7 +5995,7 @@ msgid "Manage your shortcuts of bp commands"
 msgstr ""
 
 #: internal/commands/admin/plans.go:255
-#: internal/commands/admin/workspaces.go:205
+#: internal/commands/admin/workspaces.go:212
 msgid "Managed"
 msgstr ""
 
@@ -6075,7 +6084,7 @@ msgstr ""
 msgid "Members invite"
 msgstr ""
 
-#: internal/commands/admin/view.go:138
+#: internal/commands/admin/view.go:144
 #: internal/commands/docs/sharing.go:538
 #: internal/commands/groups/view.go:89
 msgid "Members of %s"
@@ -6312,15 +6321,15 @@ msgstr ""
 msgid "NUMBER"
 msgstr ""
 
-#: internal/commands/admin/change.go:93
-#: internal/commands/admin/change.go:364
+#: internal/commands/admin/change.go:103
+#: internal/commands/admin/change.go:403
 #: internal/commands/admin/drivers.go:468
 #: internal/commands/admin/planbody.go:358
 #: internal/commands/admin/plans.go:226
 #: internal/commands/admin/storages.go:195
 #: internal/commands/admin/users.go:221
 #: internal/commands/admin/view.go:77
-#: internal/commands/admin/workspaces.go:179
+#: internal/commands/admin/workspaces.go:183
 #: internal/commands/alias/alias.go:50
 #: internal/commands/api/routes.go:153
 #: internal/commands/calendar/manage.go:78
@@ -6688,7 +6697,7 @@ msgstr ""
 msgid "Nobody is connected."
 msgstr ""
 
-#: internal/commands/admin/change.go:70
+#: internal/commands/admin/change.go:71
 msgid "Nobody is in it at first, not even who creates it: --owner adds a user of the instance as its admin. Without --storage, it gets the default storage of the instance, or the first one made later; a storage can't be changed afterwards. With --no-storage, it has none: it takes no file, emoji nor profile picture until bp adm ws update --storage gives it one, once."
 msgstr ""
 
@@ -6828,7 +6837,7 @@ msgstr ""
 msgid "On all their devices, which are told why; a mail tells them too. They can sign in again. My own current session stays."
 msgstr ""
 
-#: internal/commands/admin/accounts.go:299
+#: internal/commands/admin/accounts.go:304
 msgid "On all their devices, which are told why; a mail tells them too. They can sign in again: --disabled of bp adm u update prevents it. My own current session stays."
 msgstr ""
 
@@ -6937,7 +6946,7 @@ msgstr ""
 msgid "Only what is given changes; --description \"\" clears it. Without a flag in the interactive mode, a form has both."
 msgstr ""
 
-#: internal/commands/admin/change.go:216
+#: internal/commands/admin/change.go:238
 msgid "Only what is given changes; an empty description clears it. A new slug changes the address: the links to the old one break. A storage is only given to a workspace that has none, for good. Read-only, the members read and export but change nothing; locked, they can only leave with their data; both ask first (--yes in scripts). Without a flag in the interactive mode, a form has them all."
 msgstr ""
 
@@ -7225,14 +7234,14 @@ msgstr ""
 msgid "Pixels"
 msgstr ""
 
-#: internal/commands/admin/change.go:374
+#: internal/commands/admin/change.go:413
 #: internal/commands/admin/plans.go:211
-#: internal/commands/admin/workspaces.go:194
+#: internal/commands/admin/workspaces.go:201
 #: internal/commands/workspace/workspace.go:133
 msgid "Plan"
 msgstr ""
 
-#: internal/commands/admin/change.go:96
+#: internal/commands/admin/change.go:106
 msgid "Plan (optional)"
 msgstr ""
 
@@ -7693,11 +7702,11 @@ msgstr ""
 msgid "Remove the picture of members"
 msgstr ""
 
-#: internal/commands/admin/accounts.go:338
+#: internal/commands/admin/accounts.go:343
 msgid "Remove the second factors of %s? Their password alone will sign them in: be sure it is them who ask."
 msgstr ""
 
-#: internal/commands/admin/accounts.go:330
+#: internal/commands/admin/accounts.go:335
 msgid "Remove the second factors of users who lost them"
 msgstr ""
 
@@ -7850,7 +7859,7 @@ msgstr ""
 msgid "Rewrites the copies bp wrote, for the agents given (every agent by default), globally or for a directory; --all does both."
 msgstr ""
 
-#: internal/commands/admin/accounts.go:171
+#: internal/commands/admin/accounts.go:167
 #: internal/commands/admin/usercreate.go:74
 #: internal/commands/admin/usercreate.go:283
 #: internal/commands/admin/users.go:224
@@ -8410,7 +8419,7 @@ msgstr ""
 msgid "Shows what it asks for first, and adds it once you agree: its bot joins the workspace, and the browser opens on the site of the integration to finish its setup, within 5 minutes (bp int setup opens it again). An integration removed comes back with the same bot."
 msgstr ""
 
-#: internal/commands/admin/accounts.go:306
+#: internal/commands/admin/accounts.go:311
 msgid "Sign %s out of every workspace, on all their devices?"
 msgstr ""
 
@@ -8479,14 +8488,14 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-#: internal/commands/admin/change.go:366
-#: internal/commands/admin/workspaces.go:180
+#: internal/commands/admin/change.go:405
+#: internal/commands/admin/workspaces.go:184
 #: internal/commands/projectgroups/projectgroups.go:135
 #: internal/commands/projects/projects.go:261
 msgid "Slug"
 msgstr ""
 
-#: internal/commands/admin/change.go:94
+#: internal/commands/admin/change.go:104
 #: internal/commands/admin/view.go:78
 msgid "Slug (optional, made from the name)"
 msgstr ""
@@ -8539,7 +8548,7 @@ msgid "Starts (tomorrow 14:00, 2026-12-24 09:00; a day alone: all day)"
 msgstr ""
 
 #: internal/commands/admin/providers.go:418
-#: internal/commands/admin/workspaces.go:196
+#: internal/commands/admin/workspaces.go:203
 #: internal/agenda/draw.go:239
 #: internal/commands/chats/show.go:91
 #: internal/commands/events/call.go:44
@@ -8581,14 +8590,14 @@ msgstr ""
 msgid "Stop trusting %s? Its next sign-in asks for a second factor."
 msgstr ""
 
-#: internal/commands/admin/change.go:393
+#: internal/commands/admin/change.go:435
 #: internal/commands/admin/plans.go:53
 #: internal/commands/admin/storages.go:239
-#: internal/commands/admin/workspaces.go:195
+#: internal/commands/admin/workspaces.go:202
 msgid "Storage"
 msgstr ""
 
-#: internal/commands/admin/change.go:98
+#: internal/commands/admin/change.go:108
 msgid "Storage (optional)"
 msgstr ""
 
@@ -8704,7 +8713,7 @@ msgstr ""
 msgid "Take a reaction of yours back from a message"
 msgstr ""
 
-#: internal/commands/admin/view.go:147
+#: internal/commands/admin/view.go:153
 #: internal/commands/members/view.go:87
 msgid "Take back the admin role of %s?"
 msgstr ""
@@ -8725,7 +8734,7 @@ msgstr ""
 msgid "Take back the admin role of members; not my own"
 msgstr ""
 
-#: internal/commands/admin/accounts.go:230
+#: internal/commands/admin/accounts.go:235
 msgid "Take back the role of instance admin of %s?"
 msgstr ""
 
@@ -9076,7 +9085,7 @@ msgstr ""
 msgid "Their link stops working, and they leave the call at once."
 msgstr ""
 
-#: internal/commands/admin/change.go:474
+#: internal/commands/admin/change.go:519
 msgid "Their members lose them at once. The instance keeps them for the days of its setting workspaces.workspaces.purge_days, 30 by default; then everything in them is deleted for good."
 msgstr ""
 
@@ -9217,7 +9226,7 @@ msgstr ""
 msgid "Time zone"
 msgstr ""
 
-#: internal/commands/admin/accounts.go:159
+#: internal/commands/admin/accounts.go:155
 #: internal/commands/me/profile.go:119
 msgid "Time zone, such as Europe/Paris (optional)"
 msgstr ""
@@ -9433,7 +9442,7 @@ msgid "User name"
 msgstr ""
 
 #: internal/commands/admin/plans.go:48
-#: internal/commands/admin/view.go:218
+#: internal/commands/admin/view.go:224
 msgid "Users"
 msgstr ""
 
@@ -9619,7 +9628,7 @@ msgstr ""
 msgid "What it stands for, such as tasks ls --assignee me"
 msgstr ""
 
-#: internal/commands/admin/change.go:375
+#: internal/commands/admin/change.go:414
 msgid "What its members may do"
 msgstr ""
 
@@ -9700,7 +9709,7 @@ msgstr ""
 msgid "With their name, as in a mail: \"Ada Lovelace <ada@example.com>\", or with --first-name and --last-name: it is theirs in the instance and in each workspace given. A mail invites them to the first one, to choose a password; when the instance sends no mail, bp shows the link to give them. It is all done, or nothing is. --instance-admin asks first (--yes in scripts). Someone who has an account is added to a workspace with bp adm ws members add. Here --workspace is where they go: another instance is chosen with bp -w before the command."
 msgstr ""
 
-#: internal/commands/admin/accounts.go:331
+#: internal/commands/admin/accounts.go:336
 msgid "With their recovery codes and their trusted browsers: they sign in with their password alone, then add a second factor again. Be sure it is them who ask. It is written to the admin log."
 msgstr ""
 
@@ -9759,7 +9768,7 @@ msgstr ""
 
 #: internal/commands/admin/usercreate.go:72
 #: internal/commands/admin/usercreate.go:198
-#: internal/commands/admin/workspaces.go:232
+#: internal/commands/admin/workspaces.go:239
 #: internal/commands/auth/sessions.go:152
 #: internal/commands/me/me.go:151
 msgid "Workspace"
@@ -9786,7 +9795,7 @@ msgstr ""
 msgid "Workspaces"
 msgstr ""
 
-#: internal/commands/admin/view.go:323
+#: internal/commands/admin/view.go:329
 msgid "Workspaces of %s"
 msgstr ""
 
@@ -10183,7 +10192,7 @@ msgstr ""
 msgid "access of page %s changed"
 msgstr ""
 
-#: internal/commands/admin/accounts.go:168
+#: internal/commands/admin/accounts.go:164
 #: internal/commands/admin/users.go:166
 #: internal/commands/admin/workspaces.go:151
 #: internal/commands/integrations/integrations.go:243
@@ -10192,7 +10201,7 @@ msgstr ""
 msgid "active"
 msgstr ""
 
-#: internal/commands/admin/view.go:141
+#: internal/commands/admin/view.go:147
 #: internal/commands/groups/view.go:92
 msgid "add"
 msgstr ""
@@ -10256,7 +10265,7 @@ msgstr ""
 
 #: internal/commands/admin/members.go:108
 #: internal/commands/admin/users.go:359
-#: internal/commands/admin/view.go:144
+#: internal/commands/admin/view.go:150
 #: internal/commands/members/invite.go:76
 #: internal/commands/members/members.go:177
 #: internal/commands/members/view.go:29
@@ -10643,7 +10652,7 @@ msgstr ""
 msgid "can't write the configuration: %v"
 msgstr ""
 
-#: internal/commands/admin/accounts.go:242
+#: internal/commands/admin/accounts.go:247
 #: internal/commands/admin/planbody.go:173
 #: internal/commands/admin/storages.go:322
 #: internal/commands/groups/change.go:210
@@ -10902,7 +10911,7 @@ msgstr ""
 msgid "disabled"
 msgstr ""
 
-#: internal/commands/admin/accounts.go:169
+#: internal/commands/admin/accounts.go:165
 msgid "disabled: they can't sign in"
 msgstr ""
 
@@ -10995,7 +11004,7 @@ msgstr ""
 #: internal/commands/admin/planbody.go:494
 #: internal/commands/admin/storages.go:594
 #: internal/commands/admin/view.go:51
-#: internal/commands/admin/view.go:246
+#: internal/commands/admin/view.go:252
 #: internal/chatview/keys.go:58
 #: internal/commands/groups/view.go:29
 #: internal/commands/members/view.go:28
@@ -11102,7 +11111,7 @@ msgstr ""
 msgid "every year"
 msgstr ""
 
-#: internal/commands/admin/change.go:376
+#: internal/commands/admin/change.go:415
 msgid "everything"
 msgstr ""
 
@@ -11159,7 +11168,7 @@ msgstr ""
 msgid "export %s started: get it with bp me export download once it is ready"
 msgstr ""
 
-#: internal/commands/admin/view.go:170
+#: internal/commands/admin/view.go:176
 msgid "export their data"
 msgstr ""
 
@@ -11333,7 +11342,7 @@ msgstr ""
 msgid "give --start, such as tomorrow 14:00"
 msgstr ""
 
-#: internal/commands/admin/change.go:88
+#: internal/commands/admin/change.go:95
 msgid "give --storage or --no-storage, not both"
 msgstr ""
 
@@ -11575,7 +11584,7 @@ msgstr ""
 msgid "install it, or change %s"
 msgstr ""
 
-#: internal/commands/admin/accounts.go:173
+#: internal/commands/admin/accounts.go:169
 #: internal/commands/admin/usercreate.go:155
 #: internal/commands/admin/users.go:146
 msgid "instance admin"
@@ -11607,7 +11616,7 @@ msgstr ""
 msgid "invitation sent again to %s"
 msgstr ""
 
-#: internal/commands/admin/view.go:155
+#: internal/commands/admin/view.go:161
 #: internal/commands/members/view.go:31
 msgid "invite"
 msgstr ""
@@ -11681,8 +11690,8 @@ msgstr ""
 msgid "its `color`, such as #0a6cb0; empty for none"
 msgstr ""
 
-#: internal/commands/admin/change.go:78
-#: internal/commands/admin/change.go:222
+#: internal/commands/admin/change.go:79
+#: internal/commands/admin/change.go:244
 #: internal/taskmeta/labels.go:343
 #: internal/taskmeta/labels.go:367
 #: internal/commands/groups/change.go:30
@@ -11704,6 +11713,14 @@ msgstr ""
 msgid "its `description`; empty removes it"
 msgstr ""
 
+#: internal/commands/admin/change.go:249
+msgid "its `language`, such as fr_FR: that of the accounts made when inviting people to it"
+msgstr ""
+
+#: internal/commands/admin/change.go:85
+msgid "its `language`, such as fr_FR: that of the accounts made when inviting people to it; en_US by default"
+msgstr ""
+
 #: internal/commands/tasks/fields.go:36
 msgid "its `milestone`: a name or an id; none for none"
 msgstr ""
@@ -11712,11 +11729,11 @@ msgstr ""
 msgid "its `name`; its members otherwise"
 msgstr ""
 
-#: internal/commands/admin/change.go:223
+#: internal/commands/admin/change.go:245
 msgid "its `plan`, or none"
 msgstr ""
 
-#: internal/commands/admin/change.go:79
+#: internal/commands/admin/change.go:80
 msgid "its `plan`; none by default, so no limit"
 msgstr ""
 
@@ -11724,7 +11741,7 @@ msgstr ""
 msgid "its `priority`, from 0 (shown first) to 5 (last)"
 msgstr ""
 
-#: internal/commands/admin/change.go:76
+#: internal/commands/admin/change.go:77
 msgid "its `slug`, in its address; made from the name by default"
 msgstr ""
 
@@ -11749,7 +11766,7 @@ msgstr ""
 msgid "its members invite others, or only its admins with --members-invite=false"
 msgstr ""
 
-#: internal/commands/admin/change.go:220
+#: internal/commands/admin/change.go:242
 #: internal/commands/admin/plans.go:397
 #: internal/commands/admin/storages.go:408
 #: internal/commands/calendar/manage.go:158
@@ -11767,7 +11784,7 @@ msgstr ""
 msgid "its new `position` in the category, from 0"
 msgstr ""
 
-#: internal/commands/admin/change.go:221
+#: internal/commands/admin/change.go:243
 msgid "its new `slug`, in its address"
 msgstr ""
 
@@ -12212,7 +12229,7 @@ msgstr ""
 #: internal/commands/admin/planbody.go:480
 #: internal/commands/admin/storages.go:593
 #: internal/commands/admin/view.go:49
-#: internal/commands/admin/view.go:240
+#: internal/commands/admin/view.go:246
 #: internal/chatview/draw.go:205
 #: internal/commands/docs/folders_view.go:133
 #: internal/commands/groups/view.go:28
@@ -12499,7 +12516,7 @@ msgstr ""
 msgid "no password"
 msgstr ""
 
-#: internal/commands/admin/find.go:214
+#: internal/commands/admin/find.go:233
 msgid "no plan %s in %s: see bp adm plans ls"
 msgstr ""
 
@@ -12569,11 +12586,11 @@ msgstr ""
 msgid "no status %s in this project: see bp p statuses"
 msgstr ""
 
-#: internal/commands/admin/find.go:225
+#: internal/commands/admin/find.go:244
 msgid "no storage %s in %s: see bp adm storages ls"
 msgstr ""
 
-#: internal/commands/admin/change.go:81
+#: internal/commands/admin/change.go:82
 msgid "no storage, even when the instance has a default one"
 msgstr ""
 
@@ -12597,7 +12614,7 @@ msgstr ""
 msgid "no type of storage %s: there are %s"
 msgstr ""
 
-#: internal/commands/admin/find.go:136
+#: internal/commands/admin/find.go:155
 msgid "no user %s in %s: give their email or their id"
 msgstr ""
 
@@ -12624,7 +12641,7 @@ msgstr ""
 #: internal/commands/admin/plans.go:250
 #: internal/commands/admin/providers.go:153
 #: internal/commands/admin/users.go:206
-#: internal/commands/admin/workspaces.go:191
+#: internal/commands/admin/workspaces.go:198
 #: internal/commands/doctor/doctor.go:178
 #: internal/commands/doctor/terminal.go:37
 #: internal/commands/me/me.go:140
@@ -12636,7 +12653,7 @@ msgstr ""
 msgid "none stored: commands use BP_TOKEN"
 msgstr ""
 
-#: internal/commands/admin/workspaces.go:188
+#: internal/commands/admin/workspaces.go:195
 msgid "none, so no limit"
 msgstr ""
 
@@ -12730,7 +12747,7 @@ msgstr ""
 msgid "nothing"
 msgstr ""
 
-#: internal/commands/admin/change.go:381
+#: internal/commands/admin/change.go:420
 msgid "nothing but leave with their data"
 msgstr ""
 
@@ -12743,7 +12760,7 @@ msgid "nothing can be created in %s"
 msgstr ""
 
 #: internal/commands/admin/accounts.go:119
-#: internal/commands/admin/change.go:257
+#: internal/commands/admin/change.go:285
 #: internal/commands/admin/names.go:154
 #: internal/commands/admin/plans.go:433
 #: internal/commands/admin/providers.go:372
@@ -12820,8 +12837,8 @@ msgstr ""
 msgid "nothing to change: give --name, --slug, --description, --icon or --private"
 msgstr ""
 
-#: internal/commands/admin/change.go:236
-msgid "nothing to change: give --name, --slug, --description, --plan, --storage or --state"
+#: internal/commands/admin/change.go:264
+msgid "nothing to change: give --name, --slug, --description, --plan, --storage, --locale or --state"
 msgstr ""
 
 #: internal/commands/me/profile.go:125
@@ -13215,7 +13232,7 @@ msgid "or null"
 msgstr ""
 
 #: internal/commands/admin/plans.go:255
-#: internal/commands/admin/workspaces.go:205
+#: internal/commands/admin/workspaces.go:212
 msgid "outside the instance: it can't be changed here"
 msgstr ""
 
@@ -13596,7 +13613,7 @@ msgstr ""
 msgid "react"
 msgstr ""
 
-#: internal/commands/admin/change.go:378
+#: internal/commands/admin/change.go:417
 msgid "read and export, but change nothing"
 msgstr ""
 
@@ -13671,7 +13688,7 @@ msgstr ""
 msgid "reload"
 msgstr ""
 
-#: internal/commands/admin/view.go:174
+#: internal/commands/admin/view.go:180
 #: internal/commands/groups/view.go:95
 #: internal/commands/integrations/view.go:68
 #: internal/commands/members/view.go:50
@@ -13691,12 +13708,12 @@ msgstr ""
 msgid "removes this `member` from the reviewers (repeat it)"
 msgstr ""
 
-#: internal/commands/admin/view.go:248
+#: internal/commands/admin/view.go:254
 #: internal/commands/docs/folders_view.go:136
 msgid "rename"
 msgstr ""
 
-#: internal/commands/admin/view.go:326
+#: internal/commands/admin/view.go:332
 msgid "rename them there"
 msgstr ""
 
@@ -13746,7 +13763,7 @@ msgstr ""
 msgid "required"
 msgstr ""
 
-#: internal/commands/admin/view.go:258
+#: internal/commands/admin/view.go:264
 msgid "reset second factors"
 msgstr ""
 
@@ -14033,7 +14050,7 @@ msgstr ""
 msgid "shows this version `number`"
 msgstr ""
 
-#: internal/commands/admin/view.go:254
+#: internal/commands/admin/view.go:260
 #: internal/commands/members/view.go:46
 msgid "sign out"
 msgstr ""
@@ -14438,15 +14455,15 @@ msgstr ""
 msgid "the `status`: draft, in_progress, in_review, published, archived or none"
 msgstr ""
 
-#: internal/commands/admin/change.go:80
+#: internal/commands/admin/change.go:81
 msgid "the `storage` of its files"
 msgstr ""
 
-#: internal/commands/admin/change.go:224
+#: internal/commands/admin/change.go:246
 msgid "the `storage` of its files, when it has none"
 msgstr ""
 
-#: internal/commands/admin/change.go:82
+#: internal/commands/admin/change.go:89
 msgid "the `user` who becomes its admin"
 msgstr ""
 
@@ -14573,7 +14590,7 @@ msgstr ""
 msgid "the files whose content was never uploaded, instead"
 msgstr ""
 
-#: internal/commands/admin/change.go:83
+#: internal/commands/admin/change.go:90
 msgid "the first `name` of --owner there"
 msgstr ""
 
@@ -14625,7 +14642,7 @@ msgstr ""
 msgid "the keychain no longer has the key of this machine's encryption keys: they can't be read"
 msgstr ""
 
-#: internal/commands/admin/change.go:84
+#: internal/commands/admin/change.go:91
 msgid "the last `name` of --owner there"
 msgstr ""
 
@@ -15045,7 +15062,7 @@ msgstr ""
 msgid "this is about somebody else than me"
 msgstr ""
 
-#: internal/commands/admin/accounts.go:220
+#: internal/commands/admin/accounts.go:225
 msgid "this is my own account: another administrator disables it, or takes back its role"
 msgstr ""
 
@@ -15317,7 +15334,7 @@ msgstr ""
 msgid "uploads the file, or stdin, under this `name`"
 msgstr ""
 
-#: internal/commands/admin/accounts.go:172
+#: internal/commands/admin/accounts.go:168
 #: internal/commands/admin/usercreate.go:154
 #: internal/commands/admin/users.go:208
 msgid "user"
@@ -15392,7 +15409,7 @@ msgstr ""
 msgid "what I do in the workspace, such as Designer"
 msgstr ""
 
-#: internal/commands/admin/change.go:226
+#: internal/commands/admin/change.go:254
 msgid "what its members may do: a `state`, active, read-only or locked"
 msgstr ""
 
@@ -15425,7 +15442,7 @@ msgstr ""
 msgid "workspace"
 msgstr ""
 
-#: internal/commands/admin/change.go:180
+#: internal/commands/admin/change.go:200
 msgid ""
 "workspace %[1]s created: %[2]s\n"
 "Nobody is in it yet: add its first member with bp adm ws members add %[3]s <user>, then bp adm ws admins grant %[3]s <user>"
@@ -15435,23 +15452,23 @@ msgstr ""
 msgid "workspace %s changed"
 msgstr ""
 
-#: internal/commands/admin/change.go:198
+#: internal/commands/admin/change.go:218
 msgid "workspace %s created, with %s as its admin: %s"
 msgstr ""
 
-#: internal/commands/admin/view.go:89
+#: internal/commands/admin/view.go:95
 msgid "workspace %s created, with nobody in it: add its members with m"
 msgstr ""
 
-#: internal/commands/admin/change.go:193
+#: internal/commands/admin/change.go:213
 msgid "workspace %s created: %s"
 msgstr ""
 
-#: internal/commands/admin/change.go:495
+#: internal/commands/admin/change.go:540
 msgid "workspace %s deleted: bring it back with bp adm ws restore %s"
 msgstr ""
 
-#: internal/commands/admin/change.go:512
+#: internal/commands/admin/change.go:557
 msgid "workspace %s is back: %s"
 msgstr ""
 
@@ -15463,7 +15480,7 @@ msgstr ""
 msgid "workspace members"
 msgstr ""
 
-#: internal/commands/admin/view.go:233
+#: internal/commands/admin/view.go:239
 msgid "workspaces"
 msgstr ""
 

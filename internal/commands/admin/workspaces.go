@@ -163,11 +163,15 @@ func workspaceShowCommand(st *app.State) *cli.Command {
 			if err != nil {
 				return err
 			}
-			l, err := o.labels(ctx, *w)
+			shown, err := o.withLocale(ctx, *w)
 			if err != nil {
 				return err
 			}
-			return st.Printer.Object(w, o.workspaceFields(*w, l))
+			l, err := o.labels(ctx, shown)
+			if err != nil {
+				return err
+			}
+			return st.Printer.Object(shown, o.workspaceFields(shown, l))
 		},
 	}, complete.Spec{Args: []complete.Func{complete.Union(completeWorkspaces(st, false), completeWorkspaces(st, true))}})
 }
@@ -182,6 +186,9 @@ func (o *opened) workspaceFields(w workspace, l *labels) []output.Field {
 	}
 	if w.Description != "" {
 		fields = append(fields, output.Field{Label: loc.Get("Description"), Value: w.Description})
+	}
+	if w.Locale != nil {
+		fields = append(fields, output.Field{Label: loc.Get("Language"), Value: *w.Locale})
 	}
 	planName, storageName := nameOf(l.plans, w.Plan), nameOf(l.storages, w.Storage)
 	if planName == "" {

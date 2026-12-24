@@ -53,14 +53,17 @@ func TestAdmin(t *testing.T) {
 		Slug    string  `json:"slug"`
 		State   string  `json:"state"`
 		Storage *string `json:"storage"`
+		Locale  string  `json:"locale"`
 	}
 	read := func(out string) {
 		t.Helper()
 		made.Storage = nil
 		require.NoError(t, json.Unmarshal([]byte(out), &made), out)
 	}
-	read(bp.run(t, "--json", "adm", "ws", "create", "Design team", "--owner", address("Alice")))
+	read(bp.run(t, "--json", "adm", "ws", "create", "Design team", "--owner", address("Alice"),
+		"--locale", "fr_FR"))
 	assert.Equal(t, "design-team", made.Slug)
+	assert.Equal(t, "fr_FR", made.Locale)
 	assert.Contains(t, bp.run(t, "adm", "ws", "ls", "design"), "design-team\tDesign team")
 	bp.run(t, "adm", "ws", "members", "add", "design-team", address("Bob"))
 	members := bp.run(t, "adm", "ws", "members", "ls", "design-team")
@@ -75,7 +78,9 @@ func TestAdmin(t *testing.T) {
 		"--state", "read-only"))
 	assert.Equal(t, "drawing", made.Slug)
 	assert.Equal(t, "read_only", made.State)
-	bp.run(t, "adm", "ws", "update", "drawing", "--state", "active")
+	assert.Equal(t, "fr_FR", made.Locale, "another change leaves it")
+	bp.run(t, "adm", "ws", "update", "drawing", "--state", "active", "--locale", "en_US")
+	assert.Contains(t, bp.run(t, "adm", "ws", "show", "drawing"), "en_US")
 	if made.Storage == nil {
 		bp.run(t, "--yes", "adm", "ws", "update", "drawing", "--storage", "files")
 	}
