@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Ci
+
+#### tooling
+- write the release notes outside the checkout ([#3](https://github.com/busypeopleapp/cli/issues/3)) ([0502fbd](https://github.com/busypeopleapp/cli/commit/0502fbda9705a002d8d4b0bcc80bc1b70b126e0f))
+
+
 <a name="v0.1.0"></a>
 
 ## v0.1.0 - 2026-12-24
