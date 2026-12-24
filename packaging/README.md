@@ -11,6 +11,8 @@ make packages-check   # the signed Linux packages, installed in Debian and Fedor
 
 The publish workflow (`.github/workflows/publish.yml`) runs it for real when a release is tagged.
 
+The macOS binaries are released unsigned for now: macOS blocks one downloaded with a browser until its user allows it (see the main [README](../README.md#install)). The Homebrew cask waits for their signature and notarization.
+
 ## Signing bp.exe
 
 GoReleaser runs `sign-windows.sh` on each binary it has built, before it makes the archives and the checksums. It signs `bp.exe` (amd64 and arm64) with [Azure Artifact Signing](https://learn.microsoft.com/azure/artifact-signing/) through [jsign](https://ebourg.github.io/jsign/), and does nothing without `AZURE_SIGNING_TOKEN`: `make snapshot` gives unsigned files.
