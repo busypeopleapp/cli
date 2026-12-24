@@ -20,7 +20,7 @@ The report goes through `Printer.Checks` ([`output`](../../output/README.md)): s
 | Servers       | `clock.<api host>`  | This computer's clock against the server's `Date`: a warning past a minute, since sessions end by the server's clock                                                                                 |
 | Sessions      | `session.<host>`    | Each workspace or admin host signed in to: its token is there, it hasn't ended, and `GET /sessions` accepts it (nothing is refreshed); skipped when its server is not usable                         |
 | Sessions      | `sessions`          | Skipped when nothing is signed in, with how to sign in                                                                                                                                               |
-| Completion    | `completion.shell`  | Completion is loaded by the shell of `$SHELL`: bash, zsh (rc line, system folder or oh-my-zsh plugin), fish; others are skipped                                                                      |
+| Completion    | `completion.shell`  | Completion is loaded by the shell of `$SHELL`: bash, zsh (rc line, a folder of its `fpath` or oh-my-zsh plugin), fish; others are skipped                                                            |
 | Terminal      | `terminal.output`   | The output mode and why                                                                                                                                                                              |
 | Terminal      | `terminal.colors`   | Color profile, dark or light background                                                                                                                                                              |
 | Terminal      | `terminal.size`     | Columns and rows                                                                                                                                                                                     |
@@ -28,6 +28,8 @@ The report goes through `Printer.Checks` ([`output`](../../output/README.md)): s
 | Tools         | `tools.editor`      | `editor` of `config.toml`, then `VISUAL`, then `EDITOR` ([`editor`](../../editor/README.md)), is found in `PATH`; the `vi` (`notepad`) fallback is a warning                                         |
 | Tools         | `tools.pager`       | `pager` of `config.toml`, then `PAGER`, is found in `PATH`, else the built-in pager                                                                                                                  |
 | Tools         | `tools.skill`       | The copies of the bp skill bp wrote, global and in the current directory ([`agentskill`](../../agentskill/README.md)): another version of bp is a warning (`bp skill update --all`), none is skipped |
+
+zsh is asked for its `fpath` (`zsh -fc`, without the startup files of the user), since the folders it reads differ between systems.
 
 With zsh and oh-my-zsh (`$ZSH`, or `~/.oh-my-zsh`), the completion check proposes a custom plugin: `_bp` in `$ZSH_CUSTOM/plugins/bp` and `bp` in `plugins=(...)` of `.zshrc`.
 
@@ -48,6 +50,7 @@ The `server.`, `clock.` and `session.` ids name the host they are about, since t
 | Source                                         | Does                                       |
 |------------------------------------------------|--------------------------------------------|
 | `SHELL`, `HOME`, `ZDOTDIR`                     | The shell and the rc files to look at      |
+| `FPATH`, `PATH`                                | Given to zsh when asking for its `fpath`   |
 | `ZSH`, `ZSH_CUSTOM`                            | oh-my-zsh and its custom folder            |
 | `editor`, `pager`, `VISUAL`, `EDITOR`, `PAGER` | The tools checked                          |
 | `images`, `BP_IMAGES`, `--no-images`           | A forced image protocol, or no image check |

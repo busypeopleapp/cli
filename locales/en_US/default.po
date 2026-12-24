@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 15:48+0100\n"
+"POT-Creation-Date: 2026-12-24 17:28+0100\n"
 "PO-Revision-Date: 2026-12-20 07:48+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1284,8 +1284,8 @@ msgstr ""
 msgid "%s, hidden"
 msgstr ""
 
-#: internal/commands/doctor/completion.go:73
-#: internal/commands/doctor/completion.go:119
+#: internal/commands/doctor/completion.go:76
+#: internal/commands/doctor/completion.go:158
 msgid "%s, installed in %s"
 msgstr ""
 
@@ -1293,8 +1293,8 @@ msgstr ""
 msgid "%s, instance administrator"
 msgstr ""
 
-#: internal/commands/doctor/completion.go:68
-#: internal/commands/doctor/completion.go:107
+#: internal/commands/doctor/completion.go:71
+#: internal/commands/doctor/completion.go:146
 msgid "%s, loaded by %s"
 msgstr ""
 
@@ -1346,7 +1346,7 @@ msgstr[1] ""
 msgid "%s: %s"
 msgstr ""
 
-#: internal/commands/doctor/completion.go:55
+#: internal/commands/doctor/completion.go:58
 msgid "%s: can't tell"
 msgstr ""
 
@@ -1375,7 +1375,7 @@ msgstr ""
 msgid "%s: its setup link is shown when this list closes"
 msgstr ""
 
-#: internal/commands/doctor/completion.go:76
+#: internal/commands/doctor/completion.go:79
 msgid "%s: not set up"
 msgstr ""
 
@@ -7911,7 +7911,7 @@ msgstr ""
 msgid "Shared with me"
 msgstr ""
 
-#: internal/commands/doctor/completion.go:17
+#: internal/commands/doctor/completion.go:20
 msgid "Shell"
 msgstr ""
 
@@ -9866,15 +9866,15 @@ msgstr ""
 msgid "add"
 msgstr ""
 
-#: internal/commands/doctor/completion.go:41
+#: internal/commands/doctor/completion.go:44
 msgid "add \"source <(bp completion zsh)\" to ~/.zshrc, after compinit"
 msgstr ""
 
-#: internal/commands/doctor/completion.go:34
+#: internal/commands/doctor/completion.go:37
 msgid "add 'eval \"$(bp completion bash)\"' to ~/.bashrc"
 msgstr ""
 
-#: internal/commands/doctor/completion.go:130
+#: internal/commands/doctor/completion.go:169
 msgid "add bp to plugins=(...) in %s"
 msgstr ""
 
@@ -13349,7 +13349,7 @@ msgstr ""
 msgid "run: bp auth workspace <address>, such as bp auth workspace team.example.com"
 msgstr ""
 
-#: internal/commands/doctor/completion.go:52
+#: internal/commands/doctor/completion.go:55
 msgid "run: bp completion fish > ~/.config/fish/completions/bp.fish"
 msgstr ""
 
@@ -13357,7 +13357,7 @@ msgstr ""
 msgid "run: chmod 700 %s"
 msgstr ""
 
-#: internal/commands/doctor/completion.go:123
+#: internal/commands/doctor/completion.go:162
 msgid "run: mkdir -p %[1]s && bp completion zsh > %[1]s/_bp, then add bp to plugins=(...) in %[2]s"
 msgstr ""
 
@@ -13409,8 +13409,8 @@ msgstr ""
 msgid "security key"
 msgstr ""
 
-#: internal/commands/doctor/completion.go:22
-#: internal/commands/doctor/completion.go:56
+#: internal/commands/doctor/completion.go:25
+#: internal/commands/doctor/completion.go:59
 msgid "see bp completion --help"
 msgstr ""
 
@@ -14784,7 +14784,7 @@ msgstr ""
 msgid "unexpected argument: %s"
 msgstr ""
 
-#: internal/commands/doctor/completion.go:21
+#: internal/commands/doctor/completion.go:24
 msgid "unknown shell"
 msgstr ""
 
@@ -15067,15 +15067,15 @@ msgstr ""
 msgid "you have no second factor, and could no longer administer the instance: add one first with bp me mfa"
 msgstr ""
 
-#: internal/commands/doctor/completion.go:122
+#: internal/commands/doctor/completion.go:161
 msgid "zsh with oh-my-zsh: not set up"
 msgstr ""
 
-#: internal/commands/doctor/completion.go:129
+#: internal/commands/doctor/completion.go:168
 msgid "zsh with oh-my-zsh: the bp plugin is not in plugins=(...)"
 msgstr ""
 
-#: internal/commands/doctor/completion.go:132
+#: internal/commands/doctor/completion.go:171
 msgid "zsh, oh-my-zsh plugin in %s"
 msgstr ""
 

@@ -2,18 +2,21 @@ package doctor
 
 import (
 	"bytes"
+	"context"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"regexp"
 	"slices"
 	"strings"
+	"time"
 
 	"busypeople.tech/cli/internal/output"
 )
 
 // completion checks that the user's shell loads bp's completion: from its
 // startup file, or from a completion folder where a package installs it.
-func (d *doctor) completion() output.Check {
+func (d *doctor) completion(ctx context.Context) output.Check {
 	c := output.Check{ID: "completion.shell", Label: d.loc.Get("Shell"), Status: output.CheckOK}
 	shell := strings.TrimSuffix(filepath.Base(d.st.Getenv("SHELL")), ".exe")
 	home := d.st.Getenv("HOME")
@@ -34,10 +37,10 @@ func (d *doctor) completion() output.Check {
 		hint = d.loc.Get(`add 'eval "$(bp completion bash)"' to ~/.bashrc`)
 	case "zsh":
 		if omz := d.ohMyZsh(home); omz != "" {
-			return d.ohMyZshCompletion(c, home, omz)
+			return d.ohMyZshCompletion(ctx, c, home, omz)
 		}
 		files = []string{filepath.Join(d.zdotdir(home), ".zshrc")}
-		folders = zshSystemFolders
+		folders = d.zshCompletions(ctx, files[0])
 		hint = d.loc.Get(`add "source <(bp completion zsh)" to ~/.zshrc, after compinit`)
 	case "fish":
 		conf := d.st.Getenv("XDG_CONFIG_HOME")
@@ -77,8 +80,44 @@ func (d *doctor) completion() output.Check {
 	return c
 }
 
-// zshSystemFolders are where packages install the zsh completion.
-var zshSystemFolders = []string{
+// zshCompletions returns the paths where zsh finds a completion of bp: in
+// the folders of its fpath, which differ between systems (Debian's leaves
+// /usr/share/zsh/site-functions out), and in the system folders zshrc names.
+func (d *doctor) zshCompletions(ctx context.Context, zshrc string) []string {
+	ctx, cancel := context.WithTimeout(ctx, zshTimeout)
+	defer cancel()
+	// -f: without the startup files of the user, which can do anything.
+	zsh := d.st.Getenv("SHELL")
+	cmd := exec.CommandContext(ctx, zsh, "-fc", "print -rl -- $fpath")
+	cmd.WaitDelay = zshTimeout
+	cmd.Env = []string{"PATH=" + d.st.Getenv("PATH")}
+	if fpath := d.st.Getenv("FPATH"); fpath != "" {
+		cmd.Env = append(cmd.Env, "FPATH="+fpath)
+	}
+	out, err := cmd.Output()
+	if err != nil {
+		return zshSystemPaths
+	}
+	var paths []string
+	for dir := range strings.Lines(string(out)) {
+		if dir = strings.TrimSpace(dir); filepath.IsAbs(dir) {
+			paths = append(paths, filepath.Join(dir, "_bp"))
+		}
+	}
+	data, _ := os.ReadFile(zshrc)
+	for _, path := range zshSystemPaths {
+		if bytes.Contains(data, []byte(filepath.Dir(path))) {
+			paths = append(paths, path)
+		}
+	}
+	return paths
+}
+
+// zshTimeout is how long zsh has to print its fpath.
+const zshTimeout = 2 * time.Second
+
+// zshSystemPaths are where packages install the zsh completion.
+var zshSystemPaths = []string{
 	"/usr/share/zsh/site-functions/_bp", "/usr/share/zsh/vendor-completions/_bp",
 	"/usr/local/share/zsh/site-functions/_bp", "/opt/homebrew/share/zsh/site-functions/_bp",
 }
@@ -100,7 +139,7 @@ func (d *doctor) ohMyZsh(home string) string {
 // ohMyZshCompletion checks zsh with oh-my-zsh, where the completion is best
 // a custom plugin: _bp in $ZSH_CUSTOM/plugins/bp, which oh-my-zsh puts on
 // fpath before compinit, and bp in plugins=(...).
-func (d *doctor) ohMyZshCompletion(c output.Check, home, omz string) output.Check {
+func (d *doctor) ohMyZshCompletion(ctx context.Context, c output.Check, home, omz string) output.Check {
 	zshrc := filepath.Join(d.zdotdir(home), ".zshrc")
 	data, _ := os.ReadFile(zshrc)
 	if bytes.Contains(data, []byte("bp completion zsh")) {
@@ -115,7 +154,7 @@ func (d *doctor) ohMyZshCompletion(c output.Check, home, omz string) output.Chec
 	listed := pluginListed(data, "bp")
 	switch {
 	case firstExisting([]string{filepath.Join(plugin, "_bp"), filepath.Join(plugin, "bp.plugin.zsh")}) == "":
-		if path := firstExisting(zshSystemFolders); path != "" {
+		if path := firstExisting(d.zshCompletions(ctx, zshrc)); path != "" {
 			c.Detail = d.loc.Get("%s, installed in %s", "zsh", path)
 			return c
 		}

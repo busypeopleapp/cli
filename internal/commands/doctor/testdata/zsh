@@ -1,0 +1,3 @@
+#!/bin/sh
+# Stands in for zsh in the tests: prints the folders of FPATH, one per line.
+printf "%s\n" "${FPATH}" | tr ":" "\n"
