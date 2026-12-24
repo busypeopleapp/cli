@@ -231,14 +231,15 @@ install: go-check
 
 # Builds the release artifacts locally, publishing nothing (GoReleaser:
 # archives, deb and rpm packages, checksums in dist/). Uses goreleaser when
-# installed, GORELEASER_VERSION through go run otherwise.
+# installed, GORELEASER_VERSION through go run otherwise. The rpm packages and
+# the checksums are signed with GPG_KEY_FILE only (packaging/signing-key.sh).
 snapshot: go-check
 	@echo ">> Building a snapshot release into dist/"
 	@if command -v goreleaser > /dev/null; then \
-		goreleaser release --snapshot --clean -f packaging/goreleaser.yaml; \
+		goreleaser release --snapshot --clean $(if $(GPG_KEY_FILE),,--skip=sign) -f packaging/goreleaser.yaml; \
 	else \
 		go run github.com/goreleaser/goreleaser/v2@$(GORELEASER_VERSION) release --snapshot --clean \
-			-f packaging/goreleaser.yaml; \
+			$(if $(GPG_KEY_FILE),,--skip=sign) -f packaging/goreleaser.yaml; \
 	fi
 
 # Regenerates CHANGELOG.md from the commits. With NEXT_TAG (v1.2.3), the

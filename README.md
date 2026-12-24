@@ -24,7 +24,7 @@ It covers:
 The [command reference](docs/reference/README.md) lists every command.
 
 > [!NOTE]
-> bp has no release yet: until the first one, commands and flags can still change.
+> Until v1.0.0, commands and flags can still change.
 
 ## Install
 
@@ -51,6 +51,17 @@ Each file of a [release](https://github.com/busypeopleapp/cli/releases) has an a
 ```sh
 gh attestation verify bp_1.2.3_linux_amd64.tar.gz --repo busypeopleapp/cli
 ```
+
+Without it, check the signature of `checksums.txt` (releases after v0.1.1) with [our public key](packaging/busypeople.asc), then the files you downloaded against it:
+
+```sh
+curl -fLO https://raw.githubusercontent.com/busypeopleapp/cli/main/packaging/busypeople.asc
+gpg --import busypeople.asc
+gpg --verify checksums.txt.asc checksums.txt
+sha256sum --ignore-missing -c checksums.txt
+```
+
+`gpg` must say `Good signature` and show the primary key fingerprint `704F 9F52 8724 A6DC EF9E 1635 D7BD 9652 A5F8 29CE`. It also warns that the key is not certified: it only means that you haven't marked it as trusted yourself.
 
 ## Use
 

@@ -2,8 +2,9 @@
 # Checks the signed Linux packages and their repositories, with a throwaway
 # key like the real one (a subkey with a passphrase, without its primary
 # key): builds them, then installs bp from them in Debian and Fedora
-# containers, which verify the signatures and must refuse another key's.
-# Needs Docker, which downloads the images and the tools.
+# containers, which verify the signatures and must refuse another key's. Checks
+# the signature of the checksums too. Needs gpg, which signs them, and Docker,
+# which downloads the images and the other tools.
 set -euo pipefail
 
 root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
@@ -44,6 +45,22 @@ in_tools bash -euc '
 echo ">> Building the packages"
 GPG_KEY_FILE="${tmp}/signing.asc" make -C "${root}" snapshot >"${tmp}/snapshot.log" 2>&1 ||
 	{ cat "${tmp}/snapshot.log"; exit 1; }
+
+echo ">> Checking the signature of the checksums"
+# shellcheck disable=SC2016 # expanded by that bash
+in_tools bash -euc '
+	cd /src/dist
+	verify() { GNUPGHOME="$1" gpg --batch --verify checksums.txt.asc "$2"; }
+	key="$(mktemp -d)" other="$(mktemp -d)"
+	GNUPGHOME="${key}" gpg --batch --import /work/key.pub
+	GNUPGHOME="${other}" gpg --batch --import /work/other.pub
+
+	verify "${key}" checksums.txt
+	sha256sum --check checksums.txt
+	if verify "${other}" checksums.txt; then echo "another key verifies the checksums"; exit 1; fi
+	{ cat checksums.txt; echo changed; } >/tmp/changed.txt
+	if verify "${key}" /tmp/changed.txt; then echo "changed checksums are accepted"; exit 1; fi
+' >"${tmp}/checksums.log" 2>&1 || { cat "${tmp}/checksums.log"; exit 1; }
 
 echo ">> Building the repositories"
 # Twice: a release adds its packages to the repositories of the previous one.

@@ -1,12 +1,12 @@
 # packaging
 
-What releases bp: [`goreleaser.yaml`](goreleaser.yaml) builds the archives, the deb and rpm packages, the checksums and the files of the package channels; [`completions.sh`](completions.sh) writes the completion scripts they hold, and [`cmd/reference`](../cmd/reference/README.md) their man pages. [`sign-windows.sh`](sign-windows.sh) signs `bp.exe`, [`signing-key.sh`](signing-key.sh) prepares the key that signs the rpm packages, and [`repository.sh`](repository.sh) builds the apt and rpm repositories.
+What releases bp: [`goreleaser.yaml`](goreleaser.yaml) builds the archives, the deb and rpm packages, the checksums and the files of the package channels; [`completions.sh`](completions.sh) writes the completion scripts they hold, and [`cmd/reference`](../cmd/reference/README.md) their man pages. [`sign-windows.sh`](sign-windows.sh) signs `bp.exe`, [`signing-key.sh`](signing-key.sh) prepares the key that signs the rpm packages and the checksums, [`sign-checksums.sh`](sign-checksums.sh) signs the checksums, [`busypeople.asc`](busypeople.asc) is the public key, and [`repository.sh`](repository.sh) builds the apt and rpm repositories.
 
 ## Usage
 
 ```bash
 make snapshot         # everything into dist/, nothing published
-make packages-check   # the signed Linux packages, installed in Debian and Fedora containers
+make packages-check   # the signed Linux packages, installed in Debian and Fedora containers, and the signed checksums
 ```
 
 The publish workflow (`.github/workflows/publish.yml`) runs it for real when a release is tagged.
@@ -43,16 +43,16 @@ Get-AuthenticodeSignature .\bp.exe | Format-List Status, SignerCertificate, Time
 
 SmartScreen can still warn about the first releases: its trust builds up with downloads.
 
-## Signing the Linux packages
+## Signing the Linux packages and the checksums
 
-The rpm packages are signed with GPG. A deb is not signed itself: apt checks the signature of the repository it comes from. The publish workflow needs two secrets in the `release` environment:
+The rpm packages are signed with GPG. A deb is not signed itself: apt checks the signature of the repository it comes from. `sign-checksums.sh` signs `checksums.txt` with the same key, into `checksums.txt.asc`: it covers every file of the release, and the main [README](../README.md#install) says how to check it. The publish workflow needs two secrets in the `release` environment:
 
 | Secret            | Value                                                                                            |
 |-------------------|--------------------------------------------------------------------------------------------------|
 | `GPG_SIGNING_KEY` | The armored signing subkey, without the primary key: `gpg --armor --export-secret-subkeys <key>` |
 | `GPG_PASSPHRASE`  | Its passphrase                                                                                   |
 
-`signing-key.sh` writes the subkey into a temporary file without its passphrase, since nfpm, which makes the packages, can't unlock a subkey whose primary key is not there. The workflow deletes the file once GoReleaser is done. Without `GPG_SIGNING_KEY`, the rpm packages are released unsigned; with a key that can't sign, the release stops before anything is published.
+`signing-key.sh` writes the subkey into a temporary file without its passphrase, since nfpm, which makes the packages, can't unlock a subkey whose primary key is not there. The workflow deletes the file once GoReleaser is done. Without `GPG_SIGNING_KEY`, the rpm packages and the checksums are released unsigned; with a key that can't sign, or that is not in `busypeople.asc`, the release stops before anything is published. After a change of key or subkey, export it again: `gpg --armor --export-options export-minimal --export <key> > packaging/busypeople.asc`.
 
 ## The apt and rpm repositories
 

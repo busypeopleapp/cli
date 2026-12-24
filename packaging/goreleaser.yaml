@@ -1,10 +1,10 @@
 # GoReleaser configuration of bp: `make snapshot` builds everything locally
 # without publishing; the publish workflow releases a v1.2.3 tag.
 #
-# bp.exe is signed by sign-windows.sh, and the rpm packages with the key of
-# signing-key.sh, when their settings are there. The macOS binaries are
-# released unsigned: their signature and notarization, and the SBOM, are still
-# to add.
+# bp.exe is signed by sign-windows.sh, and the rpm packages and the checksums
+# with the key of signing-key.sh, when their settings are there. The macOS
+# binaries are released unsigned: their signature and notarization, and the
+# SBOM, are still to add.
 version: 2
 
 project_name: bp
@@ -164,6 +164,16 @@ aurs:
 
 checksum:
   name_template: checksums.txt
+
+# Needs GPG_KEY_FILE, the file signing-key.sh writes: without it, run
+# GoReleaser with --skip=sign.
+signs:
+  - id: checksums
+    artifacts: checksum
+    cmd: ./packaging/sign-checksums.sh
+    args: ['${artifact}', '${signature}']
+    signature: '${artifact}.asc'
+    output: true
 
 snapshot:
   version_template: '{{ incpatch .Version }}-next'
