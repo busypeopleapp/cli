@@ -1,0 +1,177 @@
+# GoReleaser configuration of bp: `make snapshot` builds everything locally
+# without publishing; the publish workflow releases a v1.2.3 tag.
+#
+# bp.exe is signed by sign-windows.sh, and the rpm packages with the key of
+# signing-key.sh, when their settings are there. The macOS notarization and
+# the SBOM are still to add.
+version: 2
+
+project_name: bp
+
+before:
+  hooks:
+    - go mod download
+    - ./packaging/completions.sh
+    - go run ./cmd/reference -man man -version v{{ .Version }} -date {{ slice .CommitDate 0 10 }}
+    - make licenses LICENSES_DIR=third_party_licenses
+
+builds:
+  - id: bp
+    main: ./cmd/bp
+    binary: bp
+    env:
+      - CGO_ENABLED=0
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+      - -X busypeople.tech/cli/internal/version.semver=v{{ .Version }}
+      - -X busypeople.tech/cli/internal/version.build={{ .ShortCommit }}
+    mod_timestamp: '{{ .CommitTimestamp }}'
+    hooks:
+      # Before the archives and the checksums, which must hold the signed file.
+      post:
+        - cmd: ./packaging/sign-windows.sh {{ .Os }} "{{ .Path }}"
+          output: true
+
+archives:
+  - id: bp
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    name_template: '{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}'
+    files:
+      - README.md
+      - LICENSE.md
+      - completions/*
+      - man/*
+      - third_party_licenses/**/*
+
+nfpms:
+  - id: bp
+    package_name: bp
+    vendor: BusyPeople
+    homepage: https://github.com/busypeopleapp/cli
+    maintainer: BusyPeople <contact@busypeople.email>
+    description: The BusyPeople command line app.
+    license: MIT
+    formats: [deb, rpm]
+    bindir: /usr/bin
+    rpm:
+      signature:
+        # The file signing-key.sh writes. Without it, the rpm packages are
+        # not signed. A deb is not signed itself: apt checks the signature
+        # of its repository.
+        key_file: '{{ envOrDefault "GPG_KEY_FILE" "" }}'
+    contents:
+      - src: completions/bp.bash
+        dst: /usr/share/bash-completion/completions/bp
+      - src: completions/bp.zsh
+        dst: /usr/share/zsh/site-functions/_bp
+      - src: completions/bp.fish
+        dst: /usr/share/fish/vendor_completions.d/bp.fish
+      - src: man/*.1.gz
+        dst: /usr/share/man/man1/
+      - src: LICENSE.md
+        dst: /usr/share/doc/bp/copyright
+      - src: third_party_licenses
+        dst: /usr/share/doc/bp/third_party_licenses
+        type: tree
+
+# The package channels. GoReleaser writes their files into dist/ and
+# publishes none of them (skip_upload) until their repositories, accounts
+# and tokens exist: packaging/README.md says what each needs.
+homebrew_casks:
+  - name: bp
+    description: BusyPeople command line app
+    homepage: https://github.com/busypeopleapp/cli
+    license: MIT
+    binaries: [bp]
+    manpages: [man/*.1.gz]
+    completions:
+      bash: completions/bp.bash
+      zsh: completions/bp.zsh
+      fish: completions/bp.fish
+    repository:
+      owner: busypeopleapp
+      name: homebrew-tap
+    directory: Casks
+    commit_msg_template: 'feat: bp {{ .Tag }}'
+    skip_upload: true
+
+scoops:
+  - name: bp
+    description: The BusyPeople command line app
+    homepage: https://github.com/busypeopleapp/cli
+    license: MIT
+    repository:
+      owner: busypeopleapp
+      name: scoop-bucket
+    directory: bucket
+    commit_msg_template: 'feat: bp {{ .Tag }}'
+    skip_upload: true
+
+winget:
+  - name: bp
+    package_name: BusyPeople CLI
+    package_identifier: BusyPeople.bp
+    publisher: BusyPeople
+    publisher_url: https://github.com/busypeopleapp
+    publisher_support_url: https://github.com/busypeopleapp/cli/issues
+    short_description: The BusyPeople command line app
+    homepage: https://github.com/busypeopleapp/cli
+    license: MIT
+    license_url: https://github.com/busypeopleapp/cli/blob/{{ .Tag }}/LICENSE.md
+    release_notes_url: https://github.com/busypeopleapp/cli/releases/tag/{{ .Tag }}
+    tags: [cli, busypeople, chat, tasks]
+    # A fork of microsoft/winget-pkgs, from which each version is proposed.
+    repository:
+      owner: busypeopleapp
+      name: winget-pkgs
+      branch: 'bp-{{ .Version }}'
+      pull_request:
+        enabled: true
+        base:
+          owner: microsoft
+          name: winget-pkgs
+          branch: master
+    skip_upload: true
+
+# bp-bin is another tool's name on the AUR.
+aurs:
+  - name: busypeople-bin
+    description: The BusyPeople command line app
+    homepage: https://github.com/busypeopleapp/cli
+    license: MIT
+    maintainers: ['BusyPeople <contact@busypeople.email>']
+    provides: [bp]
+    conflicts: [bp]
+    git_url: ssh://aur@aur.archlinux.org/busypeople-bin.git
+    package: |-
+      install -Dm755 bp "${pkgdir}/usr/bin/bp"
+      install -Dm644 LICENSE.md "${pkgdir}/usr/share/licenses/busypeople-bin/LICENSE.md"
+      install -Dm644 completions/bp.bash "${pkgdir}/usr/share/bash-completion/completions/bp"
+      install -Dm644 completions/bp.zsh "${pkgdir}/usr/share/zsh/site-functions/_bp"
+      install -Dm644 completions/bp.fish "${pkgdir}/usr/share/fish/vendor_completions.d/bp.fish"
+      install -Dm644 -t "${pkgdir}/usr/share/man/man1" man/*.1.gz
+      install -d "${pkgdir}/usr/share/doc/bp"
+      cp -r third_party_licenses "${pkgdir}/usr/share/doc/bp/"
+    skip_upload: true
+
+checksum:
+  name_template: checksums.txt
+
+snapshot:
+  version_template: '{{ incpatch .Version }}-next'
+
+changelog:
+  # The release notes come from CHANGELOG.md (make release-notes).
+  disable: true
+
+release:
+  github:
+    owner: busypeopleapp
+    name: cli

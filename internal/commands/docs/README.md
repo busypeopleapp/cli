@@ -1,0 +1,109 @@
+# docs
+
+`bp docs` (`bp d`): the workspace's pages, and `bp folders` (`bp fd`): their folders. Read, write, import and export them, file them in folders, trash and restore them, and list my recent, favorite and shared pages and the templates. Read their versions and block history, comment and approve them, share them (access, owners, guests), set their properties and labels, link them to projects and tasks, and pin the pages to read first.
+
+## Usage
+
+```go
+commands := []app.CommandFunc{docs.Command, docs.FoldersCommand}
+```
+
+```sh
+bp d ls                           # the root's folders and pages
+bp d ls Specs --tree              # Specs and every folder under it
+bp d ls --project store           # the pages linked to a project
+bp d show Specs/roadmap           # rendered, with its pictures
+bp d cat Specs/roadmap --raw > roadmap.md
+bp d show Specs/roadmap -V 3      # its version 3
+bp d new "Release notes" --folder Specs -F notes.md --project store
+bp d new Retro --template "Templates/Retro"
+bp d import *.md --folder Specs
+bp d export Specs/roadmap -f pdf -o roadmap.pdf
+bp d edit Specs/roadmap           # in the editor; -b, -F or -e in scripts
+bp d mv Specs/roadmap "Roadmap 2027"
+bp d move Specs/roadmap --to Archive          # --to / for the root
+bp d move Specs/roadmap --to Team --link      # shows in Team too
+bp d rm Specs/roadmap && bp d restore roadmap
+bp d search cart checkout --label status::draft
+bp d recent; bp d fav; bp d shared; bp d templates ls
+bp d v ls Specs/roadmap; bp d v diff Specs/roadmap 3; bp d v restore Specs/roadmap 2
+bp d cm add Specs/roadmap -b "Dates?"; bp d cm reply Specs/roadmap 1 -b "Next week"
+bp d approvals approve Specs/roadmap --note "Fine"
+bp d access set Specs/roadmap --group design=comment --member bob@example.com=none
+bp d guests invite Specs/roadmap client@example.org --can-approve
+bp d props set Specs/roadmap --status in_review --add-label stage::review
+bp d link Specs/roadmap --project store --task 124
+bp d rf pin Welcome --project store
+bp fd mkdir Specs/2027            # -p creates Specs too
+bp fd mv Specs/2027 --to Archive; bp fd mv Specs --after Team
+bp fd rm Archive/2026 && bp fd restore 2026
+bp fd access set Specs --group design=edit --restricted
+```
+
+- **Pages and folders** are named by id or by path from the root: folder names, then the page's own name, separated by `/`, case ignored (`refs.Resolver.Page`, `Folder`). Each folder of the path is one `GET /documents/tree` call. An empty folder argument, or `/`, is the root. A name that several pages of a folder share is a usage error that lists their ids. Nothing found exits 4.
+- **`ls`** lists a folder (`refs.Resolver.Walk`), folders first, then pages; `link` marks a page linked in from another folder. `--tree` goes depth-first through every folder under it, each folder followed by its content, 100 entries at most. Plain text shows paths; the interactive view indents names under their folder. In JSON each entry has `path`, `level`, and its `folder` or `page`. `--project` lists the pages linked to a project instead (`GET /documents?project=`).
+- **Explorer:** in the interactive mode `ls` browses like a file explorer (`explorer`), and so does `bp d` alone, from the root (in plain text and JSON it prints its help). Enter opens a folder, Backspace goes up to its parent with the cursor back on the folder it left, and the title shows the folder's path (`refs.Resolver.FolderPath`); the ID column of `ls` is left out. A page opens in glow titled with its workspace and path (`team.example.com/Projects/mobile/Mobile apps plan.md` in glow's status bar), where `/` searches it (`n`, `N`; `?` lists glow's keys). Each folder is read when it opens. With `--tree`, each folder opens as a tree too.
+- **Views:** in the interactive mode `search`, `recent`, `favorites`, `shared` and `templates ls` open a table. In it, Enter opens a page's Markdown in the reader (`output.Printer.OpenMarkdown`) and ctrl+o previews it with its pictures (`PrintMarkdown`), as in `bp search`.
+- **`show`** renders the latest version, or the one `--version` names (`refs.Resolver.PageVersion`), through `output.Printer.MarkdownPictures`. Plain text prints its Markdown, and the interactive mode renders it, once rewritten by [`blocks`](../../blocks/README.md) (through `refs.Resolver.Render`): links named, widgets as tables, counts, bars and cards, callouts, details and `[TOC]` in plain Markdown; `--raw` prints it as is in every mode, and JSON keeps it as is. JSON adds `path`, `version` and `markdown` to the page. `--web` opens it in the browser. In glow, `e` opens the editor on the latest version's Markdown and saves it as a new version on the one it read (`refs.Resolver.SavePage`), then shows it; `tab` selects a Mermaid diagram or a formula, and Enter or `e` (or a click on its `[ Edit ]` button) then edits its source alone, in the user's editor (the `editor` preference, `$VISUAL`, `$EDITOR`), or in bp's text area when none is set. On an older version (`--version`) `e` does nothing.
+- **`create`** posts the page (`--folder`, `--template`), then saves the text of `--body`, `--body-file` or `--editor` as its first version, then links it to `--project`. A template and a text together are a usage error. Without a title in the interactive mode, a form asks for it and the folder.
+- **`import`** sends each file to `POST /documents/import`, 1 MiB at most. The format comes from the extension (`.html`, `.htm`), else `--format` (md, html), else Markdown. A file whose text has no title (a heading, an HTML `<title>` or `<h1>`) gets its file name as the page's name. `-` reads stdin.
+- **`export`** writes `GET /documents/{id}/export` (md, html, pdf, docx; `--toc`, `--comments`, `--paper`) to stdout or to `--output`. PDF and Word to a terminal need `--output`.
+- **`edit`** reads the latest version, takes the new text from `--body`, `--body-file` or the editor (by default in the interactive mode), and saves it on the version it read (`refs.Resolver.SavePage`, `base_version`). A page someone saved meanwhile exits 6 (Conflict) and saves nothing. The same text is "unchanged".
+- **`trash`** (`rm`) moves pages to the trash. `restore` and `purge` name trashed pages by id or by name as `trash ls` lists them (`refs.Resolver.Trashed`). `purge` and `trash empty` ask first (`--yes` in scripts). A page named `ls` or `empty` is trashed by its path (`/ls`). `bp d trash` and `bp fd trash` without arguments, in the interactive mode, open the trash (`trashView`): its folders and pages, `r` restores one, `d` deletes it for good once confirmed (`POST /documents/trash/purge`); in plain text and JSON they want arguments.
+- **`search`** takes words (`q`), `--label category::value` (repeated) and `--labels` (a filter expression). Its excerpts name the people, tasks and pages they mention (`refs.Resolver.Excerpts`); JSON keeps them as the server gives them. The API has no folder filter.
+- **Forms:** run without arguments in the interactive mode, a command about a page asks for the page, then for what depends on it (a version, a comment, a block, a guest), its choices read from that page (`withPage`).
+- **`versions`** (`v`): `ls` lists them with when they were saved, who saved them (`created_by`: a name, the id of a member who left, nothing when the server did not keep it yet), the AI app they came through (`via_app`) and their changes counted by block (`+added ~changed -removed`, from the version's `diff`). In the interactive mode, Enter reads a version, ctrl+o previews it and `d` shows its changes. `show` is `bp d show --version`. `diff` writes the changes of a version, the latest by default, as a ```` ```diff ```` block: each changed block as `- before` and `+ after`. `restore` saves the version again as the latest.
+- **`history`** lists the revisions of one top-level block (`GET /documents/{id}/blocks/{block}/history`), with who wrote each. Blocks are named by id (`busypeople.id` in the page's content); their completion lists them with their kind and text (`refs.Resolver.PageBlocks`).
+- **`comments`** (`cm`) mirror `bp t comments`: threads on the page or on one block (`add --block`), comments named by place (`1.2`) or id, a thread by its number or any of its comments. `--quote` isn't offered: the server expects the client to mark the quoted text in the page, which bp can't do without rewriting it. `ls` marks resolved threads and threads whose text is gone.
+- **`approvals`**: `ls` lists the decisions on a version (`--version`, the latest by default); `approve` and `request-changes` decide on the latest version or `--version`, with `--note`.
+- **`access`**: `get` shows whether the page is restricted, my access, its own entries and those of its folders. `set` reads the entries, changes only those of `--workspace`, `--member`, `--group` and `--project` (`name=level`, `none` takes one away), keeps the others (chats, admins...), and `--restricted` sets whether the folders' access counts. Groups are the workspace's groups of members (`refs.Resolver.Group`).
+- **`owners add/rm`**, **`guests ls/invite/revoke`** (`--can-approve`; the API has no role or expiry to give), **`editors`** (who has the page open).
+- **`properties`** (`props`): `get` shows the status, review date, reviewers, labels and template flag. The API replaces them all at once, so `set` reads them and changes only what `--status`, `--review-date` (`none` clears them), `--add-reviewer`, `--rm-reviewer`, `--add-label` and `--rm-label` give. Labels are sent as `category::value` (the server resolves them), removed ones matched by name, short name or id.
+- **`labels`** (`lb`): the workspace's page label categories, the same commands as `bp p labels` without the project argument (`taskmeta.PagesOwner`).
+- **`link` / `unlink`**: `--project` and `--task` (repeated), the page shown in their pages.
+- **`read-first`** (`rf`): the pages to read first of the workspace, of a group (`--group`) or of a project (`--project`). `ls` (`--all` for the pages I can't open, admins only), `pin`, `unpin`, and `order`, which puts the pages given first. `bp workspace read-first` is the same command.
+- **`bp folders`** (`fd`): `create` (`mkdir`) makes a folder in `--parent` or at the root; its name may be a path whose folders must exist, unless `--parents` (`-p`) creates them, and one already there is a usage error. `rename`, `move` (`--to` another folder, `/` for the root; `--after` or `--before` a sibling, in that folder or where it is), `trash` (`rm`, with its folders and the pages it holds), `restore` (by id or name as `bp d trash ls` lists it, completed from the trash), `path` (`/Specs/2026`; JSON `{id, path}`) and `access get/set`, the same flags as `bp d access` (`mergeAccess`). The root is named by `/` but can't be changed, and neither can `/projects` and the projects' folders (`System`) nor a folder of an archived project (`ReadOnly`): nothing is created in them (`fixedFolder`, `subfolder`). Run without arguments in the interactive mode, a form asks for the folder, then what the command needs (`withFolder`). `bp fd` alone, in the interactive mode, opens the folders (`folderView`): Enter goes into one, Backspace up, `n` creates a folder there, `r` renames, `m` moves (a picker of the other folders, `/` included), `d` trashes once confirmed, `a` shows the access; a key is offered only where it applies (my access to the folder, no projects' folders: `tui.Action.Enabled`); each runs its form over the view (`tui.Exec`) and reads the folder again. In plain text and JSON it prints its help.
+- **Completion:** pages and folders by path (`refs.CompletePages`, `CompleteFolders`). The workspace is walked up to 100 entries, and the result is cached a minute. A path with spaces is completed as the page's id, with the path as its description.
+
+## Commands
+
+| Command                                                                                             | Alias           | Arguments, flags                                                                                      | Does                                      |
+|-----------------------------------------------------------------------------------------------------|-----------------|-------------------------------------------------------------------------------------------------------|-------------------------------------------|
+| `bp docs list`                                                                                      | `bp d ls`       | `[folder]`, `--tree/-t`, `--project/-p`, `--limit`, `--all`                                           | Folder content, or a project's pages      |
+| `bp d show`                                                                                         | `bp d cat`      | `<page>`, `--version/-V`, `--raw`, `--web/-W`                                                         | Shows a page                              |
+| `bp d create`                                                                                       | `bp d new`      | `<title>`, `--folder`, `--template`, `--project/-p`, `--body/-b`, `--body-file/-F`, `--editor/-e`     | Creates a page                            |
+| `bp d import`                                                                                       |                 | `<file...>`, `--folder`, `--format/-f`                                                                | Imports Markdown or HTML files            |
+| `bp d export`                                                                                       |                 | `<page>`, `--format/-f`, `--output/-o`, `--toc`, `--comments`, `--paper`                              | Exports a page                            |
+| `bp d edit`                                                                                         |                 | `<page>`, `--body/-b`, `--body-file/-F`, `--editor/-e`                                                | Saves a new version of its text           |
+| `bp d rename`                                                                                       | `bp d mv`       | `<page> <title>`                                                                                      | Renames a page                            |
+| `bp d move`                                                                                         |                 | `<page>`, `--to`, `--link`, `--unlink`                                                                | Moves it, or links it into a folder       |
+| `bp d trash`                                                                                        | `bp d rm`       | `<page...>`                                                                                           | Puts pages in the trash                   |
+| `bp d trash list` / `empty`                                                                         | `bp d trash ls` |                                                                                                       | Lists the trash, empties it               |
+| `bp d restore` / `purge`                                                                            |                 | `<page...>`                                                                                           | Takes pages out, deletes them for good    |
+| `bp d search`                                                                                       |                 | `<words...>`, `--label/-l`, `--labels`, `--limit`, `--all`                                            | Searches pages                            |
+| `bp d recent` / `favorites` / `shared`                                                              | `bp d fav`      |                                                                                                       | My lists of pages                         |
+| `bp d favorite` / `unfavorite`                                                                      |                 | `<page...>`                                                                                           | My favorites                              |
+| `bp d follow` / `unfollow`                                                                          |                 | `<page...>`                                                                                           | Notifications of their changes            |
+| `bp d templates list` / `bp d template`                                                             | `ls`            | `<page> <on\|off>`                                                                                    | Templates                                 |
+| `bp d versions list` / `show` / `diff` / `restore`                                                  | `bp d v ls`     | `<page> [version]`, `--raw`                                                                           | Versions, their changes                   |
+| `bp d history`                                                                                      |                 | `<page> <block>`                                                                                      | A block's history                         |
+| `bp d backlinks`                                                                                    |                 | `<page>`                                                                                              | Pages linking to it                       |
+| `bp d comments list` / `add` / `reply` / `resolve` / `reopen` / `edit` / `rm` / `react` / `unreact` | `bp d cm`       | `<page> [comment]`, `--block`, `--body/-b`, `--body-file/-F`, `--editor/-e`                           | Comments                                  |
+| `bp d approvals list` / `approve` / `request-changes`                                               |                 | `<page>`, `--version/-V`, `--note/-n`                                                                 | Approvals of a version                    |
+| `bp d access get` / `set`                                                                           |                 | `<page>`, `--restricted`, `--workspace`, `--member`, `--group`, `--project/-p`                        | Who may open it                           |
+| `bp d owners add` / `rm`                                                                            |                 | `<page> <member...>`                                                                                  | Owners                                    |
+| `bp d guests list` / `invite` / `revoke`                                                            |                 | `<page> [email...]`, `--can-approve`                                                                  | Guests                                    |
+| `bp d editors`                                                                                      |                 | `<page>`                                                                                              | Who has it open                           |
+| `bp d properties get` / `set`                                                                       | `bp d props`    | `<page>`, `--status`, `--review-date`, `--add-reviewer`, `--rm-reviewer`, `--add-label`, `--rm-label` | Status, review, labels                    |
+| `bp d labels ...`                                                                                   | `bp d lb`       | as `bp p labels`, without the project                                                                 | Page label categories                     |
+| `bp d link` / `unlink`                                                                              |                 | `<page>`, `--project/-p`, `--task/-t`                                                                 | Links to projects and tasks               |
+| `bp d read-first list` / `pin` / `unpin` / `order`                                                  | `bp d rf`       | `[page...]`, `--group`, `--project/-p`, `--all`                                                       | Pages to read first                       |
+| `bp folders create`                                                                                 | `bp fd mkdir`   | `<name>`, `--parent`, `--parents/-p`                                                                  | Create a folder, or a path of them        |
+| `bp fd rename` / `move`                                                                             | `bp fd mv`      | `<folder> [name]`, `--to`, `--after`, `--before`                                                      | Rename, move or reorder a folder          |
+| `bp fd trash` / `restore`                                                                           | `bp fd rm`      | `<folder...>`                                                                                         | Trash folders, take them out of the trash |
+| `bp fd path`                                                                                        |                 | `<folder>`                                                                                            | The path of a folder                      |
+| `bp fd access get` / `set`                                                                          |                 | `<folder>`, as `bp d access set`                                                                      | Who may open a folder                     |
+
+## Dependencies
+
+[`app`](../../app/README.md), [`complete`](../../complete/README.md), [`output`](../../output/README.md), [`paging`](../../paging/README.md), [`refs`](../../refs/README.md), [`richtext`](../../richtext/README.md), [`taskmeta`](../../taskmeta/README.md), [`tui`](../../tui/README.md).

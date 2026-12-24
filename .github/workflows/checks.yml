@@ -1,0 +1,116 @@
+# Pull request checks: lint, tests on the three OSes, known vulnerabilities
+# and the builds of every platform. The rulesets of next and main require the
+# `checks` job only, which sums up the others: a pull request that changes
+# no code (documentation, skills, CI files only) skips them, and `checks`
+# still succeeds.
+#
+# `make checks` runs the same steps locally, on one OS.
+name: Checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          files=$(git diff --name-only "$BASE"...HEAD)
+          printf '%s\n' "$files"
+          code='\.(go|golden|po|pot)$|(^|/)testdata/|^go\.(mod|sum)$|^Makefile$|^configs/golangci\.yaml$|^packaging/|^\.git-templates/|^\.github/scripts/'
+          echo "code=$(printf '%s\n' "$files" | grep -qE "$code" && echo true || echo false)" >> "$GITHUB_OUTPUT"
+
+  lint:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: sudo apt-get update && sudo apt-get install -y gettext shellcheck
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/golangci-lint
+          key: golangci-lint-${{ hashFiles('go.sum', 'configs/golangci.yaml') }}
+          restore-keys: golangci-lint-
+      - run: make deps generate lint go-vuln
+      # `make lint` formats the code and updates the catalogs: fail if that
+      # changed a tracked file.
+      - run: git diff --exit-code -I 'POT-Creation-Date|PO-Revision-Date'
+
+  test:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: go generate ./...
+      - run: go tool gotestsum --junitfile report-${{ matrix.os }}.xml --format pkgname -- -race -vet off -timeout 2m ./...
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: junit-${{ matrix.os }}
+          retention-days: 7
+          path: report-*.xml
+
+  build:
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: make go-build
+
+  # On our other repositories: published versions only (exact releases into
+  # main, also versions of a commit of the server's next into next).
+  dependencies:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - env:
+          CHECK_COMMITS: 'true'
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ github.base_ref == 'main' && 'release' || 'next' }}
+        run: .github/scripts/check-dependencies.sh "$MODE"
+
+  # The only check the rulesets of next and main require: succeeds when every job
+  # above succeeded or was skipped.
+  checks:
+    needs: [dependencies, changes, lint, test, build]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "results: $RESULTS"
+          for r in $RESULTS; do
+            case "$r" in success | skipped) ;; *) exit 1 ;; esac
+          done

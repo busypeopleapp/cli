@@ -1,0 +1,18 @@
+{
+	admin off
+	auto_https off
+}
+
+(certificate) {
+	tls /certs/tls.crt /certs/tls.key
+}
+
+https://api.example.com {
+	import certificate
+	reverse_proxy server:8000
+}
+
+https://example.com, https://*.example.com {
+	import certificate
+	reverse_proxy web:8080
+}

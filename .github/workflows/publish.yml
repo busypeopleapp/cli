@@ -1,0 +1,127 @@
+# Publishes a release when its tag (v1.2.3) is pushed by the release
+# workflow: GoReleaser builds bp for every platform, the archives, the deb
+# and rpm packages, the checksums and the SBOM, and creates the GitHub
+# release with the changelog section of the tag as its notes, then each file
+# gets an attestation that this workflow built it. Before that, the
+# tag must be on main, and bp must depend on releases only of our other
+# repositories.
+#
+# bp.exe is signed with Azure Artifact Signing, through GitHub's identity
+# token (no secret), once the `release` environment has the variables
+# AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID,
+# AZURE_SIGNING_ENDPOINT, AZURE_SIGNING_ACCOUNT and AZURE_SIGNING_PROFILE;
+# until then it is released unsigned. The rpm packages are signed the same
+# way once it has the secrets GPG_SIGNING_KEY and GPG_PASSPHRASE. See
+# packaging/README.md.
+#
+# The macOS notarization and the package channels (apt/rpm repository,
+# Homebrew tap, winget, Scoop, AUR) are not wired yet.
+name: Publish
+
+on:
+  push:
+    tags: ['v[0-9]*']
+
+permissions:
+  contents: write
+
+jobs:
+  # Tags are put on merged, tested commits of main.
+  check:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Check the tag
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          if ! printf '%s' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "the tag must be like v1.2.3, not \"${TAG}\""; exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "${GITHUB_REF_NAME} is not on main: tag a commit of main"; exit 1
+          fi
+      - run: .github/scripts/check-dependencies.sh release
+
+  goreleaser:
+    needs: check
+    runs-on: ubuntu-24.04
+    environment: release
+    permissions:
+      contents: write
+      id-token: write # the attestations, and the sign-in to Azure
+      attestations: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: make release-notes TAG="${{ github.ref_name }}" > release-notes.md
+      - name: Sign in to Azure
+        if: vars.AZURE_CLIENT_ID != ''
+        uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Prepare the signing of bp.exe
+        id: signing
+        if: vars.AZURE_CLIENT_ID != ''
+        env:
+          JSIGN_SHA256: 61045bff112a523422fc0a8aa90b45c3606666608ad07b180809adc25dea4db1 # 7.7
+        run: |
+          jsign="$RUNNER_TEMP/jsign.jar"
+          curl -fsSL -o "$jsign" https://github.com/ebourg/jsign/releases/download/7.7/jsign-7.7.jar
+          echo "$JSIGN_SHA256  $jsign" | sha256sum --check
+          token=$(az account get-access-token --resource https://codesigning.azure.net --query accessToken -o tsv)
+          echo "::add-mask::$token"
+          {
+            echo "jsign=$jsign"
+            echo "token=$token"
+          } >> "$GITHUB_OUTPUT"
+      - name: Prepare the signing of the rpm packages
+        id: gpg
+        env:
+          GPG_SIGNING_KEY: ${{ secrets.GPG_SIGNING_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          key="$RUNNER_TEMP/signing.asc"
+          packaging/signing-key.sh "$key"
+          if [ -f "$key" ]; then
+            echo "key=$key" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
+        with:
+          version: '~> v2'
+          args: release --clean -f packaging/goreleaser.yaml --release-notes release-notes.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # For packaging/sign-windows.sh: without the token, it signs nothing.
+          JSIGN: ${{ steps.signing.outputs.jsign }}
+          AZURE_SIGNING_TOKEN: ${{ steps.signing.outputs.token }}
+          AZURE_SIGNING_ENDPOINT: ${{ vars.AZURE_SIGNING_ENDPOINT }}
+          AZURE_SIGNING_ACCOUNT: ${{ vars.AZURE_SIGNING_ACCOUNT }}
+          AZURE_SIGNING_PROFILE: ${{ vars.AZURE_SIGNING_PROFILE }}
+          # Without this file, the rpm packages are not signed.
+          GPG_KEY_FILE: ${{ steps.gpg.outputs.key }}
+      - name: Remove the signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/signing.asc"
+      # GitHub gives attestations to public repositories.
+      - name: Attest where the files come from
+        if: ${{ !github.event.repository.private }}
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/*.deb
+            dist/*.rpm
+            dist/checksums.txt

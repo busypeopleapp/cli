@@ -1,0 +1,4 @@
+# Text files keep LF on Windows too: bp embeds some of them.
+* text=auto eol=lf
+# Written by make reference.
+docs/reference/*.md linguist-generated

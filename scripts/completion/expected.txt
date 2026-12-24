@@ -1,0 +1,51 @@
+bp --lang Fran|fr|Français
+bp --lang f|fr|Français
+bp --lang |en|English
+bp --lang |fr|Français
+bp --la|--lang|language of bp (en, fr); LC_ALL, LC_MESSAGES, LANG otherwise
+bp -w team.example.com --lang |en|English
+bp -w team.example.com --lang |fr|Français
+bp completion z|zsh|Print the completion script of zsh
+bp completion |bash|Print the completion script of bash
+bp completion |fish|Print the completion script of fish
+bp completion |pwsh|Print the completion script of pwsh
+bp completion |zsh|Print the completion script of zsh
+bp version --ti|--timeout|request timeout, as a duration (45s, 2m)
+bp ver|version|Print the version of bp
+bp |admin|Administer an instance: its workspaces, its users, its plans, its storages and its settings
+bp |alias|Manage your shortcuts of bp commands
+bp |api|Call any route of the API
+bp |auth|Sign in to workspaces and manage their sessions
+bp |calendar|My agenda, and the calendars
+bp |calls|See the calls of the chats, end them, invite guests
+bp |chats|List and manage the chats: channels, groups, topics and direct chats
+bp |chat|Chat full screen: my chats, their messages and threads, live
+bp |completion|Print the completion script of a shell (bash, zsh, fish, pwsh)
+bp |config|Read and change the preferences of config.toml
+bp |docs|Read and write the pages
+bp |doctor|Check the setup of bp: config, sessions, servers, completion, terminal, editor
+bp |e2ee|End-to-end encryption: this machine, my other devices, the key backup, verified people
+bp |events|The events of the calendars, and my invitations
+bp |files|List, upload and download the files of the workspace
+bp |folders|Create and arrange the folders of the pages
+bp |groups|List the groups of members, and manage them
+bp |guests|List the guests of the workspace, and revoke them
+bp |home|What needs me, my tasks and my next events
+bp |integrations|List the integrations of the workspace, add and manage them
+bp |members|List the members of the workspace, invite, change and remove them
+bp |messages|Read, follow, send and search the messages of the chats
+bp |me|Show my profile, and manage my account: password, second factors, sessions, apps, data
+bp |milestones|Manage the milestones of a project
+bp |notifications|My inbox: what happened that concerns me
+bp |open|Open a task, page, project, chat or event in the browser
+bp |poll|Create polls in the chats, vote on them and close them
+bp |presence|See who is there, and set my status
+bp |project-groups|Manage the project groups
+bp |projects|Manage the projects
+bp |reminders|My reminders, and those I set for others
+bp |search|Search tasks, pages and messages together
+bp |skill|Install the bp skill for coding agents (Claude Code, Codex, Cursor...)
+bp |sprints|Show and close the sprints of a project
+bp |tasks|Manage the tasks of the projects
+bp |version|Print the version of bp
+bp |workspace|Manage the workspace

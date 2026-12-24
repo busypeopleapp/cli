@@ -1,0 +1,11 @@
+bp 
+bp ver
+bp --lang 
+bp --lang f
+bp -w team.example.com --lang 
+bp --la
+bp version --ti
+bp completion 
+bp completion z
+bp --config-dir 
+bp --lang Fran

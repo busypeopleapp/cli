@@ -1,0 +1,22 @@
+.env
+dist/
+coverage.out
+coverage.filtered.out
+report*.xml
+locales/**/*~
+locales/**/*.mo
+
+# Generated code: run `make generate` after cloning
+*.gen.go
+*.enum.go
+
+# bp built at the repository root (go build ./cmd/bp)
+/bp
+/bp.exe
+/completions/
+/man/
+/third_party_licenses/
+
+# GPG keys (packaging/signing-key.sh): never commit one
+*.asc
+*.gpg

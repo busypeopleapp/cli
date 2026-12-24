@@ -1,0 +1,128 @@
+# A whole BusyPeople instance on a private network: the published server and
+# web app, what they need, and the browser that opens the web app. Started
+# by the end-to-end tests (internal/e2e), which give every BP_E2E_* variable
+# and delete it all afterwards.
+#
+# example.com and its subdomains are Caddy, on this network only.
+x-server: &server
+  platform: linux/amd64
+  image: ${BP_E2E_SERVER_IMAGE}
+  environment: &environment
+    BROKER_OUTBOX_FREQUENCY: 1
+    CORS_ORIGINS: https://example.com,https://*.example.com
+    DB_READ_DSN: &dsn host=postgres user=busypeople password=busypeople dbname=busypeople port=5432 sslmode=disable TimeZone=UTC
+    DB_WRITE_DSN: *dsn
+    GOOSE_DBSTRING: *dsn
+    GOOSE_DRIVER: postgres
+    LOG_LEVEL: error
+    RABBIT_SERVERS: amqp://busypeople:busypeople@rabbitmq:5672
+    # The one-time codes of bp's sign-in are kept there.
+    REDIS_ADDRESS: valkey:6379
+    REDIS_ENABLED: "true"
+    REST_RATELIMIT_ENABLED: "false"
+    REST_PUBLIC_URL: https://api.example.com
+    SETTINGS_KEY: ${BP_E2E_SETTINGS_KEY}
+    # Mails go out over TLS only: mailpit's certificate is the tests'.
+    SSL_CERT_FILE: /certs/ca.crt
+  volumes:
+    - ${BP_E2E_CERTS}:/certs:ro
+  tmpfs:
+    - /files:mode=1777
+
+services:
+  postgres:
+    image: postgres:18.1-alpine
+    environment:
+      POSTGRES_DB: busypeople
+      POSTGRES_PASSWORD: busypeople
+      POSTGRES_USER: busypeople
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -h 127.0.0.1 -U busypeople]
+      interval: 1s
+      retries: 60
+
+  rabbitmq:
+    image: rabbitmq:4-alpine
+    environment:
+      RABBITMQ_DEFAULT_PASS: busypeople
+      RABBITMQ_DEFAULT_USER: busypeople
+    healthcheck:
+      # Not rabbitmq-diagnostics: run too early, it makes the cookie file
+      # as root, and the server can't start any more.
+      test: [CMD, nc, -z, 127.0.0.1, "5672"]
+      interval: 1s
+      retries: 60
+
+  valkey:
+    image: valkey/valkey:9-alpine
+
+  mailpit:
+    image: axllent/mailpit:v1.27
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_TLS_CERT: /certs/tls.crt
+      MP_SMTP_TLS_KEY: /certs/tls.key
+    volumes:
+      - ${BP_E2E_CERTS}:/certs:ro
+    ports:
+      - 127.0.0.1::8025
+
+  migrate:
+    <<: *server
+    entrypoint: [/app/goose, -dir, /app/migrations]
+    command: [up]
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  # The settings, and the first administrator, who gets a mail to choose a
+  # password.
+  init:
+    <<: *server
+    command: [init]
+    environment:
+      <<: *environment
+      INIT_ADMIN_EMAIL: admin@example.com
+      INIT_SETTINGS: >-
+        {"common.common.app_domain": "example.com",
+        "mailing.smtp.address": "mailpit", "mailing.smtp.port": 1025,
+        "mailing.smtp.user": "bp", "mailing.smtp.password": "bp",
+        "mailing.from.address": "noreply@example.com", "mailing.enabled": true}
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      rabbitmq: {condition: service_healthy}
+      valkey: {condition: service_started}
+
+  server:
+    <<: *server
+    depends_on:
+      init: {condition: service_completed_successfully}
+      mailpit: {condition: service_started}
+
+  web:
+    platform: linux/amd64
+    image: ${BP_E2E_WEB_IMAGE}
+    environment:
+      BUSYPEOPLE_API_URL: https://api.example.com
+      BUSYPEOPLE_APP_DOMAIN: example.com
+
+  caddy:
+    image: caddy:2-alpine
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ${BP_E2E_CERTS}:/certs:ro
+    ports:
+      - 127.0.0.1::443
+    networks:
+      default:
+        aliases: [example.com, admin.example.com, api.example.com, team.example.com]
+
+  browser:
+    image: chromedp/headless-shell:162.0.8222.0
+    command: [--ignore-certificate-errors, --lang=en-US, "--window-size=1300,900"]
+    shm_size: 1g
+    volumes:
+      - ${BP_E2E_SHARED}:/shared:ro
+    ports:
+      - 127.0.0.1::9222

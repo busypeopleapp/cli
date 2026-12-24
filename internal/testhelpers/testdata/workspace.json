@@ -1,0 +1,92 @@
+{
+  "project_groups": [
+    {"id": "0199b000-0000-7000-8000-000000000001", "slug": "engineering", "name": "Engineering", "workspace": "0199a000-0000-7000-8000-000000000001", "description": "The engineering team", "lucide_icon": "cpu", "private": false, "members_count": 2, "admins_count": 1, "projects_count": 1, "my_role": "admin", "can_manage": true, "can_create_project": true, "created_at": "2026-01-05T10:00:00Z", "projects": [{"id": "0199b000-0000-7000-8000-000000000101", "slug": "store", "name": "Store"}]}
+  ],
+  "projects": [
+    {"id": "0199b000-0000-7000-8000-000000000101", "slug": "store", "name": "Store", "workspace": "0199a000-0000-7000-8000-000000000001", "group": "0199b000-0000-7000-8000-000000000001", "private": false, "milestones_enabled": true, "sprints_enabled": true, "current_sprint": 2, "statuses_from_group": false, "created_at": "2026-01-05T10:00:00Z", "updated_at": "2026-01-05T10:00:00Z", "archived_at": null, "admins_count": 1, "description": "The online store", "project_group": {"id": "0199b000-0000-7000-8000-000000000001", "name": "Engineering", "slug": "engineering", "visible": true}, "members_count": 3, "opened_tasks_count": 3, "sprint_start_day": "monday", "sprint_length_days": 14, "sprint_begin_date": "2026-11-30"},
+    {"id": "0199b000-0000-7000-8000-000000000102", "slug": "site", "name": "Web site", "workspace": "0199a000-0000-7000-8000-000000000001", "private": false, "milestones_enabled": false, "sprints_enabled": false, "current_sprint": 0, "statuses_from_group": false, "created_at": "2026-01-05T10:00:00Z", "updated_at": "2026-01-05T10:00:00Z", "archived_at": null, "admins_count": 1, "project_group": null, "members_count": 1, "opened_tasks_count": 0}
+  ],
+  "tasks": [
+    {"id": "0199b000-0000-7000-8000-000000000701", "number": 1, "name": "Write the notes", "project": "0199b000-0000-7000-8000-000000000101"},
+    {"id": "0199b000-0000-7000-8000-000000000702", "number": 2, "name": "Ship the cart", "project": "0199b000-0000-7000-8000-000000000101"},
+    {"id": "0199b000-0000-7000-8000-000000000703", "number": 3, "name": "Pick a logo", "project": "0199b000-0000-7000-8000-000000000101"},
+    {"id": "0199b000-0000-7000-8000-000000000715", "number": 15, "name": "Fix the footer", "project": "0199b000-0000-7000-8000-000000000102"},
+    {"id": "0199b000-0000-7000-8000-000000000758", "number": 158, "name": "Count the stock", "project": "0199b000-0000-7000-8000-000000000101"}
+  ],
+  "my_tasks": [
+    {"id": "0199b000-0000-7000-8000-000000000701", "number": 1, "name": "Write the notes", "project": {"id": "0199b000-0000-7000-8000-000000000101", "slug": "store", "name": "Store"}},
+    {"id": "0199b000-0000-7000-8000-000000000702", "number": 2, "name": "Ship the cart", "project": {"id": "0199b000-0000-7000-8000-000000000101", "slug": "store", "name": "Store"}}
+  ],
+  "in_projects": {
+    "0199b000-0000-7000-8000-000000000101": {
+      "milestones": [
+        {"id": "0199b000-0000-7000-8000-000000000201", "name": "M1 auth", "project": "0199b000-0000-7000-8000-000000000101", "created_at": "2026-11-01T10:00:00Z", "updated_at": "2026-11-01T10:00:00Z", "due_date": "2026-12-31T12:00:00Z", "tasks_count": 2},
+        {"id": "0199b000-0000-7000-8000-000000000202", "name": "Launch", "project": "0199b000-0000-7000-8000-000000000101", "created_at": "2026-11-01T10:00:00Z", "updated_at": "2026-11-01T10:00:00Z", "tasks_count": 0},
+        {"id": "0199b000-0000-7000-8000-000000000203", "name": "Beta", "project": "0199b000-0000-7000-8000-000000000101", "due_date": "2026-11-15T12:00:00Z", "completed_at": "2026-11-20T10:00:00Z", "tasks_count": 1, "created_at": "2026-10-01T10:00:00Z", "updated_at": "2026-11-20T10:00:00Z"}
+      ],
+      "sprints": [
+        {"number": 1, "start_date": "2026-11-30", "end_date": "2026-12-13", "closed": true, "tasks_count": 4, "done_tasks_count": 4},
+        {"number": 2, "start_date": "2026-12-14", "end_date": "2026-12-27", "current": true, "tasks_count": 2, "done_tasks_count": 0},
+        {"number": 3, "start_date": "2026-12-28", "end_date": "2027-01-10", "tasks_count": 0, "done_tasks_count": 0}
+      ],
+      "boards": [
+        {"id": "0199b000-0000-7000-8000-000000000301", "name": "Main", "slug": "main", "project": "0199b000-0000-7000-8000-000000000101", "shared": true, "statuses": [], "assignees": [], "milestones": [], "sprints": [], "current_sprint": false, "labels": "", "include_archived": false, "include_completed": false, "include_todo": true, "created_at": "2026-01-05T10:00:00Z", "updated_at": "2026-01-05T10:00:00Z"},
+        {"id": "0199b000-0000-7000-8000-000000000302", "name": "My work", "slug": "my-work", "project": "0199b000-0000-7000-8000-000000000101", "shared": false, "statuses": ["0199b000-0000-7000-8000-000000000402"], "assignees": ["0199a000-0000-7000-8000-0000000000aa"], "milestones": [], "sprints": [], "current_sprint": true, "labels": "priority::high", "include_archived": false, "include_completed": true, "include_todo": false, "created_at": "2026-01-05T10:00:00Z", "updated_at": "2026-01-05T10:00:00Z", "owner": "0199a000-0000-7000-8000-0000000000aa"}
+      ],
+      "task-statuses": [
+        {"id": "0199b000-0000-7000-8000-000000000401", "name": "To do", "project": "0199b000-0000-7000-8000-000000000101", "from_todo": true, "after_statuses": []},
+        {"id": "0199b000-0000-7000-8000-000000000402", "name": "Doing", "project": "0199b000-0000-7000-8000-000000000101", "from_todo": false, "after_statuses": ["0199b000-0000-7000-8000-000000000401"]}
+      ],
+      "labels": [
+        {"id": "0199b000-0000-7000-8000-000000000501", "name": "priority", "short": "P", "values": [{"id": "0199b000-0000-7000-8000-000000000502", "name": "high", "category": "0199b000-0000-7000-8000-000000000501"}, {"id": "0199b000-0000-7000-8000-000000000503", "name": "low", "category": "0199b000-0000-7000-8000-000000000501"}]},
+        {"id": "0199b000-0000-7000-8000-000000000511", "name": "size", "values": [{"id": "0199b000-0000-7000-8000-000000000512", "name": "high", "category": "0199b000-0000-7000-8000-000000000511"}]}
+      ],
+      "members": [
+        {"user_id": "0199a000-0000-7000-8000-0000000000aa", "email": "ada@example.com", "first_name": "Ada", "last_name": "Lovelace", "is_admin": true, "since": "2026-01-05T10:00:00Z", "member_via": {"project": true, "group": null}, "admin_via": {"project": true, "group": null}},
+        {"user_id": "0199b000-0000-7000-8000-000000000601", "email": "bob@example.com", "first_name": "Bob", "last_name": "Martin", "is_admin": false, "since": "2026-02-01T09:00:00Z", "member_via": {"project": false, "group": {"id": "0199b000-0000-7000-8000-000000000001", "name": "Engineering"}}, "admin_via": {"project": false, "group": null}},
+        {"user_id": "0199b000-0000-7000-8000-000000000602", "email": "sam@example.com", "nickname": "Sam", "is_admin": false, "since": "2026-03-01T09:00:00Z", "member_via": {"project": true, "group": {"id": "0199b000-0000-7000-8000-000000000001", "name": "Engineering"}}, "admin_via": {"project": false, "group": null}}
+      ],
+      "activities": [
+        {"id": "0199b000-0000-7000-8000-000000000901", "action": "update", "subject": "task", "subject_id": "0199b000-0000-7000-8000-000000000702", "details": "status", "created_at": "2026-12-19T10:00:00Z", "user": "0199b000-0000-7000-8000-000000000601", "status_from": null, "status_to": {"id": "0199b000-0000-7000-8000-000000000402", "name": "Doing"}},
+        {"id": "0199b000-0000-7000-8000-000000000902", "action": "create", "subject": "task", "subject_id": "0199b000-0000-7000-8000-000000000703", "created_at": "2026-12-18T10:00:00Z", "user": "0199a000-0000-7000-8000-0000000000aa", "via_app": {"name": "Claude"}},
+        {"id": "0199b000-0000-7000-8000-000000000903", "action": "delete", "subject": "milestone", "subject_id": "0199b000-0000-7000-8000-000000000203", "created_at": "2026-12-17T10:00:00Z", "user": null}
+      ],
+      "start-here": [
+        {"id": "0199b000-0000-7000-8000-000000000a01", "name": "Welcome", "profile": "page", "access": "edit", "created_at": "2026-01-05T10:00:00Z", "updated_at": "2026-12-01T10:00:00Z", "labels": [], "restricted": false, "trashed": false},
+        {"id": "0199b000-0000-7000-8000-000000000a02", "name": "How we work", "profile": "page", "access": "edit", "created_at": "2026-01-05T10:00:00Z", "updated_at": "2026-12-02T10:00:00Z", "labels": [], "restricted": false, "trashed": false}
+      ],
+      "tasks": [
+        {"id": "0199b000-0000-7000-8000-000000000701", "number": 1, "name": "Write the notes", "project": "0199b000-0000-7000-8000-000000000101", "created_at": "2026-12-01T10:00:00Z", "updated_at": "2026-12-01T10:00:00Z", "position": 0, "comments_count": 0, "labels": [{"id": "0199b000-0000-7000-8000-000000000502", "category": {"id": "0199b000-0000-7000-8000-000000000501", "name": "priority", "short": "P"}, "value": {"id": "0199b000-0000-7000-8000-000000000502", "name": "high"}}], "assignee": "0199a000-0000-7000-8000-0000000000aa", "due_date": "2026-12-24T12:00:00Z", "milestone": "0199b000-0000-7000-8000-000000000201", "sprint": 2},
+        {"id": "0199b000-0000-7000-8000-000000000702", "number": 2, "name": "Ship the cart", "project": "0199b000-0000-7000-8000-000000000101", "created_at": "2026-12-01T10:00:00Z", "updated_at": "2026-12-01T10:00:00Z", "position": 0, "comments_count": 0, "labels": [], "status": "0199b000-0000-7000-8000-000000000401", "sub_tasks_count": 3, "sub_tasks_done_count": 1, "sprint": 2},
+        {"id": "0199b000-0000-7000-8000-000000000703", "number": 3, "name": "Pick a logo", "project": "0199b000-0000-7000-8000-000000000101", "created_at": "2026-12-01T10:00:00Z", "updated_at": "2026-12-01T10:00:00Z", "position": 0, "comments_count": 0, "labels": [], "status": "0199b000-0000-7000-8000-000000000402", "assignee": "0199b000-0000-7000-8000-000000000601", "milestone": "0199b000-0000-7000-8000-000000000201", "sprint": 2},
+        {"id": "0199b000-0000-7000-8000-000000000704", "number": 4, "name": "Set up the shop", "project": "0199b000-0000-7000-8000-000000000101", "created_at": "2026-12-01T10:00:00Z", "updated_at": "2026-12-01T10:00:00Z", "position": 0, "comments_count": 0, "labels": [], "status": "0199b000-0000-7000-8000-000000000402", "completed_at": "2026-12-10T10:00:00Z"}
+      ]
+    }
+  },
+  "members": [
+    {"user_id": "0199a000-0000-7000-8000-0000000000aa", "email": "ada@example.com", "first_name": "Ada", "last_name": "Lovelace"},
+    {"user_id": "0199b000-0000-7000-8000-000000000601", "email": "bob@example.com", "first_name": "Bob", "last_name": "Martin"},
+    {"user_id": "0199b000-0000-7000-8000-000000000602", "email": "sam@example.com", "nickname": "Sam"},
+    {"user_id": "0199b000-0000-7000-8000-000000000603", "email": "samantha@example.com", "nickname": "Sam"},
+    {"user_id": "0199b000-0000-7000-8000-000000000604", "email": "gone@example.com", "removed": true}
+  ],
+  "in_groups": {
+    "0199b000-0000-7000-8000-000000000001": {
+      "task-statuses": [
+        {"id": "0199b000-0000-7000-8000-000000000411", "name": "Review", "group": "0199b000-0000-7000-8000-000000000001", "scope": "group", "from_todo": false, "after_statuses": ["0199b000-0000-7000-8000-000000000412"], "color": "#f59e0b"},
+        {"id": "0199b000-0000-7000-8000-000000000412", "name": "In progress", "group": "0199b000-0000-7000-8000-000000000001", "scope": "group", "from_todo": true, "after_statuses": []}
+      ],
+      "labels": [
+        {"id": "0199b000-0000-7000-8000-000000000521", "name": "area", "short": "A", "multiple": true, "priority": 0, "scope": "group", "color": "#3b82f6", "values": [{"id": "0199b000-0000-7000-8000-000000000522", "name": "backend", "category": "0199b000-0000-7000-8000-000000000521", "position": 0, "color": "#3b82f6"}, {"id": "0199b000-0000-7000-8000-000000000523", "name": "frontend", "category": "0199b000-0000-7000-8000-000000000521", "position": 1, "color": "#3b82f6"}]}
+      ],
+      "members": [
+        {"user_id": "0199a000-0000-7000-8000-0000000000aa", "email": "ada@example.com", "first_name": "Ada", "last_name": "Lovelace", "is_admin": true, "since": "2026-01-05T10:00:00Z"},
+        {"user_id": "0199b000-0000-7000-8000-000000000601", "email": "bob@example.com", "first_name": "Bob", "last_name": "Martin", "is_admin": false, "since": "2026-02-01T09:00:00Z"}
+      ]
+    }
+  },
+  "my_projects": [
+    {"id": "0199b000-0000-7000-8000-000000000101", "slug": "store", "name": "Store", "workspace": "0199a000-0000-7000-8000-000000000001", "group": "0199b000-0000-7000-8000-000000000001", "private": false, "milestones_enabled": true, "sprints_enabled": true, "current_sprint": 2, "statuses_from_group": false, "created_at": "2026-01-05T10:00:00Z", "updated_at": "2026-01-05T10:00:00Z", "archived_at": null, "admins_count": 1, "description": "The online store", "project_group": {"id": "0199b000-0000-7000-8000-000000000001", "name": "Engineering", "slug": "engineering", "visible": true}, "members_count": 3, "opened_tasks_count": 3, "sprint_start_day": "monday", "sprint_length_days": 14, "sprint_begin_date": "2026-11-30", "favorite": true, "active_at": "2026-12-19T10:00:00Z"},
+    {"id": "0199b000-0000-7000-8000-000000000102", "slug": "site", "name": "Web site", "workspace": "0199a000-0000-7000-8000-000000000001", "private": false, "milestones_enabled": false, "sprints_enabled": false, "current_sprint": 0, "statuses_from_group": false, "created_at": "2026-01-05T10:00:00Z", "updated_at": "2026-01-05T10:00:00Z", "archived_at": null, "admins_count": 1, "project_group": null, "members_count": 1, "opened_tasks_count": 0, "favorite": false, "active_at": "2026-12-01T10:00:00Z"}
+  ]
+}

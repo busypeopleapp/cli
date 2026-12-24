@@ -1,0 +1,31 @@
+#!/usr/bin/expect -f
+# Completes "bp docs show mobi<Tab>" in an interactive shell, against a
+# stand-in bp that answers two pages matched by name, whose ids share their
+# start, and prints the command line then: zsh after one Tab, bash (its
+# path the second argument) after two. The shell must offer the ids, not
+# put their common start in place of the word typed. Run by check.sh: PATH
+# has the stand-in, DIR its zsh config.
+set timeout 10
+set shell [lindex $argv 0]
+log_user 0
+if {$shell eq "zsh"} {
+	spawn env TERM=dumb ZDOTDIR=$env(DIR) zsh -i
+	expect "> "
+	send "bp docs show mobi\t"
+	sleep 1
+	send "\024"
+} else {
+	spawn env TERM=dumb PS1=READY> [lindex $argv 2] --norc --noprofile -i
+	expect "READY>"
+	send "eval \"\$(bp completion bash)\"\r"
+	expect "READY>"
+	send "bind -x '\"\\C-t\": echo LINE:\$READLINE_LINE'\r"
+	expect "READY>"
+	send "bp docs show mobi\t"
+	sleep 1
+	send "\t"
+	sleep 1
+	send "\024"
+}
+expect -re {LINE:(bp [^\r\n]*)} { puts "$expect_out(1,string)" }
+send "\004"
