@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+<a name="v0.2.0"></a>
+
+## [v0.2.0] - 2026-12-25
+
 ### Build
 
 #### foundation
@@ -23,7 +27,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 #### translations
 - manage the servers of the calls with bp admin nodes ([#9](https://github.com/busypeopleapp/cli/issues/9)) ([68ad99b](https://github.com/busypeopleapp/cli/commit/68ad99b895bfef2778a3b34234013b0b31211092))
-
 
 <a name="v0.1.3"></a>
 
@@ -120,7 +123,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Feat
 - first version ([b0855ce](https://github.com/busypeopleapp/cli/commit/b0855ceb59bd6dc85980f2059b805df405942c92))
 
-[Unreleased]: https://github.com/busypeopleapp/cli/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/busypeopleapp/cli/compare/v0.2.0...HEAD
+[v0.2.0]: https://github.com/busypeopleapp/cli/compare/v0.1.3...v0.2.0
 [v0.1.3]: https://github.com/busypeopleapp/cli/compare/v0.1.2...v0.1.3
 [v0.1.2]: https://github.com/busypeopleapp/cli/compare/v0.1.1...v0.1.2
 [v0.1.1]: https://github.com/busypeopleapp/cli/compare/v0.1.0...v0.1.1
