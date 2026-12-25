@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Feat
+
+#### documentation
+- manage the servers of the calls with bp admin nodes ([#9](https://github.com/busypeopleapp/cli/issues/9)) ([68ad99b](https://github.com/busypeopleapp/cli/commit/68ad99b895bfef2778a3b34234013b0b31211092))
+
+#### foundation
+- manage the servers of the calls with bp admin nodes ([#9](https://github.com/busypeopleapp/cli/issues/9)) ([68ad99b](https://github.com/busypeopleapp/cli/commit/68ad99b895bfef2778a3b34234013b0b31211092))
+
+#### translations
+- manage the servers of the calls with bp admin nodes ([#9](https://github.com/busypeopleapp/cli/issues/9)) ([68ad99b](https://github.com/busypeopleapp/cli/commit/68ad99b895bfef2778a3b34234013b0b31211092))
+
+
 <a name="v0.1.3"></a>
 
 ## [v0.1.3] - 2026-12-24
