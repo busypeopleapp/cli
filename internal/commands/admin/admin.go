@@ -36,7 +36,9 @@ func Command(st *app.State) *cli.Command {
 	return &cli.Command{
 		Name:    "admin",
 		Aliases: []string{"adm"},
-		Usage:   loc.Get("Administer an instance: its workspaces, its users, its plans, its storages and its settings"),
+		Usage: loc.Get(
+			"Administer an instance: its workspaces, its users, its plans, its storages, its settings and the servers of its calls",
+		),
 		Description: loc.Get(
 			"For the administrators of the instance, signed in with bp auth instance. It acts on the instance of the current workspace, or on the one of --workspace, given as its admin host: bp -w admin.example.com admin. The admins of a workspace manage it with bp workspace and bp members.",
 		),
@@ -47,6 +49,7 @@ func Command(st *app.State) *cli.Command {
 			settingsCommand(st),
 			storagesCommand(st),
 			providersCommand(st),
+			nodesCommand(st),
 		},
 	}
 }

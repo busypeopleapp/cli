@@ -34,7 +34,7 @@ Generated from the commands of bp by `make reference`: don't edit it. `bp <comma
 | [`bp groups`](bp-groups.md) | `g` | List the groups of members, and manage them |
 | [`bp guests`](bp-guests.md) |  | List the guests of the workspace, and revoke them |
 | [`bp integrations`](bp-integrations.md) | `int` | List the integrations of the workspace, add and manage them |
-| [`bp admin`](bp-admin.md) | `adm` | Administer an instance: its workspaces, its users, its plans, its storages and its settings |
+| [`bp admin`](bp-admin.md) | `adm` | Administer an instance: its workspaces, its users, its plans, its storages, its settings and the servers of its calls |
 | [`bp config`](bp-config.md) | `cfg` | Read and change the preferences of config.toml |
 | [`bp alias`](bp-alias.md) |  | Manage your shortcuts of bp commands |
 | [`bp api`](bp-api.md) |  | Call any route of the API |

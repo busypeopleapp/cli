@@ -1,6 +1,6 @@
 # bp admin (adm)
 
-Administer an instance: its workspaces, its users, its plans, its storages and its settings
+Administer an instance: its workspaces, its users, its plans, its storages, its settings and the servers of its calls
 
 ```sh
 bp admin [command [command options]]
@@ -732,5 +732,164 @@ bp admin providers off <provider>
 ```
 
 Its credentials are kept.
+
+## bp admin nodes
+
+The servers of the calls: the SFUs, which carry them, and the TURN servers, which relay them
+
+```sh
+bp admin nodes [command [command options]]
+```
+
+A node is named by its name or its id. Registering one gives its key and starts no server; deleting one stops none. To remove a node without cutting calls: bp adm nodes drain \<node> --wait, stop its server, then bp adm nodes delete \<node>.
+
+## bp admin nodes list (ls)
+
+List the nodes, by name, with their load
+
+```sh
+bp admin nodes list [options] [search]
+```
+
+The search is looked for in the names. The load is the devices of an SFU, or the relays of a TURN server, out of its capacity. In the interactive mode, a view: Enter shows a node, n registers one, e changes one, x drains one, a puts one back in service, r replaces a key, d deletes one.
+
+**Flags**
+
+| Flag | Does |
+|---|---|
+| `--limit, -L <number>` | shows at most this number of items (default: 30) |
+| `--all` | shows every item, fetching all the pages |
+| `--type <type>` | only those of this type: sfu or turn |
+
+## bp admin nodes show
+
+Show a node and its load
+
+```sh
+bp admin nodes show <node>
+```
+
+## bp admin nodes create (add)
+
+Register an SFU or a TURN server, and get its key
+
+```sh
+bp admin nodes create [options] <sfu|turn> <name>
+```
+
+An SFU needs --url and --capacity, a TURN server --turn-url and --capacity. It starts no server: start it with the variables shown, which go to the standard output, so that > node.env keeps them. The key is shown only once. Without an argument in the interactive mode, a form.
+
+**Flags**
+
+| Flag | Does |
+|---|---|
+| `--url <address>` | the address of an SFU, in wss:// or ws:// |
+| `--turn-url <address>` | an address of a TURN server, in turn: or turns: (repeat it, 8 at most) |
+| `--capacity <number>` | the most devices of an SFU, or relays of a TURN server, that its host takes: a number |
+| `--region <text>` | where it is, as a text for the administrators |
+| `--draining` | gives it nothing until bp adm nodes activate, to check it first |
+
+## bp admin nodes update (edit)
+
+Change the name, addresses, capacity or region of a node
+
+```sh
+bp admin nodes update [options] <node>
+```
+
+Only what is given changes; the --turn-url given replace all those it has, and an empty --region clears it. Its type can't change. Without a flag in the interactive mode, a form.
+
+**Flags**
+
+| Flag | Does |
+|---|---|
+| `--name <name>` | its new name |
+| `--url <address>` | the address of an SFU, in wss:// or ws:// |
+| `--turn-url <address>` | an address of a TURN server, in turn: or turns: (repeat it, 8 at most) |
+| `--capacity <number>` | the most devices of an SFU, or relays of a TURN server, that its host takes: a number |
+| `--region <text>` | where it is, as a text for the administrators |
+
+## bp admin nodes drain
+
+Stop giving a node new calls, or new relays; those it has go on
+
+```sh
+bp admin nodes drain [options] <node>
+```
+
+People can still join the calls it has. With --wait, it ends well once nothing uses the node: its server can then be stopped. A TURN server stays in use for a minute at least.
+
+**Flags**
+
+| Flag | Does |
+|---|---|
+| `--wait` | waits until nothing uses it |
+| `--max-wait <duration>` | with --wait, fails after this duration (30m, 2h) when it is still in use; no limit by default |
+
+## bp admin nodes activate
+
+Put a node that was drained back in service
+
+```sh
+bp admin nodes activate <node>
+```
+
+## bp admin nodes replace-key
+
+Give a node a new key
+
+```sh
+bp admin nodes replace-key [options] <node>
+```
+
+The key it has works until the new one is first used: restart its server with the variables shown, which go to the standard output. Restarting an SFU cuts its calls: drain it first. The key is shown only once.
+
+**Flags**
+
+| Flag | Does |
+|---|---|
+| `--drop-old` | for a key that leaked: refuses the one it has at once |
+
+## bp admin nodes delete (rm)
+
+Delete a node nothing uses
+
+```sh
+bp admin nodes delete [options] <node>
+```
+
+Drain it first. Its server isn't stopped, but can no longer connect. --yes answers the question; it never ends calls: only --force does.
+
+**Flags**
+
+| Flag | Does |
+|---|---|
+| `--force` | deletes it even in use, which ends its calls, or cuts its relays |
+
+## bp admin nodes keys
+
+Show the state of the keys of the calls, never the keys
+
+```sh
+bp admin nodes keys
+```
+
+room signs the tokens that let devices in the calls, turn the credentials of the TURN servers. Each is replaced by itself from time to time.
+
+## bp admin nodes rotate-key
+
+Replace a key of the calls
+
+```sh
+bp admin nodes rotate-key [options] <room|turn>
+```
+
+No call is cut: the previous key works for an hour more once every node has the new one. With --drop-old, for a key that leaked, the previous ones are refused at once, after a confirmation.
+
+**Flags**
+
+| Flag | Does |
+|---|---|
+| `--drop-old` | refuses the previous keys at once: the devices in a call reconnect (room), or lose their relay within 10 minutes (turn) |
 
 [All the commands and the global flags](README.md)
