@@ -401,12 +401,6 @@ func nameDevice(t *testing.T, bp, other *machine) {
 // one that is connected is for the tests of the server.
 func manageNodes(t *testing.T, bp *machine) {
 	t.Helper()
-	code, _, said := bp.try(t, "", "adm", "nodes", "ls")
-	if code == exitcode.ServerTooOld {
-		t.Log("nodes skipped, the server has none: ", said)
-		return
-	}
-	require.Equal(t, exitcode.OK, code, said)
 	made := bp.run(
 		t,
 		"adm",
@@ -427,7 +421,7 @@ func manageNodes(t *testing.T, bp *machine) {
 		"--turn-url", "turn:turn.example.com:3478?transport=udp", "--turn-url", "turns:turn.example.com:5349",
 		"--capacity", "200", "--region", "Paris", "--draining")), &out))
 	assert.NotEmpty(t, out.Key)
-	code, _, _ = bp.try(
+	code, _, _ := bp.try(
 		t,
 		"",
 		"adm",

@@ -3,9 +3,9 @@ module busypeople.tech/cli
 go 1.27.5
 
 require (
-	busypeople.tech/server/pkg/api v1.11.1-0.20261225070952-a6f94a95dc28
-	busypeople.tech/server/pkg/e2ee v1.11.0
-	busypeople.tech/server/pkg/realtime v1.11.0
+	busypeople.tech/server/pkg/api v1.12.0
+	busypeople.tech/server/pkg/e2ee v1.12.0
+	busypeople.tech/server/pkg/realtime v1.12.0
 	charm.land/bubbles/v2 v2.2.2
 	charm.land/bubbletea/v2 v2.4.1
 	charm.land/glamour/v2 v2.0.2-0.20261125143641-1dec67b96dcb
