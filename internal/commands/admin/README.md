@@ -28,6 +28,9 @@ bp adm storages create local files --root-path /var/lib/busypeople/files
 bp adm storages create s3 bucket --bucket team --endpoint https://s3.example.com --access-key ID --stdin < secret.txt
 bp adm providers set google --client-id ID --stdin < secret.txt
 bp adm providers on google
+bp adm nodes create sfu calls-2 --url wss://sfu2.example.com/ --capacity 150 > node.env
+bp adm nodes drain calls-2 --wait --max-wait 2h
+bp --yes adm nodes rm calls-2
 bp --json adm plans show Pro | bp adm plans create Copy --file -
 ```
 
@@ -103,6 +106,21 @@ bp --json adm plans show Pro | bp adm plans create Copy --file -
 | `set`       |       | `<provider>` `--client-id` `--stdin`, and `--team-id` `--key-id` for Apple | Gives its credentials, those given only                                   |
 | `on`, `off` |       | `<provider>`                                                               | Offers it, or stops, after a confirmation or `--yes`                      |
 
+`bp admin nodes`: the servers of the calls (SFU and TURN); a node is named by its name or its id.
+
+| Command       | Alias  | Arguments, flags                                                                                               | Does                                                                              |
+|---------------|--------|----------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
+| `list`        | `ls`   | `[search]` `--type` `--limit/-L` `--all`                                                                       | Name, type, state, health, load over capacity, calls, version, when last seen     |
+| `show`        |        | `<node>`                                                                                                       | Its details and its load                                                          |
+| `create`      | `add`  | `<sfu\|turn> <name>` `--url` (SFU) or `--turn-url` (TURN, repeatable) `--capacity` `--region` `--draining`     | Registers one, and shows its key once                                             |
+| `update`      | `edit` | `<node>` `--name` `--url` `--turn-url` `--capacity` `--region`                                                 | Changes what is given                                                             |
+| `drain`       |        | `<node>` `--wait` `--max-wait`                                                                                 | Stops giving it new calls or relays, and waits until nothing uses it              |
+| `activate`    |        | `<node>`                                                                                                       | Puts it back in service                                                           |
+| `replace-key` |        | `<node>` `--drop-old`                                                                                          | Gives it a new key, after a confirmation or `--yes`, and shows it once            |
+| `delete`      | `rm`   | `<node>` `--force`                                                                                             | Deletes it, after a confirmation or `--yes`; in use, only with `--force`          |
+| `keys`        |        |                                                                                                                | The state of the keys of the calls, never the keys                                |
+| `rotate-key`  |        | `<room\|turn>` `--drop-old`                                                                                    | Replaces a key; `--drop-old` refuses the previous ones at once, after a confirmation |
+
 - **Settings of a storage:** `--root-path` and `--file-mode` (octal) for `local`; `--bucket`, `--endpoint`, `--region`, `--access-key` and `--path-style` for `s3`; `--account-url` and `--container` for `azblob`. A flag of another type is refused. `--file` has them under the names of the API (`root_path`), `file_mode` as a text being octal; the flags go over it.
 - **Secret key of a storage** (`secret_key` of `s3`, `account_key` of `azblob`, for Azurite only): asked for, read with `--stdin`, or in `--file`; never a flag.
 - **Changing a storage:** the server replaces its settings whole. bp reads them with their secret, changes what is given and sends them back, so the secret needn't be given again. Its files aren't moved, so bp asks first when it has some.
@@ -135,6 +153,14 @@ bp --json adm plans show Pro | bp adm plans create Copy --file -
 - **View of the settings:** in `list`, Enter changes a setting, `d` gives it back its default.
 - **View of the storages:** in `list`, Enter shows a storage, `n` makes one, `e` changes one, `v` checks one, `t` makes one the default, `d` deletes one. `create` without an argument, and `update` without a flag, open a form.
 - **View of the providers:** in `list`, Enter shows a provider, `c` gives its credentials, `o` turns it on or off.
+- **Key of a node:** `create` and `replace-key` print the variables its server starts with (`SFU_CONTROL_URL` and `SFU_CONTROL_KEY`, or the `TURN_` ones) on stdout, even with `--quiet`, and the rest on stderr: `> node.env` makes a file of variables. In the JSON modes, `key` and `control_url`. In the view, they are shown once it closes. bp keeps no key.
+- **Removing a node** without cutting calls: `drain --wait`, stop its server, `delete`. Deleting only disconnects the server, with `--force` too: it is stopped on its host. `--yes` alone never ends a call: a node in use is refused (exit code 6) without `--force`.
+- **Waiting** (`drain --wait`) reads the node 4 times a second at first, then every 5 seconds, says what is left when it changes, and goes on through an outage of the server of up to 5 minutes. It fails with the exit code 6 after `--max-wait` (`90s`, `30m`, `1d`; no limit without it), the node still draining, or when someone puts the node back in service. A TURN server stays in use for the minute after it is drained.
+- **Warnings** go to stderr in every mode, but not with `--quiet`: the address of an SFU, which the web app has to allow in its Content-Security-Policy (`create sfu`, `update --url`), the previous address of an SFU that has calls, draining the last SFU that gets calls, deleting a node of `INIT_CALLS_NODES`, or a TURN server while `calls.turn_secret` is set, and SFUs that get nothing because the one inside the server (`SFU_EMBEDDED`) gets all the calls. That one is listed, but never changed, and leaves the list 5 minutes after it is turned off; another lost node stays until it is deleted.
+- **Processor:** a node that doesn't run on Linux gives 0, which `show` leaves out; the JSON modes keep it.
+- **Scripts:** no command of the nodes asks for a recent sign-in.
+- **An older server**, without these routes, is the exit code 7.
+- **View of the nodes:** in `list`, Enter shows a node, `n` registers one, `e` changes one, `x` drains one, `a` puts one back in service, `r` replaces a key, `d` deletes one, once it said which calls that ends. `create` without an argument, and `update` without a flag, open a form.
 
 ## Dependencies
 

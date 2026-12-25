@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-24 17:28+0100\n"
+"POT-Creation-Date: 2026-12-25 08:33+0100\n"
 "PO-Revision-Date: 2026-12-20 07:48+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -32,6 +32,10 @@ msgstr[1] "#%d a %d sous-tâches ouvertes : les terminer aussi ? y/n, échap ann
 msgid "#%d not moved: %s"
 msgstr "#%d non déplacée : %s"
 
+#: internal/commands/admin/nodes.go:355
+msgid "%.1f Mbit/s"
+msgstr "%.1f Mbit/s"
+
 #: internal/commands/admin/usercreate.go:241
 msgid "%[1]s already has an account: add them to a workspace with bp adm ws members add <workspace> %[1]s"
 msgstr "%[1]s a déjà un compte : ajoutez cette personne à un espace de travail avec bp adm ws members add <espace> %[1]s"
@@ -43,6 +47,14 @@ msgstr "%[1]s n'a pas de commande %[2]s : %[1]s --help les liste"
 #: internal/app/unknown.go:55
 msgid "%[1]s has no command %[2]s: did you mean %[1]s %[3]s?"
 msgstr "%[1]s n'a pas de commande %[2]s : vouliez-vous dire %[1]s %[3]s ?"
+
+#: internal/commands/admin/nodestate.go:288
+msgid "%[1]s is in use: %[2]s. Wait until nothing uses it with bp adm nodes drain %[3]s --wait, or cut them with --force"
+msgstr "%[1]s est utilisé : %[2]s. Attendez que plus rien ne l’utilise avec bp adm nodes drain %[3]s --wait, ou coupez-les avec --force"
+
+#: internal/commands/admin/nodestate.go:138
+msgid "%[1]s, %[2]s"
+msgstr "%[1]s, %[2]s"
 
 #: internal/commands/api/send.go:216
 msgid "%[2]s: %[1]d byte written"
@@ -64,6 +76,12 @@ msgstr[1] "%d assignés"
 msgid "%d bits at least"
 msgstr "%d bits au moins"
 
+#: internal/commands/admin/nodestate.go:138
+msgid "%d call"
+msgid_plural "%d calls"
+msgstr[0] "%d appel"
+msgstr[1] "%d appels"
+
 #: internal/commands/doctor/terminal.go:59
 msgid "%d columns, %d rows"
 msgstr "%d colonnes, %d lignes"
@@ -77,6 +95,12 @@ msgstr[1] "%d copies, à jour"
 #: internal/commands/projects/projects.go:469
 msgid "%d days from %s, on %s; current: %d"
 msgstr "%d jours à partir du %s, le %s ; en cours : %d"
+
+#: internal/commands/admin/nodestate.go:139
+msgid "%d device"
+msgid_plural "%d devices"
+msgstr[0] "%d appareil"
+msgstr[1] "%d appareils"
 
 #: internal/commands/integrations/details.go:172
 msgid "%d event dropped in 7 days"
@@ -205,6 +229,12 @@ msgid "%d private chat waits for another device of its members to let this machi
 msgid_plural "%d private chats wait for another device of their members to let this machine in: an app of theirs, or of mine, has to be open."
 msgstr[0] "%d discussion privée attend qu'un autre appareil de ses membres y fasse entrer cette machine : une de leurs applications, ou des miennes, doit être ouverte."
 msgstr[1] "%d discussions privées attendent qu'un autre appareil de leurs membres y fasse entrer cette machine : une de leurs applications, ou des miennes, doit être ouverte."
+
+#: internal/commands/admin/nodestate.go:141
+msgid "%d relay"
+msgid_plural "%d relays"
+msgstr[0] "%d relais"
+msgstr[1] "%d relais"
 
 #: internal/conversation/text.go:196
 msgid "%d reply in its thread"
@@ -516,6 +546,8 @@ msgstr ""
 
 #: internal/commands/admin/accounts.go:126
 #: internal/commands/admin/change.go:291
+#: internal/commands/admin/nodeedit.go:396
+#: internal/commands/admin/nodeview.go:71
 #: internal/commands/admin/planbody.go:507 internal/commands/admin/plans.go:435
 #: internal/commands/admin/settings.go:365
 #: internal/commands/admin/storages.go:455
@@ -611,6 +643,18 @@ msgstr "%s ne se répète pas : ne donnez pas --occurrence"
 #: internal/commands/me/data.go:223
 msgid "%s downloaded to %s"
 msgstr "%s téléchargé dans %s"
+
+#: internal/commands/admin/nodestate.go:126
+msgid "%s gets nothing new. Don't stop its server yet: %s"
+msgstr "%s ne reçoit plus rien de nouveau. N’arrêtez pas encore son serveur : %s"
+
+#: internal/commands/admin/nodeview.go:100
+msgid "%s has a new key, shown when this list closes"
+msgstr "%s a une nouvelle clé, affichée à la fermeture de cette liste"
+
+#: internal/commands/admin/nodeedit.go:467
+msgid "%s has a new key: restart its server with these variables. The key is shown only once."
+msgstr "%s a une nouvelle clé : redémarrez son serveur avec ces variables. La clé n’est affichée qu’une fois."
 
 #: internal/commands/admin/members.go:311
 #: internal/commands/members/invite.go:243
@@ -756,6 +800,14 @@ msgstr "%s est dans un projet archivé : il ne peut pas changer"
 msgid "%s is in no workspace %s: see bp adm u ws"
 msgstr "%s n'est dans aucun espace de travail %s : voir bp adm u ws"
 
+#: internal/commands/admin/nodestate.go:241
+msgid "%s is in service"
+msgstr "%s est en service"
+
+#: internal/commands/admin/nodestate.go:239
+msgid "%s is in service, once its server is connected"
+msgstr "%s est en service, dès que son serveur sera connecté"
+
 #: internal/commands/docs/edit.go:162
 msgid "%s is larger than 1 MiB, the most a page imports"
 msgstr "%s dépasse 1 Mio, le maximum qu'une page importe"
@@ -763,6 +815,10 @@ msgstr "%s dépasse 1 Mio, le maximum qu'une page importe"
 #: internal/upload/upload.go:304
 msgid "%s is larger than the instance accepts"
 msgstr "%s dépasse la taille que l'instance accepte"
+
+#: internal/commands/admin/nodestate.go:301
+msgid "%s is listed in INIT_CALLS_NODES: take it out of there too, or the next server init registers it again."
+msgstr "%s est dans INIT_CALLS_NODES : retirez-le de là aussi, sinon le prochain server init l’enregistre de nouveau."
 
 #: internal/commands/admin/plans.go:446
 msgid "%s is managed outside the instance: it can't be changed nor deleted here"
@@ -924,6 +980,14 @@ msgstr "%s est secret : donnez --reveal pour l'afficher"
 msgid "%s is signed in to on several instances: give its address"
 msgstr "%s est connecté sur plusieurs instances : donnez son adresse"
 
+#: internal/commands/admin/nodestate.go:167
+msgid "%s is still in use after %s: %s. It still gets nothing new"
+msgstr "%s est encore utilisé après %s : %s. Il ne reçoit toujours rien de nouveau"
+
+#: internal/commands/admin/nodes.go:189
+msgid "%s is the SFU inside the server: it can't be changed here, only turned off with SFU_EMBEDDED"
+msgstr "%s est le SFU intégré au serveur : il ne se change pas ici, il se désactive seulement avec SFU_EMBEDDED"
+
 #: internal/commands/auth/sessions.go:92
 msgid "%s is the administration of an instance, not a workspace"
 msgstr "%s est l'administration d'une instance, pas un espace de travail"
@@ -963,6 +1027,10 @@ msgstr "%s ne s'ouvre pas depuis bp, qui n'ouvre que les documents, images, sons
 #: internal/conversation/text.go:216 internal/commands/chats/mine.go:52
 msgid "%s joined"
 msgstr "%s rejoint"
+
+#: internal/commands/admin/nodestate.go:314
+msgid "%s keeps the secret of the TURN servers, which the setting calls.turn_secret sets: it works until you change that setting."
+msgstr "%s garde le secret des serveurs TURN, donné par le réglage calls.turn_secret : il marche tant que vous ne changez pas ce réglage."
 
 #: internal/conversation/text.go:218 internal/commands/chats/mine.go:86
 msgid "%s left"
@@ -1179,7 +1247,8 @@ msgstr "%s prend un nombre : %s"
 msgid "%s takes no --%s"
 msgstr "%s ne prend pas --%s"
 
-#: internal/commands/admin/plans.go:542 internal/commands/admin/providers.go:97
+#: internal/commands/admin/nodekeys.go:35 internal/commands/admin/plans.go:542
+#: internal/commands/admin/providers.go:97
 #: internal/commands/calendar/calendar.go:124
 #: internal/commands/calendar/calendar.go:209
 #: internal/commands/calendar/time.go:45 internal/commands/chats/list.go:68
@@ -1237,6 +1306,10 @@ msgstr "%s a mis à jour une page"
 msgid "%s via %s"
 msgstr "%s via %s"
 
+#: internal/commands/admin/nodestate.go:178
+msgid "%s was put back in service: don't stop its server"
+msgstr "%s a été remis en service : n’arrêtez pas son serveur"
+
 #: internal/commands/admin/storages.go:384
 #: internal/commands/admin/storages.go:657
 msgid "%s works: the server can write there"
@@ -1292,6 +1365,10 @@ msgstr "%s, installée dans %s"
 msgid "%s, instance administrator"
 msgstr "%s, administrateur de l'instance"
 
+#: internal/commands/admin/nodes.go:242
+msgid "%s, key used twice"
+msgstr "%s, clé utilisée deux fois"
+
 #: internal/commands/doctor/completion.go:71
 #: internal/commands/doctor/completion.go:146
 msgid "%s, loaded by %s"
@@ -1317,6 +1394,7 @@ msgstr "%s, imposé par images dans config.toml ou BP_IMAGES"
 msgid "%s, set by theme in config.toml"
 msgstr "%s, imposé par theme dans config.toml"
 
+#: internal/commands/admin/nodes.go:340
 #: internal/commands/integrations/details.go:147
 msgid "%s, since %s"
 msgstr "%s, depuis le %s"
@@ -1514,6 +1592,7 @@ msgid "- you stop being an admin of the project"
 msgstr "- vous n'êtes plus admin du projet"
 
 #: internal/commands/admin/change.go:312
+#: internal/commands/admin/nodeedit.go:371
 #: internal/commands/admin/storages.go:423
 msgid "--%s can't be empty"
 msgstr "--%s ne peut pas être vide"
@@ -1522,15 +1601,28 @@ msgstr "--%s ne peut pas être vide"
 msgid "--%s can't be empty in a workspace"
 msgstr "--%s ne peut pas être vide dans un espace de travail"
 
+#: internal/commands/admin/nodestate.go:89
+msgid "--%s goes with --%s"
+msgstr "--%s va avec --%s"
+
 #: internal/commands/admin/drivers.go:316
 msgid "--%s is a setting of %s, not of %s"
 msgstr "--%s est un paramètre de %s, pas de %s"
+
+#: internal/commands/admin/nodeedit.go:151
+msgid "--%s isn't for a node of the type %s: give --%s"
+msgstr "--%s n’est pas pour un nœud du type %s : donnez --%s"
 
 #: internal/commands/tasks/fields.go:205
 msgid "--%s takes a day, such as 2026-12-31, tomorrow, friday or +2w"
 msgstr "--%s prend un jour, comme 2026-12-31, demain, vendredi ou +2w"
 
-#: internal/commands/admin/change.go:319 internal/commands/admin/storages.go:91
+#: internal/commands/admin/nodestate.go:93
+msgid "--%s takes a time such as 90s, 30m or 2h"
+msgstr "--%s prend une durée comme 90s, 30m ou 2h"
+
+#: internal/commands/admin/change.go:319 internal/commands/admin/nodes.go:111
+#: internal/commands/admin/storages.go:91
 #: internal/commands/admin/usercreate.go:148
 #: internal/commands/admin/users.go:91 internal/commands/chats/chats.go:145
 #: internal/commands/guests/guests.go:92 internal/commands/members/list.go:123
@@ -2094,6 +2186,14 @@ msgstr "<nom> <expansion>"
 msgid "<name> [value...]"
 msgstr "<nom> [valeur...]"
 
+#: internal/commands/admin/nodeedit.go:350
+#: internal/commands/admin/nodeedit.go:447 internal/commands/admin/nodes.go:307
+#: internal/commands/admin/nodestate.go:40
+#: internal/commands/admin/nodestate.go:218
+#: internal/commands/admin/nodestate.go:250
+msgid "<node>"
+msgstr "<nœud>"
+
 #: internal/commands/docs/properties.go:236
 #: internal/commands/docs/properties.go:273 internal/commands/docs/trash.go:21
 #: internal/commands/docs/trash.go:139 internal/commands/docs/trash.go:175
@@ -2251,6 +2351,10 @@ msgstr "<fournisseur>"
 msgid "<reminder id>"
 msgstr "<id de rappel>"
 
+#: internal/commands/admin/nodekeys.go:96
+msgid "<room|turn>"
+msgstr "<room|turn>"
+
 #: internal/commands/me/sessions.go:79
 msgid "<session>"
 msgstr "<session>"
@@ -2264,6 +2368,10 @@ msgstr "<réglage>"
 #: internal/commands/workspace/settings.go:144
 msgid "<setting> [value]"
 msgstr "<réglage> [valeur]"
+
+#: internal/commands/admin/nodeedit.go:74
+msgid "<sfu|turn> <name>"
+msgstr "<sfu|turn> <nom>"
 
 #: internal/commands/workspace/emoji.go:124
 msgid "<shortcode>"
@@ -2496,6 +2604,10 @@ msgstr "Un nouveau change l'adresse : les liens vers l'ancienne ne marchent plus
 #: internal/commands/workspace/domains.go:108
 msgid "A new record may take a while to be seen. It is checked again every day: keep it."
 msgstr "Un nouvel enregistrement peut mettre un moment à être vu. Il est revérifié chaque jour : gardez-le."
+
+#: internal/commands/admin/nodes.go:45
+msgid "A node is named by its name or its id. Registering one gives its key and starts no server; deleting one stops none. To remove a node without cutting calls: bp adm nodes drain <node> --wait, stop its server, then bp adm nodes delete <node>."
+msgstr "Un nœud est désigné par son nom ou son id. En enregistrer un donne sa clé et ne démarre aucun serveur ; en supprimer un n’en arrête aucun. Pour enlever un nœud sans couper d’appel : bp adm nodes drain <nœud> --wait, arrêtez son serveur, puis bp adm nodes delete <nœud>."
 
 #: internal/commands/notifications/text.go:36
 msgid "A page is due for review"
@@ -2809,14 +2921,23 @@ msgstr "Ajouté"
 msgid "Added by"
 msgstr "Ajoutée par"
 
+#: internal/commands/admin/nodes.go:339
 #: internal/commands/admin/workspaces.go:185
 #: internal/commands/workspace/workspace.go:122
 msgid "Address"
 msgstr "Adresse"
 
+#: internal/commands/admin/nodeedit.go:256
+msgid "Address (wss://...)"
+msgstr "Adresse (wss://...)"
+
+#: internal/commands/admin/nodeedit.go:259
+msgid "Addresses (turn:...), one a line"
+msgstr "Adresses (turn:...), une par ligne"
+
 #: internal/commands/admin/admin.go:39
-msgid "Administer an instance: its workspaces, its users, its plans, its storages and its settings"
-msgstr "Administrer une instance : ses espaces de travail, ses utilisateurs, ses forfaits, ses stockages et ses paramètres"
+msgid "Administer an instance: its workspaces, its users, its plans, its storages, its settings and the servers of its calls"
+msgstr "Administrer une instance : ses espaces de travail, ses utilisateurs, ses forfaits, ses stockages, ses réglages et les serveurs de ses appels"
 
 #: internal/commands/docs/sharing.go:540
 msgid "Admins of %s"
@@ -2845,6 +2966,10 @@ msgstr "Seule, affiche mon profil dans cet espace de travail. Mon identité de c
 #: internal/commands/chats/members.go:141
 msgid "Already in %s, nothing changed"
 msgstr "Déjà dans %s, rien n'a changé"
+
+#: internal/commands/admin/nodeedit.go:75
+msgid "An SFU needs --url and --capacity, a TURN server --turn-url and --capacity. It starts no server: start it with the variables shown, which go to the standard output, so that > node.env keeps them. The key is shown only once. Without an argument in the interactive mode, a form."
+msgstr "Un SFU a besoin de --url et --capacity, un serveur TURN de --turn-url et --capacity. Aucun serveur n’est démarré : démarrez-le avec les variables affichées, qui vont sur la sortie standard, pour que > node.env les garde. La clé n’est affichée qu’une fois. Sans argument en mode interactif, un formulaire."
 
 #: internal/commands/alias/alias.go:31
 msgid "An alias stands for the start of a command: with bp alias set mine \"tasks ls --assignee me\", bp mine runs bp tasks ls --assignee me, followed by the words typed after mine. An alias can't have the name of a command, and its expansion is not expanded again."
@@ -3015,6 +3140,10 @@ msgstr "PAR"
 msgid "Background"
 msgstr "Arrière-plan"
 
+#: internal/commands/admin/nodes.go:355
+msgid "Bandwidth out"
+msgstr "Débit sortant"
+
 #: internal/commands/notifications/email.go:161
 msgid "Batched, per day"
 msgstr "Groupés, par jour"
@@ -3088,6 +3217,10 @@ msgstr "Par son nom, ou l'identifiant de l'association. Mon dernier moyen de con
 msgid "CALENDAR"
 msgstr "CALENDRIER"
 
+#: internal/commands/admin/nodes.go:234
+msgid "CALLS"
+msgstr "APPELS"
+
 #: internal/commands/me/apps.go:156
 msgid "CALLS IN 30 DAYS"
 msgstr "APPELS EN 30 JOURS"
@@ -3136,7 +3269,7 @@ msgstr "CONNECTÉE"
 msgid "CONTENT"
 msgstr "CONTENU"
 
-#: internal/commands/admin/users.go:134
+#: internal/commands/admin/nodekeys.go:46 internal/commands/admin/users.go:134
 #: internal/commands/integrations/log.go:106
 msgid "CREATED"
 msgstr "CRÉÉ"
@@ -3174,6 +3307,10 @@ msgstr "Appelle une route avec la session de l'espace de travail"
 #: internal/commands/api/api.go:31
 msgid "Call any route of the API"
 msgstr "Appeler n'importe quelle route de l'API"
+
+#: internal/commands/admin/nodes.go:350
+msgid "Calls"
+msgstr "Appels"
 
 #: internal/commands/api/api.go:32
 msgid ""
@@ -3226,6 +3363,14 @@ msgstr "Impossible d'ouvrir ce dont il s'agit : %v"
 #: internal/commands/reminders/edit.go:251
 msgid "Cancel a reminder I set for someone, before it is sent"
 msgstr "Annuler un rappel que j'ai posé pour quelqu'un, avant son envoi"
+
+#: internal/commands/admin/nodeedit.go:257
+msgid "Capacity: the most devices its host takes"
+msgstr "Capacité : le plus d’appareils que sa machine supporte"
+
+#: internal/commands/admin/nodeedit.go:260
+msgid "Capacity: the most relays its host takes"
+msgstr "Capacité : le plus de relais que sa machine supporte"
 
 #: internal/commands/integrations/details.go:94
 msgid "Categories"
@@ -3336,6 +3481,10 @@ msgstr "Modifier le nom et la description de l'espace de travail"
 #: internal/commands/admin/names.go:98
 msgid "Change the name of a user in a workspace, or in the instance"
 msgstr "Changer le nom d'un utilisateur dans un espace de travail, ou dans l'instance"
+
+#: internal/commands/admin/nodeedit.go:349
+msgid "Change the name, addresses, capacity or region of a node"
+msgstr "Changer le nom, les adresses, la capacité ou la région d’un nœud"
 
 #: internal/commands/members/change.go:58
 msgid "Change the names and the position of a member"
@@ -3820,6 +3969,15 @@ msgstr[1] "Supprimer %s pour tout le monde, avec ses %d messages et leurs fichie
 msgid "Delete %s, %s?"
 msgstr "Supprimer %s, %s ?"
 
+#: internal/commands/admin/nodestate.go:330
+msgid "Delete %s, and cut its relays at once (%s)?"
+msgstr "Supprimer %s, et couper ses relais tout de suite (%s) ?"
+
+#: internal/commands/admin/nodestate.go:328
+msgid "Delete %s, and end its calls at once (%s)?"
+msgstr "Supprimer %s, et terminer ses appels tout de suite (%s) ?"
+
+#: internal/commands/admin/nodestate.go:326
 #: internal/commands/admin/storages.go:567
 #: internal/commands/calls/backgrounds.go:158
 msgid "Delete %s?"
@@ -3885,6 +4043,10 @@ msgstr "Supprimer un message"
 #: internal/commands/planning/milestones.go:290
 msgid "Delete a milestone; its tasks stay, without a milestone"
 msgstr "Supprimer un jalon ; ses tâches restent, sans jalon"
+
+#: internal/commands/admin/nodestate.go:249
+msgid "Delete a node nothing uses"
+msgstr "Supprimer un nœud que rien n’utilise"
 
 #: internal/commands/projectgroups/projectgroups.go:257
 msgid "Delete a project group; its projects stay, out of any group"
@@ -4085,6 +4247,10 @@ msgstr "Description (facultative, en Markdown)"
 msgid "Device"
 msgstr "Appareil"
 
+#: internal/commands/admin/nodes.go:326
+msgid "Devices"
+msgstr "Appareils"
+
 #: internal/commands/integrations/change.go:43
 #: internal/commands/notifications/email.go:159
 msgid "Digest"
@@ -4137,6 +4303,10 @@ msgstr "Faites"
 msgid "Done this week"
 msgstr "Terminées cette semaine"
 
+#: internal/commands/admin/nodes.go:342
+msgid "Down since"
+msgstr "Coupé depuis"
+
 #: internal/commands/me/data.go:124
 msgid "Download an export: the latest that is ready, or the one given"
 msgstr "Télécharger un export : le dernier qui est prêt, ou celui donné"
@@ -4148,6 +4318,14 @@ msgstr "Télécharger des fichiers"
 #: internal/download/download.go:99
 msgid "Downloading %s"
 msgstr "Téléchargement de %s"
+
+#: internal/commands/admin/nodeview.go:116
+msgid "Drain %s?"
+msgstr "Retirer %s du service ?"
+
+#: internal/commands/admin/nodestate.go:251
+msgid "Drain it first. Its server isn't stopped, but can no longer connect. --yes answers the question; it never ends calls: only --force does."
+msgstr "Retirez-le d’abord du service avec drain. Son serveur n’est pas arrêté, mais ne peut plus se connecter. --yes répond à la question, mais ne termine jamais d’appel : seul --force le fait."
 
 #: internal/commands/integrations/change.go:363
 msgid "Drop the secret and tokens of an integration, and set it up again"
@@ -4528,7 +4706,7 @@ msgstr "Pour son organisateur et les personnes invitées. Il se démarre et se r
 msgid "For scripts and debugging, until Ctrl+C: what the apps receive when something changes, not only in calendars. Events mostly carry ids, to read through the API (bp api). With --jsonl, one JSON object a line. The server sends an event once: those of a lost connection are missing, which is told on stderr. --kind takes a kind (project.event) or the start of several (document), and can be repeated."
 msgstr "Pour les scripts et le débogage, jusqu'à Ctrl+C : ce que reçoivent les applications quand quelque chose change, pas seulement dans les calendriers. Les événements portent surtout des identifiants, à lire par l'API (bp api). Avec --jsonl, un objet JSON par ligne. Le serveur envoie un événement une seule fois : ceux d'une connexion perdue manquent, ce qui est dit sur stderr. --kind prend un type (project.event) ou le début de plusieurs (document), et peut être répété."
 
-#: internal/commands/admin/admin.go:40
+#: internal/commands/admin/admin.go:42
 msgid "For the administrators of the instance, signed in with bp auth instance. It acts on the instance of the current workspace, or on the one of --workspace, given as its admin host: bp -w admin.example.com admin. The admins of a workspace manage it with bp workspace and bp members."
 msgstr "Pour les administrateurs de l'instance, connectés avec bp auth instance. Agit sur l'instance de l'espace de travail courant, ou sur celle de --workspace, donnée par son hôte d'administration : bp -w admin.example.com admin. Les admins d'un espace de travail le gèrent avec bp workspace et bp members."
 
@@ -4619,6 +4797,10 @@ msgstr "GROUPE"
 msgid "Get a copy of my data in this workspace"
 msgstr "Obtenir une copie de mes données dans cet espace de travail"
 
+#: internal/commands/admin/nodes.go:346
+msgid "Gets new calls"
+msgstr "Reçoit de nouveaux appels"
+
 #: internal/commands/admin/settings.go:408
 msgid "Give %s back its default value?"
 msgstr "Rendre à %s sa valeur par défaut ?"
@@ -4626,6 +4808,10 @@ msgstr "Rendre à %s sa valeur par défaut ?"
 #: internal/commands/admin/change.go:488
 msgid "Give %s this storage? It can't be changed afterwards."
 msgstr "Donner ce stockage à %s ? Il ne pourra plus être changé."
+
+#: internal/commands/admin/nodeedit.go:446
+msgid "Give a node a new key"
+msgstr "Donner une nouvelle clé à un nœud"
 
 #: internal/commands/admin/providers.go:237
 msgid "Give the credentials of a provider"
@@ -4692,6 +4878,10 @@ msgstr "Guides et exemples : %s"
 msgid "HANDLE"
 msgstr "MENTION"
 
+#: internal/commands/admin/nodes.go:234
+msgid "HEALTH"
+msgstr "SANTÉ"
+
 #: internal/commands/doctor/doctor.go:54
 msgid "HINT"
 msgstr "CONSEIL"
@@ -4699,6 +4889,10 @@ msgstr "CONSEIL"
 #: internal/commands/integrations/details.go:129
 msgid "Handle"
 msgstr "Mention"
+
+#: internal/commands/admin/nodes.go:341
+msgid "Health"
+msgstr "Santé"
 
 #: internal/commands/calendar/manage.go:85 internal/commands/chats/mine.go:144
 #: internal/commands/chats/show.go:113
@@ -4729,8 +4923,8 @@ msgstr "Je peux"
 msgid "I left %[1]s, and my data there is being erased. bp auth logout %[1]s forgets its session here."
 msgstr "J'ai quitté %[1]s, et mes données y sont en cours d'effacement. bp auth logout %[1]s oublie sa session ici."
 
-#: internal/commands/admin/plans.go:225 internal/commands/admin/storages.go:194
-#: internal/commands/admin/users.go:217
+#: internal/commands/admin/nodes.go:335 internal/commands/admin/plans.go:225
+#: internal/commands/admin/storages.go:194 internal/commands/admin/users.go:217
 #: internal/commands/admin/workspaces.go:182
 #: internal/commands/calendar/calendar.go:162
 #: internal/commands/calendar/calendar.go:243
@@ -4875,6 +5069,10 @@ msgstr "Dans les projets dont je suis membre et les pages que je peux ouvrir : t
 msgid "In this directory (%s)"
 msgstr "Dans ce dossier (%s)"
 
+#: internal/commands/admin/nodes.go:349
+msgid "In use"
+msgstr "Utilisé"
+
 #: internal/blocks/blocks.go:332
 msgid "Info"
 msgstr "Info"
@@ -4942,9 +5140,17 @@ msgstr "Invité par"
 msgid "Issuer"
 msgstr "Émetteur"
 
+#: internal/commands/admin/nodeedit.go:315
+msgid "It gets nothing until bp adm nodes activate %s."
+msgstr "Il ne reçoit rien avant bp adm nodes activate %s."
+
 #: internal/commands/workspace/idp.go:438
 msgid "It has a private certificate: to change ldap, give ca_cert again, or \"\" to remove it."
 msgstr "Il a un certificat privé : pour modifier ldap, redonnez ca_cert, ou \"\" pour le retirer."
+
+#: internal/commands/admin/nodeedit.go:435
+msgid "It has calls: keep the previous address, %s, leading to it until they end."
+msgstr "Il a des appels : gardez l’ancienne adresse, %s, qui mène à lui jusqu’à leur fin."
 
 #: internal/commands/admin/plans.go:351
 msgid "It includes no feature: add some with bp adm plans update %s --add-feature <feature>"
@@ -4990,6 +5196,10 @@ msgstr "Ses métadonnées ont été données en entier : pour modifier saml, red
 msgid "Its secret key is left out: --reveal shows it."
 msgstr "Sa clé secrète est omise : --reveal la montre."
 
+#: internal/commands/admin/nodestate.go:358
+msgid "Its server is only disconnected: stop it on its host if it still runs."
+msgstr "Son serveur est seulement déconnecté : arrêtez-le sur sa machine s’il tourne encore."
+
 #: internal/commands/integrations/details.go:138
 msgid "Its update adds"
 msgstr "Sa mise à jour ajoute"
@@ -5034,7 +5244,8 @@ msgstr "juin"
 msgid "KB"
 msgstr "Ko"
 
-#: internal/commands/admin/plans.go:552 internal/commands/admin/settings.go:123
+#: internal/commands/admin/nodekeys.go:46 internal/commands/admin/plans.go:552
+#: internal/commands/admin/settings.go:123
 #: internal/commands/config/config.go:57
 #: internal/commands/workspace/settings_view.go:93
 msgid "KEY"
@@ -5065,6 +5276,10 @@ msgstr "Gardés 7 jours. La réponse est le statut HTTP de son serveur, ou la ra
 msgid "Kept up to date by this machine"
 msgstr "Tenue à jour par cette machine"
 
+#: internal/commands/admin/nodekeys.go:108
+msgid "Key"
+msgstr "Clé"
+
 #: internal/commands/admin/providers.go:54
 msgid "Key ID"
 msgstr "ID de la clé"
@@ -5091,6 +5306,7 @@ msgstr "ÉTIQUETTES"
 msgid "LAST MESSAGE"
 msgstr "DERNIER MESSAGE"
 
+#: internal/commands/admin/nodes.go:235
 #: internal/commands/presence/presence.go:63
 msgid "LAST SEEN"
 msgstr "VU"
@@ -5108,6 +5324,10 @@ msgstr "DURÉE"
 #: internal/commands/me/apps.go:47
 msgid "LINKED"
 msgstr "ASSOCIÉ"
+
+#: internal/commands/admin/nodes.go:234
+msgid "LOAD"
+msgstr "CHARGE"
 
 #: internal/output/blocks.go:119
 msgid "LaTeX formula"
@@ -5146,6 +5366,10 @@ msgstr "Nom de famille"
 #: internal/commands/projects/calendar.go:113
 msgid "Last read"
 msgstr "Dernière lecture"
+
+#: internal/commands/admin/nodes.go:343
+msgid "Last seen"
+msgstr "Vu pour la dernière fois"
 
 #: internal/commands/events/edit.go:103
 msgid "Lasts (45m, 1h30m, 2d; optional)"
@@ -5391,6 +5615,10 @@ msgstr "Lister les membres de l'espace de travail, les inviter, les modifier et 
 msgid "List the members, by name"
 msgstr "Lister les membres, par nom"
 
+#: internal/commands/admin/nodes.go:61
+msgid "List the nodes, by name, with their load"
+msgstr "Lister les nœuds, par nom, avec leur charge"
+
 #: internal/commands/planning/milestones.go:66
 msgid "List the open milestones, by due date"
 msgstr "Lister les jalons ouverts, par échéance"
@@ -5562,6 +5790,10 @@ msgstr "Lister, envoyer et télécharger les fichiers de l'espace de travail"
 #: internal/commands/api/routes.go:48
 msgid "Lists the routes of the API this bp knows: method, path, who may call them and what they do. The words given filter them: each must be in the method, the path or the summary (bp api routes post projects)."
 msgstr "Liste les routes de l'API que ce bp connaît : méthode, chemin, qui peut les appeler et ce qu'elles font. Les mots donnés les filtrent : chacun doit figurer dans la méthode, le chemin ou le résumé (bp api routes post projects)."
+
+#: internal/commands/admin/nodes.go:363
+msgid "Load read"
+msgstr "Charge lue"
 
 #: internal/output/list_pictures.go:97
 msgid "Loading the pictures"
@@ -6052,8 +6284,9 @@ msgstr "Mon fuseau horaire (bp me update --timezone)"
 msgid "My week in figures, and my most active projects"
 msgstr "Ma semaine en chiffres, et mes projets les plus actifs"
 
-#: internal/blocks/widgets.go:124 internal/commands/admin/plans.go:159
-#: internal/commands/admin/storages.go:128 internal/commands/admin/users.go:353
+#: internal/blocks/widgets.go:124 internal/commands/admin/nodes.go:234
+#: internal/commands/admin/plans.go:159 internal/commands/admin/storages.go:128
+#: internal/commands/admin/users.go:353
 #: internal/commands/admin/workspaces.go:130
 #: internal/commands/alias/alias.go:105 internal/commands/auth/sessions.go:52
 #: internal/commands/calendar/calendar.go:243
@@ -6099,6 +6332,10 @@ msgstr "NOM :"
 msgid "NEW"
 msgstr "NOUV."
 
+#: internal/commands/admin/nodekeys.go:46
+msgid "NEXT ROTATION"
+msgstr "PROCHAIN REMPLACEMENT"
+
 #: internal/commands/integrations/log.go:107
 msgid "NEXT TRY"
 msgstr "PROCHAIN ESSAI"
@@ -6115,6 +6352,7 @@ msgstr "NUMÉRO"
 
 #: internal/commands/admin/change.go:103 internal/commands/admin/change.go:403
 #: internal/commands/admin/drivers.go:468
+#: internal/commands/admin/nodeedit.go:263 internal/commands/admin/nodes.go:336
 #: internal/commands/admin/planbody.go:358 internal/commands/admin/plans.go:226
 #: internal/commands/admin/storages.go:195 internal/commands/admin/users.go:221
 #: internal/commands/admin/view.go:77 internal/commands/admin/workspaces.go:183
@@ -6224,6 +6462,10 @@ msgstr "Aucune skill bp à mettre à jour ici : installez-la avec bp skill add."
 #: internal/commands/calendar/calendar.go:244
 msgid "No calendar."
 msgstr "Aucun calendrier."
+
+#: internal/commands/admin/nodekeys.go:97
+msgid "No call is cut: the previous key works for an hour more once every node has the new one. With --drop-old, for a key that leaked, the previous ones are refused at once, after a confirmation."
+msgstr "Aucun appel n’est coupé : la clé précédente marche encore une heure une fois que chaque nœud a la nouvelle. Avec --drop-old, pour une clé qui a fuité, les précédentes sont refusées tout de suite, après une confirmation."
 
 #: internal/commands/calls/calls.go:133
 #: internal/commands/integrations/log.go:158 internal/commands/me/apps.go:185
@@ -6336,6 +6578,10 @@ msgstr "Aucun message."
 msgid "No milestone."
 msgstr "Aucun jalon."
 
+#: internal/commands/admin/nodes.go:94
+msgid "No node."
+msgstr "Aucun nœud."
+
 #: internal/commands/notifications/list.go:79
 msgid "No notification."
 msgstr "Aucune notification."
@@ -6343,6 +6589,10 @@ msgstr "Aucune notification."
 #: internal/commands/home/home.go:170
 msgid "No open task."
 msgstr "Aucune tâche ouverte."
+
+#: internal/commands/admin/nodestate.go:113
+msgid "No other SFU gets new calls: nobody can start one until another does."
+msgstr "Aucun autre SFU ne reçoit de nouveaux appels : personne ne peut en démarrer tant que c’est le cas."
 
 #: internal/commands/docs/list.go:240
 msgid "No page found."
@@ -6476,7 +6726,15 @@ msgstr "Personne n'est vérifié."
 msgid "Nobody yet."
 msgstr "Personne pour l'instant."
 
-#: internal/commands/admin/plans.go:552
+#: internal/commands/admin/nodes.go:169
+msgid "Node"
+msgstr "Nœud"
+
+#: internal/commands/admin/nodeview.go:30
+msgid "Nodes"
+msgstr "Nœuds"
+
+#: internal/commands/admin/nodekeys.go:47 internal/commands/admin/plans.go:552
 msgid "None."
 msgstr "Aucun élément."
 
@@ -6487,6 +6745,14 @@ msgstr "Indisponible"
 #: internal/commands/events/stream.go:148
 msgid "Not connected (%s): trying again in %s."
 msgstr "Non connecté (%s) : nouvel essai dans %s."
+
+#: internal/commands/admin/nodekeys.go:162
+msgid "Not connected: %s. The previous keys still work there until it is connected again."
+msgstr "Pas connecté : %s. Les clés précédentes y marchent encore jusqu’à son retour."
+
+#: internal/commands/admin/nodekeys.go:164
+msgid "Not connected: %s. Until it is connected again, the previous keys still work there, and nobody can join its calls."
+msgstr "Pas connecté : %s. Jusqu’à son retour, les clés précédentes y marchent encore, et personne ne peut rejoindre ses appels."
 
 #: internal/commands/workspace/workspace.go:141
 msgid "Not included"
@@ -6504,6 +6770,10 @@ msgstr "Connecté à aucun espace de travail : lancez bp auth workspace <adresse
 #: internal/commands/reminders/edit.go:61
 msgid "Note"
 msgstr "Note"
+
+#: internal/commands/admin/nodes.go:366
+msgid "Notes"
+msgstr "Notes"
 
 #: internal/commands/projects/activity.go:72
 #: internal/commands/workspace/activity.go:78
@@ -6633,6 +6903,10 @@ msgstr "À son désarchivage"
 msgid "On, the project's own statuses go and its tasks in one go back to to do: bp says which first and asks (--yes in plain and JSON modes). Off, the project keeps a copy of the group's statuses; no task changes. --dry-run only says."
 msgstr "Avec on, les propres statuts du projet disparaissent et ses tâches qui en ont un reviennent à faire : bp dit d'abord lesquels et demande (--yes en modes texte et JSON). Avec off, le projet garde une copie des statuts du groupe ; aucune tâche ne change. --dry-run ne fait que le dire."
 
+#: internal/commands/admin/nodeedit.go:273
+msgid "Once it is connected"
+msgstr "Une fois connecté"
+
 #: internal/commands/events/occurrences.go:196
 msgid "One and those after it"
 msgstr "Une et les suivantes"
@@ -6720,6 +6994,10 @@ msgstr "Seul ce qui est donné change ; une description vide l'efface. Dans --fi
 #: internal/commands/members/change.go:60
 msgid "Only what is given changes; an empty value clears it, but for the first and last names: --position \"\". Without a flag in the interactive mode, a form has them all."
 msgstr "Seul ce qui est donné change ; une valeur vide l'efface, sauf pour le prénom et le nom : --position \"\". Sans option en mode interactif, un formulaire les a tous."
+
+#: internal/commands/admin/nodeedit.go:351
+msgid "Only what is given changes; the --turn-url given replace all those it has, and an empty --region clears it. Its type can't change. Without a flag in the interactive mode, a form."
+msgstr "Seul ce qui est donné change ; les --turn-url donnés remplacent tous ceux qu’il a, et un --region vide l’efface. Son type ne peut pas changer. Sans option en mode interactif, un formulaire."
 
 #: internal/commands/chats/private.go:59
 msgid "Open a direct chat with a member, end-to-end encrypted"
@@ -6950,6 +7228,10 @@ msgstr "Adresses de type chemin"
 msgid "People"
 msgstr "Personnes"
 
+#: internal/commands/admin/nodestate.go:41
+msgid "People can still join the calls it has. With --wait, it ends well once nothing uses the node: its server can then be stopped. A TURN server stays in use for a minute at least."
+msgstr "On peut encore rejoindre les appels qu’il a. Avec --wait, la commande réussit une fois que rien n’utilise le nœud : son serveur peut alors être arrêté. Un serveur TURN reste utilisé une minute au moins."
+
 #: internal/commands/admin/plans.go:73
 msgid "People in a call"
 msgstr "Participants à un appel"
@@ -7126,6 +7408,10 @@ msgstr "Discussions privées dans l'espace de travail"
 msgid "Private key (.p8 file)"
 msgstr "Clé privée (fichier .p8)"
 
+#: internal/commands/admin/nodes.go:360
+msgid "Processor"
+msgstr "Processeur"
+
 #: internal/taskmeta/taskmeta.go:274
 #: internal/commands/planning/milestones.go:124
 #: internal/commands/planning/milestones.go:201
@@ -7162,9 +7448,17 @@ msgstr "Fournisseur"
 msgid "Public"
 msgstr "Public"
 
+#: internal/commands/admin/nodes.go:365
+msgid "Public IPs"
+msgstr "IP publiques"
+
 #: internal/commands/integrations/details.go:93
 msgid "Publisher"
 msgstr "Éditeur"
+
+#: internal/commands/admin/nodestate.go:217
+msgid "Put a node that was drained back in service"
+msgstr "Remettre en service un nœud retiré"
 
 #: internal/commands/docs/trash.go:20
 msgid "Put pages in the trash"
@@ -7283,6 +7577,14 @@ msgstr "URL de redirection à enregistrer chez le fournisseur : %s"
 msgid "Refresh the session now"
 msgstr "Rafraîchir la session maintenant"
 
+#: internal/commands/admin/nodekeys.go:142
+msgid "Refuse the previous room keys at once? The devices in a call are cut for a moment, then come back by themselves."
+msgstr "Refuser tout de suite les clés room précédentes ? Les appareils en appel sont coupés un instant, puis reviennent d’eux-mêmes."
+
+#: internal/commands/admin/nodekeys.go:146
+msgid "Refuse the previous turn keys at once? The devices that use a relay lose it within 10 minutes: they find another path, or join again."
+msgstr "Refuser tout de suite les clés turn précédentes ? Les appareils qui utilisent un relais le perdent dans les 10 minutes : ils trouvent un autre chemin, ou rejoignent de nouveau."
+
 #: internal/commands/workspace/hours.go:89
 msgid "Refused outside"
 msgstr "Refusé en dehors"
@@ -7291,9 +7593,21 @@ msgstr "Refusé en dehors"
 msgid "Refuses overlaps"
 msgstr "Refuse les chevauchements"
 
-#: internal/commands/admin/drivers.go:114
+#: internal/commands/admin/drivers.go:114 internal/commands/admin/nodes.go:338
 msgid "Region"
 msgstr "Région"
+
+#: internal/commands/admin/nodeedit.go:269
+msgid "Region (optional)"
+msgstr "Région (facultatif)"
+
+#: internal/commands/admin/nodeedit.go:73
+msgid "Register an SFU or a TURN server, and get its key"
+msgstr "Enregistrer un SFU ou un serveur TURN, et obtenir sa clé"
+
+#: internal/commands/admin/nodes.go:328
+msgid "Relays"
+msgstr "Relais"
 
 #: internal/commands/reminders/edit.go:203
 #: internal/commands/reminders/edit.go:255
@@ -7512,6 +7826,10 @@ msgstr "Rouvrir des tâches closes, dans leur statut"
 msgid "Repeats"
 msgstr "Répétition"
 
+#: internal/commands/admin/nodekeys.go:95
+msgid "Replace a key of the calls"
+msgstr "Remplacer une clé des appels"
+
 #: internal/commands/me/mfa.go:216
 msgid "Replace my recovery codes, and print the new ones"
 msgstr "Remplacer mes codes de récupération, et afficher les nouveaux"
@@ -7519,6 +7837,18 @@ msgstr "Remplacer mes codes de récupération, et afficher les nouveaux"
 #: internal/commands/me/mfa.go:221
 msgid "Replace my recovery codes? Those I have stop working."
 msgstr "Remplacer mes codes de récupération ? Ceux que j'ai ne fonctionneront plus."
+
+#: internal/commands/admin/nodeedit.go:490
+msgid "Replace the key of %s, and refuse the one it has at once? It gets no new device until its server has the new one."
+msgstr "Remplacer la clé de %s, et refuser tout de suite celle qu’il a ? Il ne reçoit aucun nouvel appareil tant que son serveur n’a pas la nouvelle."
+
+#: internal/commands/admin/nodeedit.go:485
+msgid "Replace the key of %s, and refuse the one it has at once? Its calls end unless its server is back with the new one within 5 minutes."
+msgstr "Remplacer la clé de %s, et refuser tout de suite celle qu’il a ? Ses appels se terminent si son serveur n’est pas de retour avec la nouvelle dans les 5 minutes."
+
+#: internal/commands/admin/nodeedit.go:483
+msgid "Replace the key of %s? The one it has works until the new one is first used."
+msgstr "Remplacer la clé de %s ? Celle qu’il a marche jusqu’à ce que la nouvelle serve pour la première fois."
 
 #: internal/commands/e2ee/backup.go:58
 msgid "Replace the recovery key: the former one no longer opens the backup"
@@ -7683,6 +8013,7 @@ msgstr "SPRINT"
 msgid "STARTED"
 msgstr "DÉBUT"
 
+#: internal/commands/admin/nodekeys.go:46 internal/commands/admin/nodes.go:234
 #: internal/commands/admin/providers.go:148
 #: internal/commands/admin/users.go:353
 #: internal/commands/admin/workspaces.go:130
@@ -7973,6 +8304,10 @@ msgstr "Afficher un membre"
 msgid "Show a milestone and its tasks"
 msgstr "Afficher un jalon et ses tâches"
 
+#: internal/commands/admin/nodes.go:306
+msgid "Show a node and its load"
+msgstr "Afficher un nœud et sa charge"
+
 #: internal/commands/docs/show.go:40
 msgid "Show a page"
 msgstr "Afficher une page"
@@ -8077,6 +8412,10 @@ msgstr "Afficher la sauvegarde des clés"
 #: internal/commands/messages/read.go:23
 msgid "Show the previous texts of a message"
 msgstr "Afficher les textes précédents d'un message"
+
+#: internal/commands/admin/nodekeys.go:29
+msgid "Show the state of the keys of the calls, never the keys"
+msgstr "Afficher l’état des clés des appels, jamais les clés"
 
 #: internal/commands/docs/properties.go:56
 msgid "Show the status, review date, reviewers and labels of a page"
@@ -8278,6 +8617,7 @@ msgstr "Début"
 msgid "Starts (tomorrow 14:00, 2026-12-24 09:00; a day alone: all day)"
 msgstr "Début (demain 14:00, 2026-12-24 09:00 ; un jour seul : toute la journée)"
 
+#: internal/commands/admin/nodes.go:340
 #: internal/commands/admin/providers.go:418
 #: internal/commands/admin/workspaces.go:203 internal/agenda/draw.go:239
 #: internal/commands/chats/show.go:91 internal/commands/events/call.go:44
@@ -8303,6 +8643,10 @@ msgstr "Statut (facultatif)"
 #: internal/commands/docs/trash.go:236
 msgid "Stop following the changes of pages"
 msgstr "Ne plus suivre les modifications de pages"
+
+#: internal/commands/admin/nodestate.go:39
+msgid "Stop giving a node new calls, or new relays; those it has go on"
+msgstr "Ne plus donner à un nœud de nouveaux appels, ou relais ; ceux qu’il a continuent"
 
 #: internal/commands/admin/providers.go:211
 msgid "Stop offering %s? The members who only sign in with it need another way, such as a new password."
@@ -8411,7 +8755,8 @@ msgstr "ENREGISTREMENT TXT"
 msgid "TXT record"
 msgstr "Enregistrement TXT"
 
-#: internal/commands/admin/storages.go:128 internal/commands/files/files.go:79
+#: internal/commands/admin/nodes.go:234 internal/commands/admin/storages.go:128
+#: internal/commands/files/files.go:79
 msgid "TYPE"
 msgstr "TYPE"
 
@@ -8519,6 +8864,10 @@ msgstr "Terminal"
 msgid "Terms of service"
 msgstr "Conditions d'utilisation"
 
+#: internal/commands/admin/nodes.go:226
+msgid "The SFU inside the server gets all the calls: the other SFUs get none until SFU_EMBEDDED is turned off on the server."
+msgstr "Le SFU intégré au serveur reçoit tous les appels : les autres SFU n’en reçoivent aucun tant que SFU_EMBEDDED n’est pas désactivé sur le serveur."
+
 #: internal/commands/members/change.go:217
 msgid "The admins manage the workspace: its settings, its members, its integrations. bp mb ls --role admin lists them."
 msgstr "Les admins gèrent l'espace de travail : ses réglages, ses membres, ses intégrations. bp mb ls --role admin les liste."
@@ -8590,6 +8939,10 @@ msgstr "L'instance les oublie ; rien n'est supprimé là où ils gardent les fic
 #: internal/commands/e2ee/devices.go:351
 msgid "The key backup still holds my former identity: open it with bp e2ee restore, then run bp e2ee sync; or, without its master password, replace it with bp e2ee backup rm and bp e2ee backup setup."
 msgstr "La sauvegarde des clés contient encore mon ancienne identité : ouvrez-la avec bp e2ee restore, puis lancez bp e2ee sync ; ou, sans son mot de passe maître, remplacez-la avec bp e2ee backup rm et bp e2ee backup setup."
+
+#: internal/commands/admin/nodeedit.go:448
+msgid "The key it has works until the new one is first used: restart its server with the variables shown, which go to the standard output. Restarting an SFU cuts its calls: drain it first. The key is shown only once."
+msgstr "La clé qu’il a marche jusqu’à ce que la nouvelle serve pour la première fois : redémarrez son serveur avec les variables affichées, qui vont sur la sortie standard. Redémarrer un SFU coupe ses appels : retirez-le d’abord du service avec drain. La clé n’est affichée qu’une fois."
 
 #: internal/commands/e2ee/devices.go:103
 msgid "The keys of the past messages could not be read from the backup: bp e2ee sync tries again."
@@ -8722,6 +9075,10 @@ msgstr "La recherche porte sur les noms. En mode interactif, une vue : Entrée a
 msgid "The search is looked for in the names. In the interactive mode, a view: Enter shows a workspace, m opens its members, n makes one, e changes one, d deletes one, r brings back a deleted one."
 msgstr "La recherche porte sur les noms. En mode interactif, une vue : Entrée affiche un espace de travail, m ouvre ses membres, n en crée un, e en modifie un, d en supprime un, r en restaure un supprimé."
 
+#: internal/commands/admin/nodes.go:63
+msgid "The search is looked for in the names. The load is the devices of an SFU, or the relays of a TURN server, out of its capacity. In the interactive mode, a view: Enter shows a node, n registers one, e changes one, x drains one, a puts one back in service, r replaces a key, d deletes one."
+msgstr "La recherche se fait dans les noms. La charge, ce sont les appareils d’un SFU, ou les relais d’un serveur TURN, sur sa capacité. En mode interactif, une vue : Entrée affiche un nœud, n en enregistre un, e en modifie un, x en retire un du service, a en remet un en service, r remplace une clé, d en supprime un."
+
 #: internal/commands/admin/storages.go:249
 msgid "The server checks it first, by writing and deleting a file there. The first storage of an instance is the default one. A secret key is asked for, or read with --stdin or in --file, never given as an argument. Without an argument in the interactive mode, a form."
 msgstr "Le serveur le vérifie d'abord, en y écrivant puis en y supprimant un fichier. Le premier stockage d'une instance est celui par défaut. Une clé secrète est demandée, ou lue avec --stdin ou dans --file, jamais donnée en argument. Sans argument en mode interactif, un formulaire."
@@ -8741,6 +9098,10 @@ msgstr "Le serveur tire son slug du nom ; bp pg update --slug le change. Les adm
 #: internal/commands/admin/storages.go:337
 msgid "The server writes and deletes a file there, and changes nothing else. With a type and settings, as create takes them, it checks a storage before it is created; with the flags of update, a change before it is made."
 msgstr "Le serveur y écrit puis y supprime un fichier, et ne change rien d'autre. Avec un type et des paramètres, comme les prend create, il vérifie un stockage avant sa création ; avec les options de update, une modification avant de la faire."
+
+#: internal/commands/admin/nodes.go:44
+msgid "The servers of the calls: the SFUs, which carry them, and the TURN servers, which relay them"
+msgstr "Les serveurs des appels : les SFU, qui les transportent, et les serveurs TURN, qui les relaient"
 
 #: internal/commands/admin/settings.go:38
 msgid "The settings of the instance: read and change them"
@@ -8770,6 +9131,14 @@ msgstr "La corbeille est vide."
 #: internal/commands/admin/users.go:54
 msgid "The users of the instance: their accounts, names, sessions and workspaces"
 msgstr "Les utilisateurs de l'instance : leurs comptes, noms, sessions et espaces de travail"
+
+#: internal/commands/admin/nodeview.go:26
+msgid "The variables of %s, shown only once:"
+msgstr "Les variables de %s, affichées une seule fois :"
+
+#: internal/commands/admin/nodeedit.go:137
+msgid "The web app must allow %s in its Content-Security-Policy (BUSYPEOPLE_SFU_URL): otherwise browsers block the calls of this SFU, even when it is connected."
+msgstr "L’application web doit autoriser %s dans sa Content-Security-Policy (BUSYPEOPLE_SFU_URL) : sinon les navigateurs bloquent les appels de ce SFU, même quand il est connecté."
 
 #: internal/commands/notifications/text.go:111
 msgid "The webhook of %s failed for a day and was paused"
@@ -9022,8 +9391,9 @@ msgstr "Désactivé : %s"
 msgid "Two groups can't have the same name, whatever its case."
 msgstr "Deux groupes ne peuvent pas avoir le même nom, quelle que soit la casse."
 
-#: internal/commands/admin/storages.go:196 internal/commands/api/routes.go:153
-#: internal/commands/api/routes.go:213 internal/commands/files/show.go:91
+#: internal/commands/admin/nodes.go:337 internal/commands/admin/storages.go:196
+#: internal/commands/api/routes.go:153 internal/commands/api/routes.go:213
+#: internal/commands/files/show.go:91
 msgid "Type"
 msgstr "Type"
 
@@ -9174,6 +9544,7 @@ msgstr "VALEURS"
 msgid "VERIFIED"
 msgstr "VÉRIFIÉ LE"
 
+#: internal/commands/admin/nodes.go:235
 #: internal/commands/docs/properties.go:350
 #: internal/commands/docs/versions.go:83
 msgid "VERSION"
@@ -9195,8 +9566,8 @@ msgstr "VISIBILITÉ"
 msgid "Value"
 msgstr "Valeur"
 
-#: internal/app/version.go:41 internal/commands/docs/versions.go:331
-#: internal/commands/doctor/doctor.go:75
+#: internal/app/version.go:41 internal/commands/admin/nodes.go:364
+#: internal/commands/docs/versions.go:331 internal/commands/doctor/doctor.go:75
 msgid "Version"
 msgstr "Version"
 
@@ -9286,6 +9657,10 @@ msgstr "ESPACE DE TRAVAIL"
 msgid "WORKSPACES"
 msgstr "ESPACES"
 
+#: internal/commands/admin/nodestate.go:157
+msgid "Waiting for %s: %s"
+msgstr "En attente de %s : %s"
+
 #: internal/commands/notifications/watch.go:115
 msgid "Waiting for new notifications, until Ctrl+C."
 msgstr "En attente de nouvelles notifications, jusqu'à Ctrl+C."
@@ -9322,6 +9697,10 @@ msgstr "Semaine %d, %s – %s"
 #: internal/commands/workspace/settings.go:352
 msgid "What"
 msgstr "Objet"
+
+#: internal/commands/admin/nodeedit.go:232
+msgid "What does it do?"
+msgstr "Que fait-il ?"
 
 #: internal/commands/admin/plans.go:305
 msgid "What isn't given is unlimited, but a feature that isn't given is turned off in the workspaces that have the plan. The flags go over what --file says. Without an argument in the interactive mode, a form."
@@ -9375,6 +9754,10 @@ msgstr "Laquelle ?"
 #: internal/commands/home/views.go:110
 msgid "Who I work with: my groups, my projects and their people"
 msgstr "Avec qui je travaille : mes groupes, mes projets et leurs membres"
+
+#: internal/commands/admin/nodeedit.go:472
+msgid "Who had its key could read the secret of the TURN servers too: replace it with bp adm nodes rotate-key turn --drop-old."
+msgstr "Qui avait sa clé a pu lire aussi le secret des serveurs TURN : remplacez-le avec bp adm nodes rotate-key turn --drop-old."
 
 #: internal/commands/admin/workspaces.go:160
 msgid "Who is in it: bp adm ws members ls."
@@ -9599,7 +9982,8 @@ msgstr "[chemin...]"
 msgid "[project]"
 msgstr "[projet]"
 
-#: internal/commands/admin/plans.go:121 internal/commands/admin/settings.go:52
+#: internal/commands/admin/nodes.go:62 internal/commands/admin/plans.go:121
+#: internal/commands/admin/settings.go:52
 #: internal/commands/admin/storages.go:46 internal/commands/admin/users.go:71
 #: internal/commands/admin/workspaces.go:81
 #: internal/commands/groups/groups.go:78 internal/commands/members/list.go:42
@@ -9713,6 +10097,10 @@ msgstr "un `espace` que la personne rejoint, nécessaire ; répétable"
 msgid "a call"
 msgstr "un appel"
 
+#: internal/commands/admin/nodeedit.go:224
+msgid "a capacity is a number from 1 to %d"
+msgstr "une capacité est un nombre de 1 à %d"
+
 #: internal/refs/links.go:262
 msgid "a channel (%s)"
 msgstr "un canal (%s)"
@@ -9787,6 +10175,10 @@ msgstr "l'accès d'un membre : `membre=niveau` (à répéter)"
 #: internal/commands/workspace/settings.go:399
 msgid "a multiple of %s"
 msgstr "un multiple de %s"
+
+#: internal/commands/admin/nodeedit.go:192
+msgid "a node of the type %s needs: %s"
+msgstr "un nœud du type %s a besoin de : %s"
 
 #: internal/commands/admin/settingvalue.go:183
 msgid "a number"
@@ -9880,7 +10272,12 @@ msgstr "accès du dossier %s modifié"
 msgid "access of page %s changed"
 msgstr "accès de la page %s modifié"
 
-#: internal/commands/admin/accounts.go:164 internal/commands/admin/users.go:166
+#: internal/commands/admin/nodeview.go:79
+msgid "activate"
+msgstr "remettre en service"
+
+#: internal/commands/admin/accounts.go:164 internal/commands/admin/nodes.go:253
+#: internal/commands/admin/users.go:166
 #: internal/commands/admin/workspaces.go:151
 #: internal/commands/integrations/integrations.go:243
 #: internal/commands/members/members.go:206
@@ -9979,6 +10376,10 @@ msgstr "permet les discussions directes, les groupes et les canaux privés : `on
 #: internal/commands/admin/providers.go:382
 msgid "already changed: %s"
 msgstr "déjà changés : %s"
+
+#: internal/commands/admin/nodeedit.go:56
+msgid "an `address` of a TURN server, in turn: or turns: (repeat it, 8 at most)"
+msgstr "une `adresse` d’un serveur TURN, en turn: ou turns: (répétez-la, 8 au plus)"
 
 #: internal/commands/poll/create.go:43
 msgid "an `option` to choose (repeat it)"
@@ -10164,6 +10565,10 @@ msgstr "batched les envoie peu après les messages, au plus toutes les heures et
 #: internal/commands/me/data.go:246
 msgid "being built"
 msgstr "en préparation"
+
+#: internal/commands/admin/nodekeys.go:83
+msgid "being replaced: waiting for %s"
+msgstr "en cours de remplacement : attend %s"
 
 #: internal/commands/workspace/idp.go:399
 msgid "bind_password isn't shown: add it to change it."
@@ -10453,6 +10858,10 @@ msgstr "confirmé, pour cinq minutes"
 msgid "confirms in the browser, without asking how"
 msgstr "confirme dans le navigateur, sans demander comment"
 
+#: internal/commands/admin/nodes.go:262
+msgid "connected"
+msgstr "connecté"
+
 #: internal/commands/me/apps.go:277
 msgid "connected on %s"
 msgstr "connectée le %s"
@@ -10530,6 +10939,7 @@ msgstr "sortie par défaut : interactive, plain, json ou jsonl ; les options l'e
 msgid "default value"
 msgstr "valeur par défaut"
 
+#: internal/commands/admin/nodeview.go:103
 #: internal/commands/admin/planbody.go:511
 #: internal/commands/admin/storages.go:604 internal/commands/admin/view.go:55
 #: internal/chatview/keys.go:59 internal/commands/files/view.go:54
@@ -10550,6 +10960,10 @@ msgstr "supprimé"
 msgid "deleted, kept until %s"
 msgstr "supprimé, gardé jusqu'au %s"
 
+#: internal/commands/admin/nodestate.go:255
+msgid "deletes it even in use, which ends its calls, or cuts its relays"
+msgstr "le supprime même utilisé, ce qui termine ses appels, ou coupe ses relais"
+
 #: internal/commands/events/edit.go:369
 msgid "deletes the occurrence of this `day`: friday, 2026-12-24, 2026-12-24 09:00"
 msgstr "supprime l'occurrence de ce `jour` : vendredi, 2026-12-24, 2026-12-24 09:00"
@@ -10561,6 +10975,10 @@ msgstr "envoyé"
 #: internal/commands/integrations/view.go:58
 msgid "deliveries"
 msgstr "envois"
+
+#: internal/commands/admin/nodestate.go:143
+msgid "devices may still be opening a relay, for a minute"
+msgstr "des appareils peuvent encore ouvrir un relais, pendant une minute"
 
 #: internal/commands/chats/private.go:94
 msgid "direct chat with %s (%s)"
@@ -10574,6 +10992,10 @@ msgstr "désactivé"
 #: internal/commands/admin/accounts.go:165
 msgid "disabled: they can't sign in"
 msgstr "désactivé : connexion impossible"
+
+#: internal/commands/admin/nodes.go:264
+msgid "disconnected"
+msgstr "déconnecté"
 
 #: internal/commands/presence/presence.go:86
 msgid "dnd is do not disturb. The status shows while I am connected, until I set online again; I am offline when no app of mine is connected."
@@ -10625,6 +11047,14 @@ msgstr "bas"
 msgid "download"
 msgstr "télécharger"
 
+#: internal/commands/admin/nodeview.go:75
+msgid "drain"
+msgstr "retirer du service"
+
+#: internal/commands/admin/nodes.go:251
+msgid "draining"
+msgstr "en retrait"
+
 #: internal/commands/integrations/log.go:144
 msgid "dropped"
 msgstr "abandonné"
@@ -10653,6 +11083,7 @@ msgstr "pour le %s"
 msgid "due, neither done nor turned off"
 msgstr "échus, ni faits ni désactivés"
 
+#: internal/commands/admin/nodeview.go:57
 #: internal/commands/admin/planbody.go:494
 #: internal/commands/admin/storages.go:594 internal/commands/admin/view.go:51
 #: internal/commands/admin/view.go:252 internal/chatview/keys.go:58
@@ -10764,7 +11195,7 @@ msgstr "tous les ans"
 msgid "everything"
 msgstr "tout"
 
-#: internal/commands/admin/admin.go:113
+#: internal/commands/admin/admin.go:116
 #: internal/commands/calendar/calendar.go:311
 #: internal/commands/calls/calls.go:296 internal/commands/chat/chat.go:37
 #: internal/memberscmd/memberscmd.go:55 internal/commands/chats/chats.go:135
@@ -10903,6 +11334,10 @@ msgstr "suit les pages d'une liste et les fusionne en un seul {\"list\": [...]}"
 #: internal/commands/docs/trash.go:234
 msgid "following page %s"
 msgstr "page %s suivie"
+
+#: internal/commands/admin/nodeedit.go:452
+msgid "for a key that leaked: refuses the one it has at once"
+msgstr "pour une clé qui a fuité : refuse tout de suite celle qu’il a"
 
 #: internal/commands/skill/skill.go:445
 msgid "for every directory, in the home folder"
@@ -11108,6 +11543,10 @@ msgstr "donnez des mots à chercher"
 msgid "gives it back its default value"
 msgstr "lui rend sa valeur par défaut"
 
+#: internal/commands/admin/nodeedit.go:79
+msgid "gives it nothing until bp adm nodes activate, to check it first"
+msgstr "ne lui donne rien avant bp adm nodes activate, pour le vérifier d’abord"
+
 #: internal/tui/forms.go:513
 msgid "go to end"
 msgstr "aller à la fin"
@@ -11202,6 +11641,14 @@ msgstr "dans le fil de %d"
 msgid "in time with %s"
 msgstr "à l'heure de %s"
 
+#: internal/commands/admin/nodekeys.go:87
+msgid "in use"
+msgstr "utilisée"
+
+#: internal/commands/admin/nodekeys.go:85
+msgid "in use; the previous one works until %s"
+msgstr "utilisée ; la précédente marche jusqu’au %s"
+
 #: internal/commands/admin/plans.go:400
 msgid "includes this `feature` too, or all (repeat it)"
 msgstr "inclut aussi cette `fonctionnalité`, ou all (à répéter)"
@@ -11274,6 +11721,10 @@ msgstr "n'est pas un champ de ce corps"
 msgid "is required"
 msgstr "est obligatoire"
 
+#: internal/commands/admin/nodeedit.go:233
+msgid "it carries the calls (SFU)"
+msgstr "il transporte les appels (SFU)"
+
 #: internal/output/blocks.go:210
 msgid "it is empty: remove the block by editing the whole text (e)"
 msgstr "la source est vide : retirez le bloc en modifiant tout le texte (e)"
@@ -11295,6 +11746,10 @@ msgstr "il dure toute la journée : donnez son dernier jour à --end, ou une heu
 #: internal/commands/events/times.go:78
 msgid "it lasts all day: give --start a day only, or --all-day=false"
 msgstr "il dure toute la journée : donnez seulement un jour à --start, ou --all-day=false"
+
+#: internal/commands/admin/nodeedit.go:234
+msgid "it relays the devices that can't reach an SFU (TURN)"
+msgstr "il relaie les appareils qui ne peuvent pas joindre un SFU (TURN)"
 
 #: internal/commands/events/times.go:140
 msgid "it would end before it starts"
@@ -11389,7 +11844,8 @@ msgstr "ceux de son groupe"
 msgid "its members invite others, or only its admins with --members-invite=false"
 msgstr "ses membres invitent d'autres personnes, ou seulement ses administrateurs avec --members-invite=false"
 
-#: internal/commands/admin/change.go:242 internal/commands/admin/plans.go:397
+#: internal/commands/admin/change.go:242
+#: internal/commands/admin/nodeedit.go:355 internal/commands/admin/plans.go:397
 #: internal/commands/admin/storages.go:408
 #: internal/commands/calendar/manage.go:158
 #: internal/commands/groups/change.go:141
@@ -11416,6 +11872,10 @@ msgstr "son nouveau `slug`, unique dans le projet"
 #: internal/commands/events/edit.go:195
 msgid "its new `title`"
 msgstr "son nouveau `titre`"
+
+#: internal/commands/admin/nodes.go:381
+msgid "its new key wasn't used yet: the previous one still works"
+msgstr "sa nouvelle clé n’a pas encore servi : la précédente marche encore"
 
 #: internal/commands/projects/projects.go:255
 msgid "its own"
@@ -11525,6 +11985,10 @@ msgstr "la lie plutôt dans le dossier de --to"
 msgid "links it to this `project`"
 msgstr "la lie à ce `projet`"
 
+#: internal/commands/admin/nodes.go:387
+msgid "listed in INIT_CALLS_NODES"
+msgstr "dans INIT_CALLS_NODES"
+
 #: internal/commands/calendar/calendar.go:204
 msgid "lists every shared calendar of the workspace"
 msgstr "liste tous les calendriers partagés de l'espace de travail"
@@ -11570,6 +12034,10 @@ msgstr "verrouillé : les membres peuvent seulement partir, avec leurs données"
 #: internal/commands/workspace/idp.go:147
 msgid "looks for the user of this `email` too"
 msgstr "cherche aussi l'utilisateur de cet `e-mail`"
+
+#: internal/commands/admin/nodes.go:266
+msgid "lost"
+msgstr "perdu"
 
 #: internal/commands/admin/storages.go:597
 msgid "make default"
@@ -11837,6 +12305,11 @@ msgstr "jamais"
 msgid "never changed"
 msgstr "jamais modifié"
 
+#: internal/commands/admin/nodes.go:260
+msgid "never connected"
+msgstr "jamais connecté"
+
+#: internal/commands/admin/nodeview.go:39
 #: internal/commands/admin/planbody.go:480
 #: internal/commands/admin/storages.go:593 internal/commands/admin/view.go:49
 #: internal/commands/admin/view.go:246 internal/chatview/draw.go:205
@@ -11864,7 +12337,7 @@ msgstr "suivant"
 msgid "next chat"
 msgstr "discussion suivante"
 
-#: internal/commands/admin/drivers.go:489
+#: internal/commands/admin/drivers.go:489 internal/commands/admin/nodes.go:324
 #: internal/commands/admin/storages.go:197
 #: internal/commands/calendar/calendar.go:246
 #: internal/commands/calendar/manage.go:70
@@ -12089,6 +12562,10 @@ msgstr "pas de message %s dans cette discussion ; désignez une réponse par son
 msgid "no milestone %s in this project: see bp ms ls"
 msgstr "pas de jalon %s dans ce projet : voir bp ms ls"
 
+#: internal/commands/admin/nodes.go:152
+msgid "no node %s in %s: see bp adm nodes ls"
+msgstr "aucun nœud %s dans %s : voyez bp adm nodes ls"
+
 #: internal/conversation/poll.go:86
 msgid "no option %s in this poll: give the text or the number of one, from 1 to %d"
 msgstr "aucune option %s dans ce sondage : donnez le texte ou le numéro d'une option, de 1 à %d"
@@ -12206,6 +12683,10 @@ msgstr "pas de tâche #%d dans %s"
 msgid "no task %s"
 msgstr "aucune tâche %s"
 
+#: internal/commands/admin/nodeedit.go:95
+msgid "no type %s of node: it is one of %s"
+msgstr "aucun type %s de nœud : c’est l’un de %s"
+
 #: internal/commands/admin/drivers.go:175
 msgid "no type of storage %s: there are %s"
 msgstr "aucun type de stockage %s : il y a %s"
@@ -12233,6 +12714,18 @@ msgstr "non : ouvrez-la avec bp e2ee restore"
 #: internal/commands/workspace/hours.go:91
 msgid "nobody"
 msgstr "personne"
+
+#: internal/commands/admin/nodestate.go:356
+msgid "node %s deleted"
+msgstr "nœud %s supprimé"
+
+#: internal/commands/admin/nodeview.go:53
+msgid "node %s registered: its key is shown when this list closes"
+msgstr "nœud %s enregistré : sa clé est affichée à la fermeture de cette liste"
+
+#: internal/commands/admin/nodeedit.go:313
+msgid "node %s registered: start its server with these variables. The key is shown only once."
+msgstr "nœud %s enregistré : démarrez son serveur avec ces variables. La clé n’est affichée qu’une fois."
 
 #: internal/commands/admin/plans.go:250
 #: internal/commands/admin/providers.go:153
@@ -12356,7 +12849,7 @@ msgstr "rien ne peut être créé dans %s"
 
 #: internal/commands/admin/accounts.go:119
 #: internal/commands/admin/change.go:285 internal/commands/admin/names.go:154
-#: internal/commands/admin/plans.go:433
+#: internal/commands/admin/nodeedit.go:394 internal/commands/admin/plans.go:433
 #: internal/commands/admin/providers.go:372
 #: internal/commands/admin/storages.go:453
 #: internal/commands/groups/change.go:163
@@ -12434,6 +12927,10 @@ msgstr "rien à modifier : donnez --name, --slug, --description, --icon ou --pri
 msgid "nothing to change: give --name, --slug, --description, --plan, --storage, --locale or --state"
 msgstr "rien à modifier : donnez --name, --slug, --description, --plan, --storage, --locale ou --state"
 
+#: internal/commands/admin/nodeedit.go:366
+msgid "nothing to change: give --name, --url, --turn-url, --capacity or --region"
+msgstr "rien à changer : donnez --name, --url, --turn-url, --capacity ou --region"
+
 #: internal/commands/me/profile.go:125
 msgid "nothing to change: give --position, --locale or --timezone"
 msgstr "rien à changer : donnez --position, --locale ou --timezone"
@@ -12485,6 +12982,10 @@ msgstr "rien à changer : donnez les options des champs à changer"
 #: internal/upload/upload.go:241
 msgid "nothing to upload: give the path of a file, or pipe data to it"
 msgstr "rien à envoyer : donnez le chemin d'un fichier, ou passez des données par un tube"
+
+#: internal/commands/admin/nodestate.go:128
+msgid "nothing uses %s: stop its server, then delete it with bp adm nodes rm %s"
+msgstr "rien n’utilise %s : arrêtez son serveur, puis supprimez-le avec bp adm nodes rm %s"
 
 #: internal/apicmd/template.go:187
 msgid "object of %s"
@@ -12751,6 +13252,10 @@ msgstr "seulement ceux de ce `statut` : active, invited (pas encore de mot de pa
 #: internal/commands/admin/storages.go:51
 msgid "only those of this `type`: local, s3 or azblob"
 msgstr "seulement ceux de ce `type` : local, s3 ou azblob"
+
+#: internal/commands/admin/nodes.go:67
+msgid "only those of this `type`: sfu or turn"
+msgstr "seulement ceux de ce `type` : sfu ou turn"
 
 #: internal/commands/integrations/log.go:158
 msgid "only those refused or failed"
@@ -13251,6 +13756,10 @@ msgstr "prêt"
 msgid "recovery codes replaced"
 msgstr "codes de récupération remplacés"
 
+#: internal/commands/admin/nodekeys.go:102
+msgid "refuses the previous keys at once: the devices in a call reconnect (room), or lose their relay within 10 minutes (turn)"
+msgstr "refuse tout de suite les clés précédentes : les appareils en appel se reconnectent (room), ou perdent leur relais dans les 10 minutes (turn)"
+
 #: internal/agenda/keys.go:40 internal/kanban/view.go:223
 msgid "reload"
 msgstr "recharger"
@@ -13293,6 +13802,10 @@ msgstr "se répète selon cette `règle` : daily, weekdays, weekly, monthly, yea
 #: internal/commands/skill/skill.go:124
 msgid "replace a folder of the skill bp didn't write"
 msgstr "remplacer un dossier de la skill que bp n'a pas écrit"
+
+#: internal/commands/admin/nodeview.go:90
+msgid "replace its key"
+msgstr "remplacer sa clé"
 
 #: internal/commands/tasks/comments.go:94
 msgid "replies in the thread of this `comment`: its place (1, 1.2) or id"
@@ -13358,6 +13871,14 @@ msgstr "révoquer"
 #: internal/commands/guests/guests.go:277
 msgid "revoked"
 msgstr "révoquée"
+
+#: internal/commands/admin/nodekeys.go:30
+msgid "room signs the tokens that let devices in the calls, turn the credentials of the TURN servers. Each is replaced by itself from time to time."
+msgstr "room signe les jetons qui laissent entrer les appareils dans les appels, turn les identifiants des serveurs TURN. Chacune est remplacée d’elle-même de temps en temps."
+
+#: internal/commands/admin/nodekeys.go:109
+msgid "room, for the tokens of the calls"
+msgstr "room, pour les jetons des appels"
 
 #: internal/commands/doctor/skill.go:38
 msgid "run bp skill update --all"
@@ -13486,6 +14007,10 @@ msgstr "donnés"
 #: internal/commands/doctor/doctor.go:137
 msgid "set BP_CACHE_DIR; completion works without its cache, only slower"
 msgstr "définissez BP_CACHE_DIR ; la complétion fonctionne sans son cache, juste plus lentement"
+
+#: internal/commands/admin/nodekeys.go:77
+msgid "set by the setting calls.turn_secret: it is never replaced"
+msgstr "donnée par le réglage calls.turn_secret : elle n’est jamais remplacée"
 
 #: internal/commands/doctor/doctor.go:151
 msgid "set editor in %s, or $VISUAL or $EDITOR, to write pages, tasks and messages"
@@ -13890,6 +14415,14 @@ msgstr "textes de remplacement au lieu des images"
 msgid "that is not right: nothing was confirmed"
 msgstr "ce n'est pas bon : rien n'a été confirmé"
 
+#: internal/commands/admin/nodes.go:384
+msgid "the SFU inside the server: it can't be changed here"
+msgstr "le SFU intégré au serveur : il ne se change pas ici"
+
+#: internal/commands/admin/nodeedit.go:53
+msgid "the `address` of an SFU, in wss:// or ws://"
+msgstr "l’`adresse` d’un SFU, en wss:// ou ws://"
+
 #: internal/commands/reminders/edit.go:39
 msgid "the `chat` it is set from, which the member reminded reads"
 msgstr "la `discussion` d'où il est créé, que lit le membre à qui il s'adresse"
@@ -14026,6 +14559,14 @@ msgstr "l'`utilisateur` qui devient son admin"
 #: internal/commands/docs/sharing.go:605
 msgid "the access of a project's members: `project=level` (repeat it)"
 msgstr "l'accès des membres d'un projet : `projet=niveau` (à répéter)"
+
+#: internal/commands/admin/nodeedit.go:205
+msgid "the address of a TURN server starts with turn: or turns:"
+msgstr "l’adresse d’un serveur TURN commence par turn: ou turns:"
+
+#: internal/commands/admin/nodeedit.go:200
+msgid "the address of an SFU starts with wss:// or ws://"
+msgstr "l’adresse d’un SFU commence par wss:// ou ws://"
 
 #: internal/app/app.go:171
 msgid "the alias %s is broken: %s"
@@ -14180,6 +14721,10 @@ msgstr "l'instance"
 msgid "the instance doesn't accept %s: its type is %s"
 msgstr "l'instance n'accepte pas %s : son type est %s"
 
+#: internal/commands/admin/nodekeys.go:133
+msgid "the key %s has a new version, %s"
+msgstr "la clé %s a une nouvelle version, %s"
+
 #: internal/commands/e2ee/backup.go:164
 msgid "the key backup is deleted"
 msgstr "la sauvegarde des clés est supprimée"
@@ -14227,6 +14772,10 @@ msgstr "les messages de cette discussion sont chiffrés de bout en bout : on ne 
 #: internal/commands/notifications/email.go:81
 msgid "the most batched emails a `day`, 1 to 24"
 msgstr "le nombre maximum d'e-mails groupés par `jour`, de 1 à 24"
+
+#: internal/commands/admin/nodeedit.go:60
+msgid "the most devices of an SFU, or relays of a TURN server, that its host takes: a `number`"
+msgstr "le plus d’appareils d’un SFU, ou de relais d’un serveur TURN, que sa machine supporte : un `nombre`"
 
 #: internal/commands/admin/plans.go:79
 msgid "the most hours of calls in a calendar month (UTC): a `number`, or unlimited"
@@ -14389,6 +14938,10 @@ msgstr "le serveur ne peut pas joindre %s en TLS"
 #: internal/commands/doctor/remote.go:149
 msgid "the server didn't tell its time"
 msgstr "le serveur n'a pas donné son heure"
+
+#: internal/commands/admin/nodes.go:159
+msgid "the server of %s is too old: it doesn't register the servers of its calls"
+msgstr "le serveur de %s est trop ancien : il n’enregistre pas les serveurs de ses appels"
 
 #: internal/private/explain.go:41
 msgid "the server shows another key than the one in the code: nothing was sent"
@@ -14784,6 +15337,10 @@ msgstr "navigateur de confiance"
 msgid "turn on or off"
 msgstr "activer ou désactiver"
 
+#: internal/commands/admin/nodekeys.go:110
+msgid "turn, for the credentials of the TURN servers"
+msgstr "turn, pour les identifiants des serveurs TURN"
+
 #: internal/commands/doctor/terminal.go:68
 msgid "turned off (--no-images)"
 msgstr "désactivées (--no-images)"
@@ -14800,6 +15357,10 @@ msgstr "désactivé sur l'instance"
 #: internal/commands/reminders/edit.go:186
 msgid "turns it back on"
 msgstr "le réactive"
+
+#: internal/commands/admin/nodes.go:376
+msgid "two servers use its key, seen %s: give each its own node, or replace the key"
+msgstr "deux serveurs utilisent sa clé, vu le %s : donnez à chacun son nœud, ou remplacez la clé"
 
 #: internal/tui/finder.go:94 internal/tui/finder.go:315
 msgid "type to search"
@@ -14873,6 +15434,10 @@ msgstr "mise à jour à approuver"
 msgid "uploads the file, or stdin, under this `name`"
 msgstr "envoie le fichier, ou l'entrée standard, sous ce `nom`"
 
+#: internal/commands/admin/nodeedit.go:274
+msgid "use it"
+msgstr "l’utiliser"
+
 #: internal/commands/admin/accounts.go:168
 #: internal/commands/admin/usercreate.go:154
 #: internal/commands/admin/users.go:208
@@ -14927,9 +15492,17 @@ msgstr "vote donné au sondage %d : %s"
 msgid "votes taken back from the poll %d"
 msgstr "votes retirés du sondage %d"
 
+#: internal/commands/admin/nodeedit.go:275
+msgid "wait until it is activated, to check it first"
+msgstr "attendre qu’il soit mis en service, pour le vérifier d’abord"
+
 #: internal/commands/integrations/log.go:132
 msgid "waiting"
 msgstr "en attente"
+
+#: internal/commands/admin/nodestate.go:45
+msgid "waits until nothing uses it"
+msgstr "attend que rien ne l’utilise"
 
 #: internal/commands/integrations/change.go:417
 msgid "webhook of %s resumed"
@@ -14959,9 +15532,17 @@ msgstr "quand est dans 2h, demain 9:00, vendredi, 17:30 ou 2026-12-24 08:00 ; un
 msgid "when the daily email goes, as `HH:MM` in my time zone"
 msgstr "l'heure de l'e-mail quotidien, en `HH:MM` dans mon fuseau horaire"
 
+#: internal/commands/admin/nodeedit.go:64
+msgid "where it is, as a `text` for the administrators"
+msgstr "où il est, un `texte` pour les administrateurs"
+
 #: internal/conversation/text.go:165
 msgid "with %s"
 msgstr "avec %s"
+
+#: internal/commands/admin/nodestate.go:48
+msgid "with --wait, fails after this `duration` (30m, 2h) when it is still in use; no limit by default"
+msgstr "avec --wait, échoue après cette `durée` (30m, 2h) s’il est encore utilisé ; sans limite par défaut"
 
 #: internal/commands/events/answer.go:47
 msgid "with no: takes the event out of my calendar too"
@@ -15059,7 +15640,7 @@ msgstr "appel erroné"
 msgid "wrong passphrase for the encryption keys of this machine"
 msgstr "phrase secrète incorrecte pour les clés de chiffrement de cette machine"
 
-#: internal/commands/admin/drivers.go:489
+#: internal/commands/admin/drivers.go:489 internal/commands/admin/nodes.go:322
 #: internal/commands/calendar/calendar.go:251
 #: internal/commands/calendar/manage.go:68
 #: internal/commands/calls/backgrounds.go:67 internal/chatview/keys.go:33
@@ -15137,6 +15718,18 @@ msgstr "✓ marque ce que j'ai choisi. Un sondage anonyme ne dit pas qui a voté
 msgctxt "month"
 msgid "May"
 msgstr "mai"
+
+#~ msgid "%[1]s is in use: %[2]s. Drain it first with bp adm nodes drain %[3]s --wait, or cut them with --force"
+#~ msgstr "%[1]s est utilisé : %[2]s. Retirez-le d’abord avec bp adm nodes drain %[3]s --wait, ou coupez tout avec --force"
+
+#~ msgid "Its server still runs, but can no longer connect: stop it."
+#~ msgstr "Son serveur tourne encore, mais ne peut plus se connecter : arrêtez-le."
+
+#~ msgid "the key %s is replaced: %s"
+#~ msgstr "la clé %s est remplacée : %s"
+
+#~ msgid "Administer an instance: its workspaces, its users, its plans, its storages and its settings"
+#~ msgstr "Administrer une instance : ses espaces de travail, ses utilisateurs, ses forfaits, ses stockages et ses paramètres"
 
 #~ msgid "Change a workspace: its name, its address, its plan, what its members may do"
 #~ msgstr "Modifier un espace de travail : son nom, son adresse, son forfait, ce que ses membres peuvent faire"

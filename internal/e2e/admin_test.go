@@ -106,6 +106,7 @@ func TestAdmin(t *testing.T) {
 	manageSettings(t, bp)
 	manageStorages(t, bp)
 	manageProviders(t, bp)
+	manageNodes(t, bp)
 
 	var export struct {
 		ID string `json:"id"`
@@ -393,4 +394,88 @@ func nameDevice(t *testing.T, bp, other *machine) {
 	other.run(t, "--device-name", "Ada’s laptop", "api", "admin", "GET", "/sessions/refresh")
 	assert.Contains(t, bp.run(t, "me", "sessions", "ls"), "\tAda’s laptop\t")
 	t.Log("a session has the name of its machine")
+}
+
+// manageNodes has the administrator register the servers of the calls,
+// change them, drain them, then delete them. None is started: the state of
+// one that is connected is for the tests of the server.
+func manageNodes(t *testing.T, bp *machine) {
+	t.Helper()
+	code, _, said := bp.try(t, "", "adm", "nodes", "ls")
+	if code == exitcode.ServerTooOld {
+		t.Log("nodes skipped, the server has none: ", said)
+		return
+	}
+	require.Equal(t, exitcode.OK, code, said)
+	made := bp.run(
+		t,
+		"adm",
+		"nodes",
+		"create",
+		"sfu",
+		"calls-1",
+		"--url",
+		"wss://sfu.example.com/",
+		"--capacity",
+		"100",
+	)
+	assert.Regexp(t, `^SFU_CONTROL_URL=https://api\.example\.com\nSFU_CONTROL_KEY=bpn_\S{43,}\n$`, made)
+	var out struct {
+		Key string `json:"key"`
+	}
+	require.NoError(t, json.Unmarshal([]byte(bp.run(t, "--json", "adm", "nodes", "create", "turn", "turn-1",
+		"--turn-url", "turn:turn.example.com:3478?transport=udp", "--turn-url", "turns:turn.example.com:5349",
+		"--capacity", "200", "--region", "Paris", "--draining")), &out))
+	assert.NotEmpty(t, out.Key)
+	code, _, _ = bp.try(
+		t,
+		"",
+		"adm",
+		"nodes",
+		"create",
+		"sfu",
+		"calls-1",
+		"--url",
+		"wss://b.example.com/",
+		"--capacity",
+		"1",
+	)
+	assert.Equal(t, exitcode.Conflict, code, "the name is taken")
+	assert.Contains(
+		t,
+		bp.run(t, "adm", "nodes", "ls", "--type", "turn"),
+		"turn-1\tturn\tdraining\tnever connected\t?/200",
+	)
+
+	bp.run(
+		t,
+		"adm",
+		"nodes",
+		"update",
+		"turn-1",
+		"--turn-url",
+		"turn:relay.example.com",
+		"--region",
+		"",
+		"--name",
+		"turn-2",
+	)
+	shown := bp.run(t, "adm", "nodes", "show", "turn-2")
+	assert.Contains(t, shown, "turn:relay.example.com")
+	assert.NotContains(t, shown, "turns:")
+	assert.NotContains(t, shown, "Paris")
+	assert.Contains(t, bp.run(t, "adm", "nodes", "ls"), "turn-2")
+	first := bp.run(t, "--yes", "adm", "nodes", "replace-key", "calls-1")
+	assert.NotEqual(t, made, first)
+
+	bp.run(t, "adm", "nodes", "drain", "calls-1", "--wait", "--max-wait", "30s")
+	assert.Contains(t, bp.run(t, "adm", "nodes", "show", "calls-1"), "State: draining")
+	bp.run(t, "adm", "nodes", "activate", "calls-1")
+	assert.Contains(t, bp.run(t, "adm", "nodes", "keys"), "room\t")
+	bp.run(t, "--yes", "adm", "nodes", "rotate-key", "turn", "--drop-old")
+	bp.run(t, "--yes", "adm", "nodes", "rm", "calls-1")
+	bp.run(t, "--yes", "adm", "nodes", "rm", "turn-2")
+	code, _, _ = bp.try(t, "", "adm", "nodes", "show", "turn-2")
+	assert.Equal(t, exitcode.NotFound, code)
+	t.Log("the servers of the calls are registered, changed, drained and deleted")
 }
