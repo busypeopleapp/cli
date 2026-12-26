@@ -43,10 +43,10 @@ const (
 	// masterPassword opens a backup of encryption keys.
 	masterPassword = "Quiet-Otter-Paints-94-Lanterns"
 
-	// serverImage is the server's release go.mod requires, v1.12.0, and
-	// webImage web's release of the same day, v1.16.0.
-	serverImage = "ghcr.io/busypeopleapp/server@sha256:0789a8e8f0d64871474f8b548d4bdca773137c80b9fd20e1b68ca74cd53699c3"
-	webImage    = "ghcr.io/busypeopleapp/web@sha256:cd8f178d0f178fc093702a4bdffaffc8a73f00818bb324006fdb0e8c74855ab2"
+	// serverImage is the server's release go.mod requires, v1.14.0, and
+	// webImage web's release of the same day, v1.17.0.
+	serverImage = "ghcr.io/busypeopleapp/server@sha256:f3cadc155e972eaf2cf135d398344113ca63e05b935afd7a034380e0071b3005"
+	webImage    = "ghcr.io/busypeopleapp/web@sha256:008d5eb3283ed5ec42e2b4f724361da508f65bcafe53fb529617c279c172628f"
 
 	// startTimeout is how long the stack has to answer once Docker started
 	// it.
