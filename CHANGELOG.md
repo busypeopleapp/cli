@@ -19,6 +19,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 #### tooling
 - install bp with Homebrew ([#12](https://github.com/busypeopleapp/cli/issues/12)) ([426bf9e](https://github.com/busypeopleapp/cli/commit/426bf9e50b927dc647a25fc76f8326135ee2986f))
 
+### Feat
+
+#### packaging
+- publish the Windows and macOS archives under permanent links ([#13](https://github.com/busypeopleapp/cli/issues/13)) ([5c4f5f2](https://github.com/busypeopleapp/cli/commit/5c4f5f297617e57acfb9b4e8d4974733daeb10b4))
+
 
 <a name="v0.3.0"></a>
 
