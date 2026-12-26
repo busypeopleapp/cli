@@ -41,6 +41,7 @@ type Instance struct {
 	NoPassword bool
 	srv        *httptest.Server
 	routes     *http.ServeMux
+	public     *http.ServeMux
 	mu         sync.Mutex
 	skew       time.Duration
 	codes      map[string]grant
@@ -69,6 +70,7 @@ func NewInstance(t *testing.T) *Instance {
 		codes:      map[string]grant{},
 		sessions:   map[string]*fakeSession{},
 		routes:     http.NewServeMux(),
+		public:     http.NewServeMux(),
 	}
 	in.srv = httptest.NewServer(http.HandlerFunc(in.serve))
 	t.Cleanup(in.srv.Close)
@@ -117,6 +119,11 @@ func (in *Instance) SetClockSkew(skew time.Duration) {
 // Instance is locked: it must not call the Instance's methods.
 func (in *Instance) Handle(pattern string, h http.HandlerFunc) {
 	in.routes.HandleFunc(pattern, h)
+}
+
+// HandlePublic is Handle for a public route, answered without a session too.
+func (in *Instance) HandlePublic(pattern string, h http.HandlerFunc) {
+	in.public.HandleFunc(pattern, h)
 }
 
 // Browser is a browser where the user signs in to the Instance: it opens
@@ -234,7 +241,9 @@ func (in *Instance) serve(w http.ResponseWriter, r *http.Request) {
 		in.sessionsRoute(w, r)
 	case api && r.Method == http.MethodGet && r.URL.Path == "/sessions/refresh":
 		in.refresh(w, r)
-	case api && in.handled(r):
+	case api && handled(in.public, r):
+		in.public.ServeHTTP(w, r)
+	case api && handled(in.routes, r):
 		if _, _, ok := in.session(r); !ok {
 			writeError(w, http.StatusUnauthorized, "Unauthorized")
 			return
@@ -261,9 +270,9 @@ func (in *Instance) serveRealtime(w http.ResponseWriter, r *http.Request) {
 	serve(c)
 }
 
-// handled tells whether a route of Handle answers r.
-func (in *Instance) handled(r *http.Request) bool {
-	_, pattern := in.routes.Handler(r)
+// handled tells whether a route of routes answers r.
+func handled(routes *http.ServeMux, r *http.Request) bool {
+	_, pattern := routes.Handler(r)
 	return pattern != ""
 }
 

@@ -2,6 +2,7 @@ package tui
 
 import (
 	"context"
+	"slices"
 	"strings"
 	"time"
 
@@ -19,6 +20,9 @@ const FinderDelay = 250 * time.Millisecond
 // FinderItem is a result of a Finder: its group (Tasks, Pages...), what
 // it shows, and what Enter does on it.
 type FinderItem struct {
+	// ID is what Refresh finds the selected item by; the other fields of an
+	// item without one don't tell it from another.
+	ID     string
 	Group  string
 	Title  string
 	Detail string
@@ -33,11 +37,14 @@ type FinderItem struct {
 // the results, grouped, that search gives for the query once typing
 // pauses (FinderDelay). The arrows move among the results, Enter opens
 // one, ctrl+o opens it as a preview (FinderItem.Preview), Esc quits.
+//
+// NewFilter gives one over a list held in memory, filtered at each key.
 type Finder struct {
 	ctx     context.Context //nolint:containedctx // The searches it starts need it.
 	env     Env
 	title   string
 	search  func(ctx context.Context, query string) ([]FinderItem, error)
+	filter  *Filter // Of a list held in memory; search is then nil.
 	input   textinput.Model
 	help    help.Model
 	keys    finderKeys
@@ -61,9 +68,38 @@ type finderResultsMsg struct {
 	err   error
 }
 
+// Filter is the list held in memory of a NewFilter, and what is told of it.
+type Filter struct {
+	// Items returns the results for a query, all of them for an empty one.
+	// It runs at each key: it must be quick.
+	Items func(query string) []FinderItem
+	// Placeholder shows in the empty query.
+	Placeholder string
+	// Header, when set, is what shows between the query and the results, on
+	// a line or more: filters, and the keys that change them (Actions).
+	Header func(width int) string
+	// Count says how many results there are.
+	Count func(n int) string
+	// Empty shows in place of the results when there is none.
+	Empty func() string
+	// Actions act on keys, before the query gets them: Run gets the index of
+	// the selected result. Letters must be left to the query. The results
+	// are then read again (Refresh).
+	Actions []Action
+	// Load, when set, runs when the view opens.
+	Load tea.Cmd
+}
+
+// RefreshMsg has a NewFilter read its results again (see Finder.Refresh),
+// after Apply, which changes what they come from: the end of a Load, or of a
+// form an action opened.
+type RefreshMsg struct {
+	Apply func()
+}
+
 // finderKeys are the keys of a Finder: letters go to the query.
 type finderKeys struct {
-	Up, Down, Open, Markdown, Preview, Quit key.Binding
+	Up, Down, PageUp, PageDown, Open, Markdown, Preview, Quit key.Binding
 }
 
 // NewFinder returns a Finder whose searches call search, with ctx.
@@ -80,6 +116,8 @@ func NewFinder(
 		keys: finderKeys{
 			Up:       key.NewBinding(key.WithKeys("up", "ctrl+p"), key.WithHelp("↑", loc.Get("up"))),
 			Down:     key.NewBinding(key.WithKeys("down", "ctrl+n"), key.WithHelp("↓", loc.Get("down"))),
+			PageUp:   key.NewBinding(key.WithKeys("pgup")),
+			PageDown: key.NewBinding(key.WithKeys("pgdown")),
 			Open:     key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", loc.Get("open"))),
 			Markdown: key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", loc.Get("markdown"))),
 			Preview:  key.NewBinding(key.WithKeys("ctrl+o"), key.WithHelp("ctrl+o", loc.Get("preview"))),
@@ -96,10 +134,44 @@ func NewFinder(
 	return f
 }
 
+// NewFilter returns a Finder over a list held in memory: every result shows
+// without a query, and each key filters them at once.
+func NewFilter(env Env, title string, filter Filter) *Finder {
+	f := NewFinder(context.Background(), env, title, nil)
+	f.filter = &filter
+	f.input.Placeholder = filter.Placeholder
+	f.Refresh()
+	return f
+}
+
+// Refresh reads the results of a NewFilter again, when what they come from
+// changed: the item selected stays so (FinderItem.ID) while it is still there,
+// but the first one, whose place at the top stays.
+func (f *Finder) Refresh() {
+	if f.filter == nil {
+		return
+	}
+	selected := ""
+	if i, ok := f.Selected(); ok {
+		selected = f.items[i].ID
+	}
+	f.items = f.filter.Items(strings.TrimSpace(f.input.Value()))
+	at := slices.IndexFunc(f.items, func(item FinderItem) bool { return selected != "" && item.ID == selected })
+	switch {
+	case f.cursor == 0:
+		at = 0 // Not moved yet: the list stays at its top.
+	case at < 0:
+		at = max(min(f.cursor, len(f.items)-1), 0)
+	}
+	f.cursor = at
+	f.scroll()
+}
+
 // Query sets the query the Finder starts with, searched at once.
 func (f *Finder) Query(query string) *Finder {
 	f.input.SetValue(query)
 	f.input.CursorEnd()
+	f.Refresh()
 	return f
 }
 
@@ -116,6 +188,9 @@ func (f *Finder) Selected() (int, bool) {
 
 // Init searches the query it starts with, if any.
 func (f *Finder) Init() tea.Cmd {
+	if f.filter != nil {
+		return f.filter.Load
+	}
 	if strings.TrimSpace(f.input.Value()) == "" {
 		return nil
 	}
@@ -128,6 +203,12 @@ func (f *Finder) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.WindowSizeMsg:
 		f.width, f.height = msg.Width, msg.Height
 		f.scroll()
+		return f, nil
+	case RefreshMsg:
+		if msg.Apply != nil {
+			msg.Apply()
+		}
+		f.Refresh()
 		return f, nil
 	case StatusMsg:
 		f.status = msg
@@ -152,8 +233,9 @@ func (f *Finder) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return f, f.updateKey(msg)
 	}
 	var cmd tea.Cmd
-	f.input, cmd = f.input.Update(msg)
-	return f, cmd
+	before := f.input.Value()
+	f.input, cmd = f.input.Update(msg) // A text pasted, too.
+	return f, tea.Batch(cmd, f.typed(before))
 }
 
 // View draws the title, the query, the results and the help line, on
@@ -165,8 +247,18 @@ func (f *Finder) View() tea.View {
 		sb.WriteString("\n")
 	}
 	sb.WriteString(f.input.View())
-	sb.WriteString("\n\n")
+	sb.WriteString("\n")
+	if header := f.header(); header != "" {
+		for line := range strings.SplitSeq(header, "\n") {
+			sb.WriteString(f.fit(line))
+			sb.WriteString("\n")
+		}
+	}
+	sb.WriteString("\n")
 	lines, _ := f.lines()
+	if len(lines) == 0 && f.filter != nil && f.filter.Empty != nil {
+		lines = strings.Split(f.filter.Empty(), "\n")
+	}
 	end := len(lines)
 	if rows := f.rows(); rows > 0 {
 		end = min(end, f.offset+rows)
@@ -198,6 +290,14 @@ func (f *Finder) updateKey(msg tea.KeyPressMsg) tea.Cmd {
 			f.scroll()
 		}
 		return nil
+	case key.Matches(msg, f.keys.PageUp):
+		f.cursor = max(f.cursor-max(f.rows(), 1), 0)
+		f.scroll()
+		return nil
+	case key.Matches(msg, f.keys.PageDown):
+		f.cursor = max(min(f.cursor+max(f.rows(), 1), len(f.items)-1), 0)
+		f.scroll()
+		return nil
 	case key.Matches(msg, f.keys.Open):
 		if i, ok := f.Selected(); ok && f.items[i].Open != nil {
 			return f.items[i].Open()
@@ -209,19 +309,62 @@ func (f *Finder) updateKey(msg tea.KeyPressMsg) tea.Cmd {
 		}
 		return nil
 	}
+	if a, ok := f.action(msg); ok {
+		row, selected := f.Selected()
+		if !selected {
+			row = -1
+		}
+		if !selected && !a.Always || a.Enabled != nil && !a.Enabled(row) {
+			return nil
+		}
+		cmd := a.Run(row)
+		f.Refresh()
+		return cmd
+	}
 	before := f.input.Value()
 	var cmd tea.Cmd
 	f.input, cmd = f.input.Update(msg)
-	if f.input.Value() == before {
-		return cmd
+	return tea.Batch(cmd, f.typed(before))
+}
+
+// action is the action of a NewFilter on a key.
+func (f *Finder) action(msg tea.KeyPressMsg) (Action, bool) {
+	if f.filter == nil {
+		return Action{}, false
+	}
+	i := slices.IndexFunc(f.filter.Actions, func(a Action) bool { return key.Matches(msg, a.Key) })
+	if i < 0 {
+		return Action{}, false
+	}
+	return f.filter.Actions[i], true
+}
+
+// typed searches what the query became, when it is no longer before: at once
+// in a list held in memory, once typing pauses otherwise.
+func (f *Finder) typed(before string) tea.Cmd {
+	query := strings.TrimSpace(f.input.Value())
+	switch {
+	case f.input.Value() == before:
+		return nil
+	case f.filter != nil:
+		f.items, f.cursor, f.offset = f.filter.Items(query), 0, 0
+		return nil
 	}
 	f.seq++
-	if strings.TrimSpace(f.input.Value()) == "" {
+	if query == "" {
 		f.items, f.cursor, f.offset, f.loading = nil, 0, 0, false
-		return cmd
+		return nil
 	}
 	seq := f.seq
-	return tea.Batch(cmd, tea.Tick(FinderDelay, func(time.Time) tea.Msg { return finderTickMsg{seq: seq} }))
+	return tea.Tick(FinderDelay, func(time.Time) tea.Msg { return finderTickMsg{seq: seq} })
+}
+
+// header is what a NewFilter shows under the query.
+func (f *Finder) header() string {
+	if f.filter == nil || f.filter.Header == nil {
+		return ""
+	}
+	return f.filter.Header(f.width)
 }
 
 // find searches the query of seq.
@@ -242,7 +385,7 @@ func (f *Finder) lines() ([]string, []int) {
 	at := make([]int, len(f.items))
 	group := ""
 	for i, item := range f.items {
-		if i == 0 || item.Group != group {
+		if item.Group != group {
 			if i > 0 {
 				lines = append(lines, "")
 			}
@@ -270,6 +413,9 @@ func (f *Finder) rows() int {
 	chrome := 4 // query, blank line, footer, and the line under it
 	if f.title != "" {
 		chrome++
+	}
+	if header := f.header(); header != "" {
+		chrome += strings.Count(header, "\n") + 1
 	}
 	return max(f.height-chrome, 1)
 }
@@ -309,6 +455,8 @@ func (f *Finder) footer() string {
 func (f *Finder) count() string {
 	loc := f.env.Locale
 	switch {
+	case f.filter != nil && f.filter.Count != nil:
+		return f.filter.Count(len(f.items))
 	case f.loading:
 		return loc.Get("searching…")
 	case strings.TrimSpace(f.input.Value()) == "":

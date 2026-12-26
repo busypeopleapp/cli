@@ -40,6 +40,7 @@ Generated from the commands of bp by `make reference`: don't edit it. `bp <comma
 | [`bp api`](bp-api.md) |  | Call any route of the API |
 | [`bp doctor`](bp-doctor.md) |  | Check the setup of bp: config, sessions, servers, completion, terminal, editor |
 | [`bp skill`](bp-skill.md) | `sk` | Install the bp skill for coding agents (Claude Code, Codex, Cursor...) |
+| [`bp licences`](bp-licences.md) | `licenses` | The packages BusyPeople is made with, and their licenses |
 
 Every command takes the global flags.
 

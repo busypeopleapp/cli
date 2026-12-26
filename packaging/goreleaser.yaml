@@ -12,6 +12,8 @@ project_name: bp
 before:
   hooks:
     - go mod download
+    # The list of bp licences: without it, bp would be built all the same.
+    - make licences-generate
     - ./packaging/completions.sh
     - go run ./cmd/reference -man man -version v{{ .Version }} -date {{ slice .CommitDate 0 10 }}
     - make licenses LICENSES_DIR=third_party_licenses
