@@ -16,8 +16,8 @@
 # packaging/README.md.
 #
 # The macOS binaries are released unsigned: their signature and notarization,
-# and the package channels (apt/rpm repository, Homebrew tap, winget, Scoop,
-# AUR), are not wired yet.
+# and the package channels winget, Scoop and AUR, are not wired yet. The
+# apt/rpm repositories and the Homebrew tap look for new releases by themselves.
 name: Publish
 
 on:

@@ -92,24 +92,7 @@ nfpms:
 # The package channels. GoReleaser writes their files into dist/ and
 # publishes none of them (skip_upload) until their repositories, accounts
 # and tokens exist: packaging/README.md says what each needs.
-homebrew_casks:
-  - name: bp
-    description: BusyPeople command line app
-    homepage: https://github.com/busypeopleapp/cli
-    license: MIT
-    binaries: [bp]
-    manpages: [man/*.1.gz]
-    completions:
-      bash: completions/bp.bash
-      zsh: completions/bp.zsh
-      fish: completions/bp.fish
-    repository:
-      owner: busypeopleapp
-      name: homebrew-tap
-    directory: Casks
-    commit_msg_template: 'feat: bp {{ .Tag }}'
-    skip_upload: true
-
+# Homebrew is not one of them: its tap reads the releases by itself.
 scoops:
   - name: bp
     description: The BusyPeople command line app

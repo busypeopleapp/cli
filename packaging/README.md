@@ -11,7 +11,7 @@ make packages-check   # the signed Linux packages, installed in Debian and Fedor
 
 The publish workflow (`.github/workflows/publish.yml`) runs it for real when a release is tagged.
 
-The macOS binaries are released unsigned for now: macOS blocks one downloaded with a browser until its user allows it (see the main [README](../README.md#install)). The Homebrew cask waits for their signature and notarization.
+The macOS binaries are released unsigned for now: macOS blocks one downloaded with a browser until its user allows it (see the main [README](../README.md#install)). Homebrew only quarantines the downloads of casks, so its formula of bp runs as it is.
 
 ## Signing bp.exe
 
@@ -84,9 +84,10 @@ sudo dnf install bp
 
 GoReleaser writes the files of each channel into `dist/`, and publishes none: each has `skip_upload: true`.
 
+Homebrew needs nothing here: [`busypeopleapp/homebrew-tap`](https://github.com/busypeopleapp/homebrew-tap) looks for new releases by itself, checks the attestations of the archives and updates its formula. It relies on the names of the archives, on what they hold (`bp`, `man/`, `completions/`, `third_party_licenses/`) and on what `bp version` prints: change them there too.
+
 | Channel  | In `goreleaser.yaml` | Users run                                                                                            | Needs first                                                                                                                                  |
 |----------|----------------------|------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------|
-| Homebrew | `homebrew_casks`     | `brew install --cask busypeopleapp/tap/bp`                                                           | The repository `busypeopleapp/homebrew-tap`, a token that can push to it, and the signed macOS binary: macOS blocks an unsigned one          |
 | Scoop    | `scoops`             | `scoop bucket add busypeople https://github.com/busypeopleapp/scoop-bucket`, then `scoop install bp` | The repository `busypeopleapp/scoop-bucket`, and a token that can push to it                                                                 |
 | winget   | `winget`             | `winget install BusyPeople.bp`                                                                       | A fork of `microsoft/winget-pkgs` in `busypeopleapp`, and a token that can push to it and open pull requests: Microsoft reviews each version |
 | AUR      | `aurs`               | `yay -S busypeople-bin`                                                                              | An AUR account and its SSH key (`private_key`). The name `bp-bin` is another tool's                                                          |
