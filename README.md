@@ -38,7 +38,13 @@ make install   # builds bp into $GOBIN
 
 ~~`go install busypeople.tech/cli/cmd/bp@latest`~~: not available yet. Go refuses to install a module whose `go.mod` has a `replace`, and bp uses a [patched copy of glow](third_party/glow/README.md) that way. `busypeople.tech/cli` doesn't point to this repository yet either.
 
-Each [release](https://github.com/busypeopleapp/cli/releases/latest) has files for Linux (archives, deb and signed rpm packages), Windows (archives with a signed `bp.exe`) and macOS (archives). Homebrew, winget, Scoop and AUR come later.
+Each [release](https://github.com/busypeopleapp/cli/releases/latest) has files for Linux (archives, deb and signed rpm packages), Windows (archives with a signed `bp.exe`) and macOS (archives). winget, Scoop and AUR come later.
+
+On macOS and Linux, [our Homebrew tap](https://github.com/busypeopleapp/homebrew-tap) installs bp, with its man pages and completions. `brew upgrade` updates it:
+
+```sh
+brew install busypeopleapp/tap/bp
+```
 
 On Linux, the apt and rpm repositories of [packages.busypeople.app](https://packages.busypeople.app) install bp, and update it with the rest of the system. A new release is there within a few hours.
 
@@ -59,7 +65,7 @@ sudo curl -fsSL -o /etc/yum.repos.d/busypeople.repo https://packages.busypeople.
 sudo dnf install bp
 ```
 
-The macOS binary is not signed by Apple yet, so macOS blocks it when a browser downloaded it. Check its attestation (below), then allow it:
+The macOS binary is not signed by Apple yet, so macOS blocks it when a browser downloaded it (not when Homebrew installed it). Check its attestation (below), then allow it:
 
 ```sh
 xattr -d com.apple.quarantine ./bp
