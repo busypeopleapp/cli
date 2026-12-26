@@ -8,6 +8,24 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Feat
+
+#### documentation
+- list the third-party packages and their licenses with bp licences ([#11](https://github.com/busypeopleapp/cli/issues/11)) ([9e7aa18](https://github.com/busypeopleapp/cli/commit/9e7aa183a46db6f5c56ae023353ccbdf276ef56c))
+
+#### foundation
+- list the third-party packages and their licenses with bp licences ([#11](https://github.com/busypeopleapp/cli/issues/11)) ([9e7aa18](https://github.com/busypeopleapp/cli/commit/9e7aa183a46db6f5c56ae023353ccbdf276ef56c))
+
+#### packaging
+- list the third-party packages and their licenses with bp licences ([#11](https://github.com/busypeopleapp/cli/issues/11)) ([9e7aa18](https://github.com/busypeopleapp/cli/commit/9e7aa183a46db6f5c56ae023353ccbdf276ef56c))
+
+#### tooling
+- list the third-party packages and their licenses with bp licences ([#11](https://github.com/busypeopleapp/cli/issues/11)) ([9e7aa18](https://github.com/busypeopleapp/cli/commit/9e7aa183a46db6f5c56ae023353ccbdf276ef56c))
+
+#### translations
+- list the third-party packages and their licenses with bp licences ([#11](https://github.com/busypeopleapp/cli/issues/11)) ([9e7aa18](https://github.com/busypeopleapp/cli/commit/9e7aa183a46db6f5c56ae023353ccbdf276ef56c))
+
+
 <a name="v0.2.0"></a>
 
 ## [v0.2.0] - 2026-12-25
