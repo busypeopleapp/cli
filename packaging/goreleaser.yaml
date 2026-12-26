@@ -175,3 +175,15 @@ release:
   github:
     owner: busypeopleapp
     name: cli
+  # The archives of Windows and macOS again, under names without a version:
+  # releases/latest/download/<name> always gives the latest version. The
+  # documentation links to them: never rename them.
+  extra_files:
+    - glob: ./dist/bp_*_windows_amd64.zip
+      name_template: bp_windows_amd64.zip
+    - glob: ./dist/bp_*_windows_arm64.zip
+      name_template: bp_windows_arm64.zip
+    - glob: ./dist/bp_*_darwin_amd64.tar.gz
+      name_template: bp_darwin_amd64.tar.gz
+    - glob: ./dist/bp_*_darwin_arm64.tar.gz
+      name_template: bp_darwin_arm64.tar.gz
