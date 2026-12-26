@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Fix
+
+#### documentation
+- list the bp skill only for the agents chosen ([#14](https://github.com/busypeopleapp/cli/issues/14)) ([94ae129](https://github.com/busypeopleapp/cli/commit/94ae129716e85f56a72d8dfbc28e2715e69c2dc0))
+
+#### foundation
+- list the bp skill only for the agents chosen ([#14](https://github.com/busypeopleapp/cli/issues/14)) ([94ae129](https://github.com/busypeopleapp/cli/commit/94ae129716e85f56a72d8dfbc28e2715e69c2dc0))
+
+#### translations
+- list the bp skill only for the agents chosen ([#14](https://github.com/busypeopleapp/cli/issues/14)) ([94ae129](https://github.com/busypeopleapp/cli/commit/94ae129716e85f56a72d8dfbc28e2715e69c2dc0))
+
+
 <a name="v0.3.1"></a>
 
 ## [v0.3.1] - 2026-12-26
