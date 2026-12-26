@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+<a name="v0.3.0"></a>
+
+## [v0.3.0] - 2026-12-26
+
 ### Feat
 
 #### documentation
@@ -24,7 +28,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 #### translations
 - list the third-party packages and their licenses with bp licences ([#11](https://github.com/busypeopleapp/cli/issues/11)) ([9e7aa18](https://github.com/busypeopleapp/cli/commit/9e7aa183a46db6f5c56ae023353ccbdf276ef56c))
-
 
 <a name="v0.2.0"></a>
 
@@ -141,7 +144,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Feat
 - first version ([b0855ce](https://github.com/busypeopleapp/cli/commit/b0855ceb59bd6dc85980f2059b805df405942c92))
 
-[Unreleased]: https://github.com/busypeopleapp/cli/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/busypeopleapp/cli/compare/v0.3.0...HEAD
+[v0.3.0]: https://github.com/busypeopleapp/cli/compare/v0.2.0...v0.3.0
 [v0.2.0]: https://github.com/busypeopleapp/cli/compare/v0.1.3...v0.2.0
 [v0.1.3]: https://github.com/busypeopleapp/cli/compare/v0.1.2...v0.1.3
 [v0.1.2]: https://github.com/busypeopleapp/cli/compare/v0.1.1...v0.1.2
