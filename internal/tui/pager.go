@@ -65,6 +65,14 @@ func (p *Pager) Pictures(pictures ...Picture) *Pager {
 	return p
 }
 
+// Wrap shows the lines longer than the screen on several rows, cut anywhere,
+// instead of having them scrolled to: for plain text. It is not for a content
+// with Pictures.
+func (p *Pager) Wrap() *Pager {
+	p.vp.SoftWrap = true
+	return p
+}
+
 // Init starts nothing.
 func (p *Pager) Init() tea.Cmd {
 	return nil

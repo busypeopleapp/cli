@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-25 08:33+0100\n"
+"POT-Creation-Date: 2026-12-26 12:24+0100\n"
 "PO-Revision-Date: 2026-12-20 07:48+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -137,6 +137,12 @@ msgid_plural "%d invitations to answer"
 msgstr[0] ""
 msgstr[1] ""
 
+#: internal/commands/licences/view.go:125
+msgid "%d license"
+msgid_plural "%d licenses"
+msgstr[0] ""
+msgstr[1] ""
+
 #: internal/blocks/widgets.go:339 internal/commands/home/views.go:134
 msgid "%d member"
 msgid_plural "%d members"
@@ -199,6 +205,12 @@ msgid_plural "%d overdue tasks"
 msgstr[0] ""
 msgstr[1] ""
 
+#: internal/commands/licences/view.go:58
+msgid "%d package"
+msgid_plural "%d packages"
+msgstr[0] ""
+msgstr[1] ""
+
 #: internal/commands/search/search.go:296
 msgid "%d page"
 msgid_plural "%d pages"
@@ -247,7 +259,7 @@ msgid_plural "%d replies in its thread"
 msgstr[0] ""
 msgstr[1] ""
 
-#: internal/tui/finder.go:319
+#: internal/tui/finder.go:467
 msgid "%d result"
 msgid_plural "%d results"
 msgstr[0] ""
@@ -295,7 +307,7 @@ msgid_plural "%d workspaces don't let their private chats be restored: their pas
 msgstr[0] ""
 msgstr[1] ""
 
-#: internal/tui/pager.go:105
+#: internal/tui/pager.go:113
 msgid "%d%%"
 msgstr ""
 
@@ -338,7 +350,7 @@ msgstr ""
 msgid "%q is not a whole number, nor unlimited"
 msgstr ""
 
-#: internal/app/session.go:162
+#: internal/app/session.go:193
 msgid "%q is not an address, such as team.example.com"
 msgstr ""
 
@@ -746,7 +758,7 @@ msgstr ""
 msgid "%s is a folder of the projects: it can't be renamed, moved or trashed"
 msgstr ""
 
-#: internal/app/session.go:75
+#: internal/app/session.go:106
 msgid "%s is a workspace, not an instance's administration: sign in to it with bp auth instance %s"
 msgstr ""
 
@@ -863,7 +875,7 @@ msgstr ""
 msgid "%s is no version number: see bp d versions ls"
 msgstr ""
 
-#: internal/app/session.go:167
+#: internal/app/session.go:198
 msgid "%s is not a BusyPeople address"
 msgstr ""
 
@@ -919,7 +931,7 @@ msgstr ""
 msgid "%s is not a time: say in 2h, tomorrow 9:00, friday, 17:30 or 2026-12-24 08:00"
 msgstr ""
 
-#: internal/app/session.go:187
+#: internal/app/session.go:218
 msgid "%s is not a workspace's address: give one such as team.%s"
 msgstr ""
 
@@ -1183,7 +1195,7 @@ msgstr ""
 msgid "%s replied in a thread you follow on a task"
 msgstr ""
 
-#: internal/app/session.go:214
+#: internal/app/session.go:245
 msgid "%s runs BusyPeople %s, which doesn't match this bp (made for %s): update the older one"
 msgstr ""
 
@@ -1256,6 +1268,7 @@ msgstr ""
 #: internal/commands/chats/list.go:171 internal/commands/chats/mine.go:170
 #: internal/commands/events/answer.go:136 internal/commands/events/stream.go:72
 #: internal/commands/files/list.go:74 internal/commands/home/home.go:75
+#: internal/commands/licences/licences.go:53
 #: internal/commands/notifications/email.go:58
 #: internal/commands/notifications/email.go:94
 #: internal/commands/notifications/list.go:48
@@ -2948,6 +2961,10 @@ msgstr ""
 msgid "Agent skill"
 msgstr ""
 
+#: internal/commands/licences/view.go:123
+msgid "All licenses"
+msgstr ""
+
 #: internal/commands/events/occurrences.go:197
 msgid "All of them"
 msgstr ""
@@ -3127,7 +3144,7 @@ msgstr ""
 msgid "BP_IMAGES is %q: it must be kitty, iterm, sixel, blocks or empty"
 msgstr ""
 
-#: internal/app/session.go:265
+#: internal/app/session.go:296
 msgid "BP_TOKEN needs the workspace's address too: set BP_WORKSPACE, or give --workspace"
 msgstr ""
 
@@ -4960,6 +4977,10 @@ msgstr ""
 msgid "IN MY LIST"
 msgstr ""
 
+#: internal/commands/licences/licences.go:83
+msgid "INCLUDED IN"
+msgstr ""
+
 #: internal/commands/calls/guests.go:49 internal/commands/guests/guests.go:289
 msgid "INVITED"
 msgstr ""
@@ -5062,6 +5083,10 @@ msgstr ""
 
 #: internal/commands/admin/nodes.go:349
 msgid "In use"
+msgstr ""
+
+#: internal/commands/licences/view.go:206
+msgid "Included in"
 msgstr ""
 
 #: internal/blocks/blocks.go:332
@@ -5312,6 +5337,10 @@ msgstr ""
 msgid "LASTED"
 msgstr ""
 
+#: internal/commands/licences/licences.go:83
+msgid "LICENSE"
+msgstr ""
+
 #: internal/commands/me/apps.go:47
 msgid "LINKED"
 msgstr ""
@@ -5399,7 +5428,16 @@ msgid "Let people add options"
 msgstr ""
 
 #: internal/commands/integrations/details.go:99
+#: internal/commands/licences/view.go:205
 msgid "License"
+msgstr ""
+
+#: internal/commands/licences/view.go:54
+msgid "Licenses"
+msgstr ""
+
+#: internal/commands/licences/view.go:182
+msgid "Licenses to show (none: all)"
 msgstr ""
 
 #: internal/commands/chats/show.go:122
@@ -5780,6 +5818,10 @@ msgstr ""
 
 #: internal/commands/api/routes.go:48
 msgid "Lists the routes of the API this bp knows: method, path, who may call them and what they do. The words given filter them: each must be in the method, the path or the summary (bp api routes post projects)."
+msgstr ""
+
+#: internal/commands/licences/licences.go:38
+msgid "Lists the third-party packages bp and the server of the workspace ship. A package both ship is there once, unless its version, its license or its text differs. The server is the one of the current workspace, or of --workspace, even when its session ended; when its list can't be read, bp's own packages are still listed. Without any sign-in, only those are, and no request is made. --json gives the full texts too. In interactive mode, without --cli, --server or --name, it opens a view that searches as you type, where Enter shows a package with the text of its license."
 msgstr ""
 
 #: internal/commands/admin/nodes.go:363
@@ -6166,6 +6208,10 @@ msgstr ""
 msgid "Milestones"
 msgstr ""
 
+#: internal/commands/licences/view.go:209
+msgid "Modification"
+msgstr ""
+
 #: internal/agenda/span.go:75
 msgid "Mon"
 msgstr ""
@@ -6297,8 +6343,8 @@ msgstr ""
 #: internal/commands/groups/members.go:79
 #: internal/commands/guests/guests.go:289 internal/commands/home/views.go:187
 #: internal/commands/integrations/integrations.go:102
-#: internal/commands/me/apps.go:155 internal/commands/me/mfa.go:70
-#: internal/commands/members/list.go:222
+#: internal/commands/licences/licences.go:83 internal/commands/me/apps.go:155
+#: internal/commands/me/mfa.go:70 internal/commands/members/list.go:222
 #: internal/commands/planning/milestones.go:88
 #: internal/commands/presence/presence.go:63
 #: internal/commands/projectgroups/members.go:90
@@ -6355,7 +6401,8 @@ msgstr ""
 #: internal/commands/files/show.go:90 internal/commands/groups/change.go:106
 #: internal/commands/groups/groups.go:202
 #: internal/commands/guests/guests.go:335
-#: internal/commands/integrations/details.go:90 internal/commands/me/me.go:149
+#: internal/commands/integrations/details.go:90
+#: internal/commands/licences/view.go:203 internal/commands/me/me.go:149
 #: internal/commands/members/members.go:135
 #: internal/commands/planning/milestones.go:123
 #: internal/commands/planning/milestones.go:208
@@ -6585,6 +6632,14 @@ msgstr ""
 msgid "No other SFU gets new calls: nobody can start one until another does."
 msgstr ""
 
+#: internal/commands/licences/view.go:157
+msgid "No package matches this search and these filters."
+msgstr ""
+
+#: internal/commands/licences/licences.go:84
+msgid "No packages."
+msgstr ""
+
 #: internal/commands/docs/list.go:240
 msgid "No page found."
 msgstr ""
@@ -6793,6 +6848,10 @@ msgstr ""
 
 #: internal/commands/home/views.go:208
 msgid "Nothing to read first."
+msgstr ""
+
+#: internal/commands/licences/view.go:155
+msgid "Nothing to show: turn on bp (%s) or the server (%s)."
 msgstr ""
 
 #: internal/commands/chats/mine.go:143 internal/commands/chats/show.go:108
@@ -7529,6 +7588,10 @@ msgstr ""
 
 #: internal/commands/messages/messages.go:28
 msgid "Read, follow, send and search the messages of the chats"
+msgstr ""
+
+#: internal/commands/licences/view.go:135
+msgid "Reading the server's packages…"
 msgstr ""
 
 #: internal/commands/integrations/details.go:96
@@ -8563,6 +8626,10 @@ msgstr ""
 msgid "Sorted by name, the default channel first, or by members, the largest first."
 msgstr ""
 
+#: internal/commands/licences/view.go:212
+msgid "Source"
+msgstr ""
+
 #: internal/commands/integrations/details.go:100
 msgid "Source code"
 msgstr ""
@@ -8981,6 +9048,10 @@ msgstr ""
 msgid "The option goes last; adding it doesn't vote for it."
 msgstr ""
 
+#: internal/commands/licences/licences.go:37
+msgid "The packages BusyPeople is made with, and their licenses"
+msgstr ""
+
 #: internal/commands/docs/versions.go:89
 msgid "The page has no version yet."
 msgstr ""
@@ -9071,6 +9142,11 @@ msgstr ""
 
 #: internal/commands/admin/storages.go:337
 msgid "The server writes and deletes a file there, and changes nothing else. With a type and settings, as create takes them, it checks a storage before it is created; with the flags of update, a change before it is made."
+msgstr ""
+
+#: internal/commands/licences/licences.go:76
+#: internal/commands/licences/view.go:137
+msgid "The server's packages are missing: %s"
 msgstr ""
 
 #: internal/commands/admin/nodes.go:44
@@ -9521,6 +9597,7 @@ msgstr ""
 #: internal/commands/admin/nodes.go:235
 #: internal/commands/docs/properties.go:350
 #: internal/commands/docs/versions.go:83
+#: internal/commands/licences/licences.go:83
 msgid "VERSION"
 msgstr ""
 
@@ -9542,6 +9619,7 @@ msgstr ""
 
 #: internal/app/version.go:41 internal/commands/admin/nodes.go:364
 #: internal/commands/docs/versions.go:331 internal/commands/doctor/doctor.go:75
+#: internal/commands/licences/view.go:204
 msgid "Version"
 msgstr ""
 
@@ -11012,7 +11090,7 @@ msgstr ""
 msgid "done, latest first"
 msgstr ""
 
-#: internal/tui/finder.go:82 internal/tui/forms.go:506 internal/tui/keys.go:30
+#: internal/tui/finder.go:118 internal/tui/forms.go:506 internal/tui/keys.go:30
 #: internal/agenda/keys.go:29 internal/chatview/keys.go:39
 msgid "down"
 msgstr ""
@@ -12045,7 +12123,7 @@ msgstr ""
 msgid "mark read"
 msgstr ""
 
-#: internal/tui/finder.go:84 internal/tui/table.go:169
+#: internal/tui/finder.go:122 internal/tui/table.go:169
 msgid "markdown"
 msgstr ""
 
@@ -12601,7 +12679,7 @@ msgstr ""
 msgid "no reminder %s that I set for someone and that is not sent yet: see bp rem others"
 msgstr ""
 
-#: internal/tui/finder.go:317
+#: internal/tui/finder.go:465
 msgid "no result"
 msgstr ""
 
@@ -12785,7 +12863,7 @@ msgstr ""
 msgid "not signed in"
 msgstr ""
 
-#: internal/app/session.go:123
+#: internal/app/session.go:154
 msgid "not signed in to an instance's administration: run bp auth instance <address>, such as bp auth instance example.com"
 msgstr ""
 
@@ -13146,6 +13224,18 @@ msgstr ""
 msgid "only the open tasks: neither done nor archived"
 msgstr ""
 
+#: internal/commands/licences/licences.go:42
+msgid "only the packages bp ships, read without any request"
+msgstr ""
+
+#: internal/commands/licences/licences.go:43
+msgid "only the packages the server of the workspace ships"
+msgstr ""
+
+#: internal/commands/licences/licences.go:44
+msgid "only the packages whose name contains this `text`"
+msgstr ""
+
 #: internal/commands/docs/sharing.go:87
 msgid "only the page's own entries count, not its folders'"
 msgstr ""
@@ -13252,9 +13342,9 @@ msgstr ""
 msgid "only what is about this `kind` of thing: task, milestone, member..."
 msgstr ""
 
-#: internal/tui/finder.go:83 internal/tui/keys.go:41 internal/agenda/keys.go:38
-#: internal/chatview/keys.go:45 internal/chatview/keys.go:46
-#: internal/commands/files/view.go:53
+#: internal/tui/finder.go:121 internal/tui/keys.go:41
+#: internal/agenda/keys.go:38 internal/chatview/keys.go:45
+#: internal/chatview/keys.go:46 internal/commands/files/view.go:53
 msgid "open"
 msgstr ""
 
@@ -13306,6 +13396,10 @@ msgstr ""
 #: internal/commands/reminders/reminders.go:333
 #: internal/commands/reminders/view.go:134
 msgid "overdue"
+msgstr ""
+
+#: internal/commands/licences/view.go:56
+msgid "package or license"
 msgstr ""
 
 #: internal/refs/complete.go:432 internal/commands/docs/list.go:106
@@ -13507,7 +13601,7 @@ msgstr ""
 msgid "posts it in the thread of this `message`: its number or id"
 msgstr ""
 
-#: internal/tui/finder.go:85 internal/tui/keys.go:42
+#: internal/tui/finder.go:123 internal/tui/keys.go:42
 msgid "preview"
 msgstr ""
 
@@ -13647,7 +13741,7 @@ msgstr ""
 msgid "query `parameter`: key=value, repeatable"
 msgstr ""
 
-#: internal/tui/finder.go:86 internal/tui/forms.go:235 internal/tui/keys.go:44
+#: internal/tui/finder.go:124 internal/tui/forms.go:235 internal/tui/keys.go:44
 #: internal/agenda/keys.go:25 internal/agenda/keys.go:26
 #: internal/chatview/keys.go:31 internal/chatview/keys.go:32
 msgid "quit"
@@ -13918,7 +14012,7 @@ msgstr ""
 msgid "scroll"
 msgstr ""
 
-#: internal/tui/finder.go:313
+#: internal/tui/finder.go:461
 msgid "searching…"
 msgstr ""
 
@@ -13963,6 +14057,10 @@ msgstr ""
 #: internal/commands/reminders/reminders.go:98
 #: internal/commands/reminders/view.go:140
 msgid "sent"
+msgstr ""
+
+#: internal/commands/licences/licences.go:157
+msgid "server"
 msgstr ""
 
 #: internal/commands/integrations/log.go:208
@@ -14119,7 +14217,7 @@ msgstr ""
 msgid "sign out of every workspace and instance"
 msgstr ""
 
-#: internal/app/session.go:127
+#: internal/app/session.go:158
 msgid "signed in to the administration of several instances: give the admin host with --workspace"
 msgstr ""
 
@@ -14913,6 +15011,14 @@ msgstr ""
 msgid "the server didn't tell its time"
 msgstr ""
 
+#: internal/commands/licences/licences.go:135
+msgid "the server of %s didn't give its packages"
+msgstr ""
+
+#: internal/commands/licences/licences.go:129
+msgid "the server of %s is too old: it doesn't list its packages"
+msgstr ""
+
 #: internal/commands/admin/nodes.go:159
 msgid "the server of %s is too old: it doesn't register the servers of its calls"
 msgstr ""
@@ -14925,11 +15031,11 @@ msgstr ""
 msgid "the session ended"
 msgstr ""
 
-#: internal/app/session.go:244
+#: internal/app/session.go:275
 msgid "the session of %[1]s ended: sign in again with bp auth %[2]s %[1]s"
 msgstr ""
 
-#: internal/app/session.go:236
+#: internal/app/session.go:267
 msgid "the session of BP_TOKEN ended or isn't one of %s"
 msgstr ""
 
@@ -15052,7 +15158,7 @@ msgstr ""
 msgid "there is no key backup: bp e2ee backup setup makes it"
 msgstr ""
 
-#: internal/app/session.go:201
+#: internal/app/session.go:232
 msgid "there is no workspace at %s"
 msgstr ""
 
@@ -15086,6 +15192,10 @@ msgstr ""
 
 #: internal/commands/files/download.go:56
 msgid "this `kind` of rendition instead: thumbnail or avatar"
+msgstr ""
+
+#: internal/commands/licences/licences.go:113
+msgid "this bp was built without the list of its packages: build it again after make generate"
 msgstr ""
 
 #: internal/app/confirm.go:22
@@ -15336,7 +15446,7 @@ msgstr ""
 msgid "two servers use its key, seen %s: give each its own node, or replace the key"
 msgstr ""
 
-#: internal/tui/finder.go:94 internal/tui/finder.go:315
+#: internal/tui/finder.go:132 internal/tui/finder.go:463
 msgid "type to search"
 msgstr ""
 
@@ -15370,7 +15480,7 @@ msgstr ""
 msgid "unreadable answer: %v"
 msgstr ""
 
-#: internal/tui/finder.go:81 internal/tui/forms.go:505 internal/tui/keys.go:29
+#: internal/tui/finder.go:117 internal/tui/forms.go:505 internal/tui/keys.go:29
 #: internal/agenda/keys.go:28 internal/chatview/keys.go:38
 msgid "up"
 msgstr ""

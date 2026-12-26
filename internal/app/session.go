@@ -66,6 +66,37 @@ func (st *State) Session(ctx context.Context, ref string) (*session.Workspace, *
 	return st.open(ctx, list, ws)
 }
 
+// Anonymous returns the workspace of --workspace (BP_WORKSPACE), else the
+// current one, else the admin host signed in to, and a client of its API that
+// sends no token: for the public routes, which an expired or lost session must
+// not close. Without any sign-in, it fails as FindWorkspace does, and nothing
+// is asked of any server; with BP_TOKEN, the workspace needs not be signed in
+// to, as for Session.
+func (st *State) Anonymous(ctx context.Context) (*session.Workspace, *api.ClientWithResponses, error) {
+	_, ws, err := st.FindWorkspace("")
+	switch {
+	case err == nil:
+	case st.Workspace == "":
+		var errAdmin error
+		if _, ws, errAdmin = st.FindAdmin(); errAdmin != nil {
+			return nil, nil, err
+		}
+	case ExitCode(err) == exitcode.NotFound && st.Getenv("BP_TOKEN") != "":
+		addr, d, errDiscover := st.Discover(ctx, st.Workspace)
+		if errDiscover != nil {
+			return nil, nil, errDiscover
+		}
+		ws = &session.Workspace{Host: addr.Host, URL: addr.Origin, APIURL: d.APIURL, AppDomain: d.AppDomain}
+	default:
+		return nil, nil, err
+	}
+	c, err := session.NewClient(ctx, st.HTTP, ws.APIURL, "", st.DeviceName, nil)
+	if err != nil {
+		return nil, nil, st.APIError(ws, err)
+	}
+	return ws, c, nil
+}
+
 // AdminSession is Session on the admin host of an instance: the one
 // --workspace (BP_WORKSPACE) names, else the admin session of the current
 // workspace's instance, else the only admin session signed in to.

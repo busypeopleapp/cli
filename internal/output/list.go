@@ -7,6 +7,7 @@ import (
 	"io"
 	"strings"
 
+	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 	"charm.land/lipgloss/v2/table"
 
@@ -32,6 +33,8 @@ type ListWriter struct {
 	// pictures fetches the pictures the cells of picture name.
 	pictures Pictures
 	picture  int
+	// open is what Enter does on an item of the view.
+	open func(env tui.Env, item int) tea.Cmd
 }
 
 // List starts a list with the labels of its columns, for the plain and
@@ -60,6 +63,13 @@ func (w *ListWriter) Live() *ListWriter {
 // terminal that can't, show the refs.
 func (w *ListWriter) Pictures(column int, pictures Pictures) *ListWriter {
 	w.picture, w.pictures = column, pictures
+	return w
+}
+
+// Open sets what Enter does on an item, by its index in the order they were
+// added, when the interactive mode opens the list in a view (see Close).
+func (w *ListWriter) Open(open func(env tui.Env, item int) tea.Cmd) *ListWriter {
+	w.open = open
 	return w
 }
 
@@ -115,7 +125,11 @@ func (w *ListWriter) Close(ctx context.Context) error {
 	default:
 	}
 	if env, ok := p.Views(); ok && len(w.rows)+1 >= env.Height {
-		_, err := env.Run(ctx, tui.NewTable(env, w.columns, w.rows))
+		view := tui.NewTable(env, w.columns, w.rows)
+		if w.open != nil {
+			view.OnOpen(func(row int) tea.Cmd { return w.open(env, row) })
+		}
+		_, err := env.Run(ctx, view)
 		return err
 	}
 	return w.write(p.styled(), w.table(), "\n")

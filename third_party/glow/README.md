@@ -20,4 +20,4 @@ Nothing else differs from v3.1.0; the other packages of glow's module (its `main
 
 ## Removing it
 
-Once a glow release holds the `?` fix: remove this folder and the `replace` line of `go.mod`, upgrade `charm.land/glow/v3` to that release (`go get charm.land/glow/v3@<version>`, then `go mod tidy`), and run `make checks`. The edit hooks, the iTerm2 and sixel images and the search go away with it unless that release has its own: drop them from the docs (`internal/output` and `internal/commands/docs` READMEs) then.
+Once a glow release holds the `?` fix: remove this folder, the `replace` line of `go.mod` and its entry in [`cmd/licences/reviewed.go`](../../cmd/licences/reviewed.go) (`bp licences` names the changes of the table above), upgrade `charm.land/glow/v3` to that release (`go get charm.land/glow/v3@<version>`, then `go mod tidy`), and run `make checks`. The edit hooks, the iTerm2 and sixel images and the search go away with it unless that release has its own: drop them from the docs (`internal/output` and `internal/commands/docs` READMEs) then.

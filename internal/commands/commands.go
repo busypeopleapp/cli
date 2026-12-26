@@ -23,6 +23,7 @@ import (
 	"busypeople.tech/cli/internal/commands/guests"
 	"busypeople.tech/cli/internal/commands/home"
 	"busypeople.tech/cli/internal/commands/integrations"
+	"busypeople.tech/cli/internal/commands/licences"
 	"busypeople.tech/cli/internal/commands/me"
 	"busypeople.tech/cli/internal/commands/members"
 	"busypeople.tech/cli/internal/commands/messages"
@@ -78,5 +79,6 @@ func All() []app.CommandFunc {
 		api.Command,
 		doctor.Command,
 		skill.Command,
+		licences.Command,
 	}
 }

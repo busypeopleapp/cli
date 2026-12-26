@@ -57,7 +57,7 @@ Errors of the API come back as they are; the others are the `Err...` of the pack
 - **Pass another identity for the user's:** the key received by a link or read in the backup must be the one the server shows, else nothing is registered.
 - **Slip a device in:** `Trusted` checks that the identity signed it.
 - **Get the identity through a link:** it is sealed to the key in the code, compared with the server's.
-- **See the master password:** it is checked here, `commonpasswords/list.txt` included (from [SecLists](https://github.com/danielmiessler/SecLists), MIT: those of 8 characters and more among the 10,000 most common).
+- **See the master password:** it is checked here, `commonpasswords/list.txt` included (from [SecLists](https://github.com/danielmiessler/SecLists), MIT, at the commit in `commonpasswords/VERSION`: those of 8 characters and more among the 10,000 most common).
 
 Keys are kept before the server knows them (the identity's, those of the key packages), so that a bp stopped halfway loses nothing: `SetUp` goes on where it was.
 

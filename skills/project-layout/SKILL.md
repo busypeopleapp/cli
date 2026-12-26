@@ -10,7 +10,7 @@ Packages marked *(planned)* don't exist yet: create them where shown when their 
 - `cmd/bp/`: the entry point. Only wires `app.Run` to the process (args, env, streams, signals, exit code) and hands it `commands.All()`.
 - `internal/app/`: the root command (urfave/cli v3), every global flag, and the `State` that the global flags resolve to (locale, config folder, preferences, printer, workspace, timeout). Translates errors into exit codes (`internal/exitcode`). Prints the translated help, and gives list commands their flags (`ListFlags`, `ListOptionsOf`).
 - `internal/commands/`: `All`, the list of the top-level commands, kept out of `internal/app` to avoid an import cycle.
-- `internal/commands/<area>/`: one package per top-level command (`auth`, `home`, `notifications`, `reminders`, `search`, `open`, `docs` (with `folders`), `files`, `project-groups` as `projectgroups`, `projects`, `milestones` and `sprints` together in `planning`, `tasks`, `chat`, `chats`, `messages`, `poll`, `calls`, `presence`, `calendar`, `events`, `me`, `members`, `groups`, `guests`, `integrations`, `admin`, `e2ee`, `workspace`, `config`, `alias`, `api`, `doctor` and `skill` today), each exporting `Command(st *app.State) *cli.Command`, listed in `commands.All` (see the `cli-command` skill).
+- `internal/commands/<area>/`: one package per top-level command (`auth`, `home`, `notifications`, `reminders`, `search`, `open`, `docs` (with `folders`), `files`, `project-groups` as `projectgroups`, `projects`, `milestones` and `sprints` together in `planning`, `tasks`, `chat`, `chats`, `messages`, `poll`, `calls`, `presence`, `calendar`, `events`, `me`, `members`, `groups`, `guests`, `integrations`, `admin`, `e2ee`, `workspace`, `config`, `alias`, `api`, `doctor`, `skill` and `licences` today), each exporting `Command(st *app.State) *cli.Command`, listed in `commands.All` (see the `cli-command` skill).
 - `internal/config/`: the config folder (`--config-dir`, `BP_CONFIG_DIR`, `%AppData%\busypeople`, `$XDG_CONFIG_HOME/busypeople`, `~/.config/busypeople`) and `config.toml`, with the keys `bp config` sets (`Keys`, checked by `Load`); the cache folder (`CacheDir`).
 - `internal/aliases/`: the user's shortcuts, expanded in the first argument by `app.Run` before parsing (`Expand`, shell-like `Split`).
 - `internal/editor/`: the user's editor (`editor`, `VISUAL`, `EDITOR`, then `vi`), found and run on a file.
@@ -38,11 +38,13 @@ Packages marked *(planned)* don't exist yet: create them where shown when their 
 - `internal/when/`: dates and times of flags (`--since 7d`, `--from yesterday`, `--to 2026-12-31`).
 - `internal/apicmd/`: what `bp api` knows of the API: the index of its routes and schemas (built at run time from `pkg/api`'s embedded OpenAPI document, `api.OpenAPIJSON`), JSONC body templates, their checks, the editor loop.
 - `internal/i18n/`: gettext locale (`Locale` interface, `Resolve` from `--lang`, `LC_ALL`, `LC_MESSAGES`, `LANG`).
+- `internal/licences/`: the third-party packages bp ships, with the texts of their licenses, embedded by a generated file, and the rules that merge and filter them with the server's (`bp licences`).
 - `internal/version/`: the version, set at link time.
 - `internal/exitcode/`: the exit codes, the same for every command.
 - `internal/e2e/`: the end-to-end tests (`make e2e`): bp beside the published web app and server, in Docker, in the same private chat.
 - `internal/testhelpers/`: test-only helpers (`Locale`, `TUIEnv`, `Run`, `RunSystem`, `NewInstance` with `Handle` for API routes, `NewFakeTerminal`, `Editor`).
 - `locales/`: gettext catalogs, embedded (`locales.Data`).
+- `cmd/licences/`: writes that list (`make licences-generate`) and checks it (`make license-check`); the exceptions of the license tools are in its `reviewed.go`.
 - `cmd/` tools, run with `go tool`: `analysis/funclayout` (custom vet), `githooks/commitmsg` and `githooks/precommit`, `xgettext`, `locales-update`; and `reference`, run by `make reference` and by the packaging.
 - `scripts/completion/`: `make completion-check`, the completion run in real bash, zsh, fish and pwsh.
 - `scripts/packages/`: `make packages-check`, the signed Linux packages installed from their repositories in Debian and Fedora containers, and the signed checksums.

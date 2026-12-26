@@ -2,12 +2,19 @@ package output_test
 
 import (
 	"bytes"
+	"context"
+	"io"
 	"testing"
+	"time"
 
+	tea "charm.land/bubbletea/v2"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/output"
+	"busypeople.tech/cli/internal/testhelpers"
+	"busypeople.tech/cli/internal/tui"
 )
 
 func printList(t *testing.T, opts output.Options, items []item) (string, string) {
@@ -110,4 +117,30 @@ func TestListLive(t *testing.T) {
 	require.NoError(t, w.Add(nil, "two\twords", "3"))
 	require.NoError(t, w.Add(nil, "bp", "4"))
 	assert.Equal(t, "two words  3\nbp         4\n", out.String())
+}
+
+// Enter opens the item selected, in a list taller than the terminal.
+func TestListOpen(t *testing.T) {
+	t.Parallel()
+	keys, typed := io.Pipe()
+	t.Cleanup(func() { _ = typed.Close() })
+	var out bytes.Buffer
+	p, err := output.New(&out, output.Options{
+		Terminal: true, Stdin: keys, Locale: testhelpers.Locale(t, i18n.SourceLocale),
+		Size: func() (int, int, bool) { return 40, 4, true },
+	})
+	require.NoError(t, err)
+	opened := -1
+	w := p.List("NAME").Open(func(_ tui.Env, item int) tea.Cmd {
+		opened = item
+		return tea.Quit
+	})
+	for _, name := range []string{"a", "b", "c", "d", "e"} {
+		require.NoError(t, w.Add(nil, name))
+	}
+	go func() { _, _ = io.WriteString(typed, "\x1b[B\x1b[B\r") }()
+	ctx, cancel := context.WithTimeout(t.Context(), 10*time.Second)
+	defer cancel()
+	require.NoError(t, w.Close(ctx))
+	assert.Equal(t, 2, opened)
 }

@@ -12,7 +12,7 @@ GORELEASER_VERSION := v2.20.6
 SHELL_SCRIPTS      := $(wildcard .git-templates/hooks/* .github/scripts/*.sh packaging/*.sh scripts/*.sh \
                       scripts/*/*.sh scripts/*/*.bash)
 
-.PHONY: install-hooks check-generated license-check licenses clean-bin go-clean go-check go-deps go-generate reference \
+.PHONY: install-hooks check-generated license-check licenses licences-generate clean-bin go-clean go-check go-deps go-generate reference \
         go-format go-lint verify-modules go-test e2e go-cover go-doc go-vuln shell-lint completion-check packages-check i18n-update \
         i18n-check $(PLATFORMS) go-build install snapshot changelog release-notes \
         build checks ci clean deps generate format lint prepare test cover
@@ -38,37 +38,35 @@ check-generated:
 # pass, so a new license fails until it is reviewed and added. They are the
 # notice licenses, MPL-2.0 (reciprocal, file by file), and OFL-1.1, the font
 # license of the Liberation Mono font that Chroma's SVG formatter embeds
-# (Glamour links it); none is restricted (GPL, AGPL) or forbidden.
+# (Glamour links it); none is restricted (GPL, AGPL) or forbidden. go-licenses
+# checks the modules of this platform, cmd/licences what bp ships on all of
+# them: every package must have a license, a version and a text.
 ALLOWED_LICENSES   := Apache-2.0,BSD-2-Clause,BSD-3-Clause,ISC,MIT,MPL-2.0,OFL-1.1
 license-check: go-check
 	@echo ">> Checking third-party licenses"
 	@go tool go-licenses check ./cmd/bp --allowed_licenses=$(ALLOWED_LICENSES) \
 		--logtostderr=false --stderrthreshold=ERROR
+	@go run ./cmd/licences -check -allowed $(ALLOWED_LICENSES)
 
-# Modules go-licenses save refuses because it can't classify a license of
-# theirs that ALLOWED_LICENSES accepts (OFL-1.1): their license files are
-# copied by licenses itself.
-UNCLASSIFIED_MODULES := github.com/alecthomas/chroma/v2
-
-# The list of common passwords bp embeds is no Go module either.
-PASSWORDS_LICENSE  := internal/e2ee/commonpasswords/LICENSE
+# Writes the list of the third-party packages of bp, with the texts of their
+# licenses, which bp licences shows (internal/licences); part of generate.
+licences-generate: go-check
+	@echo ">> Listing the third-party packages"
+	@go generate ./internal/licences
 
 # License texts, NOTICE files and reciprocal sources of the modules compiled
 # into bp, shipped with the binaries and packages: into LICENSES_DIR
 # (GoReleaser saves them at the repository root, since it empties dist/).
+# cmd/licences knows the modules go-licenses save refuses, and copies their
+# files, with those of the assets bp embeds, which are no Go module
+# (cmd/licences/reviewed.go).
 LICENSES_DIR       ?= dist/third_party_licenses
 licenses: go-check
 	@echo ">> Saving third-party licenses into $(LICENSES_DIR)"
-	@go tool go-licenses save ./cmd/bp --save_path $(LICENSES_DIR) --force \
-		$(foreach m,$(UNCLASSIFIED_MODULES),--ignore $(m)) --logtostderr=false --stderrthreshold=ERROR
-	@for m in $(UNCLASSIFIED_MODULES); do \
-		dir="$$(go list -m -f '{{.Dir}}' "$$m")" && mkdir -p "$(LICENSES_DIR)/$$m" && \
-		for f in "$$dir"/LICENSE* "$$dir"/COPYING* "$$dir"/NOTICE*; do \
-			if [ -f "$$f" ]; then cp "$$f" "$(LICENSES_DIR)/$$m/"; fi; \
-		done; \
-	done
-	@mkdir -p "$(LICENSES_DIR)/github.com/danielmiessler/SecLists" && \
-		cp $(PASSWORDS_LICENSE) "$(LICENSES_DIR)/github.com/danielmiessler/SecLists/"
+	@ignored="$$(go run ./cmd/licences -unclassified)" && \
+		go tool go-licenses save ./cmd/bp --save_path $(LICENSES_DIR) --force \
+		$$(printf -- '--ignore %s ' $$ignored) --logtostderr=false --stderrthreshold=ERROR
+	@go run ./cmd/licences -save $(LICENSES_DIR)
 
 # Removes the built binaries and saved licenses (dist/).
 clean-bin:
@@ -216,7 +214,7 @@ ext     = $(shell if [ "$(os)" = "windows" ]; then echo ".exe"; fi)
 
 # One target per platform (linux/amd64, darwin/arm64, ...): builds
 # dist/bp-<os>-<arch> with the version, stripped and without local paths.
-$(PLATFORMS): go-check
+$(PLATFORMS): go-check licences-generate
 	@echo ">> Building bp for $(os)/$(arch) ..."
 	@CGO_ENABLED=0 GOOS=$(os) GOARCH=$(arch) go build -trimpath -ldflags "-s -w $(LDFLAGS)" \
 		-o "dist/bp-$(os)-$(arch)$(ext)" ./cmd/bp
@@ -225,7 +223,7 @@ $(PLATFORMS): go-check
 go-build: $(PLATFORMS)
 
 # Installs bp into $(go env GOBIN), or $(go env GOPATH)/bin, to try it.
-install: go-check
+install: go-check licences-generate
 	@echo ">> Installing bp ($(VERSION)-$(BUILD))"
 	@go install -trimpath -ldflags "$(LDFLAGS)" ./cmd/bp
 

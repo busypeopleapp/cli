@@ -45,6 +45,13 @@ func TestPagerScroll(t *testing.T) {
 	assert.NotContains(t, view(pager), "line 001")
 }
 
+func TestPagerWrap(t *testing.T) {
+	t.Parallel()
+	text := strings.Repeat("word ", 30) + "last"
+	assert.NotContains(t, view(tui.NewPager(testhelpers.TUIEnv(t), "", text)), "last")
+	assert.Contains(t, view(tui.NewPager(testhelpers.TUIEnv(t), "", text).Wrap()), "last")
+}
+
 func TestPagerPictures(t *testing.T) {
 	t.Parallel()
 	img := image.NewNRGBA(image.Rect(0, 0, 40, 40))

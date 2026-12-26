@@ -1,0 +1,24 @@
+[
+  {
+    "name": "example-ui",
+    "version": "5.1.0",
+    "licence": "Apache-2.0 AND MIT",
+    "source": "https://example.com/ui",
+    "modification": "Loads another file.",
+    "text": "Apache License\n\nNotice\n",
+    "origins": [
+      "server"
+    ]
+  },
+  {
+    "name": "example.com/queue",
+    "version": "v1.2.3",
+    "licence": "MPL-2.0",
+    "source": "",
+    "modification": "",
+    "text": "Mozilla \u003cPublic\u003e License\n",
+    "origins": [
+      "server"
+    ]
+  }
+]
