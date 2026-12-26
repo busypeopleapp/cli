@@ -294,7 +294,7 @@ func update(
 		for _, a := range agents {
 			folder := a.Folder(agentskill.Home(st.Getenv), dir, global)
 			m, err := agentskill.Read(folder)
-			if seen[folder] || err != nil || m == nil {
+			if seen[folder] || err != nil || m == nil || !m.For(a.Name) {
 				continue
 			}
 			seen[folder] = true
@@ -451,9 +451,11 @@ func dirFlag(st *app.State) cli.Flag {
 	}
 }
 
+// copyOf returns c for the JSON modes. A copy written only for another
+// agent that shares the folder is none for this one.
 func copyOf(c agentskill.Copy) Copy {
 	out := Copy{Agent: c.Agent.Name, Scope: scopeOf(c.Global), Path: c.Folder, Foreign: c.Err != nil}
-	if c.Marker != nil {
+	if c.Marker != nil && c.Marker.For(c.Agent.Name) {
 		out.Version = c.Marker.Version
 		out.Outdated = c.Marker.Version != version.Full()
 	}

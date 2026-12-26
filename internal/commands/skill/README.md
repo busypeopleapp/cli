@@ -17,7 +17,7 @@ bp skill show --path --global
 ```
 
 - **The skill:** `SKILL.md` (hand-written, in [`agentskill`](../../agentskill/README.md)) and `references/commands.md`, the reference of every command, written from the command tree of the running bp, in English whatever `--lang` (`app.State.Reference`). So it always matches the bp that wrote it, and `bp skill update` refreshes it after an upgrade.
-- **Where:** each agent's folder of skills: `--global` under the home folder, else `--dir` (the current directory by default). `codex` and `agents` share `.agents/skills/bp`: one copy, its marker naming both.
+- **Where:** each agent's folder of skills: `--global` under the home folder, else `--dir` (the current directory by default). `codex` and `agents` share `.agents/skills/bp`: one copy, its marker naming the agents it was installed for. `ls`, `update` and `remove` only count it for those.
 - **Agents:** `--agent` (repeatable) picks them; without it, `add` takes the agents found (config folder in the home folder or command in `PATH`, plus the shared folder), and in interactive mode asks which agents (found ones checked) and where. `remove`, `update` and `show --path` take every agent.
 - **Only bp's copies:** a marker (`.bp-skill.json`: bp version, agents) marks what bp wrote. `add` refuses a folder without it (exit 6) unless `--force`; `remove` refuses it when the agent is named, and skips it otherwise; `update` skips it.
 - **Outdated copies:** `ls` marks copies of another version; `bp doctor` warns about them (`tools.skill`).

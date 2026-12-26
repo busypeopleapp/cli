@@ -22,7 +22,7 @@ copies := agentskill.Copies(home, dir)                        // what every fold
 | `Files`, `ReferencePath`, `Name`        | The skill's files: the embedded `skill/SKILL.md` (hand-written, English) and the command reference at `references/commands.md`                      |
 | `Install`                               | Replaces the folder with the files and a marker (`.bp-skill.json`: bp version, agents); a folder without bp's marker is `ErrNotOurs`, unless forced |
 | `Remove`                                | Takes an agent out of the marker, and removes the folder when none is left; several agents may share a folder (`codex` and `agents`)                |
-| `Read`, `Marker`, `MarkerFile`          | The marker of a folder: nil without a folder, `ErrNotOurs` without a valid marker                                                                   |
+| `Read`, `Marker`, `MarkerFile`          | The marker of a folder: nil without a folder, `ErrNotOurs` without a valid marker; `Marker.For`: whether it names an agent                          |
 | `Copies`, `Copy`                        | Every agent's folders, global then of a directory, with their marker                                                                                |
 
 The folders were checked in 2026-12. The skill text is in [`skill/SKILL.md`](skill/SKILL.md); its recipes use bp's commands, and `bp api` only for what has none, so update it when they change.

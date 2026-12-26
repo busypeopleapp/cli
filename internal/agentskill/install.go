@@ -28,6 +28,12 @@ type Marker struct {
 	Agents  []string `json:"agents"`
 }
 
+// For tells whether the copy was written for agent, and not only for
+// another one that shares its folder. A marker without agents is for all.
+func (m Marker) For(agent string) bool {
+	return len(m.Agents) == 0 || slices.Contains(m.Agents, agent)
+}
+
 // Read returns the marker of folder: nil when there is no folder,
 // ErrNotOurs when its marker is missing or broken.
 func Read(folder string) (*Marker, error) {
