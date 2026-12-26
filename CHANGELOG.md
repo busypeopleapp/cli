@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Docs
+
+#### documentation
+- install bp with Homebrew ([#12](https://github.com/busypeopleapp/cli/issues/12)) ([426bf9e](https://github.com/busypeopleapp/cli/commit/426bf9e50b927dc647a25fc76f8326135ee2986f))
+
+#### packaging
+- install bp with Homebrew ([#12](https://github.com/busypeopleapp/cli/issues/12)) ([426bf9e](https://github.com/busypeopleapp/cli/commit/426bf9e50b927dc647a25fc76f8326135ee2986f))
+
+#### tooling
+- install bp with Homebrew ([#12](https://github.com/busypeopleapp/cli/issues/12)) ([426bf9e](https://github.com/busypeopleapp/cli/commit/426bf9e50b927dc647a25fc76f8326135ee2986f))
+
+
 <a name="v0.3.0"></a>
 
 ## [v0.3.0] - 2026-12-26
