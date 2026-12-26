@@ -101,6 +101,44 @@ func TestAddShared(t *testing.T) {
 	assert.Equal(t, "No bp skill to remove there.\n", stderr)
 }
 
+// TestSharedFolderOneAgent checks that a copy in the shared folder only
+// counts for the agent it was installed for.
+func TestSharedFolderOneAgent(t *testing.T) {
+	t.Parallel()
+	for agent, other := range map[string]string{"codex": "agents", "agents": "codex"} {
+		t.Run(agent, func(t *testing.T) {
+			t.Parallel()
+			f := newFixture(t)
+			code, _, stderr := f.run(t, "skill", "add", "--global", "--agent", agent)
+			require.Equal(t, exitcode.OK, code, stderr)
+
+			code, stdout, _ := f.run(t, "skill", "ls", "--dir", f.dir, "--json")
+			require.Equal(t, exitcode.OK, code)
+			var agents []skill.AgentCopies
+			require.NoError(t, json.Unmarshal([]byte(stdout), &agents))
+			versions := map[string]string{}
+			for _, a := range agents {
+				versions[a.Agent] = a.Global.Version
+			}
+			assert.Equal(t, "0.0.0", versions[agent])
+			assert.Empty(t, versions[other])
+
+			code, _, stderr = f.run(t, "skill", "update", "--global", "--agent", other)
+			require.Equal(t, exitcode.OK, code)
+			assert.Contains(t, stderr, "No bp skill to update there")
+
+			code, stdout, _ = f.run(t, "skill", "update", "--global", "--json")
+			require.Equal(t, exitcode.OK, code)
+			var copies []skill.Copy
+			require.NoError(t, json.Unmarshal([]byte(stdout), &copies))
+			require.Len(t, copies, 1)
+			assert.Equal(t, agent, copies[0].Agent)
+			shared := filepath.Join(f.home, ".agents", "skills", "bp")
+			assert.Equal(t, []string{agent}, marker(t, shared).Agents)
+		})
+	}
+}
+
 func TestForeignFolder(t *testing.T) {
 	t.Parallel()
 	f := newFixture(t)

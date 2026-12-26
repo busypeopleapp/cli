@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 12:25+0100\n"
+"POT-Creation-Date: 2026-12-26 15:45+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Locale: Nobody <nobody@nomail.com>\n"
 "Language-Team: LANGUAGE <i18n@busypeople.email>\n"
@@ -420,7 +420,7 @@ msgstr ""
 msgid "%s (optional)"
 msgstr ""
 
-#: internal/commands/skill/skill.go:471
+#: internal/commands/skill/skill.go:473
 msgid "%s (outdated)"
 msgstr ""
 
@@ -13267,7 +13267,7 @@ msgstr ""
 msgid "not allowed"
 msgstr ""
 
-#: internal/commands/skill/skill.go:467
+#: internal/commands/skill/skill.go:469
 msgid "not bp's"
 msgstr ""
 

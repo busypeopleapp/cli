@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 12:24+0100\n"
+"POT-Creation-Date: 2026-12-26 15:38+0100\n"
 "PO-Revision-Date: 2026-12-20 07:48+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -413,7 +413,7 @@ msgstr "%s (pas encore créé)"
 msgid "%s (optional)"
 msgstr "%s (facultatif)"
 
-#: internal/commands/skill/skill.go:471
+#: internal/commands/skill/skill.go:473
 msgid "%s (outdated)"
 msgstr "%s (périmée)"
 
@@ -12852,7 +12852,7 @@ msgstr "ce n'est pas une page web"
 msgid "not allowed"
 msgstr "non autorisé"
 
-#: internal/commands/skill/skill.go:467
+#: internal/commands/skill/skill.go:469
 msgid "not bp's"
 msgstr "pas de bp"
 
