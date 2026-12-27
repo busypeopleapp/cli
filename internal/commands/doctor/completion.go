@@ -30,10 +30,10 @@ func (d *doctor) completion(ctx context.Context) output.Check {
 	switch shell {
 	case "bash":
 		files = []string{".bashrc", ".bash_profile", ".profile"}
-		folders = []string{
+		folders = d.systemPaths(
 			"/usr/share/bash-completion/completions/bp", "/usr/local/share/bash-completion/completions/bp",
 			"/opt/homebrew/etc/bash_completion.d/bp", "/usr/local/etc/bash_completion.d/bp",
-		}
+		)
 		hint = d.loc.Get(`add 'eval "$(bp completion bash)"' to ~/.bashrc`)
 	case "zsh":
 		if omz := d.ohMyZsh(home); omz != "" {
@@ -48,10 +48,12 @@ func (d *doctor) completion(ctx context.Context) output.Check {
 			conf = filepath.Join(home, ".config")
 		}
 		files = []string{filepath.Join(conf, "fish", "config.fish")}
-		folders = []string{
-			filepath.Join(conf, "fish", "completions", "bp.fish"),
-			"/usr/share/fish/vendor_completions.d/bp.fish", "/opt/homebrew/share/fish/vendor_completions.d/bp.fish",
-		}
+		folders = append(
+			[]string{filepath.Join(conf, "fish", "completions", "bp.fish")},
+			d.systemPaths(
+				"/usr/share/fish/vendor_completions.d/bp.fish", "/opt/homebrew/share/fish/vendor_completions.d/bp.fish",
+			)...,
+		)
 		hint = d.loc.Get("run: bp completion fish > ~/.config/fish/completions/bp.fish")
 	default:
 		// PowerShell's profile can't be read from here.
@@ -96,7 +98,7 @@ func (d *doctor) zshCompletions(ctx context.Context, zshrc string) []string {
 	}
 	out, err := cmd.Output()
 	if err != nil {
-		return zshSystemPaths
+		return d.systemPaths(zshSystemPaths...)
 	}
 	var paths []string
 	for dir := range strings.Lines(string(out)) {
@@ -107,10 +109,22 @@ func (d *doctor) zshCompletions(ctx context.Context, zshrc string) []string {
 	data, _ := os.ReadFile(zshrc)
 	for _, path := range zshSystemPaths {
 		if bytes.Contains(data, []byte(filepath.Dir(path))) {
-			paths = append(paths, path)
+			paths = append(paths, d.systemPaths(path)...)
 		}
 	}
 	return paths
+}
+
+// systemPaths returns paths under the root of the system's folders.
+func (d *doctor) systemPaths(paths ...string) []string {
+	if d.st.SystemRoot == "" {
+		return paths
+	}
+	rooted := make([]string, len(paths))
+	for i, path := range paths {
+		rooted[i] = filepath.Join(d.st.SystemRoot, path)
+	}
+	return rooted
 }
 
 // zshTimeout is how long zsh has to print its fpath.
