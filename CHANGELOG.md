@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Test
+
+#### documentation
+- keep the doctor tests off the system's folders ([#15](https://github.com/busypeopleapp/cli/issues/15)) ([03c5eaf](https://github.com/busypeopleapp/cli/commit/03c5eaf1d3e0957f21dea982bbe8231aeb5352fe))
+
+#### foundation
+- keep the doctor tests off the system's folders ([#15](https://github.com/busypeopleapp/cli/issues/15)) ([03c5eaf](https://github.com/busypeopleapp/cli/commit/03c5eaf1d3e0957f21dea982bbe8231aeb5352fe))
+
+#### translations
+- keep the doctor tests off the system's folders ([#15](https://github.com/busypeopleapp/cli/issues/15)) ([03c5eaf](https://github.com/busypeopleapp/cli/commit/03c5eaf1d3e0957f21dea982bbe8231aeb5352fe))
+
+
 <a name="v0.3.2"></a>
 
 ## [v0.3.2] - 2026-12-26
