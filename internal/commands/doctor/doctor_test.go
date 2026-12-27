@@ -28,8 +28,20 @@ type check struct {
 // run runs bp doctor --json and returns its exit code and checks by id.
 func run(t *testing.T, env map[string]string, args ...string) (int, map[string]check, string) {
 	t.Helper()
-	code, stdout, stderr := testhelpers.Run(
+	return runSystem(t, testhelpers.System{}, env, args...)
+}
+
+// runSystem is run with a system.
+func runSystem(
+	t *testing.T,
+	sys testhelpers.System,
+	env map[string]string,
+	args ...string,
+) (int, map[string]check, string) {
+	t.Helper()
+	code, stdout, stderr := testhelpers.RunSystem(
 		t,
+		sys,
 		env,
 		[]app.CommandFunc{doctor.Command},
 		append(args, "doctor", "--json")...)
@@ -121,6 +133,35 @@ func TestCompletionShells(t *testing.T) {
 	env["SHELL"] = "/usr/bin/pwsh"
 	_, checks, _ = run(t, env)
 	assert.Equal(t, "skipped", checks["completion.shell"].Status)
+}
+
+// TestCompletionPackages checks that the completion a package installs in
+// the system's folders is found.
+func TestCompletionPackages(t *testing.T) {
+	t.Parallel()
+	for shell, file := range map[string]string{
+		"bash": "opt/homebrew/etc/bash_completion.d/bp",
+		"fish": "opt/homebrew/share/fish/vendor_completions.d/bp.fish",
+		"zsh":  "opt/homebrew/share/zsh/site-functions/_bp",
+	} {
+		t.Run(shell, func(t *testing.T) {
+			t.Parallel()
+			env := healthy(t)
+			// Not a program: zsh can't tell its fpath.
+			env["SHELL"] = filepath.Join(t.TempDir(), shell)
+			require.NoError(t, os.WriteFile(filepath.Join(env["HOME"], ".zshrc"), nil, 0o600))
+			_, checks, _ := run(t, env)
+			assert.Equal(t, "warning", checks["completion.shell"].Status)
+
+			root := t.TempDir()
+			path := filepath.Join(root, filepath.FromSlash(file))
+			require.NoError(t, os.MkdirAll(filepath.Dir(path), 0o700))
+			require.NoError(t, os.WriteFile(path, nil, 0o600))
+			_, checks, _ = runSystem(t, testhelpers.System{Root: root}, env)
+			assert.Equal(t, "ok", checks["completion.shell"].Status)
+			assert.Contains(t, checks["completion.shell"].Detail, path)
+		})
+	}
 }
 
 // testdata/zsh stands in for zsh: it prints the folders of FPATH.

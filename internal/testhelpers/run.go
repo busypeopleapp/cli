@@ -21,6 +21,9 @@ type System struct {
 	OpenFile  func(path string) error
 	Keyring   session.Keyring
 	Stdin     string
+	// Root is the folder the system's folders (/usr, /opt...) are looked for
+	// in; an empty temporary folder by default.
+	Root string
 	// Stderr, when set, gets what bp writes there as it is written: for a
 	// command that shows something, then waits.
 	Stderr io.Writer
@@ -56,6 +59,10 @@ func RunSystem(
 	if transport == nil {
 		transport = noNetwork{}
 	}
+	root := sys.Root
+	if root == "" {
+		root = t.TempDir()
+	}
 	var stdout, stderr bytes.Buffer
 	errOut := io.Writer(&stderr)
 	if sys.Stderr != nil {
@@ -72,6 +79,8 @@ func RunSystem(
 		Keyring:   sys.Keyring,
 		Zone:      func() string { return env["TZ"] },
 		Hostname:  func() (string, error) { return env["HOSTNAME"], nil },
+
+		SystemRoot: root,
 	}, append([]string{app.Name}, args...), commands...)
 	return code, stdout.String(), stderr.String()
 }

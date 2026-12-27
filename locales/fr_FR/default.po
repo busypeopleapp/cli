@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 15:38+0100\n"
+"POT-Creation-Date: 2026-12-27 09:54+0100\n"
 "PO-Revision-Date: 2026-12-20 07:48+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -1369,8 +1369,8 @@ msgstr "%s, de %s à %s"
 msgid "%s, hidden"
 msgstr "%s, masqué"
 
-#: internal/commands/doctor/completion.go:76
-#: internal/commands/doctor/completion.go:158
+#: internal/commands/doctor/completion.go:78
+#: internal/commands/doctor/completion.go:172
 msgid "%s, installed in %s"
 msgstr "%s, installée dans %s"
 
@@ -1382,8 +1382,8 @@ msgstr "%s, administrateur de l'instance"
 msgid "%s, key used twice"
 msgstr "%s, clé utilisée deux fois"
 
-#: internal/commands/doctor/completion.go:71
-#: internal/commands/doctor/completion.go:146
+#: internal/commands/doctor/completion.go:73
+#: internal/commands/doctor/completion.go:160
 msgid "%s, loaded by %s"
 msgstr "%s, chargée par %s"
 
@@ -1436,7 +1436,7 @@ msgstr[1] "%s : %d votes"
 msgid "%s: %s"
 msgstr "%s : %s"
 
-#: internal/commands/doctor/completion.go:58
+#: internal/commands/doctor/completion.go:60
 msgid "%s: can't tell"
 msgstr "%s : impossible à vérifier"
 
@@ -1465,7 +1465,7 @@ msgstr "%s : de %s à %s"
 msgid "%s: its setup link is shown when this list closes"
 msgstr "%s : le lien de sa configuration s'affiche à la fermeture de cette liste"
 
-#: internal/commands/doctor/completion.go:79
+#: internal/commands/doctor/completion.go:81
 msgid "%s: not set up"
 msgstr "%s : pas configurée"
 
@@ -1756,7 +1756,7 @@ msgstr "--global et --dir ne vont pas ensemble : choisissez-en un"
 msgid "--in takes tasks, docs or messages, not %s"
 msgstr "--in prend tasks, docs ou messages, pas %s"
 
-#: internal/app/app.go:291
+#: internal/app/app.go:297
 msgid "--json and --jsonl can't be used together"
 msgstr "--json et --jsonl ne peuvent pas être utilisés ensemble"
 
@@ -7370,11 +7370,11 @@ msgstr "Afficher mes nouvelles notifications dès qu'elles arrivent"
 msgid "Print the bp skill, or where it goes"
 msgstr "Afficher la skill bp, ou où elle va"
 
-#: internal/app/app.go:491
+#: internal/app/app.go:497
 msgid "Print the completion script of %s"
 msgstr "Afficher le script de complétion de %s"
 
-#: internal/app/app.go:474
+#: internal/app/app.go:480
 msgid "Print the completion script of a shell (bash, zsh, fish, pwsh)"
 msgstr "Afficher le script de complétion d'un shell (bash, zsh, fish, pwsh)"
 
@@ -7406,7 +7406,7 @@ msgstr "Afficher la version de bp"
 msgid "Prints the path of the folder from the root (/Specs/2026), for a folder named by its id."
 msgstr "Affiche le chemin du dossier depuis la racine (/Specs/2026), pour un dossier désigné par son id."
 
-#: internal/app/app.go:475
+#: internal/app/app.go:481
 msgid ""
 "Prints the script that completes the commands, flags and values of bp in a shell. To load it:\n"
 "\n"
@@ -9923,7 +9923,7 @@ msgstr "Sans dossier, la racine. --tree liste aussi les dossiers en dessous, aus
 msgid "Words"
 msgstr "Mots"
 
-#: internal/app/app.go:195
+#: internal/app/app.go:201
 msgid "Work with BusyPeople from the terminal"
 msgstr "Travailler avec BusyPeople depuis le terminal"
 
@@ -10375,7 +10375,7 @@ msgstr "ajoutez « source <(bp completion zsh) » à ~/.zshrc, après compinit"
 msgid "add 'eval \"$(bp completion bash)\"' to ~/.bashrc"
 msgstr "ajoutez « eval \"$(bp completion bash)\" » à ~/.bashrc"
 
-#: internal/commands/doctor/completion.go:169
+#: internal/commands/doctor/completion.go:183
 msgid "add bp to plugins=(...) in %s"
 msgstr "ajoutez bp à plugins=(...) dans %s"
 
@@ -13990,7 +13990,7 @@ msgstr "lancez : bp auth workspace %s"
 msgid "run: bp auth workspace <address>, such as bp auth workspace team.example.com"
 msgstr "lancez : bp auth workspace <adresse>, par exemple bp auth workspace team.example.com"
 
-#: internal/commands/doctor/completion.go:55
+#: internal/commands/doctor/completion.go:57
 msgid "run: bp completion fish > ~/.config/fish/completions/bp.fish"
 msgstr "lancez : bp completion fish > ~/.config/fish/completions/bp.fish"
 
@@ -13998,7 +13998,7 @@ msgstr "lancez : bp completion fish > ~/.config/fish/completions/bp.fish"
 msgid "run: chmod 700 %s"
 msgstr "lancez : chmod 700 %s"
 
-#: internal/commands/doctor/completion.go:162
+#: internal/commands/doctor/completion.go:176
 msgid "run: mkdir -p %[1]s && bp completion zsh > %[1]s/_bp, then add bp to plugins=(...) in %[2]s"
 msgstr "lancez : mkdir -p %[1]s && bp completion zsh > %[1]s/_bp, puis ajoutez bp à plugins=(...) dans %[2]s"
 
@@ -14051,7 +14051,7 @@ msgid "security key"
 msgstr "clé de sécurité"
 
 #: internal/commands/doctor/completion.go:25
-#: internal/commands/doctor/completion.go:59
+#: internal/commands/doctor/completion.go:61
 msgid "see bp completion --help"
 msgstr "voir bp completion --help"
 
@@ -14666,7 +14666,7 @@ msgstr "l’adresse d’un serveur TURN commence par turn: ou turns:"
 msgid "the address of an SFU starts with wss:// or ws://"
 msgstr "l’adresse d’un SFU commence par wss:// ou ws://"
 
-#: internal/app/app.go:171
+#: internal/app/app.go:177
 msgid "the alias %s is broken: %s"
 msgstr "l'alias %s est cassé : %s"
 
@@ -14807,7 +14807,7 @@ msgstr "les heures d'un `jour`, ou de plusieurs : mon=09:00-18:00, mon-fri=..., 
 msgid "the identity received is not the one the server shows for me: this machine was not added"
 msgstr "l'identité reçue n'est pas celle que le serveur montre pour moi : cette machine n'a pas été ajoutée"
 
-#: internal/app/app.go:321
+#: internal/app/app.go:327
 msgid "the images of %s is %q: it must be kitty, iterm, sixel, blocks or empty"
 msgstr "images dans %s vaut %q : il doit valoir kitty, iterm, sixel, blocks ou être vide"
 
@@ -14965,7 +14965,7 @@ msgstr "celui de cet ordinateur"
 msgid "the option %s is there twice"
 msgstr "l'option %s est là deux fois"
 
-#: internal/app/app.go:330
+#: internal/app/app.go:336
 msgid "the output of %s is %q: it must be interactive, plain, json or jsonl"
 msgstr "la sortie de %s est %q : elle doit valoir interactive, plain, json ou jsonl"
 
@@ -15085,7 +15085,7 @@ msgstr "le test de %s a échoué : %s"
 msgid "the text, in `Markdown`"
 msgstr "le texte, en `Markdown`"
 
-#: internal/app/app.go:313
+#: internal/app/app.go:319
 msgid "the theme of %s is %q: it must be light, dark or empty"
 msgstr "le thème de %s est %q : il doit valoir light, dark ou être vide"
 
@@ -15786,15 +15786,15 @@ msgstr "vous n'avez pas encore de discussion directe avec %s"
 msgid "you have no second factor, and could no longer administer the instance: add one first with bp me mfa"
 msgstr "vous n'avez pas de second facteur, et ne pourriez plus administrer l'instance : ajoutez-en un d'abord avec bp me mfa"
 
-#: internal/commands/doctor/completion.go:161
+#: internal/commands/doctor/completion.go:175
 msgid "zsh with oh-my-zsh: not set up"
 msgstr "zsh avec oh-my-zsh : pas configurée"
 
-#: internal/commands/doctor/completion.go:168
+#: internal/commands/doctor/completion.go:182
 msgid "zsh with oh-my-zsh: the bp plugin is not in plugins=(...)"
 msgstr "zsh avec oh-my-zsh : le plugin bp n'est pas dans plugins=(...)"
 
-#: internal/commands/doctor/completion.go:171
+#: internal/commands/doctor/completion.go:185
 msgid "zsh, oh-my-zsh plugin in %s"
 msgstr "zsh, plugin oh-my-zsh dans %s"
 

@@ -68,6 +68,8 @@ type State struct {
 	Zone string
 	// DeviceName names this machine in the user's sessions; empty sends none.
 	DeviceName string
+	// SystemRoot is the System's.
+	SystemRoot string
 	// Cache keeps completion values (CacheDir/completion).
 	Cache *complete.Cache
 	// Completing is true when the shell asks for completions: errors are
@@ -104,6 +106,9 @@ type System struct {
 	Zone func() string
 	// Hostname returns the name of the machine; nil knows none.
 	Hostname func() (string, error)
+	// SystemRoot is the folder the system's own folders (/usr, /opt...) are
+	// looked for in; empty is the real root.
+	SystemRoot string
 }
 
 // OS returns the process's System: its environment and streams, the
@@ -163,6 +168,7 @@ func Run(ctx context.Context, sys System, args []string, commands ...CommandFunc
 		Completing: len(args) > 0 && args[len(args)-1] == completionFlag,
 	}
 	st.hostname = sys.Hostname
+	st.SystemRoot = sys.SystemRoot
 	stderr := sys.Stderr
 	root := New(st, commands...)
 	at := commandIndex(args, root.Flags)

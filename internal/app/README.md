@@ -8,7 +8,7 @@ Builds bp's command tree on [urfave/cli v3](https://github.com/urfave/cli): the 
 code := app.Run(ctx, app.OS(), os.Args, commands.All()...)
 ```
 
-`System` is what bp reaches outside itself: the environment, the streams, the network (`Transport`), the browser (`OpenURL`), the keychain (`Keyring`) and the local time zone (`Zone`, kept in `State.Zone`). `OS()` gives the process's; tests give fakes (`testhelpers.RunSystem`), so they never reach the real network, browser or keychain.
+`System` is what bp reaches outside itself: the environment, the streams, the network (`Transport`), the browser (`OpenURL`), the keychain (`Keyring`), the local time zone (`Zone`, kept in `State.Zone`) and the root of the system's folders (`SystemRoot`, the real one when empty). `OS()` gives the process's; tests give fakes (`testhelpers.RunSystem`), so they never reach the real network, browser or keychain.
 
 `Run` resolves the locale first, expands an alias in the first argument that is no global option nor its value (see [`aliases`](../aliases/README.md); `IsCommand` keeps commands from being shadowed) (`--lang`, then the environment, see [`i18n`](../i18n/README.md)), builds the tree with translated usages, runs it, prints an error as `bp: <message>` on stderr and returns the exit code (see [`exitcode`](../exitcode/README.md)). Nothing in the tree calls `os.Exit`.
 
