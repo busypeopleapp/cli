@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Docs
+
+#### documentation
+- link the technical blog ([#16](https://github.com/busypeopleapp/cli/issues/16)) ([171c07e](https://github.com/busypeopleapp/cli/commit/171c07ea2d9e43123489815dafe97ac2ee929bbf))
+
 ### Test
 
 #### documentation
