@@ -182,6 +182,10 @@ See [`CONTRIBUTING.md`](CONTRIBUTING.md). Everyone taking part follows the [Code
 
 `next` gathers the next release, and `main` only holds released code. Branch from `next` and open your pull request into it; only a hotfix starts from `main`. Merging into `next` releases nothing. See [CONTRIBUTING.md](CONTRIBUTING.md#releases) for releases, and the [`next-branch` skill](skills/next-branch/SKILL.md) for a summary, with the versions of our other modules each branch accepts.
 
+## How it's built
+
+[Our technical blog](https://blog.busypeople.app/en/) tells how BusyPeople is built, with its code.
+
 ## License
 
 [MIT](LICENSE.md).
