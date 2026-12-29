@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 09:54+0100\n"
+"POT-Creation-Date: 2026-12-28 16:37+0100\n"
 "PO-Revision-Date: 2026-12-20 07:48+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -102,13 +102,13 @@ msgid_plural "%d devices"
 msgstr[0] "%d appareil"
 msgstr[1] "%d appareils"
 
-#: internal/commands/integrations/details.go:172
+#: internal/commands/integrations/details.go:174
 msgid "%d event dropped in 7 days"
 msgid_plural "%d events dropped in 7 days"
 msgstr[0] "%d événement abandonné en 7 jours"
 msgstr[1] "%d événements abandonnés en 7 jours"
 
-#: internal/commands/integrations/details.go:171
+#: internal/commands/integrations/details.go:173
 msgid "%d event waiting"
 msgid_plural "%d events waiting"
 msgstr[0] "%d événement en attente"
@@ -421,12 +421,12 @@ msgstr "%s (périmée)"
 msgid "%s (version %d)"
 msgstr "%s (version %d)"
 
-#: internal/commands/notifications/text.go:76
+#: internal/commands/notifications/text.go:82
 msgid "%s accepted an event"
 msgstr "%s a accepté un événement"
 
 #: internal/commands/integrations/change.go:90
-#: internal/commands/integrations/view.go:113 internal/commands/me/mfa.go:189
+#: internal/commands/integrations/view.go:132 internal/commands/me/mfa.go:189
 msgid "%s added"
 msgstr "%s ajouté"
 
@@ -474,7 +474,7 @@ msgstr "%s a déjà un stockage, qui ne peut pas changer"
 msgid "%s answer"
 msgstr "réponse %s"
 
-#: internal/commands/notifications/text.go:80
+#: internal/commands/notifications/text.go:86
 msgid "%s answered maybe to an event"
 msgstr "%s a répondu peut-être à un événement"
 
@@ -490,7 +490,7 @@ msgstr "%s répond, et trouve %s : %s"
 msgid "%s answers, but has no user of this email, or several"
 msgstr "%s répond, mais n'a aucun utilisateur avec cet e-mail, ou en a plusieurs"
 
-#: internal/commands/notifications/text.go:34
+#: internal/commands/notifications/text.go:40
 msgid "%s approved a page"
 msgstr "%s a approuvé une page"
 
@@ -502,21 +502,21 @@ msgstr "%s a archivé la discussion"
 msgid "%s arrived damaged and was not kept: try again"
 msgstr "%s est arrivé endommagé et n'a pas été gardé : réessayez"
 
-#: internal/commands/notifications/text.go:32
+#: internal/commands/notifications/text.go:38
 msgid "%s asked for changes to a page"
 msgstr "%s a demandé des modifications sur une page"
 
-#: internal/commands/notifications/text.go:105
+#: internal/commands/notifications/text.go:113
 msgid "%s asks for more access: approve its update"
 msgstr "%s demande plus d'accès : approuvez sa mise à jour"
 
-#: internal/commands/notifications/text.go:43
+#: internal/commands/notifications/text.go:49
 msgid "%s assigned you %d task"
 msgid_plural "%s assigned you %d tasks"
 msgstr[0] "%s vous a assigné %d tâche"
 msgstr[1] "%s vous a assigné %d tâches"
 
-#: internal/commands/notifications/text.go:45
+#: internal/commands/notifications/text.go:51
 msgid "%s assigned you a task"
 msgstr "%s vous a assigné une tâche"
 
@@ -570,11 +570,11 @@ msgstr ""
 msgid "%s changed"
 msgstr "%s modifié"
 
-#: internal/commands/notifications/text.go:109
+#: internal/commands/notifications/text.go:117
 msgid "%s changed its terms, privacy policy, license or publisher"
 msgstr "%s a changé ses conditions, sa politique de confidentialité, sa licence ou son éditeur"
 
-#: internal/commands/notifications/text.go:94
+#: internal/commands/notifications/text.go:102
 msgid "%s changed your profile picture"
 msgstr "%s a changé votre photo de profil"
 
@@ -590,19 +590,19 @@ msgstr "%s modifié : %s (%s)"
 msgid "%s closed a poll"
 msgstr "%s a clos un sondage"
 
-#: internal/commands/notifications/text.go:29
+#: internal/commands/notifications/text.go:35
 msgid "%s commented in a page"
 msgstr "%s a commenté une page"
 
-#: internal/commands/notifications/text.go:66
+#: internal/commands/notifications/text.go:72
 msgid "%s commented on a task"
 msgstr "%s a commenté une tâche"
 
-#: internal/commands/notifications/text.go:60
+#: internal/commands/notifications/text.go:66
 msgid "%s commented on a task assigned to you"
 msgstr "%s a commenté une tâche qui vous est assignée"
 
-#: internal/commands/notifications/text.go:62
+#: internal/commands/notifications/text.go:68
 msgid "%s commented on a task you created"
 msgstr "%s a commenté une tâche que vous avez créée"
 
@@ -614,7 +614,7 @@ msgstr "%s créé (%s)"
 msgid "%s created in %s: %s (%s)"
 msgstr "%s créé dans %s : %s (%s)"
 
-#: internal/commands/notifications/text.go:78
+#: internal/commands/notifications/text.go:84
 msgid "%s declined an event"
 msgstr "%s a décliné un événement"
 
@@ -631,13 +631,17 @@ msgstr "%s supprimé"
 msgid "%s deleted from %s on"
 msgstr "%s supprimé à partir de %s"
 
-#: internal/commands/notifications/text.go:99
+#: internal/commands/notifications/text.go:107
 msgid "%s deleted your emoji :%s:"
 msgstr "%s a supprimé votre emoji :%s:"
 
 #: internal/commands/events/edit.go:388
 msgid "%s deleted, all its occurrences"
 msgstr "%s supprimé, avec toutes ses occurrences"
+
+#: internal/commands/notifications/text.go:136
+msgid "%s did not join the call you invited it to"
+msgstr "%s n'a pas rejoint l'appel auquel vous l'avez invité"
 
 #: internal/commands/me/apps.go:231
 msgid "%s disconnected"
@@ -647,7 +651,7 @@ msgstr "%s déconnecté"
 msgid "%s doesn't repeat: leave --occurrence and --scope out"
 msgstr "%s ne se répète pas : ne donnez ni --occurrence ni --scope"
 
-#: internal/commands/events/answer.go:67 internal/commands/events/call.go:106
+#: internal/commands/events/answer.go:67 internal/commands/events/call.go:128
 msgid "%s doesn't repeat: leave --occurrence out"
 msgstr "%s ne se répète pas : ne donnez pas --occurrence"
 
@@ -697,11 +701,15 @@ msgstr "%s n'a pas de déclinaison"
 msgid "%s has no second factor anymore"
 msgstr "%s n'a plus de second facteur"
 
+#: internal/commands/integrations/change.go:269
+msgid "%s has no settings of its own"
+msgstr "%s n'a pas de paramètres à elle"
+
 #: internal/commands/files/download.go:141
 msgid "%s has no such rendition: it has %s"
 msgstr "%s n'a pas cette déclinaison : il a %s"
 
-#: internal/commands/integrations/change.go:256
+#: internal/commands/integrations/change.go:302
 msgid "%s has no update to approve"
 msgstr "%s n'a pas de mise à jour à approuver"
 
@@ -729,11 +737,11 @@ msgstr "%s importé comme %s (%s)"
 msgid "%s invited"
 msgstr "%s invité"
 
-#: internal/commands/calls/guests.go:94
+#: internal/callbots/callbots.go:148 internal/commands/calls/guests.go:94
 msgid "%s invited to the call of %s"
 msgstr "%s invité à l'appel de %s"
 
-#: internal/commands/notifications/text.go:72
+#: internal/commands/notifications/text.go:78
 msgid "%s invited you to an event"
 msgstr "%s vous a invité à un événement"
 
@@ -753,7 +761,11 @@ msgstr "%s est une commande de bp : choisissez un autre nom"
 msgid "%s is a folder"
 msgstr "%s est un dossier"
 
-#: internal/commands/docs/folders.go:416
+#: internal/commands/docs/folders.go:430
+msgid "%s is a folder of the integrations: it can't be renamed, moved or trashed"
+msgstr "%s est un dossier des intégrations : il ne peut être ni renommé, ni déplacé, ni mis à la corbeille"
+
+#: internal/commands/docs/folders.go:433
 msgid "%s is a folder of the projects: it can't be renamed, moved or trashed"
 msgstr "%s est un dossier des projets : il ne peut être ni renommé, ni déplacé, ni mis à la corbeille"
 
@@ -804,7 +816,7 @@ msgstr "%s est chiffré de bout en bout : les discussions privées n'ont pas de 
 msgid "%s is in %s, as %s"
 msgstr "%s est dans %s, sous le nom %s"
 
-#: internal/commands/docs/folders.go:419
+#: internal/commands/docs/folders.go:436
 msgid "%s is in an archived project: it can't change"
 msgstr "%s est dans un projet archivé : il ne peut pas changer"
 
@@ -1024,11 +1036,11 @@ msgstr "%s est trop gros : %s au plus"
 msgid "%s is verified"
 msgstr "%s est vérifié"
 
-#: internal/commands/notifications/text.go:83
+#: internal/commands/notifications/text.go:89
 msgid "%s is waiting in a call"
 msgstr "%s attend dans un appel"
 
-#: internal/commands/integrations/view.go:120
+#: internal/commands/integrations/view.go:139
 msgid "%s isn't an https URL"
 msgstr "%s n'est pas une URL https"
 
@@ -1056,11 +1068,11 @@ msgstr "%s a quitté %s, et ses données y sont en cours d'effacement"
 msgid "%s marked read"
 msgstr "%s marqué comme lu"
 
-#: internal/commands/notifications/text.go:58
+#: internal/commands/notifications/text.go:64
 msgid "%s mentioned you in a comment on a task"
 msgstr "%s vous a mentionné dans un commentaire sur une tâche"
 
-#: internal/commands/notifications/text.go:25
+#: internal/commands/notifications/text.go:31
 msgid "%s mentioned you in a page"
 msgstr "%s vous a mentionné dans une page"
 
@@ -1146,6 +1158,14 @@ msgstr "%s a réagi avec %s à %d"
 msgid "%s reacted with %s to an earlier message"
 msgstr "%s a réagi avec %s à un message antérieur"
 
+#: internal/commands/notifications/text.go:134
+msgid "%s refused to join the call you invited it to"
+msgstr "%s a refusé de rejoindre l'appel auquel vous l'avez invité"
+
+#: internal/commands/notifications/text.go:132
+msgid "%s refused to join the call you invited it to: %s"
+msgstr "%s a refusé de rejoindre l'appel auquel vous l'avez invité : %s"
+
 #: internal/commands/workspace/idp.go:617
 msgid "%s refuses the service account: check bind_dn and bind_password"
 msgstr "%s refuse le compte de service : vérifiez bind_dn et bind_password"
@@ -1165,12 +1185,16 @@ msgstr "%s a retiré %s"
 msgid "%s removed from %s"
 msgstr "%s retiré de %s"
 
-#: internal/commands/integrations/change.go:353
+#: internal/callbots/callbots.go:194
+msgid "%s removed from the call of %s"
+msgstr "%s retiré de l'appel de %s"
+
+#: internal/commands/integrations/change.go:399
 #: internal/commands/members/change.go:209
 msgid "%s removed from the workspace"
 msgstr "%s retiré de l'espace de travail"
 
-#: internal/commands/notifications/text.go:96
+#: internal/commands/notifications/text.go:104
 msgid "%s removed your profile picture"
 msgstr "%s a retiré votre photo de profil"
 
@@ -1190,7 +1214,7 @@ msgstr "%s se répète"
 msgid "%s repeats: give --occurrence with a day, or --scope all"
 msgstr "%s se répète : donnez --occurrence avec un jour, ou --scope all"
 
-#: internal/commands/notifications/text.go:64
+#: internal/commands/notifications/text.go:70
 msgid "%s replied in a thread you follow on a task"
 msgstr "%s a répondu dans une discussion que vous suivez sur une tâche"
 
@@ -1311,7 +1335,7 @@ msgstr "%s a retiré %s d'un message antérieur"
 msgid "%s unlinked"
 msgstr "%s dissocié"
 
-#: internal/commands/notifications/text.go:27
+#: internal/commands/notifications/text.go:33
 msgid "%s updated a page"
 msgstr "%s a mis à jour une page"
 
@@ -1408,7 +1432,7 @@ msgid "%s, set by theme in config.toml"
 msgstr "%s, imposé par theme dans config.toml"
 
 #: internal/commands/admin/nodes.go:340
-#: internal/commands/integrations/details.go:147
+#: internal/commands/integrations/details.go:149
 msgid "%s, since %s"
 msgstr "%s, depuis le %s"
 
@@ -1444,11 +1468,11 @@ msgstr "%s : impossible à vérifier"
 msgid "%s: every task"
 msgstr "%s : toutes les tâches"
 
-#: internal/commands/integrations/change.go:198
+#: internal/commands/integrations/change.go:191
 msgid "%s: finish its setup at this link, within 5 minutes"
 msgstr "%s : terminez sa configuration à ce lien, dans les 5 minutes"
 
-#: internal/commands/integrations/change.go:192
+#: internal/commands/integrations/change.go:190
 #: internal/commands/integrations/view.go:34
 msgid "%s: finish its setup in the browser"
 msgstr "%s : terminez sa configuration dans le navigateur"
@@ -1480,6 +1504,10 @@ msgstr "%s : notifications %s"
 #: internal/commands/config/config.go:197
 msgid "%s: run bp config edit again to fix it"
 msgstr "%s : relancez bp config edit pour le corriger"
+
+#: internal/commands/integrations/view.go:39
+msgid "%s: the link of its settings is shown when this list closes"
+msgstr "%s : le lien de ses paramètres s'affiche à la fermeture de cette liste"
 
 #: internal/commands/config/config.go:62
 msgid "(default)"
@@ -1901,7 +1929,7 @@ msgstr "--stdin et --file - ne peuvent pas lire tous les deux l'entrée standard
 msgid "--to is 1 to 366 days after --from"
 msgstr "--to vient 1 à 366 jours après --from"
 
-#: internal/commands/docs/folders.go:162
+#: internal/commands/docs/folders.go:167
 msgid "--to moves the folder, with what it holds, into another (/ for the root), last of it. --after or --before places it next to a sibling, in the folder of --to or where it is."
 msgstr "--to déplace le dossier, avec ce qu'il contient, dans un autre (/ pour la racine), à la fin de celui-ci. --after ou --before le place à côté d'un dossier voisin, dans le dossier de --to ou là où il est."
 
@@ -1970,14 +1998,19 @@ msgstr "<catégorie>"
 msgid "<category> <value>"
 msgstr "<catégorie> <valeur>"
 
-#: internal/commands/calls/calls.go:95 internal/commands/chats/edit.go:108
-#: internal/commands/chats/edit.go:144 internal/commands/chats/members.go:87
-#: internal/commands/chats/members.go:192 internal/commands/chats/mine.go:38
-#: internal/commands/chats/mine.go:62 internal/commands/chats/mine.go:96
-#: internal/commands/chats/mine.go:221 internal/commands/chats/show.go:39
-#: internal/commands/messages/list.go:27 internal/commands/messages/read.go:100
+#: internal/commands/calls/bots.go:20 internal/commands/calls/calls.go:97
+#: internal/commands/chats/edit.go:108 internal/commands/chats/edit.go:144
+#: internal/commands/chats/members.go:87 internal/commands/chats/members.go:192
+#: internal/commands/chats/mine.go:38 internal/commands/chats/mine.go:62
+#: internal/commands/chats/mine.go:96 internal/commands/chats/mine.go:221
+#: internal/commands/chats/show.go:39 internal/commands/messages/list.go:27
+#: internal/commands/messages/read.go:100
 msgid "<chat>"
 msgstr "<discussion>"
+
+#: internal/commands/calls/bots.go:21
+msgid "<chat> <bot>"
+msgstr "<discussion> <bot>"
 
 #: internal/commands/calls/guests.go:70 internal/commands/calls/guests.go:106
 msgid "<chat> <email>..."
@@ -2019,6 +2052,10 @@ msgstr "<discussion> <sondage> [option...]"
 msgid "<chat> <question...>"
 msgstr "<discussion> <question...>"
 
+#: internal/commands/calls/bots.go:22
+msgid "<chat> [bot]"
+msgstr "<discussion> [bot]"
+
 #: internal/commands/messages/send.go:22
 msgid "<chat> [text...]"
 msgstr "<discussion> [texte...]"
@@ -2045,13 +2082,21 @@ msgstr "<e-mail>"
 msgid "<email>..."
 msgstr "<e-mail>..."
 
-#: internal/commands/events/events.go:105
+#: internal/commands/events/bots.go:19 internal/commands/events/events.go:105
 msgid "<event>"
 msgstr "<événement>"
+
+#: internal/commands/events/bots.go:20
+msgid "<event> <bot>"
+msgstr "<événement> <bot>"
 
 #: internal/commands/events/answer.go:39
 msgid "<event> <yes|no|maybe>"
 msgstr "<événement> <yes|no|maybe>"
+
+#: internal/commands/events/bots.go:21
+msgid "<event> [bot]"
+msgstr "<événement> [bot]"
 
 #: internal/commands/me/mfa.go:249
 msgid "<factor>"
@@ -2066,16 +2111,16 @@ msgstr "<fichier...>"
 msgid "<file>"
 msgstr "<fichier>"
 
-#: internal/commands/docs/folders.go:208 internal/commands/docs/folders.go:265
+#: internal/commands/docs/folders.go:213 internal/commands/docs/folders.go:270
 msgid "<folder...>"
 msgstr "<dossier...>"
 
-#: internal/commands/docs/folders.go:161 internal/commands/docs/folders.go:307
-#: internal/commands/docs/folders.go:333 internal/commands/docs/folders.go:348
+#: internal/commands/docs/folders.go:166 internal/commands/docs/folders.go:312
+#: internal/commands/docs/folders.go:338 internal/commands/docs/folders.go:353
 msgid "<folder>"
 msgstr "<dossier>"
 
-#: internal/commands/docs/folders.go:135
+#: internal/commands/docs/folders.go:140
 msgid "<folder> <name>"
 msgstr "<dossier> <nom>"
 
@@ -2131,11 +2176,11 @@ msgstr "<invité>..."
 msgid "<idp>"
 msgstr "<idp>"
 
-#: internal/commands/integrations/integrations.go:136
+#: internal/commands/integrations/integrations.go:148
 msgid "<integration>"
 msgstr "<intégration>"
 
-#: internal/commands/integrations/change.go:301
+#: internal/commands/integrations/change.go:347
 msgid "<integration>..."
 msgstr "<intégration>..."
 
@@ -2184,7 +2229,7 @@ msgstr "<jalon>"
 #: internal/commands/calendar/manage.go:102
 #: internal/commands/calendar/sync.go:128
 #: internal/commands/calendar/sync.go:165 internal/commands/chats/edit.go:28
-#: internal/commands/docs/folders.go:78 internal/commands/groups/change.go:27
+#: internal/commands/docs/folders.go:83 internal/commands/groups/change.go:27
 #: internal/commands/planning/milestones.go:140
 #: internal/commands/projectgroups/projectgroups.go:153
 #: internal/commands/projects/edit.go:55
@@ -2518,7 +2563,7 @@ msgstr "Une discussion se désigne comme dans bp chats : general, ch:general, le
 msgid "A chat is named as bp chats does: general, ch:general, the number of a topic's task, or its id. A poll is a message of its chat, named by its number there, as bp messages ls shows it, or by its id; its options, by their text or their number."
 msgstr "Une discussion se nomme comme dans bp chats : general, ch:general, le numéro de la tâche d'un sujet, ou son id. Un sondage est un message de sa discussion, désigné par son numéro, que montre bp messages ls, ou par son id ; ses options, par leur texte ou leur numéro."
 
-#: internal/commands/calls/calls.go:32
+#: internal/commands/calls/calls.go:33
 msgid "A chat is named as bp chats does: general, ch:general, the number of a topic's task, or its id. Starting and joining a call is done in the apps."
 msgstr "Une discussion se nomme comme dans bp chats : general, ch:general, le numéro de la tâche d'un sujet, ou son id. Démarrer et rejoindre un appel se fait dans les applications."
 
@@ -2550,11 +2595,11 @@ msgstr "Un premier message dans un canal (bp messages send)"
 msgid "A first project (bp projects ls)"
 msgstr "Un premier projet (bp projects ls)"
 
-#: internal/commands/docs/folders.go:209
+#: internal/commands/docs/folders.go:214
 msgid "A folder goes to the trash with its folders and the pages it holds; pages only linked into it stay where they are. bp fd restore brings it back. Without arguments in the interactive mode, the trash opens: r restores, d deletes for good."
 msgstr "Un dossier part à la corbeille avec ses dossiers et les pages qu'il contient ; les pages seulement liées dedans restent où elles sont. bp fd restore le fait revenir. Sans arguments en mode interactif, la corbeille s'ouvre : r restaure, d supprime définitivement."
 
-#: internal/commands/docs/folders.go:266
+#: internal/commands/docs/folders.go:271
 msgid "A folder is named by its id or its name, as bp d trash ls lists them. It comes back with what went with it, into its folder, or at the root when that folder is gone."
 msgstr "Un dossier se désigne par son id ou son nom, comme bp d trash ls les liste. Il revient avec ce qui est parti avec lui, dans son dossier, ou à la racine quand ce dossier n'existe plus."
 
@@ -2574,7 +2619,7 @@ msgstr "Un groupe donne à ses membres accès aux pages ensemble, et se mentionn
 msgid "A guest gets a link by email to read the page, and to approve it with --can-approve. A guest is named by email or id."
 msgstr "Un invité reçoit par email un lien pour lire la page, et pour l'approuver avec --can-approve. Un invité est désigné par son email ou son id."
 
-#: internal/commands/notifications/text.go:85
+#: internal/commands/notifications/text.go:91
 msgid "A guest is waiting in a call"
 msgstr "Un invité attend dans un appel"
 
@@ -2622,7 +2667,7 @@ msgstr "Un nouvel enregistrement peut mettre un moment à être vu. Il est revé
 msgid "A node is named by its name or its id. Registering one gives its key and starts no server; deleting one stops none. To remove a node without cutting calls: bp adm nodes drain <node> --wait, stop its server, then bp adm nodes delete <node>."
 msgstr "Un nœud est désigné par son nom ou son id. En enregistrer un donne sa clé et ne démarre aucun serveur ; en supprimer un n’en arrête aucun. Pour enlever un nœud sans couper d’appel : bp adm nodes drain <nœud> --wait, arrêtez son serveur, puis bp adm nodes delete <nœud>."
 
-#: internal/commands/notifications/text.go:36
+#: internal/commands/notifications/text.go:42
 msgid "A page is due for review"
 msgstr "Une page est à relire"
 
@@ -2725,7 +2770,7 @@ msgstr "URL ACS à enregistrer"
 
 #: internal/commands/e2ee/devices.go:432 internal/commands/files/files.go:79
 #: internal/commands/groups/members.go:79
-#: internal/commands/integrations/integrations.go:102
+#: internal/commands/integrations/integrations.go:114
 #: internal/commands/me/mfa.go:70 internal/commands/workspace/emoji.go:63
 msgid "ADDED"
 msgstr "AJOUTÉ"
@@ -2926,11 +2971,11 @@ msgid "Add this machine to my devices, approved from another one"
 msgstr "Ajouter cette machine à mes appareils, avec l'approbation d'un autre"
 
 #: internal/commands/files/show.go:100
-#: internal/commands/integrations/details.go:153
+#: internal/commands/integrations/details.go:155
 msgid "Added"
 msgstr "Ajouté"
 
-#: internal/commands/integrations/details.go:154
+#: internal/commands/integrations/details.go:156
 msgid "Added by"
 msgstr "Ajoutée par"
 
@@ -2972,7 +3017,7 @@ msgstr "Toutes"
 msgid "All of them: `bp t mine`."
 msgstr "Toutes : `bp t mine`."
 
-#: internal/commands/integrations/details.go:95
+#: internal/commands/integrations/details.go:96
 msgid "Allowed to"
 msgstr "Autorisée à"
 
@@ -3061,11 +3106,11 @@ msgstr "Approuver une version d'une page, ou demander des modifications"
 msgid "Approve only if it shows these digits: %s"
 msgstr "N'approuvez que s'il affiche ces chiffres : %s"
 
-#: internal/commands/integrations/change.go:275
+#: internal/commands/integrations/change.go:321
 msgid "Approve the update of %s? It adds what follows."
 msgstr "Approuver la mise à jour de %s ? Elle ajoute ce qui suit."
 
-#: internal/commands/integrations/change.go:250
+#: internal/commands/integrations/change.go:296
 msgid "Approve the update of an integration, which asks for more"
 msgstr "Approuver la mise à jour d'une intégration, qui en demande plus"
 
@@ -3147,8 +3192,8 @@ msgstr "BP_IMAGES vaut %q : il doit valoir kitty, iterm, sixel, blocks ou être 
 msgid "BP_TOKEN needs the workspace's address too: set BP_WORKSPACE, or give --workspace"
 msgstr "BP_TOKEN a aussi besoin de l'adresse de l'espace de travail : définissez BP_WORKSPACE, ou donnez --workspace"
 
-#: internal/commands/calls/backgrounds.go:63
-#: internal/commands/calls/calls.go:131 internal/commands/chats/members.go:207
+#: internal/callbots/callbots.go:86 internal/commands/calls/backgrounds.go:63
+#: internal/commands/calls/calls.go:133 internal/commands/chats/members.go:207
 #: internal/commands/guests/guests.go:289
 msgid "BY"
 msgstr "PAR"
@@ -3172,6 +3217,14 @@ msgstr "Bloc"
 #: internal/commands/api/routes.go:168
 msgid "Body"
 msgstr "Corps"
+
+#: internal/callbots/callbots.go:209
+msgid "Bot"
+msgstr "Bot"
+
+#: internal/commands/calls/calls.go:171 internal/commands/events/call.go:56
+msgid "Bots"
+msgstr "Bots"
 
 #: internal/commands/projects/projects.go:317
 msgid "Bring an archived project back"
@@ -3213,7 +3266,7 @@ msgstr "BusyPeople %s"
 msgid "BusyPeople %s, which doesn't match this bp (made for %s)"
 msgstr "BusyPeople %s, qui ne correspond pas à ce bp (fait pour %s)"
 
-#: internal/commands/calls/calls.go:165
+#: internal/commands/calls/calls.go:167
 msgid "By"
 msgstr "Par"
 
@@ -3308,7 +3361,7 @@ msgstr "Dossier de cache"
 msgid "Calendar"
 msgstr "Calendrier"
 
-#: internal/agenda/draw.go:248 internal/commands/calls/calls.go:161
+#: internal/agenda/draw.go:248 internal/commands/calls/calls.go:163
 #: internal/commands/events/show.go:122
 msgid "Call"
 msgstr "Appel"
@@ -3353,7 +3406,7 @@ msgstr ""
 "\n"
 "Le code de sortie suit le statut de la réponse : 3 pour 401, 4 pour 404, 5 pour 403..."
 
-#: internal/commands/integrations/view.go:153
+#: internal/commands/integrations/view.go:172
 msgid "Calls of %s"
 msgstr "Appels de %s"
 
@@ -3369,11 +3422,11 @@ msgstr "Caméra, micro et haut-parleur, dans une app"
 msgid "Can't open it: %v"
 msgstr "Impossible de l'ouvrir : %v"
 
-#: internal/refs/links.go:70 internal/commands/integrations/change.go:194
+#: internal/refs/links.go:70 internal/commands/integrations/change.go:203
 msgid "Can't open the browser (%v): open the link below."
 msgstr "Impossible d'ouvrir le navigateur (%v) : ouvrez le lien ci-dessous."
 
-#: internal/commands/notifications/list.go:236
+#: internal/commands/notifications/list.go:240
 msgid "Can't open what it is about: %v"
 msgstr "Impossible d'ouvrir ce dont il s'agit : %v"
 
@@ -3389,7 +3442,7 @@ msgstr "Capacité : le plus d’appareils que sa machine supporte"
 msgid "Capacity: the most relays its host takes"
 msgstr "Capacité : le plus de relais que sa machine supporte"
 
-#: internal/commands/integrations/details.go:94
+#: internal/commands/integrations/details.go:95
 msgid "Categories"
 msgstr "Catégories"
 
@@ -3527,7 +3580,7 @@ msgstr "Modifier les horaires de travail, le fuseau horaire et qui est exempté"
 msgid "Change what the workspace allows of its private chats"
 msgstr "Changer ce que l'espace de travail permet pour ses discussions privées"
 
-#: internal/commands/docs/folders.go:347
+#: internal/commands/docs/folders.go:352
 msgid "Change who may open a folder"
 msgstr "Modifier qui peut ouvrir un dossier"
 
@@ -3540,7 +3593,7 @@ msgstr "Modifier qui peut ouvrir une page"
 msgid "Changed"
 msgstr "Modifiée"
 
-#: internal/commands/integrations/details.go:106
+#: internal/commands/integrations/details.go:107
 msgid "Changes"
 msgstr "Changements"
 
@@ -3552,7 +3605,7 @@ msgstr "Ne change rien, que le fournisseur soit activé ou non. Seulement pour L
 msgid "Changes of version %d:"
 msgstr "Modifications de la version %d :"
 
-#: internal/commands/docs/folders.go:349
+#: internal/commands/docs/folders.go:354
 msgid "Changes only the entries given, and keeps the others: --member alice@example.com=edit, --group design=comment, --project mobile=view, --workspace view; none takes an access away. --restricted=false gives the folder the access of its parents again."
 msgstr "Modifie seulement les entrées données, et garde les autres : --member alice@example.com=edit, --group design=comment, --project mobile=view, --workspace view ; none retire un accès. --restricted=false redonne au dossier l'accès de ses dossiers parents."
 
@@ -3568,8 +3621,9 @@ msgstr "Ne modifie que ce que donnent les options. Un label s'écrit catégorie:
 msgid "Changing %d"
 msgstr "Modification de %d"
 
-#: internal/commands/calls/calls.go:98 internal/commands/calls/calls.go:162
-#: internal/commands/chats/chats.go:110 internal/commands/chats/mine.go:142
+#: internal/commands/calls/bots.go:19 internal/commands/calls/calls.go:100
+#: internal/commands/calls/calls.go:164 internal/commands/chats/chats.go:110
+#: internal/commands/chats/mine.go:142
 #: internal/commands/messages/messages.go:124
 #: internal/commands/poll/create.go:82
 msgid "Chat"
@@ -3642,7 +3696,7 @@ msgstr "Clore le sprint en cours : ses tâches ouvertes passent au suivant, qui 
 msgid "Close the poll %d of %s for good?"
 msgstr "Clore définitivement le sondage %d de %s ?"
 
-#: internal/commands/events/call.go:46
+#: internal/commands/events/call.go:47
 msgid "Closes"
 msgstr "Ferme"
 
@@ -3777,7 +3831,7 @@ msgstr "Créer un calendrier à moi, ou un calendrier partagé"
 msgid "Create a channel"
 msgstr "Créer un canal"
 
-#: internal/commands/docs/folders.go:77
+#: internal/commands/docs/folders.go:82
 msgid "Create a folder"
 msgstr "Créer un dossier"
 
@@ -3850,7 +3904,7 @@ msgstr "Créer des sondages dans les discussions, y voter et les clore"
 msgid "Created"
 msgstr "Créée"
 
-#: internal/commands/docs/folders.go:79
+#: internal/commands/docs/folders.go:84
 msgid "Creates the folder in --parent, or at the root. The name may be a path, Specs/2027: its folders must exist, unless --parents creates them. A folder's name is unique among its siblings, whatever its case."
 msgstr "Crée le dossier dans --parent, ou à la racine. Le nom peut être un chemin, Specs/2027 : ses dossiers doivent exister, sauf si --parents les crée. Le nom d'un dossier est unique parmi ses voisins, quelle que soit sa casse."
 
@@ -4226,7 +4280,7 @@ msgstr "Supprimer des espaces de travail, qui restent un temps restaurables"
 msgid "Deleted"
 msgstr "Supprimé"
 
-#: internal/commands/integrations/view.go:143
+#: internal/commands/integrations/view.go:162
 msgid "Deliveries of %s"
 msgstr "Envois à %s"
 
@@ -4236,7 +4290,7 @@ msgstr "Envois à %s"
 #: internal/commands/api/routes.go:214 internal/commands/calendar/manage.go:79
 #: internal/commands/chats/show.go:94 internal/commands/events/show.go:130
 #: internal/commands/groups/groups.go:203
-#: internal/commands/integrations/details.go:92
+#: internal/commands/integrations/details.go:93
 #: internal/commands/members/members.go:156
 #: internal/commands/projectgroups/projectgroups.go:136
 #: internal/commands/projects/projects.go:262
@@ -4293,7 +4347,7 @@ msgstr "Déconnecter une app : elle perd ses accès tout de suite"
 msgid "Do I hold the new device, and does it show %s?"
 msgstr "Le nouvel appareil est-il entre mes mains, et affiche-t-il %s ?"
 
-#: internal/commands/integrations/details.go:102
+#: internal/commands/integrations/details.go:103
 msgid "Documentation"
 msgstr "Documentation"
 
@@ -4344,11 +4398,11 @@ msgstr "Retirer %s du service ?"
 msgid "Drain it first. Its server isn't stopped, but can no longer connect. --yes answers the question; it never ends calls: only --force does."
 msgstr "Retirez-le d’abord du service avec drain. Son serveur n’est pas arrêté, mais ne peut plus se connecter. --yes répond à la question, mais ne termine jamais d’appel : seul --force le fait."
 
-#: internal/commands/integrations/change.go:363
+#: internal/commands/integrations/change.go:409
 msgid "Drop the secret and tokens of an integration, and set it up again"
 msgstr "Supprimer le secret et les jetons d'une intégration, et la configurer à nouveau"
 
-#: internal/commands/integrations/change.go:370
+#: internal/commands/integrations/change.go:416
 msgid "Drop the secret of %s? It stops until its setup is finished again."
 msgstr "Supprimer le secret de %s ? Elle s'arrête jusqu'à ce que sa configuration soit de nouveau terminée."
 
@@ -4371,7 +4425,7 @@ msgstr "Échéance (facultative) : 2026-12-31, +2w..."
 msgid "EMAIL"
 msgstr "E-MAIL"
 
-#: internal/commands/calls/calls.go:132
+#: internal/commands/calls/calls.go:134
 msgid "ENDED"
 msgstr "FIN"
 
@@ -4396,7 +4450,7 @@ msgstr "EXPANSION"
 msgid "EXPIRES"
 msgstr "EXPIRE"
 
-#: internal/commands/docs/folders.go:326
+#: internal/commands/docs/folders.go:331
 msgid "Each entry gives a level, view, comment, edit or manage, to the workspace's members, a member, a group, or a project's members. A folder also gets the access of its parents, unless it is restricted; its pages get its access in turn. A project's folder stays restricted, its members editing it and its admins managing it."
 msgstr "Chaque entrée donne un niveau, view, comment, edit ou manage, aux membres de l'espace de travail, à un membre, à un groupe, ou aux membres d'un projet. Un dossier reçoit aussi l'accès de ses dossiers parents, sauf s'il est restreint ; ses pages reçoivent son accès à leur tour. Le dossier d'un projet reste restreint, ses membres le modifiant et ses administrateurs le gérant."
 
@@ -4483,17 +4537,17 @@ msgstr "Terminer une de mes sessions : elle est déconnectée tout de suite"
 msgid "End the calendar feed of %s?"
 msgstr "Mettre fin au flux d'agenda de %s ?"
 
-#: internal/commands/calls/calls.go:175
+#: internal/commands/calls/calls.go:181
 msgid "End the call going on in a chat, for everyone"
 msgstr "Terminer l'appel en cours dans une discussion, pour tout le monde"
 
-#: internal/commands/calls/calls.go:185 internal/commands/events/call.go:76
+#: internal/commands/calls/calls.go:191 internal/commands/events/call.go:81
 msgid "End the call of %s, with %d person in it?"
 msgid_plural "End the call of %s, with %d people in it?"
 msgstr[0] "Terminer l'appel de %s, avec %d personne dedans ?"
 msgstr[1] "Terminer l'appel de %s, avec %d personnes dedans ?"
 
-#: internal/commands/events/call.go:62
+#: internal/commands/events/call.go:67
 msgid "End the call of an event, for everyone"
 msgstr "Terminer l'appel d'un événement, pour tout le monde"
 
@@ -4538,7 +4592,8 @@ msgstr "Entity ID à enregistrer"
 msgid "Erase the data of %s from %s? They leave it for good. This can't be undone."
 msgstr "Effacer les données de %s de %s ? Cette personne le quitte pour de bon. C'est irréversible."
 
-#: internal/commands/events/call.go:42 internal/commands/events/events.go:108
+#: internal/commands/events/bots.go:18 internal/commands/events/call.go:43
+#: internal/commands/events/events.go:108
 msgid "Event"
 msgstr "Événement"
 
@@ -4562,7 +4617,7 @@ msgstr "Tout est configuré, ou passé."
 msgid "Exempt"
 msgstr "Exemptés"
 
-#: internal/commands/calls/calls.go:154
+#: internal/commands/calls/calls.go:156
 msgid "Exit code 4 when there is none."
 msgstr "Code de sortie 4 quand il n'y en a pas."
 
@@ -4666,7 +4721,7 @@ msgstr "Trouve les tâches dont le nom et la description contiennent des mots co
 msgid "Finds what holds words starting with each word given, case and accents ignored: tasks (title and description, or #123), pages (name and text) and messages of the channels and topics I can read (private chats are never searched). --limit applies to each kind. In interactive mode, it searches as you type: the arrows move among the results, Enter opens one, Esc quits."
 msgstr "Trouve ce qui contient des mots commençant par chaque mot donné, sans tenir compte de la casse ni des accents : tâches (titre et description, ou #123), pages (nom et texte) et messages des canaux et sujets que je peux lire (les discussions privées ne sont jamais cherchées). --limit s'applique à chaque type. En mode interactif, la recherche se fait pendant la frappe : les flèches parcourent les résultats, Entrée en ouvre un, Échap quitte."
 
-#: internal/commands/integrations/change.go:221
+#: internal/commands/integrations/change.go:230
 msgid "Finish the setup of an integration, or run it again"
 msgstr "Terminer la configuration d'une intégration, ou la refaire"
 
@@ -4686,8 +4741,8 @@ msgstr "Prénom de %s"
 msgid "Fix it, then save and quit; empty the file to send nothing."
 msgstr "Corrigez-le, puis enregistrez et quittez ; videz le fichier pour ne rien envoyer."
 
-#: internal/commands/admin/drivers.go:86 internal/commands/docs/folders.go:271
-#: internal/commands/docs/folders.go:386
+#: internal/commands/admin/drivers.go:86 internal/commands/docs/folders.go:276
+#: internal/commands/docs/folders.go:391
 msgid "Folder"
 msgstr "Dossier"
 
@@ -4707,7 +4762,7 @@ msgstr "Suivre les modifications de pages : j'en suis notifié"
 msgid "For (optional, me without it)"
 msgstr "Pour (facultatif, moi sans)"
 
-#: internal/commands/integrations/change.go:364
+#: internal/commands/integrations/change.go:410
 msgid "For a secret that leaked: the integration stops at once, until its setup, which opens in the browser, is finished."
 msgstr "Pour un secret qui a fuité : l'intégration s'arrête aussitôt, jusqu'à ce que sa configuration, qui s'ouvre dans le navigateur, soit terminée."
 
@@ -4715,7 +4770,7 @@ msgstr "Pour un secret qui a fuité : l'intégration s'arrête aussitôt, jusqu'
 msgid "For an event that repeats, the answer is to all of it, or to the one --occurrence names. The organizer is told."
 msgstr "Pour un événement qui se répète, la réponse vaut pour toutes ses occurrences, ou pour celle que désigne --occurrence. L'organisateur en est informé."
 
-#: internal/commands/events/call.go:24
+#: internal/commands/events/call.go:25
 msgid "For its organizer and those invited. Starting and joining it is done in the apps: bp events show --web opens the event there."
 msgstr "Pour son organisateur et les personnes invitées. Il se démarre et se rejoint dans les applications : bp events show --web y ouvre l'événement."
 
@@ -4759,13 +4814,21 @@ msgstr "Pour les admins de l'espace de travail ; les membres aussi, pour les leu
 msgid "For those who write a manifest. A write scope includes the read one."
 msgstr "Pour qui écrit un manifeste. Une permission d'écriture comprend celle de lecture."
 
-#: internal/commands/events/call.go:63
+#: internal/commands/events/call.go:68
 msgid "For who started it and the organizer of the event. Asks first (--yes in scripts)."
 msgstr "Pour la personne qui l'a démarré et l'organisateur de l'événement. Demande d'abord (--yes dans les scripts)."
 
-#: internal/commands/calls/calls.go:176
+#: internal/commands/calls/calls.go:182
 msgid "For who started it, and the admins of the chat and of the workspace. Asks first (--yes in scripts)."
 msgstr "Pour qui l'a démarré, et les admins de la discussion et de l'espace de travail. Demande d'abord (--yes dans les scripts)."
+
+#: internal/callbots/callbots.go:110
+msgid "For who started the call, and the organizer of its event. A bot is named by its name, its handle (@acme) or its id. It has a minute to join: you get a notification when it doesn't."
+msgstr "Pour qui a lancé l'appel, et l'organisateur de son événement. Un bot se désigne par son nom, son identifiant (@acme) ou son id. Il a une minute pour rejoindre l'appel : vous recevez une notification s'il ne le fait pas."
+
+#: internal/callbots/callbots.go:172
+msgid "For who started the call, and the organizer of its event. The bot stops listening at once. Without a name, the only one there."
+msgstr "Pour qui a lancé l'appel, et l'organisateur de son événement. Le bot cesse aussitôt d'écouter. Sans nom, le seul présent."
 
 #: internal/commands/calls/guests.go:26
 msgid "For who started the call, in a public channel. A guest gets a link by email, which works until the call ends."
@@ -4891,7 +4954,7 @@ msgstr "Les invités sont des personnes extérieures à l'espace de travail, inv
 msgid "Guides and examples: %s"
 msgstr "Guides et exemples : %s"
 
-#: internal/commands/integrations/integrations.go:102
+#: internal/commands/integrations/integrations.go:114
 msgid "HANDLE"
 msgstr "MENTION"
 
@@ -4903,7 +4966,7 @@ msgstr "SANTÉ"
 msgid "HINT"
 msgstr "CONSEIL"
 
-#: internal/commands/integrations/details.go:129
+#: internal/commands/integrations/details.go:131
 msgid "Handle"
 msgstr "Mention"
 
@@ -4945,9 +5008,9 @@ msgstr "J'ai quitté %[1]s, et mes données y sont en cours d'effacement. bp aut
 #: internal/commands/admin/workspaces.go:182
 #: internal/commands/calendar/calendar.go:162
 #: internal/commands/calendar/calendar.go:243
-#: internal/commands/calendar/sync.go:110
+#: internal/commands/calendar/sync.go:110 internal/callbots/callbots.go:86
 #: internal/commands/calls/backgrounds.go:62
-#: internal/commands/calls/calls.go:131 internal/commands/calls/guests.go:49
+#: internal/commands/calls/calls.go:133 internal/commands/calls/guests.go:49
 #: internal/commands/chats/list.go:106 internal/commands/chats/list.go:196
 #: internal/commands/chats/members.go:102
 #: internal/commands/chats/members.go:207 internal/commands/chats/show.go:85
@@ -4963,8 +5026,8 @@ msgstr "J'ai quitté %[1]s, et mes données y sont en cours d'effacement. bp aut
 #: internal/commands/groups/groups.go:201
 #: internal/commands/guests/guests.go:106
 #: internal/commands/guests/guests.go:333 internal/commands/home/views.go:187
-#: internal/commands/integrations/details.go:128
-#: internal/commands/integrations/integrations.go:88
+#: internal/commands/integrations/details.go:130
+#: internal/commands/integrations/integrations.go:100
 #: internal/commands/integrations/log.go:70 internal/commands/me/apps.go:47
 #: internal/commands/me/apps.go:155 internal/commands/me/apps.go:184
 #: internal/commands/me/data.go:99 internal/commands/me/mfa.go:70
@@ -4990,7 +5053,8 @@ msgstr "DANS MA LISTE"
 msgid "INCLUDED IN"
 msgstr "INCLUS DANS"
 
-#: internal/commands/calls/guests.go:49 internal/commands/guests/guests.go:289
+#: internal/callbots/callbots.go:86 internal/commands/calls/guests.go:49
+#: internal/commands/guests/guests.go:289
 msgid "INVITED"
 msgstr "INVITÉ"
 
@@ -5046,7 +5110,7 @@ msgstr "En mode interactif, Entrée ouvre ce dont parle une notification (une pa
 msgid "In interactive mode, a view: Enter shows a chat, r marks it read, m mutes or unmutes it, o opens it in the browser."
 msgstr "En mode interactif, une vue : Entrée affiche une discussion, r la marque comme lue, m la met en sourdine ou l'en sort, o l'ouvre dans le navigateur."
 
-#: internal/commands/calls/calls.go:166 internal/commands/events/call.go:51
+#: internal/commands/calls/calls.go:168 internal/commands/events/call.go:52
 msgid "In it"
 msgstr "Présents"
 
@@ -5058,7 +5122,7 @@ msgstr "Dans ma liste"
 msgid "In the browser"
 msgstr "Dans le navigateur"
 
-#: internal/commands/docs/folders.go:96
+#: internal/commands/docs/folders.go:101
 msgid "In the folder (optional)"
 msgstr "Dans le dossier (facultatif)"
 
@@ -5070,9 +5134,9 @@ msgstr "En mode interactif, Entrée modifie le réglage sélectionné, et d lui 
 msgid "In the interactive mode, a view: Enter shows a provider, c gives its credentials, o turns it on or off."
 msgstr "En mode interactif, une vue : Entrée affiche un fournisseur, c donne ses identifiants, o l'active ou le désactive."
 
-#: internal/commands/integrations/integrations.go:70
-msgid "In the interactive mode, a view: Enter shows an integration, n adds one, s opens its setup, a approves its update, l lists its webhook deliveries, c its calls, r resumes its webhook, d removes it."
-msgstr "En mode interactif, une vue : Entrée affiche une intégration, n en ajoute une, s ouvre sa configuration, a approuve sa mise à jour, l liste les envois à son webhook, c ses appels, r relance son webhook, d la retire."
+#: internal/commands/integrations/integrations.go:82
+msgid "In the interactive mode, a view: Enter shows an integration, n adds one, s opens its setup, o its own settings, a approves its update, l lists its webhook deliveries, c its calls, r resumes its webhook, d removes it."
+msgstr "En mode interactif, une vue : Entrée affiche une intégration, n en ajoute une, s ouvre sa configuration, o ses propres paramètres, a approuve sa mise à jour, l liste les envois à son webhook, c ses appels, r relance son webhook, d la retire."
 
 #: internal/commands/groups/members.go:46
 msgid "In the interactive mode, a view: for the admins, a adds members and d removes one."
@@ -5114,8 +5178,8 @@ msgstr "Installer la skill bp pour les agents de code"
 msgid "Install the bp skill for coding agents (Claude Code, Codex, Cursor...)"
 msgstr "Installer la skill bp pour les agents de code (Claude Code, Codex, Cursor...)"
 
-#: internal/commands/integrations/change.go:309
-#: internal/commands/integrations/integrations.go:140
+#: internal/commands/integrations/change.go:355
+#: internal/commands/integrations/integrations.go:152
 #: internal/commands/members/members.go:155
 msgid "Integration"
 msgstr "Intégration"
@@ -5124,17 +5188,21 @@ msgstr "Intégration"
 msgid "Integration scope:"
 msgstr "Périmètre d'intégration :"
 
-#: internal/commands/integrations/view.go:37
+#: internal/commands/integrations/view.go:44
 msgid "Integrations"
 msgstr "Intégrations"
 
-#: internal/commands/docs/folders.go:178
+#: internal/commands/docs/folders.go:183
 msgid "Into the folder"
 msgstr "Dans le dossier"
 
 #: internal/commands/events/answer.go:230 internal/commands/home/views.go:44
 msgid "Invitations"
 msgstr "Invitations"
+
+#: internal/callbots/callbots.go:108
+msgid "Invite a bot to the call going on"
+msgstr "Inviter un bot à l'appel en cours"
 
 #: internal/commands/docs/sharing.go:143
 msgid "Invite people outside the workspace to read a page"
@@ -5225,7 +5293,7 @@ msgstr "Sa clé secrète est omise : --reveal la montre."
 msgid "Its server is only disconnected: stop it on its host if it still runs."
 msgstr "Son serveur est seulement déconnecté : arrêtez-le sur sa machine s’il tourne encore."
 
-#: internal/commands/integrations/details.go:138
+#: internal/commands/integrations/details.go:140
 msgid "Its update adds"
 msgstr "Sa mise à jour ajoute"
 
@@ -5276,7 +5344,7 @@ msgstr "Ko"
 msgid "KEY"
 msgstr "CLÉ"
 
-#: internal/commands/calls/calls.go:131 internal/commands/chats/list.go:144
+#: internal/commands/calls/calls.go:133 internal/commands/chats/list.go:144
 #: internal/commands/docs/list.go:82 internal/commands/docs/list.go:358
 #: internal/commands/docs/trash.go:71 internal/commands/docs/trash_view.go:129
 #: internal/commands/events/stream.go:90 internal/commands/me/mfa.go:70
@@ -5289,7 +5357,7 @@ msgstr "TYPE"
 msgid "Keep shared backgrounds to who added them again"
 msgstr "Réserver à nouveau des arrière-plans partagés à qui les a ajoutés"
 
-#: internal/commands/integrations/details.go:97
+#: internal/commands/integrations/details.go:98
 msgid "Keeps data in"
 msgstr "Garde les données en"
 
@@ -5317,7 +5385,7 @@ msgstr "Sauvegarde des clés"
 msgid "Key: %s"
 msgstr "Clé : %s"
 
-#: internal/commands/calls/calls.go:163 internal/commands/chats/show.go:87
+#: internal/commands/calls/calls.go:165 internal/commands/chats/show.go:87
 #: internal/commands/workspace/idp.go:256
 #: internal/commands/workspace/idp.go:566
 msgid "Kind"
@@ -5342,7 +5410,7 @@ msgstr "VU"
 msgid "LAST USED"
 msgstr "DERNIÈRE UTILISATION"
 
-#: internal/commands/calls/calls.go:131
+#: internal/commands/calls/calls.go:133
 msgid "LASTED"
 msgstr "DURÉE"
 
@@ -5436,7 +5504,7 @@ msgstr "Laisser des personnes bannies rejoindre à nouveau un canal"
 msgid "Let people add options"
 msgstr "Laisser ajouter des options"
 
-#: internal/commands/integrations/details.go:99
+#: internal/commands/integrations/details.go:100
 #: internal/commands/licences/view.go:205
 msgid "License"
 msgstr "Licence"
@@ -5529,7 +5597,11 @@ msgstr "Lister les appels à l'API d'une intégration, les derniers d'abord"
 msgid "List the aliases"
 msgstr "Lister les alias"
 
-#: internal/commands/calls/calls.go:119
+#: internal/callbots/callbots.go:83
+msgid "List the bots invited to the call going on, or in it"
+msgstr "Lister les bots invités à l'appel en cours, ou présents"
+
+#: internal/commands/calls/calls.go:121
 msgid "List the calls of a chat, the latest first"
 msgstr "Lister les appels d'une discussion, les plus récents d'abord"
 
@@ -5609,7 +5681,7 @@ msgstr "Lister les fournisseurs d'identité"
 msgid "List the integrations of the workspace, add and manage them"
 msgstr "Lister les intégrations de l'espace de travail, en ajouter et les gérer"
 
-#: internal/commands/integrations/integrations.go:69
+#: internal/commands/integrations/integrations.go:81
 msgid "List the integrations, the first added first"
 msgstr "Lister les intégrations, les premières ajoutées d'abord"
 
@@ -6095,11 +6167,11 @@ msgstr "Gère vos raccourcis de commandes bp"
 msgid "Managed"
 msgstr "Géré"
 
-#: internal/commands/integrations/details.go:152
+#: internal/commands/integrations/details.go:154
 msgid "Manifest"
 msgstr "Manifeste"
 
-#: internal/commands/integrations/details.go:146
+#: internal/commands/integrations/details.go:148
 msgid "Manifest problem"
 msgstr "Problème du manifeste"
 
@@ -6241,7 +6313,7 @@ msgstr "Mettre %s à la corbeille, avec ses dossiers et ses pages ?"
 msgid "Move %s?"
 msgstr "Déplacer %s ?"
 
-#: internal/commands/docs/folders.go:160
+#: internal/commands/docs/folders.go:165
 msgid "Move a folder into another, or among its siblings"
 msgstr "Déplacer un dossier dans un autre, ou parmi ses voisins"
 
@@ -6257,7 +6329,7 @@ msgstr "Déplacer un projet dans un groupe, ou hors de son groupe avec none"
 msgid "Move a task: in its column's order, to another status, or under another task"
 msgstr "Déplacer une tâche : dans l'ordre de sa colonne, vers un autre statut, ou sous une autre tâche"
 
-#: internal/commands/docs/folders.go:207
+#: internal/commands/docs/folders.go:212
 msgid "Move folders to the trash"
 msgstr "Mettre des dossiers à la corbeille"
 
@@ -6336,7 +6408,7 @@ msgstr "Ma semaine en chiffres, et mes projets les plus actifs"
 #: internal/commands/admin/workspaces.go:130
 #: internal/commands/alias/alias.go:105 internal/commands/auth/sessions.go:52
 #: internal/commands/calendar/calendar.go:243
-#: internal/commands/calendar/sync.go:110
+#: internal/commands/calendar/sync.go:110 internal/callbots/callbots.go:86
 #: internal/commands/calls/backgrounds.go:62
 #: internal/commands/calls/guests.go:49 internal/commands/chats/list.go:144
 #: internal/commands/chats/list.go:196 internal/commands/chats/members.go:102
@@ -6351,7 +6423,7 @@ msgstr "Ma semaine en chiffres, et mes projets les plus actifs"
 #: internal/commands/files/files.go:79 internal/commands/groups/groups.go:114
 #: internal/commands/groups/members.go:79
 #: internal/commands/guests/guests.go:289 internal/commands/home/views.go:187
-#: internal/commands/integrations/integrations.go:102
+#: internal/commands/integrations/integrations.go:114
 #: internal/commands/licences/licences.go:83 internal/commands/me/apps.go:155
 #: internal/commands/me/mfa.go:70 internal/commands/members/list.go:222
 #: internal/commands/planning/milestones.go:88
@@ -6406,11 +6478,11 @@ msgstr "NUMÉRO"
 #: internal/commands/calendar/manage.go:78
 #: internal/commands/calendar/manage.go:111 internal/commands/chats/edit.go:46
 #: internal/commands/chats/show.go:86 internal/taskmeta/labels.go:100
-#: internal/taskmeta/statuses.go:89 internal/commands/docs/folders.go:94
+#: internal/taskmeta/statuses.go:89 internal/commands/docs/folders.go:99
 #: internal/commands/files/show.go:90 internal/commands/groups/change.go:106
 #: internal/commands/groups/groups.go:202
 #: internal/commands/guests/guests.go:335
-#: internal/commands/integrations/details.go:90
+#: internal/commands/integrations/details.go:91
 #: internal/commands/licences/view.go:203 internal/commands/me/me.go:149
 #: internal/commands/members/members.go:135
 #: internal/commands/planning/milestones.go:123
@@ -6449,7 +6521,7 @@ msgstr "Nouveau dossier dans %s"
 msgid "New master password"
 msgstr "Nouveau mot de passe maître"
 
-#: internal/commands/docs/folders.go:138
+#: internal/commands/docs/folders.go:143
 #: internal/commands/docs/folders_view.go:224
 msgid "New name"
 msgstr "Nouveau nom"
@@ -6498,6 +6570,10 @@ msgstr "Aucun arrière-plan."
 msgid "No board: bp p boards show shows every task."
 msgstr "Aucun tableau : bp p boards show montre toutes les tâches."
 
+#: internal/callbots/callbots.go:87
+msgid "No bot."
+msgstr "Aucun bot."
+
 #: internal/commands/skill/skill.go:200
 msgid "No bp skill to remove there."
 msgstr "Aucune skill bp à supprimer ici."
@@ -6514,7 +6590,7 @@ msgstr "Aucun calendrier."
 msgid "No call is cut: the previous key works for an hour more once every node has the new one. With --drop-old, for a key that leaked, the previous ones are refused at once, after a confirmation."
 msgstr "Aucun appel n’est coupé : la clé précédente marche encore une heure une fois que chaque nœud a la nouvelle. Avec --drop-old, pour une clé qui a fuité, les précédentes sont refusées tout de suite, après une confirmation."
 
-#: internal/commands/calls/calls.go:133
+#: internal/commands/calls/calls.go:135
 #: internal/commands/integrations/log.go:158 internal/commands/me/apps.go:185
 msgid "No call."
 msgstr "Aucun appel."
@@ -6585,7 +6661,7 @@ msgstr "Aucun historique pour ce bloc."
 msgid "No identity provider: add one with bp wsp idp add."
 msgstr "Aucun fournisseur d'identité : ajoutez-en un avec bp wsp idp add."
 
-#: internal/commands/integrations/integrations.go:89
+#: internal/commands/integrations/integrations.go:101
 msgid "No integration: add one with bp int add."
 msgstr "Aucune intégration : ajoutez-en une avec bp int add."
 
@@ -7066,6 +7142,10 @@ msgstr "Ouvrir une discussion directe avec un membre, chiffrée de bout en bout"
 msgid "Open a task, page, project, chat or event in the browser"
 msgstr "Ouvrir une tâche, une page, un projet, une discussion ou un événement dans le navigateur"
 
+#: internal/commands/integrations/change.go:260
+msgid "Open an integration's own settings, on its site"
+msgstr "Ouvrir les propres paramètres d'une intégration, sur son site"
+
 #: internal/commands/config/config.go:148
 msgid "Open config.toml in the editor"
 msgstr "Ouvre config.toml dans l'éditeur"
@@ -7105,7 +7185,7 @@ msgstr "Ouvrez ce lien pour vous connecter à %s :"
 msgid "Opened %s"
 msgstr "%s ouvert"
 
-#: internal/commands/events/call.go:45 internal/commands/guests/guests.go:336
+#: internal/commands/events/call.go:46 internal/commands/guests/guests.go:336
 msgid "Opens"
 msgstr "Ouvre"
 
@@ -7117,9 +7197,13 @@ msgstr "Ouvre config.toml dans l'éditeur : la préférence editor, sinon $VISUA
 msgid "Opens my editor on the configuration to fill in; --file gives it already written, such as {\"kind\": \"oidc\", \"name\": \"Example\", \"oidc\": {\"issuer\": ..., \"client_id\": ..., \"client_secret\": ...}}. A flag replaces what it says. Register at the provider the URLs it then shows, and turn it on: bp wsp idp update <idp> --enabled on."
 msgstr "Ouvre mon éditeur sur la configuration à remplir ; --file la donne déjà écrite, comme {\"kind\": \"oidc\", \"name\": \"Example\", \"oidc\": {\"issuer\": ..., \"client_id\": ..., \"client_secret\": ...}}. Une option remplace ce qu'elle dit. Enregistrez chez le fournisseur les URL affichées ensuite, puis activez-le : bp wsp idp update <idp> --enabled on."
 
-#: internal/commands/integrations/change.go:222
+#: internal/commands/integrations/change.go:231
 msgid "Opens the browser on the site of the integration, with a code that works once, for 5 minutes. A setup run again replaces its secret."
 msgstr "Ouvre le navigateur sur le site de l'intégration, avec un code qui sert une fois, pendant 5 minutes. Refaire la configuration remplace son secret."
+
+#: internal/commands/integrations/change.go:261
+msgid "Opens the browser with a code that tells the integration who you are, which works once, for 5 minutes. Its secret and its access stay as they are."
+msgstr "Ouvre le navigateur avec un code qui dit à l'intégration qui vous êtes, valable une fois, pendant 5 minutes. Son secret et ses accès ne changent pas."
 
 #: internal/commands/chat/chat.go:27
 msgid "Opens the chat given, or the latest active: general, ch:general, bob@example.com, the number of a topic's task, or an id. Enter sends, Tab completes a name after @ or goes to the chats, Esc goes to the messages, where Enter opens a thread, r replies, + reacts, e edits, d deletes and p pins. For scripts, see bp messages. The messages of private chats (direct chats, groups, private channels) are end-to-end encrypted: this machine reads and sends them once it is one of my devices, see bp e2ee."
@@ -7165,7 +7249,7 @@ msgstr "Tâches en retard"
 msgid "PATH"
 msgstr "CHEMIN"
 
-#: internal/commands/calls/calls.go:131
+#: internal/commands/calls/calls.go:133
 msgid "PEOPLE"
 msgstr "PERSONNES"
 
@@ -7354,7 +7438,7 @@ msgstr "Poste (facultatif)"
 msgid "Preference"
 msgstr "Préférence"
 
-#: internal/commands/integrations/details.go:98
+#: internal/commands/integrations/details.go:99
 msgid "Price"
 msgstr "Prix"
 
@@ -7386,7 +7470,7 @@ msgstr "Afficher le dossier de configuration"
 msgid "Print the link rather than opening it"
 msgstr "Afficher le lien plutôt que l'ouvrir"
 
-#: internal/commands/docs/folders.go:306
+#: internal/commands/docs/folders.go:311
 msgid "Print the path of a folder"
 msgstr "Afficher le chemin d'un dossier"
 
@@ -7402,7 +7486,7 @@ msgstr "Afficher le jeton de la session, pour les scripts"
 msgid "Print the version of bp"
 msgstr "Afficher la version de bp"
 
-#: internal/commands/docs/folders.go:308
+#: internal/commands/docs/folders.go:313
 msgid "Prints the path of the folder from the root (/Specs/2026), for a folder named by its id."
 msgstr "Affiche le chemin du dossier depuis la racine (/Specs/2026), pour un dossier désigné par son id."
 
@@ -7437,7 +7521,7 @@ msgstr ""
 msgid "Prints the token of the session alone, for tools that call the API themselves (Authorization: Bearer). Anyone who has it acts as you: never share it."
 msgstr "Affiche le jeton de la session seul, pour les outils qui appellent l'API eux-mêmes (Authorization: Bearer). Quiconque l'a agit en votre nom : ne le partagez jamais."
 
-#: internal/commands/integrations/details.go:104
+#: internal/commands/integrations/details.go:105
 msgid "Privacy policy"
 msgstr "Politique de confidentialité"
 
@@ -7511,7 +7595,7 @@ msgstr "Public"
 msgid "Public IPs"
 msgstr "IP publiques"
 
-#: internal/commands/integrations/details.go:93
+#: internal/commands/integrations/details.go:94
 msgid "Publisher"
 msgstr "Éditeur"
 
@@ -7579,7 +7663,7 @@ msgstr "Lire et modifier les réglages de l'espace de travail"
 msgid "Read and change the status, review and labels of a page"
 msgstr "Lire et modifier le statut, la relecture et les labels d'une page"
 
-#: internal/commands/docs/folders.go:325
+#: internal/commands/docs/folders.go:330
 msgid "Read and change who may open a folder"
 msgstr "Lire et modifier qui peut ouvrir un dossier"
 
@@ -7615,7 +7699,7 @@ msgstr "Lire, suivre, envoyer et chercher les messages des discussions"
 msgid "Reading the server's packages…"
 msgstr "Lecture des paquets du serveur…"
 
-#: internal/commands/integrations/details.go:96
+#: internal/commands/integrations/details.go:97
 msgid "Receives"
 msgstr "Reçoit"
 
@@ -7677,11 +7761,11 @@ msgstr "Relais"
 msgid "Reminder"
 msgstr "Rappel"
 
-#: internal/commands/notifications/text.go:50
+#: internal/commands/notifications/text.go:56
 msgid "Reminder about a message"
 msgstr "Rappel sur un message"
 
-#: internal/commands/notifications/text.go:38
+#: internal/commands/notifications/text.go:44
 msgid "Reminder about a page"
 msgstr "Rappel sur une page"
 
@@ -7697,7 +7781,7 @@ msgstr "Rappel du %s : %s"
 msgid "Reminder set for %s"
 msgstr "Rappel posé pour le %s"
 
-#: internal/commands/notifications/text.go:48
+#: internal/commands/notifications/text.go:54
 msgid "Reminder: %s"
 msgstr "Rappel : %s"
 
@@ -7717,7 +7801,7 @@ msgstr "Rappels : %s"
 msgid "Remove %s from %s? They lose access; what they wrote stays."
 msgstr "Retirer %s de %s ? L'accès est perdu ; ce qui a été écrit reste."
 
-#: internal/commands/integrations/change.go:342
+#: internal/commands/integrations/change.go:388
 msgid "Remove %s from the workspace? It stops at once and its bot leaves; what it wrote stays."
 msgstr "Retirer %s de l'espace de travail ? L'arrêt est immédiat et son bot s'en va ; ce qu'il a écrit reste."
 
@@ -7769,7 +7853,7 @@ msgstr "Supprimer un alias"
 msgid "Remove an identity provider"
 msgstr "Retirer un fournisseur d'identité"
 
-#: internal/commands/integrations/change.go:300
+#: internal/commands/integrations/change.go:346
 msgid "Remove integrations from the workspace"
 msgstr "Retirer des intégrations de l'espace de travail"
 
@@ -7841,7 +7925,7 @@ msgstr "Retirer les seconds facteurs d'utilisateurs qui les ont perdus"
 msgid "Remove this machine, %s? It no longer reads the new messages of my private chats."
 msgstr "Retirer cette machine, %s ? Elle ne lira plus les nouveaux messages de mes discussions privées."
 
-#: internal/commands/docs/folders.go:134
+#: internal/commands/docs/folders.go:139
 msgid "Rename a folder"
 msgstr "Renommer un dossier"
 
@@ -7917,7 +8001,7 @@ msgstr "Remplacer la clé de %s ? Celle qu’il a marche jusqu’à ce que la no
 msgid "Replace the recovery key: the former one no longer opens the backup"
 msgstr "Remplacer la clé de récupération : l'ancienne n'ouvre plus la sauvegarde"
 
-#: internal/commands/integrations/change.go:360
+#: internal/commands/integrations/change.go:406
 msgid "Replace the secret of an integration"
 msgstr "Remplacer le secret d'une intégration"
 
@@ -7953,11 +8037,11 @@ msgstr "Restaurés depuis la sauvegarde des clés (facultatif)"
 msgid "Restricted"
 msgstr "Restreinte"
 
-#: internal/commands/integrations/change.go:390
+#: internal/commands/integrations/change.go:436
 msgid "Resume the webhook of an integration"
 msgstr "Relancer le webhook d'une intégration"
 
-#: internal/commands/integrations/change.go:393
+#: internal/commands/integrations/change.go:439
 msgid "Resume the webhook of an integration, paused after failing for a day"
 msgstr "Relancer le webhook d'une intégration, suspendu après un jour d'échecs"
 
@@ -8072,7 +8156,7 @@ msgstr "SLUG"
 msgid "SPRINT"
 msgstr "SPRINT"
 
-#: internal/commands/calls/calls.go:131
+#: internal/commands/calls/calls.go:133
 msgid "STARTED"
 msgstr "DÉBUT"
 
@@ -8080,12 +8164,12 @@ msgstr "DÉBUT"
 #: internal/commands/admin/providers.go:148
 #: internal/commands/admin/users.go:353
 #: internal/commands/admin/workspaces.go:130
-#: internal/commands/calendar/calendar.go:162
+#: internal/commands/calendar/calendar.go:162 internal/callbots/callbots.go:86
 #: internal/commands/calls/guests.go:49 internal/commands/docs/sharing.go:165
 #: internal/commands/events/answer.go:201
 #: internal/commands/events/events.go:169
 #: internal/commands/guests/guests.go:289
-#: internal/commands/integrations/integrations.go:102
+#: internal/commands/integrations/integrations.go:114
 #: internal/commands/integrations/log.go:106
 #: internal/commands/planning/sprints.go:75
 #: internal/commands/reminders/list.go:90
@@ -8146,7 +8230,7 @@ msgstr "L'enregistrer quand même"
 msgid "Saving…"
 msgstr "Enregistrement…"
 
-#: internal/commands/events/call.go:35
+#: internal/commands/events/call.go:36
 msgid "Say where the call of an event stands, and who is in it"
 msgstr "Dire où en est l'appel d'un événement, et qui y est"
 
@@ -8198,13 +8282,17 @@ msgstr "Clé secrète"
 msgid "Security keys and passkeys are added in the web app: they need a browser. Changes need a recent sign-in: see bp me confirm."
 msgstr "Les clés de sécurité et passkeys s'ajoutent dans l'app web : il leur faut un navigateur. Les changements demandent une connexion récente : voir bp me confirm."
 
-#: internal/commands/events/call.go:23
-msgid "See the call of an event, and end it"
-msgstr "Voir l'appel d'un événement, et le terminer"
+#: internal/callbots/callbots.go:61
+msgid "See the bots listening to the call going on, invite and remove them"
+msgstr "Voir les bots qui écoutent l'appel en cours, en inviter et en retirer"
 
-#: internal/commands/calls/calls.go:31
-msgid "See the calls of the chats, end them, invite guests"
-msgstr "Voir les appels des discussions, les terminer, y inviter des personnes"
+#: internal/commands/events/call.go:24
+msgid "See the call of an event, end it, and manage its bots"
+msgstr "Voir l'appel d'un événement, le terminer, et gérer ses bots"
+
+#: internal/commands/calls/calls.go:32
+msgid "See the calls of the chats, end them, invite guests and bots"
+msgstr "Voir les appels des discussions, les terminer, y inviter des personnes et des bots"
 
 #: internal/commands/me/sessions.go:29
 msgid "See where I am signed in, and end sessions"
@@ -8310,7 +8398,11 @@ msgstr "Réglage"
 msgid "Settings"
 msgstr "Réglages"
 
-#: internal/commands/integrations/details.go:107
+#: internal/commands/integrations/details.go:109
+msgid "Settings page"
+msgstr "Page des paramètres"
+
+#: internal/commands/integrations/details.go:108
 msgid "Setup page"
 msgstr "Page de configuration"
 
@@ -8436,7 +8528,7 @@ msgstr "Afficher un événement, les personnes invitées et leurs réponses"
 msgid "Show an identity provider: its configuration, and the URLs to register there"
 msgstr "Afficher un fournisseur d'identité : sa configuration, et les URL à y enregistrer"
 
-#: internal/commands/integrations/integrations.go:186
+#: internal/commands/integrations/integrations.go:198
 msgid "Show an integration: what it is, what it may do, and how it fares"
 msgstr "Afficher une intégration : ce qu'elle est, ce qu'elle peut faire, et comment elle se porte"
 
@@ -8460,7 +8552,7 @@ msgstr "Afficher ou changer mes notifications d'une discussion, la mettre en sou
 msgid "Show or change the emails about the chat messages I did not read"
 msgstr "Afficher ou changer les e-mails sur les messages de discussion que je n'ai pas lus"
 
-#: internal/commands/calls/calls.go:153
+#: internal/commands/calls/calls.go:155
 msgid "Show the call going on in a chat, and who is in it"
 msgstr "Afficher l'appel en cours dans une discussion, et qui y est"
 
@@ -8532,7 +8624,7 @@ msgstr "Afficher si les discussions privées sont permises, et comment leurs cl�
 msgid "Show who is there: everyone connected, or the members given"
 msgstr "Afficher qui est là : toutes les personnes connectées, ou les membres donnés"
 
-#: internal/commands/docs/folders.go:332
+#: internal/commands/docs/folders.go:337
 msgid "Show who may open a folder, and how"
 msgstr "Afficher qui peut ouvrir un dossier, et comment"
 
@@ -8548,7 +8640,7 @@ msgstr "Affiche un QR code à scanner avec l'app, et sa clé à taper à la plac
 msgid "Shows a code to scan or paste on a device that is set up: in the apps, Settings, Encryption, Add a device; in bp, bp e2ee approve. Waits until it approves, 10 minutes at most."
 msgstr "Affiche un code à scanner ou à coller sur un appareil déjà configuré : dans les applications, Paramètres, Chiffrement, Ajouter un appareil ; dans bp, bp e2ee approve. Attend son approbation, 10 minutes au plus."
 
-#: internal/commands/integrations/change.go:251
+#: internal/commands/integrations/change.go:297
 msgid "Shows the scopes and the events it adds first. Until then, the integration works as it was approved."
 msgstr "Montre d'abord les permissions et les événements qu'elle ajoute. D'ici là, l'intégration fonctionne telle qu'elle a été approuvée."
 
@@ -8612,7 +8704,7 @@ msgstr "Se connecte à l'hôte d'administration de l'instance (admin.example.com
 msgid "Signs in through the browser, with any sign-in method of the workspace and its second factor. Sessions last 31 days without use. Tokens are kept in the OS keychain, or in the tokens folder of the config folder when there is none."
 msgstr "Se connecte par le navigateur, avec n'importe quelle méthode de connexion de l'espace de travail et son second facteur. Les sessions durent 31 jours sans utilisation. Les jetons sont gardés dans le trousseau du système, ou dans le dossier tokens du dossier de config quand il n'y en a pas."
 
-#: internal/commands/integrations/details.go:101
+#: internal/commands/integrations/details.go:102
 msgid "Site"
 msgstr "Site"
 
@@ -8651,7 +8743,7 @@ msgstr "Triés par nom, le canal par défaut d'abord, ou par membres, les plus g
 msgid "Source"
 msgstr "Source"
 
-#: internal/commands/integrations/details.go:100
+#: internal/commands/integrations/details.go:101
 msgid "Source code"
 msgstr "Code source"
 
@@ -8676,7 +8768,7 @@ msgstr "Les sprints sont des périodes de même durée, numérotées à partir d
 msgid "Start again with a new identity, this machine being its only device"
 msgstr "Repartir avec une nouvelle identité, dont cette machine est le seul appareil"
 
-#: internal/commands/calls/calls.go:164 internal/commands/events/call.go:50
+#: internal/commands/calls/calls.go:166 internal/commands/events/call.go:51
 msgid "Started"
 msgstr "Début"
 
@@ -8687,9 +8779,9 @@ msgstr "Début (demain 14:00, 2026-12-24 09:00 ; un jour seul : toute la journé
 #: internal/commands/admin/nodes.go:340
 #: internal/commands/admin/providers.go:418
 #: internal/commands/admin/workspaces.go:203 internal/agenda/draw.go:239
-#: internal/commands/chats/show.go:91 internal/commands/events/call.go:44
+#: internal/commands/chats/show.go:91 internal/commands/events/call.go:45
 #: internal/commands/events/show.go:101 internal/commands/guests/guests.go:337
-#: internal/commands/integrations/details.go:130
+#: internal/commands/integrations/details.go:132
 #: internal/commands/planning/sprints.go:141
 #: internal/commands/workspace/workspace.go:124
 msgid "State"
@@ -8757,7 +8849,7 @@ msgstr "Sous-tâches"
 msgid "Success"
 msgstr "Succès"
 
-#: internal/commands/integrations/details.go:91
+#: internal/commands/integrations/details.go:92
 msgid "Summary"
 msgstr "Résumé"
 
@@ -8769,7 +8861,7 @@ msgstr "dim."
 msgid "Sunday"
 msgstr "Dimanche"
 
-#: internal/commands/integrations/details.go:103
+#: internal/commands/integrations/details.go:104
 msgid "Support"
 msgstr "Assistance"
 
@@ -8831,6 +8923,10 @@ msgstr "TYPE"
 msgid "Tags:"
 msgstr "Tags :"
 
+#: internal/callbots/callbots.go:170
+msgid "Take a bot out of the call going on, or its invitation back"
+msgstr "Retirer un bot de l'appel en cours, ou annuler son invitation"
+
 #: internal/commands/calendar/manage.go:284
 msgid "Take a calendar out of my list"
 msgstr "Retirer un calendrier de ma liste"
@@ -8868,7 +8964,7 @@ msgstr "Retirer le rôle d'admin de membres ; pas le mien"
 msgid "Take back the role of instance admin of %s?"
 msgstr "Retirer à %s le rôle d'admin de l'instance ?"
 
-#: internal/commands/docs/folders.go:264
+#: internal/commands/docs/folders.go:269
 msgid "Take folders out of the trash"
 msgstr "Sortir des dossiers de la corbeille"
 
@@ -8927,7 +9023,7 @@ msgstr "Modèles"
 msgid "Terminal"
 msgstr "Terminal"
 
-#: internal/commands/integrations/details.go:105
+#: internal/commands/integrations/details.go:106
 msgid "Terms of service"
 msgstr "Conditions d'utilisation"
 
@@ -8950,6 +9046,10 @@ msgstr "Les blocs (paragraphes, titres, éléments de liste...) que la version a
 #: internal/commands/api/send.go:51
 msgid "The body was empty: nothing sent"
 msgstr "Le corps était vide : rien n'a été envoyé"
+
+#: internal/callbots/callbots.go:62
+msgid "The bot of an integration, to transcribe a call for example: one at most in a call. It only hears the people who accept, each asked in the apps at every call."
+msgstr "Le bot d'une intégration, pour transcrire un appel par exemple : un au plus par appel. Il n'entend que les personnes qui acceptent, chacune étant sollicitée dans les applications à chaque appel."
 
 #: internal/commands/skill/skill.go:52
 msgid "The bp skill teaches a coding agent to use bp: run without prompts, check the session, ask before changing anything, call the API. Its command reference is written from this bp, so update it with bp skill update after upgrading bp. It goes in each agent's folder of skills, for every directory (--global) or for one (--dir, the current one by default). bp only updates and removes the copies it wrote."
@@ -8991,7 +9091,7 @@ msgstr "Le chiffrement de cette discussion n'a pas pu démarrer, la prochaine co
 msgid "The events of the calendars, and my invitations"
 msgstr "Les événements des calendriers, et mes invitations"
 
-#: internal/commands/integrations/change.go:394
+#: internal/commands/integrations/change.go:440
 msgid "The events waiting are sent again right away. bp int deliveries --failed shows why it failed."
 msgstr "Les événements en attente sont renvoyés aussitôt. bp int deliveries --failed montre pourquoi il a échoué."
 
@@ -9023,7 +9123,7 @@ msgstr "Le dernier administrateur d'un canal en nomme d'abord un autre (bp chats
 msgid "The last resort, without a device nor the backup: my other devices are removed, and the people who verified me are told that my identity changed. Asks first (--yes in scripts)."
 msgstr "Le dernier recours, sans appareil ni sauvegarde : mes autres appareils sont retirés, et les personnes qui m'ont vérifié sont averties que mon identité a changé. Demande d'abord confirmation (--yes dans les scripts)."
 
-#: internal/commands/notifications/text.go:107
+#: internal/commands/notifications/text.go:115
 msgid "The manifest of %s can't be read"
 msgstr "Le manifeste de %s est illisible"
 
@@ -9179,6 +9279,10 @@ msgstr "Il manque les paquets du serveur : %s"
 msgid "The servers of the calls: the SFUs, which carry them, and the TURN servers, which relay them"
 msgstr "Les serveurs des appels : les SFU, qui les transportent, et les serveurs TURN, qui les relaient"
 
+#: internal/commands/integrations/change.go:277
+msgid "The settings of %s are at this link, for 5 minutes"
+msgstr "Les paramètres de %s sont à ce lien, pendant 5 minutes"
+
 #: internal/commands/admin/settings.go:38
 msgid "The settings of the instance: read and change them"
 msgstr "Les paramètres de l'instance : les lire et les modifier"
@@ -9216,7 +9320,7 @@ msgstr "Les variables de %s, affichées une seule fois :"
 msgid "The web app must allow %s in its Content-Security-Policy (BUSYPEOPLE_SFU_URL): otherwise browsers block the calls of this SFU, even when it is connected."
 msgstr "L’application web doit autoriser %s dans sa Content-Security-Policy (BUSYPEOPLE_SFU_URL) : sinon les navigateurs bloquent les appels de ce SFU, même quand il est connecté."
 
-#: internal/commands/notifications/text.go:111
+#: internal/commands/notifications/text.go:119
 msgid "The webhook of %s failed for a day and was paused"
 msgstr "Le webhook de %s a échoué pendant un jour et a été suspendu"
 
@@ -9300,7 +9404,7 @@ msgstr "Ils perdent l'accès ; leur compte, leurs autres espaces de travail et c
 msgid "They lose access; their account, their other workspaces and what they wrote stay."
 msgstr "Ils perdent l'accès ; leur compte, leurs autres espaces de travail et ce qu'ils ont écrit restent."
 
-#: internal/commands/integrations/change.go:302
+#: internal/commands/integrations/change.go:348
 msgid "They stop working at once and their bots leave; what the bots wrote stays. Adding the manifest again brings both back."
 msgstr "Elles cessent aussitôt de fonctionner et leurs bots s'en vont ; ce que les bots ont écrit reste. Ajouter de nouveau le manifeste ramène les deux."
 
@@ -9498,7 +9602,7 @@ msgid "UPDATED"
 msgstr "MODIFIÉ"
 
 #: internal/commands/integrations/change.go:106
-#: internal/commands/integrations/view.go:92
+#: internal/commands/integrations/view.go:111
 msgid "URL of the manifest, as its developer gives it"
 msgstr "URL du manifeste, telle que son développeur la donne"
 
@@ -9681,7 +9785,7 @@ msgstr "Vote :"
 #: internal/commands/calendar/calendar.go:162
 #: internal/commands/events/answer.go:201
 #: internal/commands/events/events.go:168
-#: internal/commands/integrations/integrations.go:102
+#: internal/commands/integrations/integrations.go:114
 #: internal/commands/integrations/log.go:231 internal/commands/me/setup.go:108
 #: internal/commands/notifications/list.go:75
 #: internal/commands/notifications/watch.go:50
@@ -9751,11 +9855,11 @@ msgstr "En attente de l'approbation, jusqu'au %s."
 msgid "Warning"
 msgstr "Avertissement"
 
-#: internal/commands/integrations/details.go:108
+#: internal/commands/integrations/details.go:110
 msgid "Webhook"
 msgstr "Webhook"
 
-#: internal/commands/integrations/details.go:142
+#: internal/commands/integrations/details.go:144
 msgid "Webhook state"
 msgstr "État du webhook"
 
@@ -9800,7 +9904,7 @@ msgstr "Ce qui m'attend, mes tâches et mes prochains événements"
 msgid "What the workspace allows of its private chats, end-to-end encrypted"
 msgstr "Ce que l'espace de travail permet pour ses discussions privées, chiffrées de bout en bout"
 
-#: internal/agenda/draw.go:230 internal/commands/events/call.go:43
+#: internal/agenda/draw.go:230 internal/commands/events/call.go:44
 #: internal/commands/events/show.go:78
 msgid "When"
 msgstr "Quand"
@@ -9971,11 +10075,11 @@ msgstr "Phrase secrète incorrecte."
 msgid "Yes"
 msgstr "Oui"
 
-#: internal/commands/notifications/text.go:103
+#: internal/commands/notifications/text.go:111
 msgid "Your data export failed"
 msgstr "Votre export de données a échoué"
 
-#: internal/commands/notifications/text.go:101
+#: internal/commands/notifications/text.go:109
 msgid "Your data export is ready"
 msgstr "Votre export de données est prêt"
 
@@ -10216,7 +10320,7 @@ msgstr "quelques e-mails par jour, aucun quand je suis en ligne"
 msgid "a file goes with a new message: Esc leaves the one being changed"
 msgstr "un fichier accompagne un nouveau message : Échap quitte celui en cours de modification"
 
-#: internal/commands/docs/folders.go:463
+#: internal/commands/docs/folders.go:480
 msgid "a folder %s is already there"
 msgstr "un dossier %s est déjà là"
 
@@ -10342,7 +10446,7 @@ msgstr "accepté"
 msgid "access"
 msgstr "accès"
 
-#: internal/commands/docs/folders.go:559
+#: internal/commands/docs/folders.go:576
 msgid "access of folder %s changed"
 msgstr "accès du dossier %s modifié"
 
@@ -10357,7 +10461,7 @@ msgstr "remettre en service"
 #: internal/commands/admin/accounts.go:164 internal/commands/admin/nodes.go:253
 #: internal/commands/admin/users.go:166
 #: internal/commands/admin/workspaces.go:151
-#: internal/commands/integrations/integrations.go:243
+#: internal/commands/integrations/integrations.go:255
 #: internal/commands/members/members.go:206
 #: internal/commands/workspace/workspace.go:178
 msgid "active"
@@ -10569,7 +10673,7 @@ msgstr "apple : l'`id` de la clé"
 msgid "apple: the `id` of the team"
 msgstr "apple : l'`id` de l'équipe"
 
-#: internal/commands/integrations/view.go:57
+#: internal/commands/integrations/view.go:76
 msgid "approve"
 msgstr "approuver"
 
@@ -10758,7 +10862,7 @@ msgstr "événements du calendrier"
 msgid "calendar feed of %s ended"
 msgstr "flux d'agenda de %s terminé"
 
-#: internal/commands/integrations/view.go:59
+#: internal/commands/integrations/view.go:78
 #: internal/commands/workspace/hours.go:79
 msgid "calls"
 msgstr "appels"
@@ -10944,6 +11048,10 @@ msgstr "connecté"
 msgid "connected on %s"
 msgstr "connectée le %s"
 
+#: internal/callbots/callbots.go:286
+msgid "connection lost"
+msgstr "connexion perdue"
+
 #: internal/chatview/keys.go:61
 msgid "copy"
 msgstr "copier"
@@ -10972,7 +11080,7 @@ msgstr "crée un calendrier partagé de l'espace de travail"
 msgid "creates it in this `folder`"
 msgstr "la crée dans ce `dossier`"
 
-#: internal/commands/docs/folders.go:87
+#: internal/commands/docs/folders.go:92
 msgid "creates the missing folders of the path"
 msgstr "crée les dossiers manquants du chemin"
 
@@ -11050,7 +11158,7 @@ msgstr "supprime l'occurrence de ce `jour` : vendredi, 2026-12-24, 2026-12-24 09
 msgid "delivered"
 msgstr "envoyé"
 
-#: internal/commands/integrations/view.go:58
+#: internal/commands/integrations/view.go:77
 msgid "deliveries"
 msgstr "envois"
 
@@ -11274,15 +11382,15 @@ msgid "everything"
 msgstr "tout"
 
 #: internal/commands/admin/admin.go:116
-#: internal/commands/calendar/calendar.go:311
-#: internal/commands/calls/calls.go:296 internal/commands/chat/chat.go:37
+#: internal/commands/calendar/calendar.go:311 internal/callbots/callbots.go:292
+#: internal/commands/calls/calls.go:302 internal/commands/chat/chat.go:37
 #: internal/memberscmd/memberscmd.go:55 internal/commands/chats/chats.go:135
 #: internal/taskmeta/labels.go:106 internal/taskmeta/labels.go:516
 #: internal/taskmeta/taskmeta.go:258 internal/commands/docs/docs.go:149
 #: internal/commands/e2ee/e2ee.go:241 internal/commands/events/events.go:270
 #: internal/commands/files/files.go:68 internal/commands/groups/groups.go:190
 #: internal/commands/guests/guests.go:137
-#: internal/commands/integrations/integrations.go:161
+#: internal/commands/integrations/integrations.go:173
 #: internal/commands/me/data.go:135 internal/commands/me/me.go:200
 #: internal/commands/members/members.go:127
 #: internal/commands/messages/messages.go:186
@@ -11349,7 +11457,7 @@ msgstr "impossible de lire le corps : %s"
 msgid "failed to write %s: %s"
 msgstr "impossible d'écrire %s : %s"
 
-#: internal/commands/integrations/details.go:167
+#: internal/commands/integrations/details.go:169
 msgid "failing since %s"
 msgstr "en échec depuis le %s"
 
@@ -11376,7 +11484,7 @@ msgstr "corrigez ou supprimez %s ; en attendant, bp utilise ses valeurs par déf
 msgid "folder"
 msgstr "dossier"
 
-#: internal/commands/docs/folders.go:124
+#: internal/commands/docs/folders.go:129
 #: internal/commands/docs/folders_view.go:214
 msgid "folder %s created"
 msgstr "dossier %s créé"
@@ -11385,22 +11493,22 @@ msgstr "dossier %s créé"
 msgid "folder %s deleted for good"
 msgstr "dossier %s supprimé définitivement"
 
-#: internal/commands/docs/folders.go:521
+#: internal/commands/docs/folders.go:538
 #: internal/commands/docs/folders_view.go:280
 msgid "folder %s moved to %s"
 msgstr "dossier %s déplacé vers %s"
 
-#: internal/commands/docs/folders.go:229
+#: internal/commands/docs/folders.go:234
 #: internal/commands/docs/folders_view.go:302
 msgid "folder %s moved to the trash"
 msgstr "dossier %s mis à la corbeille"
 
-#: internal/commands/docs/folders.go:149
+#: internal/commands/docs/folders.go:154
 #: internal/commands/docs/folders_view.go:234
 msgid "folder %s renamed %s"
 msgstr "dossier %s renommé %s"
 
-#: internal/commands/docs/folders.go:293
+#: internal/commands/docs/folders.go:298
 #: internal/commands/docs/trash_view.go:154
 msgid "folder %s restored"
 msgstr "dossier %s restauré"
@@ -11499,7 +11607,7 @@ msgstr "donnez --template ou le texte de la page, pas les deux"
 msgid "give --to or --unlink"
 msgstr "donnez --to ou --unlink"
 
-#: internal/commands/docs/folders.go:492
+#: internal/commands/docs/folders.go:509
 msgid "give --to, --after or --before"
 msgstr "donnez --to, --after ou --before"
 
@@ -11633,7 +11741,7 @@ msgstr "aller à la fin"
 msgid "go to start"
 msgstr "aller au début"
 
-#: internal/commands/calls/calls.go:136 internal/commands/events/call.go:178
+#: internal/commands/calls/calls.go:138 internal/commands/events/call.go:196
 msgid "going on"
 msgstr "en cours"
 
@@ -11778,6 +11886,10 @@ msgstr "inviter"
 #: internal/commands/members/members.go:202
 msgid "invited"
 msgstr "invité"
+
+#: internal/callbots/callbots.go:282
+msgid "invited, not there yet"
+msgstr "invité, pas encore là"
 
 #: internal/commands/events/edit.go:198
 msgid "invites this `person` too, a member or any email address; repeated for several"
@@ -12066,6 +12178,10 @@ msgstr "la lie à ce `projet`"
 #: internal/commands/admin/nodes.go:387
 msgid "listed in INIT_CALLS_NODES"
 msgstr "dans INIT_CALLS_NODES"
+
+#: internal/callbots/callbots.go:284
+msgid "listening"
+msgstr "écoute"
 
 #: internal/commands/calendar/calendar.go:204
 msgid "lists every shared calendar of the workspace"
@@ -12393,7 +12509,7 @@ msgstr "jamais connecté"
 #: internal/commands/admin/view.go:246 internal/chatview/draw.go:205
 #: internal/commands/docs/folders_view.go:133
 #: internal/commands/groups/view.go:28
-#: internal/commands/integrations/view.go:45
+#: internal/commands/integrations/view.go:52
 msgid "new"
 msgstr "nouveau"
 
@@ -12458,7 +12574,19 @@ msgstr "aucun arrière-plan %s : voir bp calls backgrounds ls"
 msgid "no board %s in this project: see bp p boards"
 msgstr "pas de tableau %s dans ce projet : voir bp p boards"
 
-#: internal/commands/integrations/change.go:212
+#: internal/callbots/callbots.go:140
+msgid "no bot %s can join calls: see bp m ls --bots"
+msgstr "aucun bot %s ne peut rejoindre les appels : voir bp m ls --bots"
+
+#: internal/callbots/callbots.go:187
+msgid "no bot %s in the call of %s"
+msgstr "aucun bot %s dans l'appel de %s"
+
+#: internal/callbots/callbots.go:177
+msgid "no bot is in the call of %s"
+msgstr "aucun bot n'est dans l'appel de %s"
+
+#: internal/commands/integrations/change.go:221
 msgid "no browser"
 msgstr "pas de navigateur"
 
@@ -12474,7 +12602,8 @@ msgstr "aucun calendrier %s dans %s : voir bp calendar ls, ou --shared"
 msgid "no call %s: see bp calls ls"
 msgstr "aucun appel %s : voir bp calls ls"
 
-#: internal/commands/calls/calls.go:234 internal/commands/events/call.go:73
+#: internal/commands/calls/calls.go:240 internal/commands/events/bots.go:42
+#: internal/commands/events/call.go:78
 msgid "no call is going on in %s"
 msgstr "aucun appel n'est en cours dans %s"
 
@@ -12556,11 +12685,11 @@ msgstr "pas de fichier %s dans %s : voir bp f ls"
 msgid "no folder %s in %s: see bp d ls"
 msgstr "aucun dossier %s dans %s : voir bp d ls"
 
-#: internal/commands/docs/folders.go:571
+#: internal/commands/docs/folders.go:588
 msgid "no folder %s in the trash of %s: see bp d trash ls"
 msgstr "aucun dossier %s dans la corbeille de %s : voir bp d trash ls"
 
-#: internal/commands/docs/folders.go:469
+#: internal/commands/docs/folders.go:486
 msgid "no folder %s: give --parents to create it"
 msgstr "aucun dossier %s : donnez --parents pour le créer"
 
@@ -12580,7 +12709,7 @@ msgstr "aucun invité %s sur cette page : voir bp d guests ls"
 msgid "no identity provider %s: see bp wsp idp ls"
 msgstr "aucun fournisseur d'identité %s : voir bp wsp idp ls"
 
-#: internal/commands/integrations/integrations.go:127
+#: internal/commands/integrations/integrations.go:139
 msgid "no integration %s: see bp int ls"
 msgstr "aucune intégration %s : voir bp int ls"
 
@@ -12844,7 +12973,7 @@ msgstr "pas membre"
 msgid "not a terminal"
 msgstr "pas un terminal"
 
-#: internal/commands/integrations/change.go:209
+#: internal/commands/integrations/change.go:218
 msgid "not a web page"
 msgstr "ce n'est pas une page web"
 
@@ -12873,7 +13002,7 @@ msgstr "non installée"
 msgid "not one of my devices: bp e2ee link, or bp e2ee restore"
 msgstr "n'est pas un de mes appareils : bp e2ee link, ou bp e2ee restore"
 
-#: internal/commands/events/call.go:174
+#: internal/commands/events/call.go:192
 msgid "not open yet"
 msgstr "pas encore ouvert"
 
@@ -12921,7 +13050,7 @@ msgstr "seulement partir avec leurs données"
 msgid "nothing can be asked here: give the secret on the standard input, with --stdin"
 msgstr "rien ne peut être demandé ici : donnez le secret sur l'entrée standard, avec --stdin"
 
-#: internal/commands/docs/folders.go:472
+#: internal/commands/docs/folders.go:489
 msgid "nothing can be created in %s"
 msgstr "rien ne peut être créé dans %s"
 
@@ -13221,7 +13350,7 @@ msgstr "seulement les fichiers que cette `page` affiche, dans son ordre"
 msgid "only the files whose name has this `text`"
 msgstr "seulement les fichiers dont le nom contient ce `texte`"
 
-#: internal/commands/docs/folders.go:352
+#: internal/commands/docs/folders.go:357
 msgid "only the folder's own entries count, not its parents'"
 msgstr "seules les entrées du dossier comptent, pas celles de ses dossiers parents"
 
@@ -13382,7 +13511,7 @@ msgstr "ouvrir dans le navigateur"
 msgid "open the editor"
 msgstr "ouvrir l'éditeur"
 
-#: internal/commands/events/call.go:176
+#: internal/commands/events/call.go:194
 msgid "open, nobody is in it"
 msgstr "ouvert, personne n'y est"
 
@@ -13415,7 +13544,7 @@ msgstr "ou null"
 msgid "outside the instance: it can't be changed here"
 msgstr "hors de l'instance : il ne peut pas être modifié ici"
 
-#: internal/commands/events/call.go:180
+#: internal/commands/events/call.go:198
 msgid "over"
 msgstr "terminé"
 
@@ -13555,7 +13684,7 @@ msgstr "mot de passe changé"
 msgid "password set"
 msgstr "mot de passe défini"
 
-#: internal/commands/integrations/details.go:165
+#: internal/commands/integrations/details.go:167
 msgid "paused since %s: resume it with bp int webhook resume"
 msgstr "suspendu depuis le %s : relancez-le avec bp int webhook resume"
 
@@ -13654,6 +13783,10 @@ msgstr "afficher plutôt les dossiers de la skill"
 #: internal/commands/docs/show.go:47 internal/commands/docs/versions.go:111
 msgid "prints its Markdown as it is"
 msgstr "affiche son Markdown tel quel"
+
+#: internal/commands/integrations/change.go:265
+msgid "prints the link of the settings instead of opening it"
+msgstr "affiche le lien des paramètres au lieu de l'ouvrir"
 
 #: internal/commands/integrations/change.go:98
 msgid "prints the link of the setup instead of opening it"
@@ -13859,7 +13992,7 @@ msgid "reload"
 msgstr "recharger"
 
 #: internal/commands/admin/view.go:180 internal/commands/groups/view.go:95
-#: internal/commands/integrations/view.go:68
+#: internal/commands/integrations/view.go:87
 #: internal/commands/members/view.go:50
 msgid "remove"
 msgstr "retirer"
@@ -13930,7 +14063,7 @@ msgid "requests and answers with their headers, debug logs (stderr)"
 msgstr "requêtes et réponses avec leurs en-têtes, journaux de débogage (stderr)"
 
 #: internal/tui/forms.go:178 internal/apicmd/template.go:170
-#: internal/commands/docs/folders_view.go:367
+#: internal/commands/docs/folders_view.go:364
 msgid "required"
 msgstr "obligatoire"
 
@@ -13950,7 +14083,7 @@ msgstr "restaurer"
 msgid "restricted"
 msgstr "restreint"
 
-#: internal/commands/integrations/view.go:60
+#: internal/commands/integrations/view.go:79
 msgid "resume"
 msgstr "relancer"
 
@@ -14042,7 +14175,7 @@ msgstr "défiler"
 msgid "searching…"
 msgstr "recherche…"
 
-#: internal/commands/integrations/change.go:378
+#: internal/commands/integrations/change.go:424
 msgid "secret of %s dropped"
 msgstr "secret de %s supprimé"
 
@@ -14123,11 +14256,15 @@ msgstr "appliquer le filtre"
 msgid "set the clock to update itself (NTP)"
 msgstr "réglez l'horloge pour qu'elle se mette à jour seule (NTP)"
 
-#: internal/commands/integrations/view.go:48
+#: internal/commands/integrations/view.go:66
+msgid "settings"
+msgstr "paramètres"
+
+#: internal/commands/integrations/view.go:55
 msgid "setup"
 msgstr "configurer"
 
-#: internal/commands/integrations/integrations.go:229
+#: internal/commands/integrations/integrations.go:241
 msgid "setup to finish"
 msgstr "configuration à terminer"
 
@@ -14351,15 +14488,15 @@ msgstr "statut %s supprimé"
 msgid "status set: %s"
 msgstr "statut défini : %s"
 
-#: internal/commands/integrations/integrations.go:241
+#: internal/commands/integrations/integrations.go:253
 msgid "stopped"
 msgstr "arrêtée"
 
-#: internal/commands/integrations/integrations.go:237
+#: internal/commands/integrations/integrations.go:249
 msgid "stopped by the instance"
 msgstr "arrêtée par l'instance"
 
-#: internal/commands/integrations/integrations.go:239
+#: internal/commands/integrations/integrations.go:251
 msgid "stopped by the workspace"
 msgstr "arrêtée par l'espace de travail"
 
@@ -14541,11 +14678,11 @@ msgstr "le `jour` avant lequel la relire, AAAA-MM-JJ, ou none"
 msgid "the `email` of the member, to confirm without being asked"
 msgstr "l'`e-mail` du membre, pour confirmer sans question"
 
-#: internal/commands/docs/folders.go:83
+#: internal/commands/docs/folders.go:88
 msgid "the `folder` to create it in (the root by default)"
 msgstr "le `dossier` où le créer (la racine par défaut)"
 
-#: internal/commands/docs/folders.go:166
+#: internal/commands/docs/folders.go:171
 msgid "the `folder` to move it into"
 msgstr "le `dossier` où le déplacer"
 
@@ -14553,11 +14690,11 @@ msgstr "le `dossier` où le déplacer"
 msgid "the `folder` to move it to"
 msgstr "le `dossier` où la déplacer"
 
-#: internal/commands/docs/folders.go:167
+#: internal/commands/docs/folders.go:172
 msgid "the `folder` to place it right after"
 msgstr "le `dossier` juste après lequel le placer"
 
-#: internal/commands/docs/folders.go:168
+#: internal/commands/docs/folders.go:173
 msgid "the `folder` to place it right before"
 msgstr "le `dossier` juste avant lequel le placer"
 
@@ -14620,6 +14757,10 @@ msgstr "le `nom` de cette machine parmi mes appareils (par défaut : bp on suivi
 #: internal/commands/workspace/idp.go:318
 msgid "the `name` on the sign-in button"
 msgstr "le `nom` sur le bouton de connexion"
+
+#: internal/callbots/callbots.go:115
+msgid "the `project` the call is about, told to the bot when it sees it"
+msgstr "le `projet` dont parle l'appel, indiqué au bot s'il le voit"
 
 #: internal/commands/planning/planning.go:52
 #: internal/commands/tasks/tasks.go:251
@@ -14702,7 +14843,7 @@ msgstr "l'appel de #%s"
 msgid "the call of %s"
 msgstr "l'appel de %s"
 
-#: internal/commands/calls/calls.go:194 internal/commands/events/call.go:87
+#: internal/commands/calls/calls.go:200 internal/commands/events/call.go:92
 msgid "the call of %s is over"
 msgstr "l'appel de %s est terminé"
 
@@ -14710,7 +14851,7 @@ msgstr "l'appel de %s est terminé"
 msgid "the call of an event"
 msgstr "l'appel d'un événement"
 
-#: internal/commands/events/call.go:98
+#: internal/commands/events/call.go:115
 msgid "the call of the occurrence of this `day`: friday, 2026-12-24; the one now or the next otherwise"
 msgstr "l'appel de l'occurrence de ce `jour` : vendredi, 2026-12-24 ; sinon celle en cours ou la prochaine"
 
@@ -15021,7 +15162,7 @@ msgstr "la clé de récupération est remplacée"
 msgid "the rendition this many `pixels` wide, else the widest"
 msgstr "la déclinaison large de ce nombre de `pixels`, sinon la plus large"
 
-#: internal/commands/docs/folders.go:436
+#: internal/commands/docs/folders.go:453
 msgid "the root is not a folder to change: name one"
 msgstr "la racine n'est pas un dossier à modifier : nommez-en un"
 
@@ -15064,6 +15205,11 @@ msgstr "la session de %[1]s est terminée : reconnectez-vous avec bp auth %[2]s 
 #: internal/app/session.go:267
 msgid "the session of BP_TOKEN ended or isn't one of %s"
 msgstr "la session de BP_TOKEN est terminée ou n'est pas une session de %s"
+
+#: internal/commands/integrations/change.go:276
+#: internal/commands/integrations/view.go:41
+msgid "the settings of %s are open in the browser"
+msgstr "les paramètres de %s sont ouverts dans le navigateur"
 
 #: internal/commands/auth/signin.go:176
 msgid "the sign-in was refused or took too long: run the command again"
@@ -15233,7 +15379,7 @@ msgid "this code expired, or was used: start again on the new device"
 msgstr "ce code a expiré ou a déjà servi : recommencez sur le nouvel appareil"
 
 #: internal/commands/guests/guests.go:82
-#: internal/commands/integrations/integrations.go:75
+#: internal/commands/integrations/integrations.go:87
 #: internal/commands/integrations/log.go:221
 msgid "this command takes no argument"
 msgstr "cette commande ne prend pas d'argument"
@@ -15528,7 +15674,7 @@ msgstr "jusqu'à ce `jour`, exclu : 30 jours après --from par défaut, 366 au p
 msgid "upcoming"
 msgstr "à venir"
 
-#: internal/commands/integrations/change.go:291
+#: internal/commands/integrations/change.go:337
 msgid "update of %s approved"
 msgstr "mise à jour de %s approuvée"
 
@@ -15536,7 +15682,7 @@ msgstr "mise à jour de %s approuvée"
 msgid "update the older one"
 msgstr "mettez à jour le plus ancien"
 
-#: internal/commands/integrations/integrations.go:231
+#: internal/commands/integrations/integrations.go:243
 msgid "update to approve"
 msgstr "mise à jour à approuver"
 
@@ -15614,11 +15760,11 @@ msgstr "en attente"
 msgid "waits until nothing uses it"
 msgstr "attend que rien ne l’utilise"
 
-#: internal/commands/integrations/change.go:417
+#: internal/commands/integrations/change.go:463
 msgid "webhook of %s resumed"
 msgstr "webhook de %s relancé"
 
-#: internal/commands/integrations/integrations.go:233
+#: internal/commands/integrations/integrations.go:245
 msgid "webhook paused"
 msgstr "webhook suspendu"
 
@@ -15658,7 +15804,7 @@ msgstr "avec --wait, échoue après cette `durée` (30m, 2h) s’il est encore u
 msgid "with no: takes the event out of my calendar too"
 msgstr "avec no : retire aussi l'événement de mon calendrier"
 
-#: internal/commands/integrations/details.go:162
+#: internal/commands/integrations/details.go:164
 msgid "working"
 msgstr "fonctionne"
 
@@ -15828,6 +15974,15 @@ msgstr "✓ marque ce que j'ai choisi. Un sondage anonyme ne dit pas qui a voté
 msgctxt "month"
 msgid "May"
 msgstr "mai"
+
+#~ msgid "In the interactive mode, a view: Enter shows an integration, n adds one, s opens its setup, a approves its update, l lists its webhook deliveries, c its calls, r resumes its webhook, d removes it."
+#~ msgstr "En mode interactif, une vue : Entrée affiche une intégration, n en ajoute une, s ouvre sa configuration, a approuve sa mise à jour, l liste les envois à son webhook, c ses appels, r relance son webhook, d la retire."
+
+#~ msgid "See the call of an event, and end it"
+#~ msgstr "Voir l'appel d'un événement, et le terminer"
+
+#~ msgid "See the calls of the chats, end them, invite guests"
+#~ msgstr "Voir les appels des discussions, les terminer, y inviter des personnes"
 
 #~ msgid "%[1]s is in use: %[2]s. Drain it first with bp adm nodes drain %[3]s --wait, or cut them with --force"
 #~ msgstr "%[1]s est utilisé : %[2]s. Retirez-le d’abord avec bp adm nodes drain %[3]s --wait, ou coupez tout avec --force"

@@ -23,7 +23,7 @@ Generated from the commands of bp by `make reference`: don't edit it. `bp <comma
 | [`bp chats`](bp-chats.md) | `ch` | List and manage the chats: channels, groups, topics and direct chats |
 | [`bp messages`](bp-messages.md) | `msg` | Read, follow, send and search the messages of the chats |
 | [`bp poll`](bp-poll.md) |  | Create polls in the chats, vote on them and close them |
-| [`bp calls`](bp-calls.md) |  | See the calls of the chats, end them, invite guests |
+| [`bp calls`](bp-calls.md) |  | See the calls of the chats, end them, invite guests and bots |
 | [`bp presence`](bp-presence.md) |  | See who is there, and set my status |
 | [`bp calendar`](bp-calendar.md) | `cal` | My agenda, and the calendars |
 | [`bp events`](bp-events.md) | `ev` | The events of the calendars, and my invitations |

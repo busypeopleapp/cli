@@ -17,7 +17,7 @@ bp |alias|Manage your shortcuts of bp commands
 bp |api|Call any route of the API
 bp |auth|Sign in to workspaces and manage their sessions
 bp |calendar|My agenda, and the calendars
-bp |calls|See the calls of the chats, end them, invite guests
+bp |calls|See the calls of the chats, end them, invite guests and bots
 bp |chats|List and manage the chats: channels, groups, topics and direct chats
 bp |chat|Chat full screen: my chats, their messages and threads, live
 bp |completion|Print the completion script of a shell (bash, zsh, fish, pwsh)

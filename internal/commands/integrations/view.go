@@ -23,7 +23,7 @@ type action = func(ctx context.Context, env tui.Env, i integration) (string, err
 // key for each thing to do.
 func (o *opened) view(ctx context.Context, env tui.Env, found []integration) error {
 	loc := o.st.Locale
-	// links are the setups no browser opened, printed once the view closes.
+	// links are the setups and settings no browser opened, printed once the view closes.
 	var links []string
 	// toSetup opens a setup, and says what was done before it.
 	toSetup := func(done, link string) string {
@@ -32,6 +32,13 @@ func (o *opened) view(ctx context.Context, env tui.Env, found []integration) err
 			return loc.Get("%s: its setup link is shown when this list closes", done)
 		}
 		return loc.Get("%s: finish its setup in the browser", done)
+	}
+	toSettings := func(name, link string) string {
+		if err := o.browse(link); err != nil {
+			links = append(links, link)
+			return loc.Get("%s: the link of its settings is shown when this list closes", name)
+		}
+		return loc.Get("the settings of %s are open in the browser", name)
 	}
 	err := tui.Records[integration]{
 		Title: loc.Get("Integrations"), Columns: columns(o.st), Row: o.row, List: o.list,
@@ -52,6 +59,18 @@ func (o *opened) view(ctx context.Context, env tui.Env, found []integration) err
 						return "", err
 					}
 					return toSetup(i.Name, redirect.SetupRedirect), nil
+				},
+			},
+			{
+				Key:     "o",
+				Help:    loc.Get("settings"),
+				Enabled: configurable,
+				Run: func(ctx context.Context, _ tui.Env, i integration) (string, error) {
+					redirect, err := o.settings(ctx, i)
+					if err != nil {
+						return "", err
+					}
+					return toSettings(i.Name, redirect.SettingsRedirect), nil
 				},
 			},
 			{Key: "a", Help: loc.Get("approve"), Enabled: hasUpdate, Run: o.approveIn},

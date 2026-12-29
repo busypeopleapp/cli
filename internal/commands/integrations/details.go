@@ -31,6 +31,7 @@ func listingOf(i integration) *listing {
 		TermsUrl:         i.TermsUrl,
 		ChangelogUrl:     i.ChangelogUrl,
 		SetupUrl:         i.SetupUrl,
+		SettingsUrl:      i.SettingsUrl,
 		WebhookUrl:       i.WebhookUrl,
 		Scopes:           i.Scopes,
 		Events:           i.Events,
@@ -105,6 +106,7 @@ func (o *opened) about(ctx context.Context, l *listing) ([]output.Field, error) 
 		output.Field{Label: loc.Get("Terms of service"), Value: deref(l.TermsUrl)},
 		output.Field{Label: loc.Get("Changes"), Value: deref(l.ChangelogUrl)},
 		output.Field{Label: loc.Get("Setup page"), Value: l.SetupUrl},
+		output.Field{Label: loc.Get("Settings page"), Value: deref(l.SettingsUrl)},
 		output.Field{Label: loc.Get("Webhook"), Value: deref(l.WebhookUrl)},
 	), nil
 }

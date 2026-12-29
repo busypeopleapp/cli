@@ -27,7 +27,8 @@ bp n email set --digest daily --at 08:30
     - `c` copies the bp command that shows the subject to the clipboard (OSC 52). The footer says what was copied (green), that there is nothing to copy (blue), or the error (red). Some of these commands come with later milestones, all before publication.
       - Tasks: `bp t c ls <n>` for a comment, `bp p show <project>` for several assigned at once, `bp t show <n>` otherwise.
       - Pages: `bp d comments ls`, `bp d approvals ls` or `bp d show <page>`.
-      - Events: `bp ev show <event>` (with `--occurrence`), or `bp ev call show` for a guest waiting.
+      - Events: `bp ev show <event>` (with `--occurrence`), or `bp ev call show` for a guest waiting or a bot that didn't join its call.
+      - Calls of chats: `bp calls current <chat>`, for a bot that didn't join.
       - Exports: `bp me export download <export>` or `bp me export ls`.
       - Reminders: `bp rem ls`. Emoji: `bp wsp emoji ls`.
       - Integrations: `bp int approve`, `bp int webhook resume` or `bp int show`.

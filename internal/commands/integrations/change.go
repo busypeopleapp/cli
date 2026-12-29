@@ -186,22 +186,31 @@ func bullets(list []string) string {
 // The code in it works once, for 5 minutes.
 func (o *opened) goSetup(raw any, done, link string, printOnly bool) error {
 	loc := o.st.Locale
+	return o.follow(raw, link, printOnly,
+		loc.Get("%s: finish its setup in the browser", done),
+		loc.Get("%s: finish its setup at this link, within 5 minutes", done))
+}
+
+// follow opens link in the browser and says opened, or prints it after
+// printed when printOnly, or when no browser opens.
+func (o *opened) follow(raw any, link string, printOnly bool, opened, printed string) error {
+	loc := o.st.Locale
 	if !printOnly {
 		err := o.browse(link)
 		if err == nil {
-			return o.st.Printer.Message(raw, loc.Get("%s: finish its setup in the browser", done))
+			return o.st.Printer.Message(raw, opened)
 		}
 		if err = o.st.Printer.Notice(loc.Get("Can't open the browser (%v): open the link below.", err)); err != nil {
 			return err
 		}
 	}
-	if err := o.st.Printer.Notice(loc.Get("%s: finish its setup at this link, within 5 minutes", done)); err != nil {
+	if err := o.st.Printer.Notice(printed); err != nil {
 		return err
 	}
 	return o.st.Printer.Value(raw, link)
 }
 
-// browse opens a setup link, whose address is the integration's choice:
+// browse opens a link of an integration, whose address is the integration's choice:
 // a web page and nothing else.
 func (o *opened) browse(link string) error {
 	u, err := url.Parse(link)
@@ -235,6 +244,43 @@ func setupCommand(st *app.State) *cli.Command {
 func (o *opened) setup(ctx context.Context, i integration) (*api.IntegrationsSetupRedirectOutput, error) {
 	res, err := o.c.IntegrationsIdSetupPostWithResponse(ctx, i.Id,
 		&api.IntegrationsIdSetupPostParams{XBusypeopleWorkspace: o.r.Workspace()})
+	if err != nil {
+		return nil, o.refused(err)
+	}
+	return res.JSON200, nil
+}
+
+// configurable tells whether the settings of i, on its site, open now.
+func configurable(i integration) bool { return i.CanOpenSettings }
+
+func settingsCommand(st *app.State) *cli.Command {
+	loc := st.Locale
+	return onOne(st, &cli.Command{
+		Name:  "settings",
+		Usage: loc.Get("Open an integration's own settings, on its site"),
+		Description: loc.Get(
+			"Opens the browser with a code that tells the integration who you are, which works once, for 5 minutes. Its secret and its access stay as they are.",
+		),
+		Flags: []cli.Flag{&cli.BoolFlag{
+			Name: flagNoBrowser, Usage: loc.Get("prints the link of the settings instead of opening it"),
+		}},
+	}, configurable, func(ctx context.Context, cmd *cli.Command, o *opened, i integration) error {
+		if i.SettingsUrl == nil {
+			return exitcode.New(exitcode.NotFound, loc.Errorf("%s has no settings of its own", i.Name))
+		}
+		redirect, err := o.settings(ctx, i)
+		if err != nil {
+			return err
+		}
+		return o.follow(redirect, redirect.SettingsRedirect, cmd.Bool(flagNoBrowser),
+			loc.Get("the settings of %s are open in the browser", i.Name),
+			loc.Get("The settings of %s are at this link, for 5 minutes", i.Name))
+	})
+}
+
+func (o *opened) settings(ctx context.Context, i integration) (*api.IntegrationsSettingsRedirectOutput, error) {
+	res, err := o.c.IntegrationsIdSettingsPostWithResponse(ctx, i.Id,
+		&api.IntegrationsIdSettingsPostParams{XBusypeopleWorkspace: o.r.Workspace()})
 	if err != nil {
 		return nil, o.refused(err)
 	}

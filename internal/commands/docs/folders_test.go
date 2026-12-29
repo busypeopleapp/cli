@@ -215,6 +215,41 @@ func TestProjectsFolders(t *testing.T) {
 	}
 }
 
+func TestIntegrationsFolders(t *testing.T) {
+	t.Parallel()
+	f := signedIn(t)
+	integrations := folder(archiveID, "integrations", "")
+	integrations["system"] = "integrations"
+	acme := folder(plansID, "Acme CI", archiveID)
+	acme["system"] = "integration"
+	f.Answer("GET /documents/folders/"+archiveID, http.StatusOK, integrations)
+	f.Answer("GET /documents/folders/"+plansID, http.StatusOK, acme)
+	f.Answer("POST /documents/folders", http.StatusCreated, folder(specsID, "Notes", plansID))
+	f.Answer("GET /documents/folders/"+specsID+"/path", http.StatusOK, map[string]any{"list": []any{
+		integrations, acme, folder(specsID, "Notes", plansID),
+	}})
+
+	for _, args := range [][]string{
+		{"fd", "rename", plansID, "CI"},
+		{"fd", "mv", plansID, "--to", "/"},
+		{"fd", "rm", archiveID},
+	} {
+		code, _, stderr := f.Run(t, args...)
+		assert.Equal(t, exitcode.Usage, code, args)
+		assert.Contains(t, stderr, "is a folder of the integrations: it can't be renamed, moved or trashed", args)
+	}
+	code, _, stderr := f.Run(t, "fd", "mkdir", "Notes", "--parent", archiveID)
+	assert.Equal(t, exitcode.Usage, code)
+	assert.Contains(t, stderr, "nothing can be created in integrations")
+	for _, call := range f.Calls() {
+		assert.Equal(t, http.MethodGet, call.Method, "nothing changed")
+	}
+
+	// The folder of an integration takes folders, as a project's does.
+	code, _, stderr = f.Run(t, "fd", "mkdir", "Notes", "--parent", plansID)
+	assert.Equal(t, exitcode.OK, code, stderr)
+}
+
 func TestTrashWithoutArguments(t *testing.T) {
 	t.Parallel()
 	f := signedIn(t)

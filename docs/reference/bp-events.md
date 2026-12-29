@@ -160,7 +160,7 @@ Those of the coming year without --from and --to; an event that repeats shows on
 
 ## bp events call
 
-See the call of an event, and end it
+See the call of an event, end it, and manage its bots
 
 ```sh
 bp events call [command [command options]]
@@ -191,6 +191,63 @@ bp events call end [options] <event>
 ```
 
 For who started it and the organizer of the event. Asks first (--yes in scripts).
+
+**Flags**
+
+| Flag | Does |
+|---|---|
+| `--occurrence <day>` | the call of the occurrence of this day: friday, 2026-12-24; the one now or the next otherwise |
+
+## bp events call bots
+
+See the bots listening to the call going on, invite and remove them
+
+```sh
+bp events call bots [command [command options]]
+```
+
+The bot of an integration, to transcribe a call for example: one at most in a call. It only hears the people who accept, each asked in the apps at every call.
+
+## bp events call bots list (ls)
+
+List the bots invited to the call going on, or in it
+
+```sh
+bp events call bots list [options] <event>
+```
+
+**Flags**
+
+| Flag | Does |
+|---|---|
+| `--occurrence <day>` | the call of the occurrence of this day: friday, 2026-12-24; the one now or the next otherwise |
+
+## bp events call bots invite
+
+Invite a bot to the call going on
+
+```sh
+bp events call bots invite [options] <event> <bot>
+```
+
+For who started the call, and the organizer of its event. A bot is named by its name, its handle (@acme) or its id. It has a minute to join: you get a notification when it doesn't.
+
+**Flags**
+
+| Flag | Does |
+|---|---|
+| `--project, -p <project>` | the project the call is about, told to the bot when it sees it |
+| `--occurrence <day>` | the call of the occurrence of this day: friday, 2026-12-24; the one now or the next otherwise |
+
+## bp events call bots remove (rm)
+
+Take a bot out of the call going on, or its invitation back
+
+```sh
+bp events call bots remove [options] <event> [bot]
+```
+
+For who started the call, and the organizer of its event. The bot stops listening at once. Without a name, the only one there.
 
 **Flags**
 

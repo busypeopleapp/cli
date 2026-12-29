@@ -29,7 +29,13 @@ const (
 	beachID   = "0199e000-0000-7000-8000-000000000031"
 	officeID  = "0199e000-0000-7000-8000-000000000032"
 	newID     = "0199e000-0000-7000-8000-000000000033"
-	route     = "/chats/" + generalID + "/calls"
+	acmeID    = "0199e000-0000-7000-8000-000000000041"
+	acmeUser  = "0199e000-0000-7000-8000-000000000042"
+	otherUser = "0199e000-0000-7000-8000-000000000043"
+	storeID   = "0199e000-0000-7000-8000-000000000051"
+	// storeProject is the project store of testhelpers.
+	storeProject = "0199b000-0000-7000-8000-000000000101"
+	route        = "/chats/" + generalID + "/calls"
 )
 
 func device(user, name string, left any) any {
@@ -198,6 +204,123 @@ func TestGuests(t *testing.T) {
 	code, _, stderr = f.Run(t, "calls", "guests", "revoke", "general", "zoe@example.org")
 	require.Equal(t, exitcode.OK, code, stderr)
 	assert.Len(t, changes(f), 2)
+}
+
+// bot is a bot of the call going on in general.
+func bot(state string) map[string]any {
+	return map[string]any{
+		"id":          acmeID,
+		"user":        acmeUser,
+		"integration": storeID,
+		"name":        "Acme Notes",
+		"state":       state,
+		"invited_at":  "2026-12-20T10:02:00Z",
+		"invited_by":  map[string]any{"user": testhelpers.BobID, "name": "Bob Martin"},
+	}
+}
+
+// answerBots answers that a call with the bots of the function is going on in
+// general.
+func answerBots(f *testhelpers.SignedIn, bots func() []any) {
+	f.Answer("GET api.example.com"+route+"/current", http.StatusOK, func(*http.Request) any {
+		c := call(nowID, nil, device(testhelpers.BobID, "", nil))
+		c["bots"] = bots()
+		return c
+	})
+}
+
+func TestBots(t *testing.T) {
+	t.Parallel()
+	f := signedIn(t)
+	bots := []any{bot("listening")}
+	answerBots(f, func() []any { return bots })
+	f.Answer("DELETE "+route+"/"+nowID+"/bots/"+acmeID, http.StatusNoContent, nil)
+
+	code, stdout, stderr := f.Run(t, "calls", "current", "general")
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Contains(t, stdout, "Bots: Acme Notes (listening)")
+	code, stdout, stderr = f.Run(t, "calls", "bots", "ls", "general")
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Contains(t, stdout, acmeID+"\tAcme Notes\tlistening")
+	assert.Contains(t, stdout, "Bob Martin")
+	code, stdout, stderr = f.Run(t, "--json", "calls", "bots", "ls", "general")
+	require.Equal(t, exitcode.OK, code, stderr)
+	var list []map[string]any
+	require.NoError(t, json.Unmarshal([]byte(stdout), &list), stdout)
+	assert.Equal(t, "listening", list[0]["state"])
+	code, _, _ = f.Run(t, "calls", "bots", "ls", "quiet")
+	assert.Equal(t, exitcode.NotFound, code)
+
+	code, _, stderr = f.Run(t, "calls", "bots", "rm", "general", "someone")
+	assert.Equal(t, exitcode.NotFound, code)
+	assert.Contains(t, stderr, "no bot someone in the call of")
+	assert.Empty(t, changes(f))
+	for _, args := range [][]string{{"acme notes"}, {acmeID}, {acmeUser}, nil} {
+		code, _, stderr = f.Run(t, append([]string{"calls", "bots", "rm", "general"}, args...)...)
+		require.Equal(t, exitcode.OK, code, stderr)
+		assert.Contains(t, stderr, "Acme Notes removed from the call of")
+	}
+	assert.Len(t, changes(f), 4)
+
+	bots = []any{}
+	code, stdout, stderr = f.Run(t, "calls", "current", "general")
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.NotContains(t, stdout, "Bots")
+	code, _, stderr = f.Run(t, "calls", "bots", "rm", "general")
+	assert.Equal(t, exitcode.NotFound, code)
+	assert.Contains(t, stderr, "no bot is in the call of")
+}
+
+func TestInviteBot(t *testing.T) {
+	t.Parallel()
+	f := signedIn(t)
+	member := func(id, name, handle string, able bool) any {
+		return map[string]any{
+			"user_id": id, "email": "", "first_name": name, "kind": "bot",
+			"bot": map[string]any{"integration": storeID, "handle": handle, "can_join_calls": able},
+		}
+	}
+	f.Answer("GET api.example.com/workspaces/members", http.StatusOK, map[string]any{"list": []any{
+		member(acmeUser, "Acme Notes", "acme", true), member(otherUser, "Deaf", "deaf", false),
+	}})
+	f.Answer(
+		"GET api.example.com/projects/store",
+		http.StatusOK,
+		map[string]any{"id": storeID, "slug": "store", "name": "Store"},
+	)
+	f.Answer("POST "+route+"/"+nowID+"/bots", http.StatusCreated, map[string]any{
+		"bot": bot("invited"), "call": call(nowID, nil),
+	})
+
+	for _, ref := range []string{"@acme", "ACME", "acme notes", acmeUser} {
+		code, _, stderr := f.Run(t, "calls", "bots", "invite", "general", ref)
+		require.Equal(t, exitcode.OK, code, stderr)
+		assert.Contains(t, stderr, "Acme Notes invited to the call of")
+	}
+	sent := changes(f)
+	require.Len(t, sent, 4)
+	assert.Equal(t, map[string]any{"bot": acmeUser}, sent[0].Body)
+	code, _, stderr := f.Run(t, "calls", "bots", "invite", "general", "acme", "--project", "store")
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Equal(t, storeProject, changes(f)[4].Body["project"])
+
+	code, _, stderr = f.Run(t, "calls", "bots", "invite", "general", "deaf")
+	assert.Equal(t, exitcode.NotFound, code)
+	assert.Contains(t, stderr, "no bot deaf can join calls")
+	code, _, _ = f.Run(t, "calls", "bots", "invite", "general")
+	assert.Equal(t, exitcode.Usage, code)
+	assert.Len(t, changes(f), 5)
+
+	_, stdout, _ := f.Run(t, "calls", "bots", "invite", "general", "--generate-shell-completion")
+	assert.Contains(t, stdout, "acme:Acme Notes")
+	assert.NotContains(t, stdout, "deaf")
+
+	f.Answer("POST api.example.com"+route+"/"+nowID+"/bots", http.StatusForbidden, map[string]any{
+		"type": "NotAllowedToManageBot", "message": "only who started the call manages its bots",
+	})
+	code, _, stderr = f.Run(t, "calls", "bots", "invite", "general", "acme")
+	assert.Equal(t, exitcode.Forbidden, code)
+	assert.Contains(t, stderr, "only who started the call")
 }
 
 func TestBackgrounds(t *testing.T) {

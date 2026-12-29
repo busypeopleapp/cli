@@ -34,6 +34,7 @@ Packages marked *(planned)* don't exist yet: create them where shown when their 
 - `internal/refs/`: references typed by users (project and group slugs, `#123`, members and `me`, milestones, sprints, boards, statuses, labels; later page paths and `#channel`), resolved through the API and completed.
 - `internal/taskmeta/`: the task statuses and label categories of a project group or a project, the `statuses` and `labels` subcommands `bp pg` and `bp p` share.
 - `internal/memberscmd/`: the add and remove subcommands of members and admins that `bp pg`, `bp p` and `bp g` share.
+- `internal/callbots/`: the bots of the integrations in a call: who they are, and the `bots` subcommand `bp calls` and `bp events call` share.
 - `internal/kanban/`: the board of a project's tasks: its columns, the moves the status graph allows, and the interactive kanban of `bp p boards show`.
 - `internal/when/`: dates and times of flags (`--since 7d`, `--from yesterday`, `--to 2026-12-31`).
 - `internal/apicmd/`: what `bp api` knows of the API: the index of its routes and schemas (built at run time from `pkg/api`'s embedded OpenAPI document, `api.OpenAPIJSON`), JSONC body templates, their checks, the editor loop.

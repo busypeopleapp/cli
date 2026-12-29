@@ -54,9 +54,14 @@ const (
 	levelManage = "manage"
 )
 
-// systemProjects is the system of the /projects folder, where nothing is
-// created; a project's folder is the system project.
-const systemProjects = "projects"
+// The systems of the folders the server makes: /projects and
+// /integrations, where nothing is created, and the folder of an integration;
+// a project's folder is the system project.
+const (
+	systemProjects     = "projects"
+	systemIntegrations = "integrations"
+	systemIntegration  = "integration"
+)
 
 // folderAndName are the arguments of bp fd rename.
 const folderAndName = 2
@@ -404,14 +409,26 @@ func withFolder(
 }
 
 // changeable tells whether folder can be renamed, moved or trashed: not
-// /projects nor a project's folder, not in an archived project.
+// /projects, /integrations nor a folder of a project or of an integration,
+// not in an archived project.
 func changeable(folder *api.DocumentsFolderOutput) bool {
 	return folder.System == nil && !folder.ReadOnly
 }
 
+// closed tells whether nothing can be created in folder: /projects,
+// /integrations and the folders of an archived project.
+func closed(folder *api.DocumentsFolderOutput) bool {
+	system := deref(folder.System)
+	return folder.ReadOnly || system == systemProjects || system == systemIntegrations
+}
+
 // fixedFolder refuses a folder that can't be renamed, moved or trashed.
 func fixedFolder(st *app.State, folder *api.DocumentsFolderOutput) error {
+	system := deref(folder.System)
 	switch {
+	case system == systemIntegrations || system == systemIntegration:
+		return app.UsageError{Err: st.Locale.Errorf(
+			"%s is a folder of the integrations: it can't be renamed, moved or trashed", folder.Name)}
 	case folder.System != nil:
 		return app.UsageError{Err: st.Locale.Errorf(
 			"%s is a folder of the projects: it can't be renamed, moved or trashed", folder.Name)}
@@ -468,7 +485,7 @@ func (o *opened) subfolder(
 	if !create {
 		return nil, app.UsageError{Err: loc.Errorf("no folder %s: give --parents to create it", name)}
 	}
-	if parent != nil && (parent.ReadOnly || (parent.System != nil && *parent.System == systemProjects)) {
+	if parent != nil && closed(parent) {
 		return nil, app.UsageError{Err: loc.Errorf("nothing can be created in %s", parent.Name)}
 	}
 	res, err := o.r.Client().DocumentsFoldersPostWithResponse(ctx,
