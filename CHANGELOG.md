@@ -16,15 +16,19 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Feat
 
 #### documentation
+- show and use the buttons under bots' messages ([#18](https://github.com/busypeopleapp/cli/issues/18)) ([6fe92ef](https://github.com/busypeopleapp/cli/commit/6fe92ef996a8286dc0727575c6b15e557f4e3826))
 - invite bots to calls and open the settings of integrations ([#17](https://github.com/busypeopleapp/cli/issues/17)) ([3db2b51](https://github.com/busypeopleapp/cli/commit/3db2b51d8741e524213a8a812ac87a5c52849196))
 
 #### foundation
+- show and use the buttons under bots' messages ([#18](https://github.com/busypeopleapp/cli/issues/18)) ([6fe92ef](https://github.com/busypeopleapp/cli/commit/6fe92ef996a8286dc0727575c6b15e557f4e3826))
 - invite bots to calls and open the settings of integrations ([#17](https://github.com/busypeopleapp/cli/issues/17)) ([3db2b51](https://github.com/busypeopleapp/cli/commit/3db2b51d8741e524213a8a812ac87a5c52849196))
 
 #### tooling
+- show and use the buttons under bots' messages ([#18](https://github.com/busypeopleapp/cli/issues/18)) ([6fe92ef](https://github.com/busypeopleapp/cli/commit/6fe92ef996a8286dc0727575c6b15e557f4e3826))
 - invite bots to calls and open the settings of integrations ([#17](https://github.com/busypeopleapp/cli/issues/17)) ([3db2b51](https://github.com/busypeopleapp/cli/commit/3db2b51d8741e524213a8a812ac87a5c52849196))
 
 #### translations
+- show and use the buttons under bots' messages ([#18](https://github.com/busypeopleapp/cli/issues/18)) ([6fe92ef](https://github.com/busypeopleapp/cli/commit/6fe92ef996a8286dc0727575c6b15e557f4e3826))
 - invite bots to calls and open the settings of integrations ([#17](https://github.com/busypeopleapp/cli/issues/17)) ([3db2b51](https://github.com/busypeopleapp/cli/commit/3db2b51d8741e524213a8a812ac87a5c52849196))
 
 ### Test
