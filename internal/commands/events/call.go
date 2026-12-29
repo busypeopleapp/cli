@@ -11,6 +11,7 @@ import (
 
 	"busypeople.tech/cli/internal/agenda"
 	"busypeople.tech/cli/internal/app"
+	"busypeople.tech/cli/internal/callbots"
 	"busypeople.tech/cli/internal/complete"
 	"busypeople.tech/cli/internal/exitcode"
 	"busypeople.tech/cli/internal/output"
@@ -20,11 +21,11 @@ func callCommand(st *app.State) *cli.Command {
 	loc := st.Locale
 	return &cli.Command{
 		Name:  flagCall,
-		Usage: loc.Get("See the call of an event, and end it"),
+		Usage: loc.Get("See the call of an event, end it, and manage its bots"),
 		Description: loc.Get(
 			"For its organizer and those invited. Starting and joining it is done in the apps: bp events show --web opens the event there.",
 		),
-		Commands: []*cli.Command{callShowCommand(st), callEndCommand(st)},
+		Commands: []*cli.Command{callShowCommand(st), callEndCommand(st), callBotsCommand(st)},
 	}
 }
 
@@ -50,6 +51,10 @@ func callShowCommand(st *app.State) *cli.Command {
 				output.Field{Label: loc.Get("Started"), Value: c.Call.StartedAt.Local().Format(momentFormat)},
 				output.Field{Label: loc.Get("In it"), Value: strings.Join(o.inCall(ctx, c), ", ")},
 			)
+			if len(c.Call.Bots) > 0 {
+				fields = append(fields,
+					output.Field{Label: loc.Get("Bots"), Value: callbots.Names(loc, c.Call.Bots)})
+			}
 		}
 		return st.Printer.Object(c, fields)
 	})
@@ -95,26 +100,39 @@ func onCall(
 	cmd *cli.Command,
 	run func(ctx context.Context, o *opened, e *api.CalendarsEventOutput, occ *api.CalendarsOccurrenceOutput) error,
 ) *cli.Command {
-	cmd.Flags = []cli.Flag{occurrenceFlag(st.Locale.Get(
-		"the call of the occurrence of this `day`: friday, 2026-12-24; the one now or the next otherwise"))}
+	cmd.Flags = []cli.Flag{callOccurrenceFlag(st)}
 	return complete.Set(onEvent(st, cmd, 1,
 		func(ctx context.Context, cmd *cli.Command, o *opened, e *api.CalendarsEventOutput, _ []string) error {
-			occ := new(asOccurrence(e))
-			var err error
-			switch {
-			case deref(e.Recurrence) == "" && cmd.IsSet(flagOccurrence):
-				return app.UsageError{Err: st.Locale.Errorf("%s doesn't repeat: leave --occurrence out", title(st, e))}
-			case deref(e.Recurrence) == "":
-			case cmd.IsSet(flagOccurrence):
-				occ, err = o.named(ctx, e, cmd.String(flagOccurrence))
-			default:
-				occ, err = o.now(ctx, e)
-			}
+			occ, err := o.ofCall(ctx, cmd, e)
 			if err != nil {
 				return err
 			}
 			return run(ctx, o, e, occ)
 		}), eventSpec(st))
+}
+
+func callOccurrenceFlag(st *app.State) cli.Flag {
+	return occurrenceFlag(st.Locale.Get(
+		"the call of the occurrence of this `day`: friday, 2026-12-24; the one now or the next otherwise"))
+}
+
+// ofCall is the occurrence of e whose call cmd is about: the one of
+// --occurrence, else the one now or the next; e itself when it doesn't
+// repeat.
+func (o *opened) ofCall(
+	ctx context.Context, cmd *cli.Command, e *api.CalendarsEventOutput,
+) (*api.CalendarsOccurrenceOutput, error) {
+	switch {
+	case deref(e.Recurrence) == "" && cmd.IsSet(flagOccurrence):
+		return nil, app.UsageError{
+			Err: o.st.Locale.Errorf("%s doesn't repeat: leave --occurrence out", title(o.st, e)),
+		}
+	case deref(e.Recurrence) == "":
+		return new(asOccurrence(e)), nil
+	case cmd.IsSet(flagOccurrence):
+		return o.named(ctx, e, cmd.String(flagOccurrence))
+	}
+	return o.now(ctx, e)
 }
 
 // now is the occurrence of e whose call one means: the one going on, else

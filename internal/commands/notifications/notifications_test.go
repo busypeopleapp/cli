@@ -2,6 +2,7 @@ package notifications_test
 
 import (
 	"fmt"
+	"maps"
 	"net/http"
 	"strings"
 	"testing"
@@ -116,6 +117,29 @@ func TestAssignedTasks(t *testing.T) {
 	assert.Equal(t, `"Bob Martin assigned you a task"
 "Bob Martin assigned you 2 tasks"
 "Someone assigned you a task"
+`, stdout)
+}
+
+func TestBotNotJoined(t *testing.T) {
+	t.Parallel()
+	f := testhelpers.SignIn(t, notifications.Command)
+	notJoined := func(id string, more map[string]any) map[string]any {
+		data := map[string]any{"bot": bob, "name": "Acme CI", "call": fourth, "chat": fifth}
+		maps.Copy(data, more)
+		return notification(id, "call.bot_not_joined", nil, data, readTime)
+	}
+	f.Answer("GET /notifications", http.StatusOK, map[string]any{"list": []any{
+		notJoined(first, nil),
+		notJoined(second, map[string]any{"refused": true}),
+		notJoined(third, map[string]any{
+			"refused": true, "reason": map[string]any{"en_US": "No\n minutes left", "de_DE": "Keine Minuten"},
+		}),
+	}})
+	code, stdout, stderr := f.Run(t, "n", "ls", "--jq", ".[].text")
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Equal(t, `"Acme CI did not join the call you invited it to"
+"Acme CI refused to join the call you invited it to"
+"Acme CI refused to join the call you invited it to: No minutes left"
 `, stdout)
 }
 

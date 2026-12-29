@@ -16,7 +16,7 @@ List the integrations, the first added first
 bp integrations list
 ```
 
-In the interactive mode, a view: Enter shows an integration, n adds one, s opens its setup, a approves its update, l lists its webhook deliveries, c its calls, r resumes its webhook, d removes it.
+In the interactive mode, a view: Enter shows an integration, n adds one, s opens its setup, o its own settings, a approves its update, l lists its webhook deliveries, c its calls, r resumes its webhook, d removes it.
 
 ## bp integrations show
 
@@ -66,6 +66,22 @@ Opens the browser on the site of the integration, with a code that works once, f
 | Flag | Does |
 |---|---|
 | `--no-browser` | prints the link of the setup instead of opening it |
+
+## bp integrations settings
+
+Open an integration's own settings, on its site
+
+```sh
+bp integrations settings [options] <integration>
+```
+
+Opens the browser with a code that tells the integration who you are, which works once, for 5 minutes. Its secret and its access stay as they are.
+
+**Flags**
+
+| Flag | Does |
+|---|---|
+| `--no-browser` | prints the link of the settings instead of opening it |
 
 ## bp integrations approve
 

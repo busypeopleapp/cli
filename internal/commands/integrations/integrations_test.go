@@ -23,7 +23,11 @@ const (
 	eventID = "0199a000-0000-7000-8000-00000000b004"
 
 	manifest = "https://acme.example.org/manifest.json"
-	setupURL = "https://acme.example.org/setup?code=once"
+	// flag asks for the completion of what precedes it.
+	flag = "--generate-shell-completion"
+
+	setupURL    = "https://acme.example.org/setup?code=once"
+	settingsURL = "https://acme.example.org/settings?code=once"
 )
 
 type object = map[string]any
@@ -43,7 +47,7 @@ func TestShow(t *testing.T) {
 	stdout := ok(t, f, "show", "@acme")
 	for _, want := range []string{
 		"Acme CI", "tasks:read: Read the tasks", "task.created", "Acme (hi@acme.example.org)", "Ada Lovelace",
-		"tasks:write: Change the tasks", "project management", manifest,
+		"tasks:write: Change the tasks", "project management", manifest, "https://acme.example.org/settings",
 	} {
 		assert.Contains(t, stdout, want)
 	}
@@ -118,6 +122,24 @@ func TestSetup(t *testing.T) {
 	require.Equal(t, exitcode.OK, code, stderr)
 	assert.Contains(t, stderr, "no display")
 	assert.Equal(t, setupURL, strings.TrimSpace(stdout))
+}
+
+func TestSettings(t *testing.T) {
+	t.Parallel()
+	f, opened := workspace(t)
+	f.Answer("POST /integrations/"+acmeID+"/settings", 200, object{"settings_redirect": settingsURL})
+
+	assert.Contains(t, says(t, f, "settings", "acme"), "the settings of Acme CI are open in the browser")
+	assert.Equal(t, []string{settingsURL}, *opened)
+	assert.Equal(t, settingsURL, strings.TrimSpace(ok(t, f, "settings", "acme", "--no-browser")))
+	assert.Len(t, *opened, 1)
+
+	before := len(changes(f))
+	fails(t, f, exitcode.NotFound, "settings", "build")
+	assert.Len(t, changes(f), before, "nothing asked for an integration without settings")
+	stdout := ok(t, f, "settings", flag)
+	assert.Contains(t, stdout, acmeID)
+	assert.NotContains(t, stdout, buildID, "it has no settings")
 }
 
 func TestChanges(t *testing.T) {
@@ -196,7 +218,6 @@ func TestScopes(t *testing.T) {
 func TestCompletion(t *testing.T) {
 	t.Parallel()
 	f, _ := workspace(t)
-	const flag = "--generate-shell-completion"
 	assert.Contains(t, ok(t, f, "show", flag), buildID, "a name with a space completes as its id")
 	stdout := ok(t, f, "approve", flag)
 	assert.Contains(t, stdout, acmeID)
@@ -206,30 +227,32 @@ func TestCompletion(t *testing.T) {
 
 func acme() object {
 	return object{
-		"id":               acmeID,
-		"name":             "Acme CI",
-		"handle":           "acme",
-		"summary":          "Builds things",
-		"state":            "update_pending",
-		"bot":              adaID,
-		"added_at":         "2026-12-01T10:00:00Z",
-		"added_by":         adaID,
-		"categories":       []string{"project_management"},
-		"data_location":    []string{"FR"},
-		"delivery":         "websocket",
-		"events":           []string{"task.created"},
-		"scopes":           []string{"tasks:read"},
-		"license":          nil,
-		"logo_url":         nil,
-		"manifest_url":     manifest,
-		"manifest_warning": nil,
-		"pricing":          "free",
-		"publisher":        object{"name": "Acme", "email": "hi@acme.example.org"},
-		"screenshots":      []any{},
-		"setup_url":        "https://acme.example.org/setup",
-		"stopped_by":       nil,
-		"support":          nil,
-		"webhook":          nil,
+		"id":                acmeID,
+		"name":              "Acme CI",
+		"handle":            "acme",
+		"summary":           "Builds things",
+		"state":             "update_pending",
+		"bot":               adaID,
+		"added_at":          "2026-12-01T10:00:00Z",
+		"added_by":          adaID,
+		"categories":        []string{"project_management"},
+		"data_location":     []string{"FR"},
+		"delivery":          "websocket",
+		"events":            []string{"task.created"},
+		"scopes":            []string{"tasks:read"},
+		"license":           nil,
+		"logo_url":          nil,
+		"manifest_url":      manifest,
+		"manifest_warning":  nil,
+		"pricing":           "free",
+		"publisher":         object{"name": "Acme", "email": "hi@acme.example.org"},
+		"screenshots":       []any{},
+		"setup_url":         "https://acme.example.org/setup",
+		"settings_url":      "https://acme.example.org/settings",
+		"can_open_settings": true,
+		"stopped_by":        nil,
+		"support":           nil,
+		"webhook":           nil,
 		"update": object{
 			"added_events": []string{"task.closed"}, "added_scopes": []string{"tasks:write"}, "events": []string{},
 			"manifest_digest": "sha-2", "name": "Acme CI", "scopes": []string{},
@@ -254,6 +277,7 @@ func workspace(t *testing.T) (*testhelpers.SignedIn, *[]string) {
 			"state": "paused", "paused_at": "2026-12-20T10:00:00Z", "failing_since": "2026-12-19T10:00:00Z",
 			"pending": 3, "dropped": 1,
 		},
+		"settings_url": nil, "can_open_settings": false,
 	})
 	f.Answer("GET /integrations", 200, object{"count": 2, "max": 10, "list": []object{acme(), build}})
 	f.Answer("GET /integrations/scopes", 200, object{"list": []object{

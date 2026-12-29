@@ -1,5 +1,5 @@
 // Package calls is bp calls: the calls of the chats, who is in them and
-// their guests, and the images shown behind people on video. Taking part in
+// their guests and bots, and the images shown behind people on video. Taking part in
 // a call is for the apps.
 package calls
 
@@ -14,6 +14,7 @@ import (
 	"github.com/urfave/cli/v3"
 
 	"busypeople.tech/cli/internal/app"
+	"busypeople.tech/cli/internal/callbots"
 	"busypeople.tech/cli/internal/complete"
 	"busypeople.tech/cli/internal/conversation"
 	"busypeople.tech/cli/internal/exitcode"
@@ -28,7 +29,7 @@ func Command(st *app.State) *cli.Command {
 	loc := st.Locale
 	return &cli.Command{
 		Name:  "calls",
-		Usage: loc.Get("See the calls of the chats, end them, invite guests"),
+		Usage: loc.Get("See the calls of the chats, end them, invite guests and bots"),
 		Description: loc.Get(
 			"A chat is named as bp chats does: general, ch:general, the number of a topic's task, or its id. Starting and joining a call is done in the apps.",
 		),
@@ -37,6 +38,7 @@ func Command(st *app.State) *cli.Command {
 			currentCommand(st),
 			endCommand(st),
 			guestsCommand(st),
+			botsCommand(st),
 			backgroundsCommand(st),
 		},
 	}
@@ -157,14 +159,18 @@ func currentCommand(st *app.State) *cli.Command {
 		if err != nil {
 			return err
 		}
-		return st.Printer.Object(c, []output.Field{
+		fields := []output.Field{
 			{Label: loc.Get("Call"), Value: c.Id.String()},
 			{Label: loc.Get("Chat"), Value: o.label},
 			{Label: loc.Get("Kind"), Value: string(c.Kind)},
 			{Label: loc.Get("Started"), Value: conversation.Moment(c.StartedAt)},
 			{Label: loc.Get("By"), Value: c.StartedByName},
 			{Label: loc.Get("In it"), Value: strings.Join(names(c, true), ", ")},
-		})
+		}
+		if len(c.Bots) > 0 {
+			fields = append(fields, output.Field{Label: loc.Get("Bots"), Value: callbots.Names(loc, c.Bots)})
+		}
+		return st.Printer.Object(c, fields)
 	})
 }
 

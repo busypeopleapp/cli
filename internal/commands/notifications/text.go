@@ -1,10 +1,16 @@
 package notifications
 
 import (
+	"cmp"
+	"strings"
+
 	"busypeople.tech/server/pkg/api"
 
 	"busypeople.tech/cli/internal/i18n"
 )
+
+// kindBotNotJoined tells who invited a bot to a call that it didn't join.
+const kindBotNotJoined = "call.bot_not_joined"
 
 // sentence says what n tells, with who did it: one sentence per kind the
 // web app shows, the kind itself for others. Subjects (pages, tasks,
@@ -90,6 +96,8 @@ func calendarSentence(loc i18n.Locale, n api.NotificationsNotificationOutput, wh
 func otherSentence(loc i18n.Locale, n api.NotificationsNotificationOutput, who string) string {
 	name, _ := dataString(n.Data, "name")
 	switch n.Kind {
+	case kindBotNotJoined:
+		return botSentence(loc, n, name)
 	case "member.picture_set":
 		return loc.Get("%s changed your profile picture", who)
 	case "member.picture_removed":
@@ -111,4 +119,19 @@ func otherSentence(loc i18n.Locale, n api.NotificationsNotificationOutput, who s
 		return loc.Get("The webhook of %s failed for a day and was paused", name)
 	}
 	return n.Kind
+}
+
+// botSentence says that the bot name didn't answer the invitation to a call,
+// or refused it, and why when it told.
+func botSentence(loc i18n.Locale, n api.NotificationsNotificationOutput, name string) string {
+	theirs, _ := dataString(n.Data, "reason", loc.Code())
+	english, _ := dataString(n.Data, "reason", i18n.SourceLocale)
+	refused, _ := n.Data["refused"].(bool)
+	switch reason := strings.Join(strings.Fields(cmp.Or(theirs, english)), " "); {
+	case reason != "":
+		return loc.Get("%s refused to join the call you invited it to: %s", name, reason)
+	case refused:
+		return loc.Get("%s refused to join the call you invited it to", name)
+	}
+	return loc.Get("%s did not join the call you invited it to", name)
 }

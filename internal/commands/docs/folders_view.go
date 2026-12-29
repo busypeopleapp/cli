@@ -343,16 +343,13 @@ func (v *folderView) can(level string) func(row int) bool {
 }
 
 // canAddTo tells whether folders can be created in folder (nil: the
-// root): not /projects, not in an archived project, and at the level
-// edit.
+// root): not /projects nor /integrations, not in an archived project, and
+// at the level edit.
 func canAddTo(folder *api.DocumentsFolderOutput) bool {
 	if folder == nil {
 		return true
 	}
-	if folder.ReadOnly || (folder.System != nil && *folder.System == systemProjects) {
-		return false
-	}
-	return hasLevel(string(folder.Access), levelEdit)
+	return !closed(folder) && hasLevel(string(folder.Access), levelEdit)
 }
 
 // status returns a command showing text in the table's footer.

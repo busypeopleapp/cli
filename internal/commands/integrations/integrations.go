@@ -35,8 +35,20 @@ func Command(st *app.State) *cli.Command {
 			"For the admins of the workspace. An integration is named by its name, its handle (@acme) or its id. It is a bot, member of the workspace, which reads and writes only what its scopes allow and what it can see.",
 		),
 		Commands: []*cli.Command{
-			listCommand(st), showCommand(st), previewCommand(st), addCommand(st), setupCommand(st), approveCommand(st),
-			removeCommand(st), secretCommand(st), webhookCommand(st), deliveriesCommand(st), callsCommand(st),
+			listCommand(st),
+			showCommand(st),
+			previewCommand(st),
+			addCommand(st),
+			setupCommand(st),
+			settingsCommand(st),
+			approveCommand(
+				st,
+			),
+			removeCommand(st),
+			secretCommand(st),
+			webhookCommand(st),
+			deliveriesCommand(st),
+			callsCommand(st),
 			scopesCommand(st),
 		},
 	}
@@ -68,7 +80,7 @@ func listCommand(st *app.State) *cli.Command {
 		Aliases: []string{"ls"},
 		Usage:   loc.Get("List the integrations, the first added first"),
 		Description: loc.Get(
-			"In the interactive mode, a view: Enter shows an integration, n adds one, s opens its setup, a approves its update, l lists its webhook deliveries, c its calls, r resumes its webhook, d removes it.",
+			"In the interactive mode, a view: Enter shows an integration, n adds one, s opens its setup, o its own settings, a approves its update, l lists its webhook deliveries, c its calls, r resumes its webhook, d removes it.",
 		),
 		Action: func(ctx context.Context, cmd *cli.Command) error {
 			if cmd.Args().Len() > 0 {

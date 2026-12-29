@@ -437,6 +437,10 @@ func TestCall(t *testing.T) {
 	f.Answer("GET /calendars/events/"+standupID+"/call", http.StatusOK, state(map[string]any{
 		"id": movedID, "chat": nil, "ended_at": nil, "ended_by": nil, "event": standupID, "kind": "video",
 		"message": nil, "occurrence": nil, "ring": false, "started_at": stamp(monday), "started_by": nil,
+		"bots": []any{map[string]any{
+			"id": dayOffID, "user": partyID, "integration": partyID, "name": "Acme Notes", "state": "disconnected",
+			"invited_at": stamp(monday), "invited_by": nil,
+		}},
 		"participants": []any{
 			person(partyID, map[string]any{"external": true, "name": "Zoe"}),
 			person(partyID, map[string]any{"external": true, "name": "Zoe", "device": "other"}),
@@ -451,6 +455,7 @@ func TestCall(t *testing.T) {
 	require.Equal(t, exitcode.OK, code, stderr)
 	assert.Contains(t, stdout, "State: going on\n")
 	assert.Contains(t, stdout, "In it: Zoe\n")
+	assert.Contains(t, stdout, "Bots: Acme Notes (connection lost)\n")
 
 	code, _, _ = f.Run(t, append([]string{"ev", "call", "end"}, args...)...)
 	assert.Equal(t, exitcode.Usage, code)
@@ -462,6 +467,57 @@ func TestCall(t *testing.T) {
 
 	code, _, _ = f.Run(t, "--yes", "ev", "call", "end", partyID)
 	assert.Equal(t, exitcode.NotFound, code)
+}
+
+func TestCallBots(t *testing.T) {
+	t.Parallel()
+	f := signedIn(t)
+	call := map[string]any{
+		"opens_at": stamp(monday), "closes_at": stamp(monday), "state": "ongoing", "call": map[string]any{
+			"id": movedID, "event": standupID, "kind": "video", "started_at": stamp(monday), "participants": []any{},
+			"bots": []any{map[string]any{
+				"id": dayOffID, "user": partyID, "integration": partyID, "name": "Acme Notes", "state": "invited",
+				"invited_at": stamp(monday), "invited_by": nil,
+			}},
+		},
+	}
+	path := "/calendars/events/" + standupID + "/call"
+	f.Answer("GET "+path, http.StatusOK, call)
+	f.Answer("GET /calendars/events/"+partyID+"/call", http.StatusOK, map[string]any{
+		"opens_at": stamp(monday), "closes_at": stamp(monday), "state": "open", "call": nil,
+	})
+	f.Answer("GET api.example.com/workspaces/members", http.StatusOK, map[string]any{"list": []any{map[string]any{
+		"user_id": partyID, "email": "", "first_name": "Acme Notes", "kind": "bot",
+		"bot": map[string]any{"handle": "acme", "integration": partyID, "can_join_calls": true},
+	}}})
+	f.Answer("POST "+path+"/bots", http.StatusCreated, call)
+	f.Answer("DELETE "+path+"/bots/"+dayOffID, http.StatusNoContent, nil)
+
+	run := func(args ...string) (int, string, string) {
+		return f.Run(t, append([]string{"ev", "call", "bots"}, args...)...)
+	}
+	code, stdout, stderr := run("ls", standupID)
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Contains(t, stdout, "Acme Notes\tinvited, not there yet")
+
+	code, _, stderr = run("invite", standupID, "acme", "--occurrence", day(week(1)))
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Contains(t, stderr, "Acme Notes invited to the call of Standup")
+	code, _, stderr = run("rm", standupID, "--occurrence", day(week(1)))
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Contains(t, stderr, "Acme Notes removed from the call of Standup")
+	sent := changes(f)
+	require.Len(t, sent, 2)
+	assert.Equal(t, map[string]any{"bot": partyID}, sent[0].Body)
+	for _, c := range sent {
+		assert.Contains(t, c.Query, "occurrence=")
+	}
+
+	code, _, _ = run("invite", partyID, "acme")
+	assert.Equal(t, exitcode.NotFound, code, "no call is going on")
+	code, _, _ = run("invite", standupID)
+	assert.Equal(t, exitcode.Usage, code)
+	assert.Len(t, changes(f), 2)
 }
 
 func TestCompletion(t *testing.T) {

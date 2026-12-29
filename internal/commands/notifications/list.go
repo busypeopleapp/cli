@@ -188,7 +188,7 @@ func pageCommand(kind, page string) string {
 
 // eventCommand shows an event notification's subject.
 func eventCommand(n listed, event string) string {
-	if n.Kind == "calendar.guest_waiting" {
+	if n.Kind == "calendar.guest_waiting" || n.Kind == kindBotNotJoined {
 		return "bp ev call show " + event
 	}
 	if occurrence, ok := dataString(n.Data, "occurrence"); ok {
@@ -201,6 +201,10 @@ func eventCommand(n listed, event string) string {
 func otherCommand(n listed) string {
 	integration, _ := dataString(n.Data, "integration")
 	switch n.Kind {
+	case kindBotNotJoined:
+		if chat, ok := dataString(n.Data, "chat"); ok {
+			return "bp calls current " + chat
+		}
 	case "workspace.export_ready":
 		if export, ok := dataString(n.Data, "export"); ok {
 			return "bp me export download " + export
