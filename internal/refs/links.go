@@ -13,6 +13,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/exitcode"
+	"busypeople.tech/cli/internal/i18n"
 )
 
 // Kinds of the objects a web link shows.
@@ -24,6 +25,12 @@ const (
 	KindPage         = "page"
 	KindEvent        = "event"
 	KindChat         = "chat"
+	KindReminders    = "reminders"
+	KindIntegration  = "integration"
+	// KindIntegrationSettings is an integration's own settings, on its site.
+	KindIntegrationSettings = "integration_settings"
+	// KindURL is any address of the web.
+	KindURL = "url"
 )
 
 // Prefixes of bp open's references naming the kind of a bare name.
@@ -46,6 +53,15 @@ type Link struct {
 	// or a group; empty for the workspace.
 	ID  string `json:"id,omitempty"`
 	URL string `json:"url"`
+}
+
+// Opened says that l is open in the browser, with its address, but for an
+// integration's own settings: theirs signs the user in there.
+func (l Link) Opened(loc i18n.Locale) string {
+	if l.Kind == KindIntegrationSettings {
+		return loc.Get("the integration's own settings are open in the browser")
+	}
+	return loc.Get("Opened %s", l.URL)
 }
 
 // FlagWeb is --web (-W) of the commands about one object: open its web
@@ -73,7 +89,7 @@ func Browse(st *app.State, link Link, printOnly bool) error {
 		}
 		return st.Printer.Value(link, link.URL)
 	}
-	return st.Printer.Message(link, st.Locale.Get("Opened %s", link.URL))
+	return st.Printer.Message(link, link.Opened(st.Locale))
 }
 
 // WebLink returns the web app's link of path (/tasks/124) in the
@@ -107,6 +123,34 @@ func (r *Resolver) PageLink(id uuid.UUID) Link {
 // ChatLink is the web page of the chat id.
 func (r *Resolver) ChatLink(id uuid.UUID) Link {
 	return Link{Kind: KindChat, ID: id.String(), URL: r.WebLink("/chats/" + id.String())}
+}
+
+// RemindersLink is the web page of the user's reminders.
+func (r *Resolver) RemindersLink() Link {
+	return Link{Kind: KindReminders, URL: r.WebLink("/reminders")}
+}
+
+// IntegrationLink is the web page of the integration id, for the admins of
+// the workspace.
+func (r *Resolver) IntegrationLink(id uuid.UUID) Link {
+	return Link{Kind: KindIntegration, ID: id.String(), URL: r.WebLink("/workspace/integrations/" + id.String())}
+}
+
+// IntegrationSettings asks for the link of the own settings of the
+// integration id, on its site: it says who the user is, works once, for 5
+// minutes. Its address is the integration's choice: a web page and nothing
+// else.
+func (r *Resolver) IntegrationSettings(ctx context.Context, id uuid.UUID) (*Link, error) {
+	res, err := r.c.IntegrationsIdSettingsPostWithResponse(ctx, id,
+		&api.IntegrationsIdSettingsPostParams{XBusypeopleWorkspace: r.id})
+	if err != nil {
+		return nil, r.APIError(err)
+	}
+	link := res.JSON200.SettingsRedirect
+	if u, errURL := url.Parse(link); errURL != nil || u.Scheme != "https" && u.Scheme != "http" {
+		return nil, r.st.Locale.Errorf("not a web page")
+	}
+	return &Link{Kind: KindIntegrationSettings, ID: id.String(), URL: link}, nil
 }
 
 // Open returns the link of what ref names, as bp open reads it:

@@ -29,6 +29,13 @@ type Text struct {
 	Thread uuid.UUID
 	// Voters names who chose each option of the polls.
 	Voters bool
+	// Admin is that the reader is an admin of the workspace, who has more
+	// buttons.
+	Admin bool
+	// Hint is said under the buttons of the message Hinted, when one works:
+	// how to use them.
+	Hint   string
+	Hinted uuid.UUID
 }
 
 // NewText returns a Text knowing nobody yet.
@@ -36,8 +43,8 @@ func NewText(loc i18n.Locale) *Text {
 	return &Text{Locale: loc, Names: map[uuid.UUID]string{}, Numbers: map[uuid.UUID]int64{}}
 }
 
-// People are the ids of the members messages show: who wrote them, and who
-// they name.
+// People are the ids of the members messages show: who wrote them, who they
+// name, and who used their buttons.
 func People(messages ...api.ChatsMessageOutput) []uuid.UUID {
 	var ids []uuid.UUID
 	for i := range messages {
@@ -47,7 +54,7 @@ func People(messages ...api.ChatsMessageOutput) []uuid.UUID {
 		}
 		ids = append(ids, refs.MentionedIDs(deref(m.Body))...)
 		by, users := systemPeople(m)
-		ids = append(append(ids, by...), users...)
+		ids = append(append(append(ids, by...), users...), usedBy(m)...)
 	}
 	return ids
 }
@@ -90,8 +97,8 @@ func (t *Text) Mentions(text string) string {
 	return refs.MentionNames(text, t.Names)
 }
 
-// Line is m on one line of most characters: its text, its poll's options
-// and its files.
+// Line is m on one line of most characters: its text, its poll's options,
+// its files and its buttons.
 func (t *Text) Line(m *api.ChatsMessageOutput, most int) string {
 	text := t.Body(m)
 	if m.Body == nil || *m.Body == "" {
@@ -106,6 +113,7 @@ func (t *Text) Line(m *api.ChatsMessageOutput, most int) string {
 	for _, f := range deref(m.Files) {
 		parts = append(parts, "["+f.Name+"]")
 	}
+	parts = append(parts, t.actionLines(m)...)
 	return refs.MessageLine(strings.Join(parts, " "), most)
 }
 
@@ -167,8 +175,8 @@ func (t *Text) Marks(m *api.ChatsMessageOutput) []string {
 	return marks
 }
 
-// Blocks are the paragraphs of m: its text, poll, files, reactions and
-// how many replies its thread has.
+// Blocks are the paragraphs of m: its text, poll, files, buttons, reactions
+// and how many replies its thread has.
 func (t *Text) Blocks(m *api.ChatsMessageOutput) []string {
 	loc := t.Locale
 	var list []string
@@ -184,6 +192,9 @@ func (t *Text) Blocks(m *api.ChatsMessageOutput) []string {
 			continue
 		}
 		list = append(list, "📎 "+Escape(f.Name)+" ("+blocks.Size(loc, f.Size)+", `"+f.Id.String()+"`)")
+	}
+	if buttons := t.actions(m); buttons != "" {
+		list = append(list, buttons)
 	}
 	if reactions := deref(m.Reactions); len(reactions) > 0 {
 		texts := make([]string, len(reactions))

@@ -392,6 +392,14 @@ func CompletePolls(st *app.State, chat func(cmd *cli.Command) string, open bool)
 	})
 }
 
+// CompleteActions is CompleteMessages, of those with buttons only.
+func CompleteActions(st *app.State, chat func(cmd *cli.Command) string) complete.Func {
+	return completeMessages(st, chat, func(m *api.ChatsMessageOutput) bool {
+		actions, _ := deref(m.Payload)["actions"].([]any)
+		return len(actions) > 0
+	})
+}
+
 // MessageLine is the text of m on one line, cut to most characters.
 func MessageLine(text string, most int) string {
 	line := []rune(strings.Join(strings.Fields(text), " "))

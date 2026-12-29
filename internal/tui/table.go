@@ -25,6 +25,9 @@ const minColumnWidth = 4
 // cellGap is the space between two columns of a Table.
 const cellGap = 2
 
+// openKey opens the selected row, as Enter does.
+const openKey = "o"
+
 // Action is a key a Table reacts to on the selected row: Run gets the
 // row's index in the rows given to the table (sorting and filtering keep
 // it). Its binding's help shows in the help line.
@@ -85,6 +88,8 @@ type Table struct {
 	desc      bool
 	actions   []Action
 	open      func(row int) tea.Cmd
+	// enterOnly is that o does not do what Enter does.
+	enterOnly bool
 	preview   func(row int) tea.Cmd
 	chosen    int
 	loading   bool
@@ -142,15 +147,17 @@ func (t *Table) SetRows(rows [][]string) {
 	t.resize()
 }
 
-// OnOpen sets what Enter does on a row; without it, Enter picks the row
-// and quits (see Chosen).
+// OnOpen sets what Enter does on a row, and o unless an action has it;
+// without it, Enter picks the row and quits (see Chosen).
 func (t *Table) OnOpen(open func(row int) tea.Cmd) *Table {
 	t.open = open
 	return t
 }
 
-// OpenHelp sets what the help line says Enter does.
+// OpenHelp sets what the help line says Enter does, when it is something
+// else than to open the row: o doesn't do it.
 func (t *Table) OpenHelp(does string) *Table {
+	t.enterOnly = true
 	t.keys.Open.SetHelp(enterKey, does)
 	return t
 }
@@ -276,6 +283,19 @@ func (t *Table) View() tea.View {
 	return v
 }
 
+// opening is the binding that opens the selected row, or picks it.
+func (t *Table) opening() key.Binding {
+	open := t.keys.Open
+	if t.open == nil || t.enterOnly || slices.ContainsFunc(t.actions, func(a Action) bool {
+		return slices.Contains(a.Key.Keys(), openKey)
+	}) {
+		return open
+	}
+	open.SetKeys(enterKey, openKey)
+	open.SetHelp(enterKey+"/"+openKey, open.Help().Desc)
+	return open
+}
+
 func (t *Table) updateFilter(msg tea.KeyPressMsg) tea.Cmd {
 	switch msg.String() {
 	case "esc":
@@ -322,7 +342,7 @@ func (t *Table) updateKey(msg tea.KeyPressMsg) tea.Cmd {
 			t.refresh()
 		}
 		return nil
-	case key.Matches(msg, t.keys.Open):
+	case key.Matches(msg, t.opening()):
 		row, ok := t.Selected()
 		if !ok {
 			return nil
@@ -470,7 +490,7 @@ func (t *Table) footer() string {
 	if t.sortCol >= 0 {
 		bindings = append(bindings, t.keys.Reverse)
 	}
-	bindings = append(bindings, t.keys.Open)
+	bindings = append(bindings, t.opening())
 	for _, a := range t.actions {
 		if _, ok := t.applies(a); ok {
 			bindings = append(bindings, a.Key)

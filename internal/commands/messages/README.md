@@ -1,6 +1,6 @@
 # messages
 
-`bp messages` (`bp msg`): the messages of a chat, listed and followed as they come, sent with files, changed, deleted, pinned and reacted to, and searched. The chats themselves are [`bp chats`](../chats/README.md).
+`bp messages` (`bp msg`): the messages of a chat, listed and followed as they come, sent with files, changed, deleted, pinned and reacted to, and searched, and the buttons of bots under them, used. The chats themselves are [`bp chats`](../chats/README.md).
 
 ## Usage
 
@@ -19,6 +19,7 @@ make test 2>&1 | bp msg send general --thread 42
 bp msg send general -a report.pdf -a photo.png
 bp msg edit general 42                               # in the editor
 bp msg react general 42 🎉
+bp msg act general 42 1                              # the first button under it
 bp msg search release notes --from me
 ```
 
@@ -30,14 +31,17 @@ bp msg search release notes --from me
 | `bp msg delete`           | `bp msg rm`   | `<chat> <message>`                                                                                              | Deletes it, once confirmed         |
 | `bp msg history`          | `bp msg h`    | `<chat> <message>`                                                                                              | Its previous texts                 |
 | `bp msg react`, `unreact` |               | `<chat> <message> <emoji>`                                                                                      | Adds or takes back my reaction     |
+| `bp msg act`              |               | `<chat> <message> <button>`, `--web/-W`, `--no-browser`                                                         | Uses a button of a bot's message   |
 | `bp msg pin`, `unpin`     |               | `<chat> <message>`                                                                                              | Pins it for everyone, or unpins it |
 | `bp msg pins`             |               | `<chat>`                                                                                                        | The pinned messages                |
 | `bp msg search`           | `bp msg find` | `<words...>`, `--chat/-c`, `--from`, `--limit/-L`, `--all`                                                      | Messages of every chat I read      |
 
 - **Messages** are named by their number in the chat, which `list` shows, or by their id (`refs.Resolver.MessageRef`). A reply in a thread is found by its number as long as the server keeps the chat's changes; its id always works. `--thread` with the number of a reply means its thread.
 - **Output:** for reading in the interactive mode (names for mentions, pictures drawn, reactions, polls), a row a message otherwise, its text on one line; `--jsonl` keeps the text as it is.
+- **Buttons** of bots (`payload.actions`) are listed under their message with their number, where they lead (the whole address of a site) and whether they expired or who used them. The number is their place in the message, whoever reads it: the ones left out (unknown to this bp, malformed, or for the admins of the workspace when the user isn't one) count. `act` tells the bot, or opens where the button leads. In the interactive mode it asks where to open what bp shows itself, `o` in bp or `w` on the web, and opens the rest in the browser; `--web` opens the browser without asking, and `--no-browser` prints the link, as the plain and JSON modes do. It refuses a site that is not https, and exits 6 for a button that expired or was used. The JSON modes give the buttons as the server does. Listing never uses one.
+- **Bots that only send:** the server refuses what is written to them in a direct chat, exit code 6.
 - **`pins`** gives in the JSON modes who pinned each message and when, with the message in `message`.
-- **`--follow`** reads the chat's changes (`GET /chats/{id}/events`) each time the realtime socket announces one, and when it connects again, so nothing is missed: see [`live`](../../live/README.md). Messages changed or deleted are printed again. The replies of every thread are shown too, marked in a terminal and with their `thread_root` in `--jsonl`; the reactions only in the interactive mode, as the lists have a message a row. When the server no longer has the changes since the last one read, it goes on with the messages posted since.
+- **`--follow`** reads the chat's changes (`GET /chats/{id}/events`) each time the realtime socket announces one, and when it connects again, so nothing is missed: see [`live`](../../live/README.md). Messages changed or deleted, or with a button just used, are printed again. The replies of every thread are shown too, marked in a terminal and with their `thread_root` in `--jsonl`; the reactions only in the interactive mode, as the lists have a message a row. When the server no longer has the changes since the last one read, it goes on with the messages posted since.
 - **The text** sent is the arguments, else `--body`, `--body-file` or `--editor`, else what is piped to bp, else the editor in the interactive mode. A message with files needs none, and stdin is then only read when a flag says so.
 - **Mentions:** `@ada@example.com` and `@"Ada Lovelace"` become mentions, but in code; one naming nobody stays as typed, and bp says so. `@channel` and `@here` are read by the server.
 - **Files** are uploaded for the chat first ([`upload`](../../upload/README.md)), and deleted when the message is refused.

@@ -62,12 +62,15 @@ func (p *Printer) EditableMarkdown(
 		return p.markdown(ctx, markdown, edit)
 	}
 	if _, views := p.Views(); views && p.reader != nil {
-		if rendered, err := p.RenderMarkdown(joinParts(parts, p.placeholder)); err == nil && p.tall(rendered) {
+		if rendered, err := p.RenderMarkdown(
+			joinParts(parts, p.placeholder),
+		); err == nil &&
+			(p.inside || p.tall(rendered)) {
 			return p.read(ctx, "", markdown, prefixes, pictures, edit)
 		}
 	}
 	support, ok := p.imageSupport()
-	if !ok || pictures == nil {
+	if !ok || pictures == nil || p.inside {
 		return p.markdown(ctx, joinParts(parts, p.placeholder), edit)
 	}
 	maxCols := maxTextWidth

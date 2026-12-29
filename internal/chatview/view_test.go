@@ -53,6 +53,13 @@ type server struct {
 	// peer is the presence of the person of the direct chat, offline
 	// when empty.
 	peer string
+	// admin is that the user is an admin of the workspace, and onlySends
+	// that the direct chat is with a bot that only sends messages.
+	admin, onlySends bool
+	// opened are the links the browser opened.
+	opened []string
+	// shown are the arguments of the bp docs run from the view.
+	shown []string
 }
 
 func (s *server) add(n int, author, body string, more map[string]any) {
@@ -91,6 +98,9 @@ func (s *server) changing(status int, do func(r *http.Request, body map[string]a
 		}
 		if options, ok := body["options"].([]any); ok {
 			sent = " " + fmt.Sprint(options)
+		}
+		if key, ok := body["key"].(string); ok {
+			sent = " " + key
 		}
 		s.calls = append(s.calls, r.Method+" "+strings.TrimPrefix(r.URL.Path, "/chats/"+generalID)+sent)
 		if s.refuse {
@@ -240,7 +250,7 @@ func probe(t *testing.T, socket string, do func(u *user)) app.CommandFunc {
 // messages are s's, design and a direct chat.
 func with(t *testing.T, s *server, do func(u *user)) {
 	t.Helper()
-	f := testhelpers.SignIn(t, probe(t, s.socket, do))
+	f := testhelpers.SignIn(t, probe(t, s.socket, do), s.docs)
 	chat := func(id, kind, visibility string, name any, more map[string]any) map[string]any {
 		c := map[string]any{
 			"id": id, "kind": kind, "visibility": visibility, "state": "open", "name": name,
@@ -270,14 +280,19 @@ func with(t *testing.T, s *server, do func(u *user)) {
 		},
 		map[string]any{"chat": designID, "last_read_seq": 0, "last_seq": 9, "unread": 7, "mentions": 2, "threads": 0},
 	}})
+	bob := map[string]any{"user_id": bobID, "email": "bob@example.com", "first_name": "Bob", "last_name": "Martin"}
+	if s.onlySends {
+		bob["bot"] = map[string]any{"integration": id(900), "direct_chats_read_only": true}
+	}
 	people := map[string]any{"list": []any{
 		map[string]any{
 			"user_id":    testhelpers.UserID,
 			"email":      "ada@example.com",
 			"first_name": "Ada",
 			"last_name":  "Lovelace",
+			"is_admin":   s.admin,
 		},
-		map[string]any{"user_id": bobID, "email": "bob@example.com", "first_name": "Bob", "last_name": "Martin"},
+		bob,
 	}}
 	f.Answer("GET /workspaces/members_batch", http.StatusOK, people)
 	f.Answer("GET /realtime/presence", http.StatusOK, map[string]any{"list": []any{
@@ -287,8 +302,17 @@ func with(t *testing.T, s *server, do func(u *user)) {
 		"ticket": "T1", "expires_at": "2999-01-01T00:00:00Z",
 	})
 	f.Answer("GET /chats/"+designID+"/messages", http.StatusOK, map[string]any{"list": []any{}})
-	f.Answer("GET /chats/"+directID+"/messages", http.StatusOK, map[string]any{"list": []any{}})
+	news := map[string]any{
+		"id": id(800), "chat": directID, "seq": 1, "author": bobID, "kind": "text", "body": "News",
+		"created_at": "2026-12-20T10:00:00Z", "via_app": nil, "thread_root": nil,
+	}
+	direct := []any{}
+	if s.onlySends {
+		direct = append(direct, news)
+	}
+	f.Answer("GET /chats/"+directID+"/messages", http.StatusOK, map[string]any{"list": direct})
 	s.serve(f)
+	s.serveActions(f)
 	code, _, stderr := f.Run(t, "probe")
 	require.Equal(t, exitcode.OK, code, stderr)
 }

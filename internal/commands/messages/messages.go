@@ -1,6 +1,6 @@
 // Package messages is bp messages (msg): the messages of a chat, listed and
 // followed as they come, sent with files, changed, deleted, pinned and
-// reacted to, and searched. The chats themselves are bp chats.
+// reacted to, the buttons of bots used, and searched. The chats themselves are bp chats.
 package messages
 
 import (
@@ -35,6 +35,7 @@ func Command(st *app.State) *cli.Command {
 			editCommand(st),
 			deleteCommand(st),
 			historyCommand(st),
+			actCommand(st),
 			reactCommand(st, true),
 			reactCommand(st, false),
 			pinCommand(st, true),
@@ -104,6 +105,7 @@ func openChat(ctx context.Context, st *app.State, ref string) (*opened, error) {
 func (o *opened) know(ctx context.Context, messages []api.ChatsMessageOutput, more ...uuid.UUID) {
 	// Without their names, people show as their ids.
 	o.text.Names, _ = o.r.MemberNames(ctx, o.text.Names, append(conversation.People(messages...), more...)...)
+	o.administer(ctx, messages...)
 }
 
 // warn says why messages of a private chat are not readable.

@@ -53,6 +53,8 @@ type user struct {
 	t    *testing.T
 	v    *agenda.View
 	quit bool
+	// opened are the links the browser opened.
+	opened []string
 }
 
 func (u *user) run(cmd tea.Cmd) {
@@ -117,6 +119,7 @@ func on(t *testing.T, span agenda.Span, socket string, do func(u *user, f *testh
 			u := &user{t: t, v: agenda.New(ctx, testhelpers.TUIEnv(t),
 				agenda.Client{St: st, WS: ws, R: refs.New(st, ws, c)},
 				agenda.Options{Span: span, Day: christmas(), Watch: socket != ""})}
+			st.OpenURL = func(link string) error { u.opened = append(u.opened, link); return nil }
 			if socket == "" {
 				u.run(u.v.Init())
 			}
@@ -221,6 +224,22 @@ func TestOpen(t *testing.T) {
 		assert.Contains(t, u.screen(), "Night train")
 		u.press(tea.KeyRight)
 		assert.Contains(t, u.screen(), "all day     Holiday")
+	})
+}
+
+// o opens the event in bp and W in the browser; w is the week.
+func TestOpenKeys(t *testing.T) {
+	t.Parallel()
+	with(t, agenda.Day, func(u *user, _ *testhelpers.SignedIn) {
+		u.press('o')
+		assert.Contains(t, u.screen(), "Bring cakes")
+		assert.Empty(t, u.opened)
+		u.press('W')
+		require.Len(t, u.opened, 1)
+		assert.Contains(t, u.opened[0], "/calendar?event=")
+		u.press(tea.KeyEscape, 'w')
+		assert.Contains(t, u.screen(), "Mon 2026-12-21")
+		assert.Len(t, u.opened, 1)
 	})
 }
 

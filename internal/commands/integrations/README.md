@@ -37,7 +37,7 @@ bp int settings acme
 
 - **What is approved is what was shown:** `add` and `approve` send back the digest of the manifest bp showed, and the server refuses another one. `--digest`, from an earlier `preview`, refuses a manifest that changed since.
 - **Setup** happens on the site of the integration: bp opens the link in the browser, web pages only, or prints it with `--no-browser` or when no browser opens. Its code works once, for 5 minutes. Its own **settings** open the same way, when its manifest has any and its setup is finished: nothing changes in the workspace.
-- **View:** in the interactive mode, `ls` is a view: Enter shows an integration, `n` adds one, `s` opens its setup, `o` its own settings, `a` approves its update, `l` lists its deliveries, `c` its calls (the last 200), `r` resumes its webhook, `d` removes it. The keys that don't apply are off.
+- **View:** in the interactive mode, `ls` is a view: Enter or `o` shows an integration, `n` adds one, `s` opens its setup, `w` its own settings, `a` approves its update, `l` lists its deliveries, `c` its calls (the last 200), `r` resumes its webhook, `d` removes it. The keys that don't apply are off.
 - **`--failed`** is filtered by bp, which reads pages until there are enough: the API has no filter for it.
 - **Refusals** show the details of the server: the problems of a manifest, which switch is off.
 

@@ -72,7 +72,7 @@ func (p *Printer) markdown(ctx context.Context, markdown string, edit *Edit) err
 	if err != nil {
 		return err
 	}
-	if _, views := p.Views(); views && p.reader != nil && p.tall(rendered) {
+	if _, views := p.Views(); views && p.reader != nil && (p.inside || p.tall(rendered)) {
 		return p.read(ctx, "", markdown, nil, nil, edit)
 	}
 	return p.Page(ctx, rendered)
@@ -96,6 +96,9 @@ func (p *Printer) Page(ctx context.Context, text string) error {
 	argv := strings.Fields(p.pager)
 	env, views := p.Views()
 	switch {
+	case p.inside && views && (!p.tall(text) || (len(argv) > 0 && argv[0] == "cat")):
+		_, err := env.Run(ctx, tui.NewPager(env, "", text).Wrap())
+		return err
 	case !ok || strings.Count(text, "\n") < height-1 || (len(argv) > 0 && argv[0] == "cat"):
 	case len(argv) > 0:
 		return p.runPager(ctx, argv, text)

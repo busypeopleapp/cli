@@ -77,7 +77,11 @@ type View struct {
 	emoji    textinput.Model
 	reacting bool
 	ballot   *ballot
-	ask      *question
+	// pressing is the message whose button to use is asked.
+	pressing *api.ChatsMessageOutput
+	// opening is the button for which where to open is asked.
+	opening *opening
+	ask     *question
 
 	status tui.StatusMsg
 	change chan struct{}
@@ -99,6 +103,7 @@ func New(ctx context.Context, env tui.Env, calls conversation.Client, opts Optio
 		names: map[string]uuid.UUID{}, change: make(chan struct{}, 1), follow: true,
 		moves: make(chan presenceMsg, moved),
 	}
+	v.text.Hint = loc.Get("press a to use a button")
 	v.me, _ = uuid.Parse(calls.WS.UserID)
 	v.help.Styles.ShortKey = env.Theme.Heading()
 	v.help.Styles.ShortDesc = env.Theme.Faint()
@@ -215,6 +220,8 @@ func (v *View) update(msg tea.Msg) tea.Cmd {
 	case doneMsg:
 		v.say(msg.status, msg.err)
 		return v.refresh()
+	case foundMsg:
+		return v.found(msg)
 	case regroupedMsg:
 		v.regrouping = false
 	case readMsg:
@@ -247,6 +254,10 @@ func (v *View) key(msg tea.KeyPressMsg) tea.Cmd {
 		return v.emojiKey(msg)
 	case v.ballot != nil:
 		return v.ballotKey(msg)
+	case v.pressing != nil:
+		return v.pressKey(msg)
+	case v.opening != nil:
+		return v.openKey(msg)
 	case v.filtering:
 		return v.filterKey(msg)
 	case key.Matches(msg, v.keys.PageUp):
@@ -276,6 +287,8 @@ func (v *View) typed(msg tea.Msg) tea.Cmd {
 		v.emoji, cmd = v.emoji.Update(msg)
 	case v.filtering:
 		v.filter, cmd = v.filter.Update(msg)
+	case v.onlySends():
+		// Nothing is written there.
 	default:
 		v.composer, cmd = v.composer.Update(msg)
 	}

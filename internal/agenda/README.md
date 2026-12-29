@@ -28,8 +28,8 @@ _, err = env.Run(ctx, agenda.New(ctx, env, client, agenda.Options{Span: agenda.W
 | `d`, `w`, `m` | A day, a week (the list of their events) or a month (a grid)                               |
 | `n`, `p`, `t` | The next and previous one, today; Left and Right too, but in a month                       |
 | Up, Down      | Select an event; in a month, the arrows select a day                                       |
-| Enter         | Shows the event: who is invited, their answers, its description; in a month, opens the day |
-| `o`, `r`, `q` | Opens the event in the browser, reads again, quits                                         |
+| Enter, `o`    | Shows the event: who is invited, their answers, its description; in a month, opens the day |
+| `W`, `r`, `q` | Opens the event in the browser, reads again, quits                                         |
 
 The events are read again when the realtime socket says a calendar changed, every minute without it.
 

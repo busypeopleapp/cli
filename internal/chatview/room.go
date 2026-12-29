@@ -68,6 +68,9 @@ type roomMsg struct {
 	before bool
 	older  bool
 	names  map[uuid.UUID]string
+	// admin is that the user is one, when the messages have buttons for
+	// admins.
+	admin bool
 	// locked is why this machine can't take part in a private chat.
 	locked string
 	err    error
@@ -157,7 +160,7 @@ func (v *View) load() tea.Cmd {
 				api.ChatsIdMessagesGetParams{Limit: new(int32(roomPage))})
 			msg.older = len(msg.list) == roomPage
 		}
-		msg.names = v.people(v.ctx, known, msg.list)
+		msg.names, msg.admin = v.people(v.ctx, known, msg.list), v.administer(v.ctx, msg.list)
 		return msg
 	}
 }
@@ -175,7 +178,7 @@ func (v *View) loadOlder() tea.Cmd {
 			api.ChatsIdMessagesGetParams{Before: &first, Limit: new(int32(roomPage))})
 		return roomMsg{
 			room: r, list: list, locked: r.locked, before: true, older: len(list) == roomPage,
-			names: v.people(v.ctx, known, list), err: err,
+			names: v.people(v.ctx, known, list), admin: v.administer(v.ctx, list), err: err,
 		}
 	}
 }
@@ -184,6 +187,7 @@ func (v *View) gotRoom(msg roomMsg) tea.Cmd {
 	r := msg.room
 	r.reading = false
 	v.know(msg.names)
+	v.text.Admin = v.text.Admin || msg.admin
 	switch {
 	case msg.err != nil:
 		if r == v.room {
@@ -325,6 +329,8 @@ func (v *View) messageKey(msg tea.KeyPressMsg, m *api.ChatsMessageOutput) tea.Cm
 		body := v.text.Mentions(deref(m.Body))
 		return tui.Copy(v.env, func() (string, error) { return body, nil })
 	case m.Kind == api.ChatsMessageOutputKindSystem:
+	case v.onlySends() && (key.Matches(msg, k.Reply) || key.Matches(msg, k.Edit)):
+		v.say("", loc.Errorf("this bot only sends messages: you can't write to it"))
 	case key.Matches(msg, k.Reply):
 		kept := *m // The list is replaced by each read.
 		if v.draft.edit != nil {
@@ -338,6 +344,8 @@ func (v *View) messageKey(msg tea.KeyPressMsg, m *api.ChatsMessageOutput) tea.Cm
 		return v.emoji.Focus()
 	case key.Matches(msg, k.Vote):
 		v.vote(m)
+	case key.Matches(msg, k.Act):
+		v.press(m)
 	case key.Matches(msg, k.Edit):
 		if deref(m.Author) != v.me || m.Ciphertext != nil {
 			v.say("", loc.Errorf("only a message of yours can be changed"))

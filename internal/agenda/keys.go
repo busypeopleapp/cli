@@ -35,8 +35,8 @@ func newKeys(loc i18n.Locale) keys {
 		Day:    bind("d", loc.Get("day"), "d"),
 		Week:   bind("w", loc.Get("week"), "w"),
 		Month:  bind("m", loc.Get("month"), "m"),
-		Open:   bind("enter", loc.Get("open"), "enter"),
-		Browse: bind("o", loc.Get("browser"), "o"),
+		Open:   bind("enter/o", loc.Get("open"), "enter", "o"),
+		Browse: bind("W", loc.Get("browser"), "W"),
 		Reload: bind("r", loc.Get("reload"), "r"),
 		// These only show several keys at once in the help line.
 		Around:   bind("↑↓", loc.Get("select"), "up"),

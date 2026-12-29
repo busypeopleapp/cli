@@ -87,6 +87,23 @@ bp messages history <chat> <message>
 
 Of a message of yours, or anyone's for an admin of the channel or of the workspace.
 
+## bp messages act
+
+Use a button under the message of a bot
+
+```sh
+bp messages act [options] <chat> <message> <button>
+```
+
+A button is named by its number, as bp messages ls shows it with where it leads. One that tells the bot something does so at once. The others lead to a page of BusyPeople or a site. In interactive mode, bp asks where to open what it can show itself: o in bp, w on the web; the rest opens in the browser, as everything does with --web. Otherwise the link is printed.
+
+**Flags**
+
+| Flag | Does |
+|---|---|
+| `--web, -W` | opens it in the browser rather than showing it |
+| `--no-browser` | Print the link rather than opening it |
+
 ## bp messages react
 
 React to a message with an emoji: one emoji, or :shortcode: of a custom one

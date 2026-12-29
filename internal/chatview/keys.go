@@ -21,6 +21,7 @@ type keys struct {
 	Write, Thread, Reply       key.Binding
 	React, Edit, Delete, Pin   key.Binding
 	Copy, Browse, Vote, Poll   key.Binding
+	Act                        key.Binding
 }
 
 func newKeys(loc i18n.Locale) keys {
@@ -43,7 +44,7 @@ func newKeys(loc i18n.Locale) keys {
 		Prev:     bind("shift+tab", loc.Get("messages"), "shift+tab"),
 		Back:     bind("esc", loc.Get("back"), "esc"),
 		Enter:    bind("enter", loc.Get("open"), "enter"),
-		Open:     bind("enter", loc.Get("open"), "enter", "right", "l"),
+		Open:     bind("enter/o", loc.Get("open"), "enter", "o", "right", "l"),
 		Filter:   bind("/", loc.Get("filter"), "/"),
 		Send:     bind("enter", loc.Get("send"), "enter"),
 		Newline:  bind("alt+enter", loc.Get("new line"), "alt+enter", "shift+enter", "ctrl+j"),
@@ -52,15 +53,16 @@ func newKeys(loc i18n.Locale) keys {
 		Editor:   bind("ctrl+e", loc.Get("editor"), "ctrl+e"),
 		Attach:   bind("ctrl+f", loc.Get("send a file"), "ctrl+f"),
 		Write:    bind("i", loc.Get("write"), "i", "tab"),
-		Thread:   bind("enter", loc.Get("thread"), "enter", "t"),
+		Thread:   bind("enter/o", loc.Get("thread"), "enter", "o", "t"),
 		Reply:    bind("r", loc.Get("reply"), "r"),
 		React:    bind("+", loc.Get("react"), "+"),
 		Edit:     bind("e", loc.Get("edit"), "e"),
 		Delete:   bind("d", loc.Get("delete"), "d"),
 		Pin:      bind("p", loc.Get("pin"), "p"),
 		Copy:     bind("c", loc.Get("copy"), "c"),
-		Browse:   bind("o", loc.Get("browser"), "o"),
+		Browse:   bind("w", loc.Get("browser"), "w"),
 		Vote:     bind("v", loc.Get("vote"), "v"),
+		Act:      bind("a", loc.Get("use a button"), "a"),
 		Poll:     bind("ctrl+p", loc.Get("new poll"), "ctrl+p"),
 	}
 }
@@ -78,8 +80,21 @@ func (v *View) shown() []key.Binding {
 		if m := v.selected(); m != nil && m.Poll != nil && !m.Poll.Closed {
 			list = slices.Insert(list, 0, k.Vote)
 		}
+		if v.onlySends() {
+			list = slices.DeleteFunc(list, func(b key.Binding) bool {
+				return slices.ContainsFunc([]key.Binding{k.Reply, k.Edit, k.Write}, func(not key.Binding) bool {
+					return b.Help() == not.Help()
+				})
+			})
+		}
+		if m := v.selected(); m != nil && len(v.usable(m)) > 0 {
+			list = slices.Insert(list, 0, k.Act)
+		}
 		return list
 	case onText:
+	}
+	if v.onlySends() {
+		return []key.Binding{k.Cancel, k.Next, k.NextChat, k.PageUp, k.Exit}
 	}
 	return []key.Binding{k.Send, k.Newline, k.Cancel, k.Tab, k.Attach, k.Poll, k.Editor, k.NextChat, k.PageUp, k.Exit}
 }
