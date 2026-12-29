@@ -13,6 +13,20 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 #### documentation
 - link the technical blog ([#16](https://github.com/busypeopleapp/cli/issues/16)) ([171c07e](https://github.com/busypeopleapp/cli/commit/171c07ea2d9e43123489815dafe97ac2ee929bbf))
 
+### Feat
+
+#### documentation
+- invite bots to calls and open the settings of integrations ([#17](https://github.com/busypeopleapp/cli/issues/17)) ([3db2b51](https://github.com/busypeopleapp/cli/commit/3db2b51d8741e524213a8a812ac87a5c52849196))
+
+#### foundation
+- invite bots to calls and open the settings of integrations ([#17](https://github.com/busypeopleapp/cli/issues/17)) ([3db2b51](https://github.com/busypeopleapp/cli/commit/3db2b51d8741e524213a8a812ac87a5c52849196))
+
+#### tooling
+- invite bots to calls and open the settings of integrations ([#17](https://github.com/busypeopleapp/cli/issues/17)) ([3db2b51](https://github.com/busypeopleapp/cli/commit/3db2b51d8741e524213a8a812ac87a5c52849196))
+
+#### translations
+- invite bots to calls and open the settings of integrations ([#17](https://github.com/busypeopleapp/cli/issues/17)) ([3db2b51](https://github.com/busypeopleapp/cli/commit/3db2b51d8741e524213a8a812ac87a5c52849196))
+
 ### Test
 
 #### documentation
