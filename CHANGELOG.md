@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Build
+
+#### deps
+- Bump github.com/golang-jwt/jwt/v4 from 4.4.2 to 4.5.2 ([#19](https://github.com/busypeopleapp/cli/issues/19)) ([b054ea2](https://github.com/busypeopleapp/cli/commit/b054ea29d234e11ba6e916d37a76d6fc80c8cb0a))
+
+
 <a name="v0.4.0"></a>
 
 ## [v0.4.0] - 2026-12-29
