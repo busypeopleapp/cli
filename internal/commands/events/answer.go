@@ -231,7 +231,7 @@ func (o *opened) view(ctx context.Context, env tui.Env, list []api.CalendarsOccu
 		tui.Action{Key: binding("y", loc.Get("yes")), Run: v.say(api.CalendarsPutAnswerInputAnswerAccepted)},
 		tui.Action{Key: binding("m", loc.Get("maybe")), Run: v.say(api.CalendarsPutAnswerInputAnswerTentative)},
 		tui.Action{Key: binding("n", loc.Get("no")), Run: v.say(api.CalendarsPutAnswerInputAnswerDeclined)},
-		tui.Action{Key: binding("o", loc.Get("open in the browser")), Run: v.browse},
+		tui.Action{Key: binding("w", loc.Get("open in the browser")), Run: v.browse},
 	)
 	_, err := env.Run(ctx, v)
 	if errors.Is(err, tui.ErrAborted) {

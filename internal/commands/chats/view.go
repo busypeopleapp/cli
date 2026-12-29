@@ -15,7 +15,7 @@ import (
 )
 
 // view is the interactive list of the user's chats: Enter shows one, r
-// marks it read, m mutes or unmutes it and o opens it in the browser.
+// marks it read, m mutes or unmutes it and w opens it in the browser.
 type view struct {
 	ctx   context.Context //nolint:containedctx // The view's commands call the API.
 	o     *opened
@@ -47,7 +47,7 @@ func (o *opened) view(
 	v.table = tui.NewTable(env, columns(o.st), v.rows()).Title(loc.Get("Chats")).OnOpen(v.show).Actions(
 		tui.Action{Key: binding("r", loc.Get("mark read")), Run: v.read},
 		tui.Action{Key: binding("m", loc.Get("mute or unmute")), Run: v.mute},
-		tui.Action{Key: binding("o", loc.Get("open in the browser")), Run: v.browse},
+		tui.Action{Key: binding("w", loc.Get("open in the browser")), Run: v.browse},
 	)
 	_, err := env.Run(ctx, v)
 	if errors.Is(err, tui.ErrAborted) {

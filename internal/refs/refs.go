@@ -52,6 +52,8 @@ type Resolver struct {
 	src *source
 	// private opens the messages and the files of the private chats.
 	private *private.Chats
+	// profiles are those of the members whose names were read.
+	profiles *profiles
 }
 
 // New returns the Resolver of the workspace ws, reached through c (from
@@ -60,6 +62,7 @@ type Resolver struct {
 func New(st *app.State, ws *session.Workspace, c *api.ClientWithResponses) *Resolver {
 	id, _ := uuid.Parse(ws.ID)
 	r := &Resolver{st: st, ws: ws, c: c, id: id, private: private.New(st, ws, c, id)}
+	r.profiles = &profiles{list: map[uuid.UUID]Profile{}}
 	r.src = newSource(r)
 	if st.Printer != nil {
 		st.Printer.Rewrite(r.Render)
@@ -390,6 +393,7 @@ func (r *Resolver) MemberNames(
 		if err != nil {
 			return names, r.st.APIError(r.ws, err)
 		}
+		r.profiles.keep(res.JSON200.List)
 		for _, m := range res.JSON200.List {
 			names[m.UserId] = MemberName(m)
 		}

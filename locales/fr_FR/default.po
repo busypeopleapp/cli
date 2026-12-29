@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-28 16:37+0100\n"
+"POT-Creation-Date: 2026-12-29 10:48+0100\n"
 "PO-Revision-Date: 2026-12-20 07:48+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -178,7 +178,7 @@ msgid_plural "%d notifications marked read"
 msgstr[0] "%d notification marquée comme lue"
 msgstr[1] "%d notifications marquées comme lues"
 
-#: internal/tui/table.go:461
+#: internal/tui/table.go:481
 msgid "%d of %d"
 msgstr "%d sur %d"
 
@@ -248,7 +248,7 @@ msgid_plural "%d relays"
 msgstr[0] "%d relais"
 msgstr[1] "%d relais"
 
-#: internal/conversation/text.go:196
+#: internal/conversation/text.go:207
 msgid "%d reply in its thread"
 msgid_plural "%d replies in its thread"
 msgstr[0] "%d réponse dans son fil"
@@ -430,7 +430,7 @@ msgstr "%s a accepté un événement"
 msgid "%s added"
 msgstr "%s ajouté"
 
-#: internal/conversation/text.go:214
+#: internal/conversation/text.go:225
 msgid "%s added %s"
 msgstr "%s a ajouté %s"
 
@@ -446,7 +446,7 @@ msgstr "%s ajouté à %s"
 msgid "%s added to the comment %s"
 msgstr "%s ajouté au commentaire %s"
 
-#: internal/chatview/room.go:393
+#: internal/chatview/room.go:401
 msgid "%s added to the message %d"
 msgstr "%s ajouté au message %d"
 
@@ -494,7 +494,7 @@ msgstr "%s répond, mais n'a aucun utilisateur avec cet e-mail, ou en a plusieur
 msgid "%s approved a page"
 msgstr "%s a approuvé une page"
 
-#: internal/conversation/text.go:224
+#: internal/conversation/text.go:235
 msgid "%s archived the chat"
 msgstr "%s a archivé la discussion"
 
@@ -586,7 +586,7 @@ msgstr "%s modifié : %s"
 msgid "%s changed: %s (%s)"
 msgstr "%s modifié : %s (%s)"
 
-#: internal/conversation/text.go:228
+#: internal/conversation/text.go:239
 msgid "%s closed a poll"
 msgstr "%s a clos un sondage"
 
@@ -781,7 +781,7 @@ msgstr "%s existe déjà. Le remplacer ?"
 msgid "%s is already there: add --yes to replace it"
 msgstr "%s existe déjà : ajoutez --yes pour le remplacer"
 
-#: internal/refs/links.go:186
+#: internal/refs/links.go:230
 msgid "%s is also %s: add its prefix to open it"
 msgstr "%s est aussi %s : ajoutez son préfixe pour l'ouvrir"
 
@@ -930,7 +930,7 @@ msgstr "%s n'est pas une image"
 msgid "%s is not a reminder id: see bp rem ls"
 msgstr "%s n'est pas un id de rappel : voir bp rem ls"
 
-#: internal/refs/refs.go:153
+#: internal/refs/refs.go:156
 msgid "%s is not a task number, such as #124"
 msgstr "%s n'est pas un numéro de tâche, comme #124"
 
@@ -969,6 +969,10 @@ msgstr "%s n'est pas invité"
 #: internal/commands/events/events.go:85
 msgid "%s is not the id of an event: see bp events ls"
 msgstr "%s n'est pas l'id d'un événement : voyez bp events ls"
+
+#: internal/commands/messages/button.go:39
+msgid "%s is not the number of a button: see bp messages ls"
+msgstr "%s n'est pas le numéro d'un bouton : voir bp messages ls"
 
 #: internal/commands/admin/settings.go:367
 #: internal/commands/workspace/settings.go:274
@@ -1048,7 +1052,7 @@ msgstr "%s n'est pas une URL https"
 msgid "%s isn't opened from bp, only documents, pictures, sounds and videos are: download it with bp f download %s"
 msgstr "%s ne s'ouvre pas depuis bp, qui n'ouvre que les documents, images, sons et vidéos : téléchargez-le avec bp f download %s"
 
-#: internal/conversation/text.go:216 internal/commands/chats/mine.go:52
+#: internal/conversation/text.go:227 internal/commands/chats/mine.go:52
 msgid "%s joined"
 msgstr "%s rejoint"
 
@@ -1056,7 +1060,7 @@ msgstr "%s rejoint"
 msgid "%s keeps the secret of the TURN servers, which the setting calls.turn_secret sets: it works until you change that setting."
 msgstr "%s garde le secret des serveurs TURN, donné par le réglage calls.turn_secret : il marche tant que vous ne changez pas ce réglage."
 
-#: internal/conversation/text.go:218 internal/commands/chats/mine.go:86
+#: internal/conversation/text.go:229 internal/commands/chats/mine.go:86
 msgid "%s left"
 msgstr "%s quitté"
 
@@ -1076,7 +1080,7 @@ msgstr "%s vous a mentionné dans un commentaire sur une tâche"
 msgid "%s mentioned you in a page"
 msgstr "%s vous a mentionné dans une page"
 
-#: internal/chatview/compose.go:170 internal/commands/messages/send.go:184
+#: internal/chatview/compose.go:173 internal/commands/messages/send.go:184
 #: internal/commands/poll/create.go:141
 msgid "%s mentions nobody: left as text"
 msgstr "%s ne mentionne personne : laissé en texte"
@@ -1085,7 +1089,7 @@ msgstr "%s ne mentionne personne : laissé en texte"
 msgid "%s muted"
 msgstr "%s en sourdine"
 
-#: internal/refs/refs.go:452
+#: internal/refs/refs.go:456
 msgid "%s names several: give one of their ids, %s"
 msgstr "%s en désigne plusieurs : donnez l'un de leurs identifiants, %s"
 
@@ -1146,7 +1150,7 @@ msgstr "%s ouvert"
 msgid "%s owns page %s"
 msgstr "%s est propriétaire de la page %s"
 
-#: internal/conversation/text.go:230
+#: internal/conversation/text.go:241
 msgid "%s pinned a message"
 msgstr "%s a épinglé un message"
 
@@ -1174,7 +1178,7 @@ msgstr "%s refuse le compte de service : vérifiez bind_dn et bind_password"
 msgid "%s removed"
 msgstr "%s retiré"
 
-#: internal/conversation/text.go:220
+#: internal/conversation/text.go:231
 msgid "%s removed %s"
 msgstr "%s a retiré %s"
 
@@ -1198,11 +1202,11 @@ msgstr "%s retiré de l'espace de travail"
 msgid "%s removed your profile picture"
 msgstr "%s a retiré votre photo de profil"
 
-#: internal/conversation/text.go:222
+#: internal/conversation/text.go:233
 msgid "%s renamed the chat: %s"
 msgstr "%s a renommé la discussion : %s"
 
-#: internal/conversation/text.go:226
+#: internal/conversation/text.go:237
 msgid "%s reopened the chat"
 msgstr "%s a rouvert la discussion"
 
@@ -1258,7 +1262,7 @@ msgstr[1] "%s déconnecté : %d sessions terminées"
 msgid "%s taken back from the comment %s"
 msgstr "%s retiré du commentaire %s"
 
-#: internal/chatview/room.go:395
+#: internal/chatview/room.go:403
 msgid "%s taken back from the message %d"
 msgstr "%s retiré du message %d"
 
@@ -2027,6 +2031,10 @@ msgstr "<discussion> <membre>..."
 msgid "<chat> <message>"
 msgstr "<discussion> <message>"
 
+#: internal/commands/messages/button.go:28
+msgid "<chat> <message> <button>"
+msgstr "<discussion> <message> <bouton>"
+
 #: internal/commands/messages/act.go:40
 msgid "<chat> <message> <emoji>"
 msgstr "<discussion> <message> <emoji>"
@@ -2522,7 +2530,7 @@ msgstr "<espace> <utilisateur>..."
 msgid "<workspace>..."
 msgstr "<espace>..."
 
-#: internal/chatview/keys.go:50
+#: internal/chatview/keys.go:51
 msgid "@name, or chats"
 msgstr "@nom, ou discussions"
 
@@ -2541,6 +2549,10 @@ msgstr "Un bloc est un paragraphe, titre, liste... de premier niveau de la page,
 #: internal/commands/projects/boards.go:42
 msgid "A board is a kanban of the project's tasks: Todo (tasks without a status), its status columns, then Completed, with filters on assignees, milestones, sprints and labels. Boards are mine, or shared with every member by an admin. A board is named by its slug, name or id."
 msgstr "Un tableau est un kanban des tâches du projet : À faire (les tâches sans statut), ses colonnes de statuts, puis Terminées, avec des filtres sur les assignés, jalons, sprints et étiquettes. Les tableaux sont les miens, ou partagés avec chaque membre par un admin. Un tableau se désigne par son slug, son nom ou son id."
+
+#: internal/commands/messages/button.go:29
+msgid "A button is named by its number, as bp messages ls shows it with where it leads. One that tells the bot something does so at once. The others lead to a page of BusyPeople or a site. In interactive mode, bp asks where to open what it can show itself: o in bp, w on the web; the rest opens in the browser, as everything does with --web. Otherwise the link is printed."
+msgstr "Un bouton est désigné par son numéro, que bp messages ls affiche avec l'endroit où il mène. Celui qui prévient le bot le fait aussitôt. Les autres mènent à une page de BusyPeople ou à un site. En mode interactif, bp demande où ouvrir ce qu'il sait afficher lui-même : o dans bp, w sur le web ; le reste s'ouvre dans le navigateur, comme tout avec --web. Sinon le lien est affiché."
 
 #: internal/commands/me/setup.go:162
 msgid "A calendar app (bp cal app-passwords add)"
@@ -3073,7 +3085,7 @@ msgstr "Réponse"
 msgid "Answer an invitation"
 msgstr "Répondre à une invitation"
 
-#: internal/chatview/draw.go:387
+#: internal/chatview/draw.go:404
 msgid "Answering %s"
 msgstr "Réponse à %s"
 
@@ -3266,6 +3278,10 @@ msgstr "BusyPeople %s"
 msgid "BusyPeople %s, which doesn't match this bp (made for %s)"
 msgstr "BusyPeople %s, qui ne correspond pas à ce bp (fait pour %s)"
 
+#: internal/chatview/action.go:170
+msgid "Button:"
+msgstr "Bouton :"
+
 #: internal/commands/calls/calls.go:167
 msgid "By"
 msgstr "Par"
@@ -3422,7 +3438,7 @@ msgstr "Caméra, micro et haut-parleur, dans une app"
 msgid "Can't open it: %v"
 msgstr "Impossible de l'ouvrir : %v"
 
-#: internal/refs/links.go:70 internal/commands/integrations/change.go:203
+#: internal/refs/links.go:86 internal/commands/integrations/change.go:203
 msgid "Can't open the browser (%v): open the link below."
 msgstr "Impossible d'ouvrir le navigateur (%v) : ouvrez le lien ci-dessous."
 
@@ -3617,14 +3633,14 @@ msgstr "Ne modifie que les entrées données, et garde les autres : --member ali
 msgid "Changes only what the flags give. A label is category::value, from bp d labels ls; none clears the status or the review date."
 msgstr "Ne modifie que ce que donnent les options. Un label s'écrit catégorie::valeur, voir bp d labels ls ; none efface le statut ou la date de relecture."
 
-#: internal/chatview/draw.go:385
+#: internal/chatview/draw.go:402
 msgid "Changing %d"
 msgstr "Modification de %d"
 
 #: internal/commands/calls/bots.go:19 internal/commands/calls/calls.go:100
 #: internal/commands/calls/calls.go:164 internal/commands/chats/chats.go:110
 #: internal/commands/chats/mine.go:142
-#: internal/commands/messages/messages.go:124
+#: internal/commands/messages/messages.go:126
 #: internal/commands/poll/create.go:82
 msgid "Chat"
 msgstr "Discussion"
@@ -3633,7 +3649,7 @@ msgstr "Discussion"
 msgid "Chat full screen: my chats, their messages and threads, live"
 msgstr "Discuter en plein écran : mes discussions, leurs messages et leurs fils, en direct"
 
-#: internal/chatview/draw.go:404 internal/commands/chats/view.go:47
+#: internal/chatview/draw.go:421 internal/commands/chats/view.go:47
 msgid "Chats"
 msgstr "Discussions"
 
@@ -4224,7 +4240,7 @@ msgstr "Supprimer la catégorie de labels %s ? Ses valeurs disparaissent de tout
 msgid "Delete the label category %s? Its values go from every task that has them."
 msgstr "Supprimer la catégorie de labels %s ? Ses valeurs disparaissent de toutes les tâches qui les ont."
 
-#: internal/chatview/room.go:349
+#: internal/chatview/room.go:357
 msgid "Delete the message %d? y/n"
 msgstr "Supprimer le message %d ? o/n"
 
@@ -4508,7 +4524,7 @@ msgstr "E-mail de l'utilisateur à ajouter"
 msgid "Emails"
 msgstr "E-mails"
 
-#: internal/chatview/view.go:113
+#: internal/chatview/view.go:118
 msgid "Emoji:"
 msgstr "Emoji :"
 
@@ -4697,7 +4713,7 @@ msgstr "Fichier"
 msgid "File mode"
 msgstr "Mode des fichiers"
 
-#: internal/chatview/compose.go:268
+#: internal/chatview/compose.go:271
 msgid "File to send with the message"
 msgstr "Fichier à envoyer avec le message"
 
@@ -5107,8 +5123,8 @@ msgid "In interactive mode, Enter opens what a notification is about (a page, a 
 msgstr "En mode interactif, Entrée ouvre ce dont parle une notification (une page, une tâche) et la marque comme lue, q revient à la liste, et c copie la commande bp qui l'affiche."
 
 #: internal/commands/chats/list.go:35
-msgid "In interactive mode, a view: Enter shows a chat, r marks it read, m mutes or unmutes it, o opens it in the browser."
-msgstr "En mode interactif, une vue : Entrée affiche une discussion, r la marque comme lue, m la met en sourdine ou l'en sort, o l'ouvre dans le navigateur."
+msgid "In interactive mode, a view: Enter or o shows a chat, r marks it read, m mutes or unmutes it, w opens it in the browser."
+msgstr "En mode interactif, une vue : Entrée ou o affiche une discussion, r la marque comme lue, m la met en sourdine ou l'en sort, w l'ouvre dans le navigateur."
 
 #: internal/commands/calls/calls.go:168 internal/commands/events/call.go:52
 msgid "In it"
@@ -5130,13 +5146,13 @@ msgstr "Dans le dossier (facultatif)"
 msgid "In the interactive mode, Enter changes the setting selected, and d gives it back its default."
 msgstr "En mode interactif, Entrée modifie le réglage sélectionné, et d lui rend sa valeur par défaut."
 
+#: internal/commands/integrations/integrations.go:82
+msgid "In the interactive mode, a view: Enter or o shows an integration, n adds one, s opens its setup, w its own settings, a approves its update, l lists its webhook deliveries, c its calls, r resumes its webhook, d removes it."
+msgstr "En mode interactif, une vue : Entrée ou o affiche une intégration, n en ajoute une, s ouvre sa configuration, w ses propres paramètres, a approuve sa mise à jour, l liste les envois à son webhook, c ses appels, r relance son webhook, d la retire."
+
 #: internal/commands/admin/providers.go:92
 msgid "In the interactive mode, a view: Enter shows a provider, c gives its credentials, o turns it on or off."
 msgstr "En mode interactif, une vue : Entrée affiche un fournisseur, c donne ses identifiants, o l'active ou le désactive."
-
-#: internal/commands/integrations/integrations.go:82
-msgid "In the interactive mode, a view: Enter shows an integration, n adds one, s opens its setup, o its own settings, a approves its update, l lists its webhook deliveries, c its calls, r resumes its webhook, d removes it."
-msgstr "En mode interactif, une vue : Entrée affiche une intégration, n en ajoute une, s ouvre sa configuration, o ses propres paramètres, a approuve sa mise à jour, l liste les envois à son webhook, c ses appels, r relance son webhook, d la retire."
 
 #: internal/commands/groups/members.go:46
 msgid "In the interactive mode, a view: for the admins, a adds members and d removes one."
@@ -5913,7 +5929,7 @@ msgstr "Charge lue"
 msgid "Loading the pictures"
 msgstr "Chargement des images"
 
-#: internal/chatview/draw.go:336
+#: internal/chatview/draw.go:349
 msgid "Loading..."
 msgstr "Chargement..."
 
@@ -6595,7 +6611,7 @@ msgstr "Aucun appel n’est coupé : la clé précédente marche encore une heur
 msgid "No call."
 msgstr "Aucun appel."
 
-#: internal/chatview/draw.go:416 internal/commands/chats/list.go:106
+#: internal/chatview/draw.go:433 internal/commands/chats/list.go:106
 msgid "No chat."
 msgstr "Aucune discussion."
 
@@ -6692,7 +6708,7 @@ msgstr "Aucun membre."
 msgid "No message found."
 msgstr "Aucun message trouvé."
 
-#: internal/chatview/draw.go:229 internal/commands/messages/list.go:150
+#: internal/chatview/draw.go:242 internal/commands/messages/list.go:150
 #: internal/commands/messages/read.go:210
 msgid "No message."
 msgstr "Aucun message."
@@ -7179,9 +7195,8 @@ msgstr "Ouvrez ce lien pour confirmer que c'est vous :"
 msgid "Open this link to sign in to %s:"
 msgstr "Ouvrez ce lien pour vous connecter à %s :"
 
-#: internal/refs/links.go:76 internal/agenda/view.go:333
-#: internal/chatview/chats.go:218 internal/commands/chats/view.go:145
-#: internal/commands/events/answer.go:305
+#: internal/refs/links.go:64 internal/agenda/view.go:333
+#: internal/commands/chats/view.go:145 internal/commands/events/answer.go:305
 msgid "Opened %s"
 msgstr "%s ouvert"
 
@@ -7466,7 +7481,7 @@ msgstr "Afficher le script de complétion d'un shell (bash, zsh, fish, pwsh)"
 msgid "Print the config folder"
 msgstr "Afficher le dossier de configuration"
 
-#: internal/commands/open/open.go:30
+#: internal/commands/messages/button.go:34 internal/commands/open/open.go:30
 msgid "Print the link rather than opening it"
 msgstr "Afficher le lien plutôt que l'ouvrir"
 
@@ -8311,7 +8326,7 @@ msgstr "Envoyer un message dans une discussion, avec des fichiers"
 msgid "Send again the invitation of members who never chose a password"
 msgstr "Renvoyer l'invitation de membres qui n'ont jamais choisi de mot de passe"
 
-#: internal/chatview/draw.go:383
+#: internal/chatview/draw.go:400
 msgid "Sending..."
 msgstr "Envoi..."
 
@@ -9412,6 +9427,10 @@ msgstr "Elles cessent aussitôt de fonctionner et leurs bots s'en vont ; ce que 
 msgid "This body can't be sent yet:"
 msgstr "Ce corps ne peut pas encore être envoyé :"
 
+#: internal/chatview/action.go:196
+msgid "This bot only sends messages: you can read and react to them, and use their buttons."
+msgstr "Ce bot envoie seulement des messages : vous pouvez les lire, y réagir et utiliser leurs boutons."
+
 #: internal/commands/chats/members.go:345
 msgid "This chat is encrypted: its keys follow its members once the app of one of them has seen the change (%s)"
 msgstr "Cette discussion est chiffrée : ses clés suivront ses membres quand l'application de l'un d'eux aura vu le changement (%s)"
@@ -9473,7 +9492,7 @@ msgstr "Les personnes invitées reçoivent un e-mail. Pour retirer une invitatio
 msgid "Those of the coming year without --from and --to; an event that repeats shows once, at its next occurrence with that answer. In the interactive mode, y, m and n answer yes, maybe or no to all of the event selected."
 msgstr "Celles de l'année à venir sans --from ni --to ; un événement qui se répète apparaît une fois, à sa prochaine occurrence avec cette réponse. En mode interactif, y, m et n répondent oui, peut-être ou non à tout l'événement sélectionné."
 
-#: internal/chatview/draw.go:340
+#: internal/chatview/draw.go:353
 msgid "Thread of %d in %s"
 msgstr "Fil de %d dans %s"
 
@@ -9679,6 +9698,10 @@ msgstr "Envoi de %s"
 #: internal/conversation/client.go:63 internal/commands/files/upload.go:80
 msgid "Uploading %s (%d of %d)"
 msgstr "Envoi de %s (%d sur %d)"
+
+#: internal/commands/messages/button.go:27
+msgid "Use a button under the message of a bot"
+msgstr "Utiliser un bouton sous le message d'un bot"
 
 #: internal/commands/projects/move.go:77
 msgid "Use the group's task statuses (on), or a copy of them as the project's own (off)"
@@ -10132,7 +10155,7 @@ msgstr "[filtre...]"
 msgid "[folder]"
 msgstr "[dossier]"
 
-#: internal/output/pictures.go:361
+#: internal/output/pictures.go:364
 msgid "[image: %s]"
 msgstr "[image : %s]"
 
@@ -10275,7 +10298,7 @@ msgstr "une `tâche`, comme #124 (à répéter)"
 msgid "a `workspace` they join, needed; repeatable"
 msgstr "un `espace` que la personne rejoint, nécessaire ; répétable"
 
-#: internal/refs/messages.go:418 internal/conversation/text.go:83
+#: internal/refs/messages.go:426 internal/conversation/text.go:90
 msgid "a call"
 msgstr "un appel"
 
@@ -10283,7 +10306,7 @@ msgstr "un appel"
 msgid "a capacity is a number from 1 to %d"
 msgstr "une capacité est un nombre de 1 à %d"
 
-#: internal/refs/links.go:262
+#: internal/refs/links.go:306
 msgid "a channel (%s)"
 msgstr "un canal (%s)"
 
@@ -10291,7 +10314,7 @@ msgstr "un canal (%s)"
 msgid "a channel is private from the start, or never: create one with bp chats create --visibility private"
 msgstr "un canal est privé dès le début, ou jamais : créez-en un avec bp chats create --visibility private"
 
-#: internal/commands/search/search.go:336
+#: internal/conversation/action.go:273 internal/commands/search/search.go:336
 msgid "a chat"
 msgstr "une discussion"
 
@@ -10316,7 +10339,7 @@ msgstr "une discussion directe ne se quitte pas, elle se masque : bp chats prefs
 msgid "a few emails a day, none while online"
 msgstr "quelques e-mails par jour, aucun quand je suis en ligne"
 
-#: internal/chatview/compose.go:258
+#: internal/chatview/compose.go:261
 msgid "a file goes with a new message: Esc leaves the one being changed"
 msgstr "un fichier accompagne un nouveau message : Échap quitte celui en cours de modification"
 
@@ -10366,6 +10389,10 @@ msgstr "un nœud du type %s a besoin de : %s"
 msgid "a number"
 msgstr "un nombre"
 
+#: internal/conversation/action.go:269
+msgid "a page"
+msgstr "une page"
+
 #: internal/commands/docs/edit.go:341
 msgid "a page can't be linked into the root: move it there"
 msgstr "une page ne peut pas être liée à la racine : déplacez-la plutôt"
@@ -10386,11 +10413,15 @@ msgstr "un sondage est un nouveau message : Échap quitte celui en cours de modi
 msgid "a poll takes %d to %d options"
 msgstr "un sondage prend de %d à %d options"
 
-#: internal/refs/links.go:258
+#: internal/conversation/action.go:277
+msgid "a project"
+msgstr "un projet"
+
+#: internal/refs/links.go:302
 msgid "a project (%s)"
 msgstr "un projet (%s)"
 
-#: internal/refs/links.go:260
+#: internal/refs/links.go:304
 msgid "a project group (%s)"
 msgstr "un groupe de projets (%s)"
 
@@ -10591,6 +10622,10 @@ msgstr "un message chiffré, envoyé avant que cette machine n'entre dans la dis
 msgid "an encrypted message, which this machine can't read"
 msgstr "un message chiffré, que cette machine ne peut pas lire"
 
+#: internal/conversation/action.go:275
+msgid "an event"
+msgstr "un événement"
+
 #: internal/commands/events/edit.go:126 internal/commands/events/edit.go:290
 msgid "an event of the whole day has no call: give --start a time"
 msgstr "un événement de toute la journée n'a pas d'appel : donnez une heure à --start"
@@ -10621,11 +10656,11 @@ msgstr "anonyme"
 msgid "answer yes, no or maybe"
 msgstr "répondez yes, no ou maybe"
 
-#: internal/conversation/text.go:153
+#: internal/conversation/text.go:161
 msgid "answers %d"
 msgstr "répond à %d"
 
-#: internal/conversation/text.go:155
+#: internal/conversation/text.go:163
 msgid "answers an earlier message"
 msgstr "répond à un message antérieur"
 
@@ -10736,7 +10771,7 @@ msgstr "azblob : le `conteneur`, qui existe déjà"
 #: internal/tui/forms.go:495 internal/tui/forms.go:499
 #: internal/tui/forms.go:504 internal/tui/forms.go:516 internal/tui/keys.go:43
 #: internal/tui/source.go:44 internal/agenda/keys.go:27
-#: internal/chatview/keys.go:44
+#: internal/chatview/keys.go:45
 msgid "back"
 msgstr "retour"
 
@@ -10777,7 +10812,7 @@ msgstr "`champ` du corps : clé=texte ou clé:=JSON, répétable"
 msgid "bot"
 msgstr "bot"
 
-#: internal/tui/keys.go:37 internal/chatview/keys.go:41
+#: internal/tui/keys.go:37 internal/chatview/keys.go:42
 msgid "bottom"
 msgstr "fin"
 
@@ -10833,13 +10868,17 @@ msgstr "skill bp supprimée pour %s de %s"
 msgid "brings this skipped `step` back"
 msgstr "reprend cette `étape` passée"
 
-#: internal/agenda/keys.go:39 internal/chatview/keys.go:62
+#: internal/agenda/keys.go:39 internal/chatview/keys.go:63
 msgid "browser"
 msgstr "navigateur"
 
 #: internal/agenda/agenda.go:138 internal/commands/events/events.go:260
 msgid "busy"
 msgstr "occupé"
+
+#: internal/chatview/action.go:132 internal/commands/messages/button.go:55
+msgid "button %d of the message %d used: %s"
+msgstr "bouton %d du message %d utilisé : %s"
 
 #: internal/commands/calendar/manage.go:182
 msgid "calendar %s changed"
@@ -10958,7 +10997,7 @@ msgstr "discussion"
 msgid "chat messages"
 msgstr "messages des discussions"
 
-#: internal/chatview/keys.go:42
+#: internal/chatview/keys.go:43
 msgid "chats"
 msgstr "discussions"
 
@@ -11052,7 +11091,7 @@ msgstr "connectée le %s"
 msgid "connection lost"
 msgstr "connexion perdue"
 
-#: internal/chatview/keys.go:61
+#: internal/chatview/keys.go:62
 msgid "copy"
 msgstr "copier"
 
@@ -11128,7 +11167,7 @@ msgstr "valeur par défaut"
 #: internal/commands/admin/nodeview.go:103
 #: internal/commands/admin/planbody.go:511
 #: internal/commands/admin/storages.go:604 internal/commands/admin/view.go:55
-#: internal/chatview/keys.go:59 internal/commands/files/view.go:54
+#: internal/chatview/keys.go:60 internal/commands/files/view.go:54
 #: internal/commands/groups/view.go:30
 msgid "delete"
 msgstr "supprimer"
@@ -11137,7 +11176,7 @@ msgstr "supprimer"
 msgid "delete for good"
 msgstr "supprimer définitivement"
 
-#: internal/conversation/text.go:77 internal/commands/docs/comments.go:464
+#: internal/conversation/text.go:84 internal/commands/docs/comments.go:464
 #: internal/commands/tasks/comments.go:389
 msgid "deleted"
 msgstr "supprimé"
@@ -11225,7 +11264,7 @@ msgid "done, latest first"
 msgstr "faits, les plus récents d'abord"
 
 #: internal/tui/finder.go:118 internal/tui/forms.go:506 internal/tui/keys.go:30
-#: internal/agenda/keys.go:29 internal/chatview/keys.go:39
+#: internal/agenda/keys.go:29 internal/chatview/keys.go:40
 msgid "down"
 msgstr "bas"
 
@@ -11272,16 +11311,16 @@ msgstr "échus, ni faits ni désactivés"
 #: internal/commands/admin/nodeview.go:57
 #: internal/commands/admin/planbody.go:494
 #: internal/commands/admin/storages.go:594 internal/commands/admin/view.go:51
-#: internal/commands/admin/view.go:252 internal/chatview/keys.go:58
+#: internal/commands/admin/view.go:252 internal/chatview/keys.go:59
 #: internal/commands/groups/view.go:29 internal/commands/members/view.go:28
 msgid "edit"
 msgstr "modifier"
 
-#: internal/conversation/text.go:159
+#: internal/conversation/text.go:167
 msgid "edited"
 msgstr "modifié"
 
-#: internal/chatview/keys.go:52
+#: internal/chatview/keys.go:53
 msgid "editor"
 msgstr "éditeur"
 
@@ -11301,7 +11340,7 @@ msgstr "emoji :%s: ajouté"
 msgid "emoji :%s: deleted"
 msgstr "emoji :%s: supprimé"
 
-#: internal/chatview/draw.go:346
+#: internal/chatview/draw.go:359
 msgid "encrypted, closed here"
 msgstr "chiffré, fermé ici"
 
@@ -11317,7 +11356,7 @@ msgstr "le chiffrement n'est pas configuré : bp e2ee setup"
 msgid "encryption is set up on my other devices: add this machine with bp e2ee link, or bp e2ee restore without them"
 msgstr "le chiffrement est configuré sur mes autres appareils : ajoutez cette machine avec bp e2ee link, ou sans eux avec bp e2ee restore"
 
-#: internal/chatview/draw.go:348
+#: internal/chatview/draw.go:361
 msgid "end-to-end encrypted"
 msgstr "chiffré de bout en bout"
 
@@ -11393,7 +11432,7 @@ msgstr "tout"
 #: internal/commands/integrations/integrations.go:173
 #: internal/commands/me/data.go:135 internal/commands/me/me.go:200
 #: internal/commands/members/members.go:127
-#: internal/commands/messages/messages.go:186
+#: internal/commands/messages/messages.go:188
 #: internal/commands/planning/milestones.go:374
 #: internal/commands/poll/poll.go:123 internal/commands/presence/presence.go:99
 #: internal/commands/projectgroups/projectgroups.go:173
@@ -11412,6 +11451,10 @@ msgstr "on ou off attendu, pas %s"
 #: internal/commands/guests/guests.go:275
 msgid "expired"
 msgstr "expirée"
+
+#: internal/conversation/action.go:319
+msgid "expired on %s"
+msgstr "expiré le %s"
 
 #: internal/commands/admin/members.go:546
 msgid "export %[1]s started: get it with bp -w %[2]s me export download %[1]s once it is ready"
@@ -11466,7 +11509,7 @@ msgid "file %s deleted"
 msgstr "fichier %s supprimé"
 
 #: internal/tui/forms.go:507 internal/tui/keys.go:38
-#: internal/chatview/keys.go:47
+#: internal/chatview/keys.go:48
 msgid "filter"
 msgstr "filtrer"
 
@@ -11691,7 +11734,7 @@ msgstr "donnez le nouveau mot de passe seul sur l'entrée standard"
 msgid "give the project first"
 msgstr "donnez d'abord le projet"
 
-#: internal/refs/refs.go:101
+#: internal/refs/refs.go:104
 msgid "give the project with --project, or set one with bp config set default-project <slug>"
 msgstr "donnez le projet avec --project, ou choisissez-en un avec bp config set default-project <slug>"
 
@@ -11815,11 +11858,11 @@ msgstr "dans %s"
 msgid "in VS Code, turn on terminal.integrated.enableImages, and GPU acceleration (terminal.integrated.gpuAcceleration not off), then open a new terminal"
 msgstr "dans VS Code, activez terminal.integrated.enableImages et l'accélération GPU (terminal.integrated.gpuAcceleration autre que off), puis ouvrez un nouveau terminal"
 
-#: internal/conversation/text.go:148
+#: internal/conversation/text.go:156
 msgid "in a thread"
 msgstr "dans un fil"
 
-#: internal/conversation/text.go:146
+#: internal/conversation/text.go:154
 msgid "in the thread of %d"
 msgstr "dans le fil de %d"
 
@@ -12199,7 +12242,7 @@ msgstr "liste plutôt les pages liées à ce `projet`"
 msgid "lists the subfolders' content too"
 msgstr "liste aussi le contenu des sous-dossiers"
 
-#: internal/tui/table.go:463 internal/agenda/draw.go:57
+#: internal/tui/table.go:483 internal/agenda/draw.go:57
 #: internal/kanban/view.go:479
 msgid "loading…"
 msgstr "chargement…"
@@ -12265,7 +12308,7 @@ msgstr "le gérer"
 msgid "mark read"
 msgstr "marquer comme lu"
 
-#: internal/tui/finder.go:122 internal/tui/table.go:169
+#: internal/tui/finder.go:122 internal/tui/table.go:176
 msgid "markdown"
 msgstr "markdown"
 
@@ -12301,11 +12344,11 @@ msgstr "membre arrivé"
 msgid "members"
 msgstr "membres"
 
-#: internal/chatview/room.go:352
+#: internal/chatview/room.go:360
 msgid "message %d deleted"
 msgstr "message %d supprimé"
 
-#: internal/chatview/room.go:359
+#: internal/chatview/room.go:367
 msgid "message %d pinned"
 msgstr "message %d épinglé"
 
@@ -12313,7 +12356,7 @@ msgstr "message %d épinglé"
 msgid "message %d sent to %s"
 msgstr "message %d envoyé dans %s"
 
-#: internal/chatview/room.go:361
+#: internal/chatview/room.go:369
 msgid "message %d unpinned"
 msgstr "message %d désépinglé"
 
@@ -12337,7 +12380,7 @@ msgstr "message %s inchangé"
 msgid "message %s unpinned"
 msgstr "message %s désépinglé"
 
-#: internal/chatview/keys.go:43 internal/chatview/keys.go:51
+#: internal/chatview/keys.go:44 internal/chatview/keys.go:52
 #: internal/commands/search/search.go:64
 msgid "messages"
 msgstr "messages"
@@ -12482,6 +12525,10 @@ msgstr "sourdine ou non"
 msgid "mutes it (on), until a `time`, or no more (off)"
 msgstr "le met en sourdine (on), jusqu'à un `moment`, ou l'en sort (off)"
 
+#: internal/conversation/action.go:279
+msgid "my reminders"
+msgstr "mes rappels"
+
 #: internal/commands/me/profile.go:46
 msgid "my time `zone`, such as Europe/Paris"
 msgstr "mon `fuseau` horaire, comme Europe/Paris"
@@ -12506,18 +12553,18 @@ msgstr "jamais connecté"
 #: internal/commands/admin/nodeview.go:39
 #: internal/commands/admin/planbody.go:480
 #: internal/commands/admin/storages.go:593 internal/commands/admin/view.go:49
-#: internal/commands/admin/view.go:246 internal/chatview/draw.go:205
+#: internal/commands/admin/view.go:246 internal/chatview/draw.go:218
 #: internal/commands/docs/folders_view.go:133
 #: internal/commands/groups/view.go:28
 #: internal/commands/integrations/view.go:52
 msgid "new"
 msgstr "nouveau"
 
-#: internal/tui/forms.go:500 internal/chatview/keys.go:49
+#: internal/tui/forms.go:500 internal/chatview/keys.go:50
 msgid "new line"
 msgstr "nouvelle ligne"
 
-#: internal/chatview/keys.go:64
+#: internal/chatview/keys.go:66
 msgid "new poll"
 msgstr "sondage"
 
@@ -12527,7 +12574,7 @@ msgstr "sondage"
 msgid "next"
 msgstr "suivant"
 
-#: internal/chatview/keys.go:37
+#: internal/chatview/keys.go:38
 msgid "next chat"
 msgstr "discussion suivante"
 
@@ -12570,7 +12617,7 @@ msgstr "aucun mot de passe d'application %s : voir bp calendar app-passwords ls"
 msgid "no background %s: see bp calls backgrounds ls"
 msgstr "aucun arrière-plan %s : voir bp calls backgrounds ls"
 
-#: internal/refs/refs.go:232
+#: internal/refs/refs.go:235
 msgid "no board %s in this project: see bp p boards"
 msgstr "pas de tableau %s dans ce projet : voir bp p boards"
 
@@ -12590,6 +12637,10 @@ msgstr "aucun bot n'est dans l'appel de %s"
 msgid "no browser"
 msgstr "pas de navigateur"
 
+#: internal/conversation/action.go:148
+msgid "no button %d under the message %d"
+msgstr "pas de bouton %d sous le message %d"
+
 #: internal/commands/files/show.go:141
 msgid "no cache folder to download %s to: %v"
 msgstr "pas de dossier de cache où télécharger %s : %v"
@@ -12607,7 +12658,7 @@ msgstr "aucun appel %s : voir bp calls ls"
 msgid "no call is going on in %s"
 msgstr "aucun appel n'est en cours dans %s"
 
-#: internal/refs/links.go:220
+#: internal/refs/links.go:264
 msgid "no channel #%s in %s"
 msgstr "aucun canal #%s dans %s"
 
@@ -12717,7 +12768,7 @@ msgstr "aucune intégration %s : voir bp int ls"
 msgid "no invitation of %s still works: see bp guests ls"
 msgstr "aucune invitation de %s ne fonctionne encore : voir bp guests ls"
 
-#: internal/refs/refs.go:280
+#: internal/refs/refs.go:283
 msgid "no label %s in this project: see bp p labels"
 msgstr "pas de label %s dans ce projet : voir bp p labels"
 
@@ -12749,11 +12800,11 @@ msgstr "n'invite plus cette `personne` ; répété pour plusieurs"
 msgid "no longer one of my devices: bp e2ee setup adds it again"
 msgstr "n'est plus un de mes appareils : bp e2ee setup l'ajoute de nouveau"
 
-#: internal/refs/refs.go:310
+#: internal/refs/refs.go:313
 msgid "no member %s in %s"
 msgstr "pas de membre %s dans %s"
 
-#: internal/chatview/compose.go:316
+#: internal/chatview/compose.go:319
 msgid "no member's name starts with %s"
 msgstr "aucun membre dont le nom commence par %s"
 
@@ -12761,11 +12812,11 @@ msgstr "aucun membre dont le nom commence par %s"
 msgid "no message %s in this chat: see bp messages ls"
 msgstr "pas de message %s dans cette discussion : voir bp messages ls"
 
-#: internal/commands/messages/act.go:73
+#: internal/commands/messages/act.go:73 internal/commands/messages/button.go:89
 msgid "no message %s in this chat; name a reply by its number"
 msgstr "pas de message %s dans cette discussion ; désignez une réponse par son numéro"
 
-#: internal/refs/refs.go:173
+#: internal/refs/refs.go:176
 msgid "no milestone %s in this project: see bp ms ls"
 msgstr "pas de jalon %s dans ce projet : voir bp ms ls"
 
@@ -12789,7 +12840,7 @@ msgstr "aucune page %s dans la corbeille de %s : voir bp d trash ls"
 msgid "no page %s to read first: see bp p read-first ls"
 msgstr "aucune page %s à lire d'abord : voir bp p read-first ls"
 
-#: internal/refs/links.go:312
+#: internal/refs/links.go:356
 msgid "no page, event or chat %s in %s"
 msgstr "aucune page, aucun événement ni aucune discussion %s dans %s"
 
@@ -12810,11 +12861,11 @@ msgstr "aucune préférence %s : voir bp config list"
 msgid "no project %s"
 msgstr "aucun projet %s"
 
-#: internal/refs/refs.go:130
+#: internal/refs/refs.go:133
 msgid "no project %s in %s: see bp p ls"
 msgstr "pas de projet %s dans %s : voir bp p ls"
 
-#: internal/refs/refs.go:111
+#: internal/refs/refs.go:114
 msgid "no project group %s in %s: see bp pg ls"
 msgstr "pas de groupe de projets %s dans %s : voir bp pg ls"
 
@@ -12854,7 +12905,7 @@ msgstr "aucun paramètre %s dans %s : voir bp adm settings ls"
 msgid "no setting %s: see bp wsp settings ls"
 msgstr "aucun réglage %s : voir bp wsp settings ls"
 
-#: internal/refs/refs.go:204
+#: internal/refs/refs.go:207
 msgid "no sprint %s in this project: give its number, or current"
 msgstr "pas de sprint %s dans ce projet : donnez son numéro, ou current"
 
@@ -12862,7 +12913,7 @@ msgstr "pas de sprint %s dans ce projet : donnez son numéro, ou current"
 msgid "no status %s here: see the list of statuses"
 msgstr "aucun statut %s ici : voir la liste des statuts"
 
-#: internal/refs/refs.go:250
+#: internal/refs/refs.go:253
 msgid "no status %s in this project: see bp p statuses"
 msgstr "pas de statut %s dans ce projet : voir bp p statuses"
 
@@ -12882,7 +12933,7 @@ msgstr "ce fichier n'existe pas"
 msgid "no such occurrence of %s"
 msgstr "pas de telle occurrence de %s"
 
-#: internal/refs/refs.go:159
+#: internal/refs/refs.go:162
 msgid "no task #%d in %s"
 msgstr "pas de tâche #%d dans %s"
 
@@ -12973,7 +13024,7 @@ msgstr "pas membre"
 msgid "not a terminal"
 msgstr "pas un terminal"
 
-#: internal/commands/integrations/change.go:218
+#: internal/refs/links.go:151 internal/commands/integrations/change.go:218
 msgid "not a web page"
 msgstr "ce n'est pas une page web"
 
@@ -12988,6 +13039,10 @@ msgstr "pas de bp"
 #: internal/commands/reminders/reminders.go:96
 msgid "not due yet"
 msgstr "pas encore échus"
+
+#: internal/conversation/action.go:321
+msgid "not https: bp doesn't open it"
+msgstr "pas en https : bp ne l'ouvre pas"
 
 #: internal/commands/workspace/idp.go:600
 #: internal/commands/workspace/settings.go:366
@@ -13073,7 +13128,7 @@ msgstr "rien de choisi : bp poll retract retire vos votes"
 msgid "nothing done"
 msgstr "rien n'a été fait"
 
-#: internal/refs/links.go:174
+#: internal/refs/links.go:218
 msgid "nothing named %s in %s: give a task number, a project or group slug, a channel, an email or an id"
 msgstr "rien ne s'appelle %s dans %s : donnez un numéro de tâche, le slug d'un projet ou d'un groupe, un canal, un e-mail ou un id"
 
@@ -13262,7 +13317,7 @@ msgstr "en ligne"
 msgid "online, away, dnd (do not disturb) or offline. Someone idle on all their devices is away too."
 msgstr "online (en ligne), away (absent), dnd (ne pas déranger) ou offline (hors ligne). Une personne inactive sur tous ses appareils est away aussi."
 
-#: internal/chatview/room.go:343
+#: internal/chatview/room.go:351
 msgid "only a message of yours can be changed"
 msgstr "seul un message à vous peut être modifié"
 
@@ -13498,14 +13553,22 @@ msgid "only what is about this `kind` of thing: task, milestone, member..."
 msgstr "seulement ce qui concerne ce `type` de chose : task, milestone, member..."
 
 #: internal/tui/finder.go:121 internal/tui/keys.go:41
-#: internal/agenda/keys.go:38 internal/chatview/keys.go:45
-#: internal/chatview/keys.go:46 internal/commands/files/view.go:53
+#: internal/agenda/keys.go:38 internal/chatview/keys.go:46
+#: internal/chatview/keys.go:47 internal/commands/files/view.go:53
 msgid "open"
 msgstr "ouvrir"
+
+#: internal/conversation/action.go:235
+msgid "open in bp"
+msgstr "ouvrir dans bp"
 
 #: internal/commands/chats/view.go:50 internal/commands/events/answer.go:234
 msgid "open in the browser"
 msgstr "ouvrir dans le navigateur"
+
+#: internal/conversation/action.go:236
+msgid "open on the web"
+msgstr "ouvrir sur le web"
 
 #: internal/tui/forms.go:501
 msgid "open the editor"
@@ -13519,7 +13582,7 @@ msgstr "ouvert, personne n'y est"
 msgid "opens it in its app on this computer"
 msgstr "l'ouvre dans son application sur cet ordinateur"
 
-#: internal/refs/links.go:58
+#: internal/refs/links.go:74
 msgid "opens it in the browser rather than showing it"
 msgstr "l'ouvre dans le navigateur plutôt que de l'afficher"
 
@@ -13642,7 +13705,7 @@ msgstr "page %s désépinglée de %s"
 msgid "page created"
 msgstr "page créée"
 
-#: internal/tui/keys.go:34 internal/chatview/keys.go:35
+#: internal/tui/keys.go:34 internal/chatview/keys.go:36
 msgid "page down"
 msgstr "page suivante"
 
@@ -13650,7 +13713,7 @@ msgstr "page suivante"
 msgid "page published"
 msgstr "page publiée"
 
-#: internal/tui/keys.go:31 internal/chatview/keys.go:34
+#: internal/tui/keys.go:31 internal/chatview/keys.go:35
 msgid "page up"
 msgstr "page précédente"
 
@@ -13696,7 +13759,7 @@ msgstr "en attente"
 msgid "people are invited to the whole event: give --scope all"
 msgstr "les personnes sont invitées à tout l'événement : donnez --scope all"
 
-#: internal/output/pictures.go:359
+#: internal/output/pictures.go:362
 msgid "picture"
 msgstr "image"
 
@@ -13716,11 +13779,11 @@ msgstr "photo retirée"
 msgid "picture set"
 msgstr "photo définie"
 
-#: internal/chatview/keys.go:60
+#: internal/chatview/keys.go:61
 msgid "pin"
 msgstr "épingler"
 
-#: internal/conversation/text.go:162 internal/commands/messages/read.go:214
+#: internal/conversation/text.go:170 internal/commands/messages/read.go:214
 msgid "pinned"
 msgstr "épinglé"
 
@@ -13756,6 +13819,10 @@ msgstr "sondage %d créé dans %s"
 msgid "posts it in the thread of this `message`: its number or id"
 msgstr "le publie dans le fil de ce `message` : son numéro ou son id"
 
+#: internal/chatview/view.go:106
+msgid "press a to use a button"
+msgstr "appuyez sur a pour utiliser un bouton"
+
 #: internal/tui/finder.go:123 internal/tui/keys.go:42
 msgid "preview"
 msgstr "aperçu"
@@ -13764,7 +13831,7 @@ msgstr "aperçu"
 msgid "previous"
 msgstr "précédent"
 
-#: internal/chatview/keys.go:36
+#: internal/chatview/keys.go:37
 msgid "previous chat"
 msgstr "discussion précédente"
 
@@ -13900,9 +13967,10 @@ msgstr "la place juste avant cette `tâche`"
 msgid "query `parameter`: key=value, repeatable"
 msgstr "`paramètre` de requête : clé=valeur, répétable"
 
-#: internal/tui/finder.go:124 internal/tui/forms.go:235 internal/tui/keys.go:44
-#: internal/agenda/keys.go:25 internal/agenda/keys.go:26
-#: internal/chatview/keys.go:31 internal/chatview/keys.go:32
+#: internal/tui/choice.go:17 internal/tui/finder.go:124
+#: internal/tui/forms.go:235 internal/tui/keys.go:44 internal/agenda/keys.go:25
+#: internal/agenda/keys.go:26 internal/chatview/keys.go:32
+#: internal/chatview/keys.go:33
 msgid "quit"
 msgstr "quitter"
 
@@ -13910,7 +13978,7 @@ msgstr "quitter"
 msgid "quotes this `message`: its number or id"
 msgstr "cite ce `message` : son numéro ou son id"
 
-#: internal/chatview/keys.go:57
+#: internal/chatview/keys.go:58
 msgid "react"
 msgstr "réagir"
 
@@ -14042,7 +14110,7 @@ msgstr "répond dans le fil de ce `commentaire` : sa place (1, 1.2) ou son id"
 msgid "replies in the thread of this `message`: its number or id"
 msgstr "répond dans le fil de ce `message` : son numéro ou son id"
 
-#: internal/chatview/keys.go:56
+#: internal/chatview/keys.go:57
 msgid "reply"
 msgstr "répondre"
 
@@ -14205,11 +14273,11 @@ msgstr "visible seulement de ses membres, ou ouvert avec --private=false"
 msgid "select"
 msgstr "choisir"
 
-#: internal/chatview/keys.go:48
+#: internal/chatview/keys.go:49
 msgid "send"
 msgstr "envoyer"
 
-#: internal/chatview/keys.go:53
+#: internal/chatview/keys.go:54
 msgid "send a file"
 msgstr "envoyer un fichier"
 
@@ -14638,6 +14706,10 @@ msgstr "les tâches avec cette `étiquette` (à répéter : chacune) : catégori
 msgid "tasks with this `status` (repeat it): a name or an id; todo for none, alone or with others"
 msgstr "les tâches avec ce `statut` (à répéter) : un nom ou un id ; todo pour aucun, seul ou avec d'autres"
 
+#: internal/conversation/action.go:287
+msgid "tells the bot"
+msgstr "prévient le bot"
+
 #: internal/agenda/agenda.go:161
 msgid "tentative"
 msgstr "provisoire"
@@ -14835,6 +14907,22 @@ msgstr "les bots des intégrations, au lieu des personnes"
 msgid "the built-in pager"
 msgstr "le pager intégré"
 
+#: internal/conversation/action.go:169
+msgid "the button %d expired on %s"
+msgstr "le bouton %d a expiré le %s"
+
+#: internal/conversation/action.go:161
+msgid "the button %d is for the admins of the workspace"
+msgstr "le bouton %d est réservé aux administrateurs de l'espace de travail"
+
+#: internal/conversation/action.go:171
+msgid "the button %d leads to %s, which is not https: bp doesn't open it"
+msgstr "le bouton %d mène à %s, qui n'est pas en https : bp ne l'ouvre pas"
+
+#: internal/conversation/action.go:166
+msgid "the button %d was already used"
+msgstr "le bouton %d a déjà été utilisé"
+
 #: internal/commands/guests/guests.go:259
 msgid "the call of #%s"
 msgstr "l'appel de #%s"
@@ -14959,6 +15047,22 @@ msgstr "l'instance"
 #: internal/upload/upload.go:306
 msgid "the instance doesn't accept %s: its type is %s"
 msgstr "l'instance n'accepte pas %s : son type est %s"
+
+#: internal/conversation/action.go:212
+msgid "the integration that wrote the message %d is gone"
+msgstr "l'intégration qui a écrit le message %d n'existe plus"
+
+#: internal/conversation/action.go:283
+msgid "the integration's own settings"
+msgstr "les paramètres propres à l'intégration"
+
+#: internal/refs/links.go:62
+msgid "the integration's own settings are open in the browser"
+msgstr "les paramètres propres à l'intégration sont ouverts dans le navigateur"
+
+#: internal/conversation/action.go:285
+msgid "the integration's page"
+msgstr "la page de l'intégration"
 
 #: internal/commands/admin/nodekeys.go:133
 msgid "the key %s has a new version, %s"
@@ -15223,6 +15327,10 @@ msgstr "les sous-tâches de cette `tâche`"
 msgid "the system's keychain protects the keys of this machine: there is no passphrase"
 msgstr "le trousseau du système protège les clés de cette machine : il n'y a pas de phrase secrète"
 
+#: internal/conversation/action.go:271
+msgid "the task #%d"
+msgstr "la tâche #%d"
+
 #: internal/commands/workspace/idp.go:623
 msgid "the test of %s failed: %s"
 msgstr "le test de %s a échoué : %s"
@@ -15366,6 +15474,14 @@ msgstr "cet `appel`, par l'id que donne bp calls ls, au lieu de celui en cours"
 msgid "this `kind` of rendition instead: thumbnail or avatar"
 msgstr "plutôt cette `sorte` de déclinaison : thumbnail ou avatar"
 
+#: internal/chatview/room.go:333
+msgid "this bot only sends messages: you can't write to it"
+msgstr "ce bot envoie seulement des messages : vous ne pouvez pas lui écrire"
+
+#: internal/conversation/action.go:175
+msgid "this bp doesn't know what the button %d does: update it, or use the web app"
+msgstr "cette version de bp ne sait pas ce que fait le bouton %d : mettez-la à jour, ou utilisez l'application web"
+
 #: internal/commands/licences/licences.go:113
 msgid "this bp was built without the list of its packages: build it again after make generate"
 msgstr "ce bp a été compilé sans la liste de ses paquets : recompilez-le après make generate"
@@ -15480,6 +15596,10 @@ msgstr "ce mot de passe maître est un des plus courants : choisissez-en un autr
 msgid "this master password is too easy to guess: make it longer, a few words for example"
 msgstr "ce mot de passe maître est trop facile à deviner : allongez-le, avec quelques mots par exemple"
 
+#: internal/chatview/action.go:43
+msgid "this message has no button to use"
+msgstr "ce message n'a aucun bouton à utiliser"
+
 #: internal/commands/me/confirm.go:91
 msgid "this needs a recent sign-in: run bp me confirm first, good for five minutes"
 msgstr "ceci demande une connexion récente : lancez d'abord bp me confirm, valable cinq minutes"
@@ -15524,7 +15644,7 @@ msgstr "les personnes invitées"
 msgid "those invited, end-to-end encrypted"
 msgstr "sur invitation, chiffré de bout en bout"
 
-#: internal/chatview/keys.go:55
+#: internal/chatview/keys.go:56
 msgid "thread"
 msgstr "fil"
 
@@ -15573,7 +15693,7 @@ msgstr "basculer"
 msgid "too many calls"
 msgstr "trop d'appels"
 
-#: internal/tui/keys.go:36 internal/chatview/keys.go:40
+#: internal/tui/keys.go:36 internal/chatview/keys.go:41
 msgid "top"
 msgstr "début"
 
@@ -15652,8 +15772,12 @@ msgstr "désépinglées de %s : %s"
 msgid "unreadable answer: %v"
 msgstr "réponse illisible : %v"
 
+#: internal/conversation/action.go:323
+msgid "until %s"
+msgstr "jusqu'au %s"
+
 #: internal/tui/finder.go:117 internal/tui/forms.go:505 internal/tui/keys.go:29
-#: internal/agenda/keys.go:28 internal/chatview/keys.go:38
+#: internal/agenda/keys.go:28 internal/chatview/keys.go:39
 msgid "up"
 msgstr "haut"
 
@@ -15690,9 +15814,25 @@ msgstr "mise à jour à approuver"
 msgid "uploads the file, or stdin, under this `name`"
 msgstr "envoie le fichier, ou l'entrée standard, sous ce `nom`"
 
+#: internal/chatview/keys.go:65
+msgid "use a button"
+msgstr "utiliser un bouton"
+
 #: internal/commands/admin/nodeedit.go:274
 msgid "use it"
 msgstr "l’utiliser"
+
+#: internal/conversation/action.go:313
+msgid "used"
+msgstr "utilisé"
+
+#: internal/conversation/action.go:315
+msgid "used by %s"
+msgstr "utilisé par %s"
+
+#: internal/conversation/action.go:317
+msgid "used by %s, %s"
+msgstr "utilisé par %s, %s"
 
 #: internal/commands/admin/accounts.go:168
 #: internal/commands/admin/usercreate.go:154
@@ -15732,7 +15872,7 @@ msgstr "version %d de la page %s restaurée : désormais version %d"
 msgid "view, comment, edit, manage, or none to take it away"
 msgstr "view, comment, edit, manage, ou none pour le retirer"
 
-#: internal/chatview/keys.go:63
+#: internal/chatview/keys.go:64
 msgid "vote"
 msgstr "voter"
 
@@ -15792,7 +15932,7 @@ msgstr "l'heure de l'e-mail quotidien, en `HH:MM` dans mon fuseau horaire"
 msgid "where it is, as a `text` for the administrators"
 msgstr "où il est, un `texte` pour les administrateurs"
 
-#: internal/conversation/text.go:165
+#: internal/conversation/text.go:173
 msgid "with %s"
 msgstr "avec %s"
 
@@ -15811,6 +15951,10 @@ msgstr "fonctionne"
 #: internal/commands/workspace/hours.go:181
 msgid "working hours changed"
 msgstr "horaires de travail modifiés"
+
+#: internal/conversation/action.go:325
+msgid "works once"
+msgstr "ne sert qu'une fois"
 
 #: internal/commands/auth/auth.go:64 internal/commands/home/views.go:241
 msgid "workspace"
@@ -15860,7 +16004,7 @@ msgstr "membres de l'espace de travail"
 msgid "workspaces"
 msgstr "espaces de travail"
 
-#: internal/chatview/keys.go:54
+#: internal/chatview/keys.go:55
 msgid "write"
 msgstr "écrire"
 
@@ -15899,7 +16043,7 @@ msgstr "phrase secrète incorrecte pour les clés de chiffrement de cette machin
 #: internal/commands/admin/drivers.go:489 internal/commands/admin/nodes.go:322
 #: internal/commands/calendar/calendar.go:251
 #: internal/commands/calendar/manage.go:68
-#: internal/commands/calls/backgrounds.go:67 internal/chatview/keys.go:33
+#: internal/commands/calls/backgrounds.go:67 internal/chatview/keys.go:34
 #: internal/commands/chats/chats.go:150 internal/commands/chats/show.go:113
 #: internal/taskmeta/taskmeta.go:283 internal/commands/docs/sharing.go:639
 #: internal/commands/e2ee/backup.go:101 internal/commands/e2ee/status.go:280
@@ -15962,7 +16106,7 @@ msgid_plural "… and %d more"
 msgstr[0] "… et %d autre"
 msgstr[1] "… et %d autres"
 
-#: internal/chatview/draw.go:389
+#: internal/chatview/draw.go:406
 msgid "↓ more below"
 msgstr "↓ suite plus bas"
 
@@ -15974,6 +16118,15 @@ msgstr "✓ marque ce que j'ai choisi. Un sondage anonyme ne dit pas qui a voté
 msgctxt "month"
 msgid "May"
 msgstr "mai"
+
+#~ msgid "In interactive mode, a view: Enter shows a chat, r marks it read, m mutes or unmutes it, o opens it in the browser."
+#~ msgstr "En mode interactif, une vue : Entrée affiche une discussion, r la marque comme lue, m la met en sourdine ou l'en sort, o l'ouvre dans le navigateur."
+
+#~ msgid "In the interactive mode, a view: Enter shows an integration, n adds one, s opens its setup, o its own settings, a approves its update, l lists its webhook deliveries, c its calls, r resumes its webhook, d removes it."
+#~ msgstr "En mode interactif, une vue : Entrée affiche une intégration, n en ajoute une, s ouvre sa configuration, o ses propres paramètres, a approuve sa mise à jour, l liste les envois à son webhook, c ses appels, r relance son webhook, d la retire."
+
+#~ msgid "A button is named by its number, as bp messages ls shows it with where it leads. One that tells the bot something does so at once. The others open a page of BusyPeople or a site: in the browser in interactive mode; otherwise the link is printed, unless --web is given."
+#~ msgstr "Un bouton est désigné par son numéro, que bp messages ls affiche avec l'endroit où il mène. Celui qui prévient le bot le fait aussitôt. Les autres ouvrent une page de BusyPeople ou un site : dans le navigateur en mode interactif ; sinon le lien est affiché, sauf avec --web."
 
 #~ msgid "In the interactive mode, a view: Enter shows an integration, n adds one, s opens its setup, a approves its update, l lists its webhook deliveries, c its calls, r resumes its webhook, d removes it."
 #~ msgstr "En mode interactif, une vue : Entrée affiche une intégration, n en ajoute une, s ouvre sa configuration, a approuve sa mise à jour, l liste les envois à son webhook, c ses appels, r relance son webhook, d la retire."

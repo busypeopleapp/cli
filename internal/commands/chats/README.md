@@ -43,7 +43,7 @@ bp ch read general
 | `bp ch read`                              |                     | `<chat>`, `--thread/-t <message>`                                                        | Marks it read, or a thread                                 |
 
 - **Chats** are named as `refs.Resolver.Chat` reads them: a name (case ignored), `ch:name` or `'#name'` for a channel, `@` and a member for a direct chat, the number of a topic's task, or an id.
-- **`list`** reads `GET /chats`, and `GET /chats/sync` for the counts of messages, mentions and threads not read. In the interactive mode, Enter shows a chat, `r` marks it read, `m` mutes or unmutes it, `o` opens it in the browser.
+- **`list`** reads `GET /chats`, and `GET /chats/sync` for the counts of messages, mentions and threads not read. In the interactive mode, Enter or `o` shows a chat, `r` marks it read, `m` mutes or unmutes it, `w` opens it in the browser.
 - **Encryption:** groups, direct chats and private channels are end-to-end encrypted, and this machine starts the encryption of those it creates: it must be a device of the user ([`bp e2ee`](../e2ee/README.md)). `members add`, `rm` and `bans add` change who has the keys too; when this machine can't, they say that the app of a member will. A channel is private from its creation, or never.
 - **`leave`** asks first when only an invitation lets the user back in. A direct chat is hidden (`prefs --hide`), not left.
 - **`read`** marks up to the chat's last change; replies are numbered with the chat's messages, so a thread too.

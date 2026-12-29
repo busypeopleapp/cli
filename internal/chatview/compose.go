@@ -112,6 +112,9 @@ func (v *View) write(text string) {
 }
 
 func (v *View) textKey(msg tea.KeyPressMsg) tea.Cmd {
+	if v.onlySends() {
+		return v.noticeKey(msg)
+	}
 	k := v.keys
 	if key.Matches(msg, k.Tab) {
 		return v.tab()

@@ -84,7 +84,11 @@ func (v *View) mainWidth() int {
 // pageRows is how many lines of messages show.
 func (v *View) pageRows() int {
 	// The line over the text, the text, the help line.
-	return max(v.height-headerRows-1-v.composer.Height()-1, 1)
+	rows := v.composer.Height()
+	if v.onlySends() {
+		rows = len(v.written())
+	}
+	return max(v.height-headerRows-1-rows-1, 1)
 }
 
 // textWidth is the width messages are rendered at, beside the bar of the
@@ -108,6 +112,7 @@ func (v *View) render() tea.Cmd {
 	for i := range v.room.list {
 		v.text.Numbers[v.room.list[i].Id] = v.room.list[i].Seq
 	}
+	v.hint()
 	var jobs, drawn []job
 	for i := range v.room.list {
 		m := &v.room.list[i]
@@ -148,6 +153,14 @@ func (v *View) render() tea.Cmd {
 		})
 	}
 	return tea.Batch(cmds...)
+}
+
+// hint has the message selected say how to use its buttons.
+func (v *View) hint() {
+	v.text.Hinted = uuid.Nil
+	if v.focus == onMessages {
+		v.text.Hinted = v.room.selected
+	}
 }
 
 func (v *View) gotPieces(msg pieceMsg) {
@@ -319,7 +332,7 @@ func (v *View) drawRoom(width, height int) []string {
 		rows = append(rows, fit(line, width))
 	}
 	rows = append(rows, fit(v.over(width), width))
-	for line := range strings.SplitSeq(v.composer.View(), "\n") {
+	for _, line := range v.written() {
 		rows = append(rows, fit(" "+line, width))
 	}
 	for len(rows) < height {
@@ -367,6 +380,10 @@ func (v *View) over(width int) string {
 		return " " + v.emoji.View() + " " + theme.Faint().Render(strings.Join(choices, "  "))
 	case v.ballot != nil:
 		return v.balloting()
+	case v.pressing != nil:
+		return v.pressable()
+	case v.opening != nil:
+		return v.places()
 	case v.cycle != nil && len(v.cycle.members) > 1:
 		names := make([]string, len(v.cycle.members))
 		for i, m := range v.cycle.members {

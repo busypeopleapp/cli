@@ -62,7 +62,7 @@ func (o *opened) view(ctx context.Context, env tui.Env, found []integration) err
 				},
 			},
 			{
-				Key:     "o",
+				Key:     "w",
 				Help:    loc.Get("settings"),
 				Enabled: configurable,
 				Run: func(ctx context.Context, _ tui.Env, i integration) (string, error) {

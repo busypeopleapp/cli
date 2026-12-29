@@ -52,6 +52,7 @@ Commands take objects as a person types them:
 | Comment on a task | `bp tasks comment 123 --body '...' -n --json` |
 | Read the latest messages of a chat | `bp messages ls general -n --json` |
 | Post a message | `bp messages send general "The build is ready" -n --json` |
+| Use a button under a bot's message | `bp messages act general 42 1 -n --json` (the message, then the number of the button in `payload.actions`, from 1) |
 | Read a page as Markdown | `bp docs show "Specs/Roadmap" --raw -n` |
 | Create a page | `bp docs create "Roadmap" --folder Specs --body-file roadmap.md -n --json` |
 | Replace the text of a page | `bp docs edit "Specs/Roadmap" --body-file roadmap.md -n --json` |
@@ -59,6 +60,7 @@ Commands take objects as a person types them:
 | See my agenda of the week | `bp calendar -n --json` |
 
 - The text of tasks, comments, messages and pages is Markdown, from `--body`, or `--body-file` (`-` reads stdin). Never use `-e`: it opens an editor.
+- A button under a bot's message may tell the bot to act at once: use one only when the user asked for it.
 - `bp docs edit` and `bp tasks update --body` replace the whole text: read it first, and send it back whole with your change. Exit code 6 means someone changed it meanwhile: read it again.
 - Lists stop at 30 items: `--limit` changes that, `--all` reads everything.
 - `--jq` filters the JSON of any command: `bp tasks mine --all -n --jq '.[] | {number, name}'`.

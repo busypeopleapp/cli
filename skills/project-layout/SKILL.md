@@ -18,7 +18,7 @@ Packages marked *(planned)* don't exist yet: create them where shown when their 
 - `internal/download/`: what is downloaded, written to this computer: safe names, no silent replacement, whole files only.
 - `internal/upload/`: files of this computer, or stdin, sent to the workspace or for a chat's message.
 - `internal/live/`: runs a read each time the realtime socket announces a change, regularly without a socket (`bp msg ls -f`, `bp n watch`), or hands over its frames (`bp ev stream`).
-- `internal/conversation/`: what the commands about messages share: their text for people, and the calls that send, change, vote on and mark them read.
+- `internal/conversation/`: what the commands about messages share: their text for people, the buttons of bots under them, and the calls that send, change, vote on and mark them read.
 - `internal/chatview/`: the full-screen chat client of `bp chat`.
 - `internal/agenda/`: the events of the user's calendars over a day, a week or a month, in words and full screen (`bp calendar`, `bp events`).
 - `internal/session/`: the workspaces registry (`workspaces.toml`), tokens by host in the OS keychain with a 0600 file fallback (`tokens/`), discovery (`/.well-known/busypeople.json`), the PKCE sign-in through the browser, session refresh, `pkg/api` clients.

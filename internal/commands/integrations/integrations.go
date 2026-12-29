@@ -80,7 +80,7 @@ func listCommand(st *app.State) *cli.Command {
 		Aliases: []string{"ls"},
 		Usage:   loc.Get("List the integrations, the first added first"),
 		Description: loc.Get(
-			"In the interactive mode, a view: Enter shows an integration, n adds one, s opens its setup, o its own settings, a approves its update, l lists its webhook deliveries, c its calls, r resumes its webhook, d removes it.",
+			"In the interactive mode, a view: Enter or o shows an integration, n adds one, s opens its setup, w its own settings, a approves its update, l lists its webhook deliveries, c its calls, r resumes its webhook, d removes it.",
 		),
 		Action: func(ctx context.Context, cmd *cli.Command) error {
 			if cmd.Args().Len() > 0 {
@@ -204,8 +204,8 @@ func showCommand(st *app.State) *cli.Command {
 		if err = st.Printer.Object(i, fields); err != nil {
 			return err
 		}
-		if st.Printer.Mode() != output.Interactive || i.LogoUrl == nil {
-			return nil
+		if st.Printer.Mode() != output.Interactive || st.Printer.IsInside() || i.LogoUrl == nil {
+			return nil // Inside a view, the logo would be a screen of its own.
 		}
 		return st.Printer.MarkdownPictures(ctx, nil, logo(i), []string{logoPrefix}, o.picture)
 	})

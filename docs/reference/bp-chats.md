@@ -27,7 +27,7 @@ List my chats, the latest active first
 bp chats list [options]
 ```
 
-In interactive mode, a view: Enter shows a chat, r marks it read, m mutes or unmutes it, o opens it in the browser.
+In interactive mode, a view: Enter or o shows a chat, r marks it read, m mutes or unmutes it, w opens it in the browser.
 
 **Flags**
 

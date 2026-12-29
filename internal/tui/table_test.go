@@ -21,6 +21,34 @@ var tasks = [][]string{
 	{"#120", "Fix the login", "To do"},
 }
 
+func TestOpenKey(t *testing.T) {
+	t.Parallel()
+	opened, off := 0, 0
+	open := func(int) tea.Cmd { opened++; return nil }
+	table := newTable(t).OnOpen(open)
+	assert.Contains(t, view(table), "enter/o open")
+	send(table, "o", "enter")
+	assert.Equal(t, 2, opened)
+	send(table, "/", "o", "enter")
+	assert.Equal(t, 2, opened, "typed in the filter")
+
+	table = newTable(t).OnOpen(open).Actions(tui.Action{
+		Key: key.NewBinding(key.WithKeys("o"), key.WithHelp("o", "off")),
+		Run: func(int) tea.Cmd { off++; return nil },
+	})
+	assert.NotContains(t, view(table), "enter/o")
+	send(table, "o")
+	assert.Equal(t, []int{2, 1}, []int{opened, off}, "the action has it")
+
+	table = newTable(t).OnOpen(open).OpenHelp("change")
+	send(table, "o")
+	assert.Equal(t, 2, opened, "Enter does something else than open")
+	table = newTable(t)
+	send(table, "o")
+	_, chosen := table.Chosen()
+	assert.False(t, chosen, "o picks nothing")
+}
+
 func newTable(t *testing.T) *tui.Table {
 	t.Helper()
 	return tui.NewTable(testhelpers.TUIEnv(t), []string{"ID", "NAME", "STATUS"}, tasks).Title("Tasks")
@@ -145,7 +173,7 @@ func TestTableActionsAndRows(t *testing.T) {
 	table.Update(tea.WindowSizeMsg{Width: 120, Height: 24})
 	assert.Contains(t, view(table), "loading…")
 	assert.Contains(t, view(table), "x done")
-	assert.Contains(t, view(table), "enter markdown")
+	assert.Contains(t, view(table), "enter/o markdown")
 	assert.Contains(t, view(table), "ctrl+o preview")
 	tm := teatest.NewTestModel(t, table, teatest.WithInitialTermSize(80, 24))
 	tm.Send(tui.RowsMsg{Rows: tasks[1:], Done: true})

@@ -33,7 +33,7 @@ func listCommand(st *app.State) *cli.Command {
 		Aliases: []string{"ls"},
 		Usage:   loc.Get("List my chats, the latest active first"),
 		Description: loc.Get(
-			"In interactive mode, a view: Enter shows a chat, r marks it read, m mutes or unmutes it, o opens it in the browser.",
+			"In interactive mode, a view: Enter or o shows a chat, r marks it read, m mutes or unmutes it, w opens it in the browser.",
 		),
 		Flags:  listFlags(st),
 		Action: func(ctx context.Context, cmd *cli.Command) error { return runList(ctx, st, cmd) },

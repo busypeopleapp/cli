@@ -210,13 +210,7 @@ func (v *View) neighbor(rows int) tea.Cmd {
 
 // browse opens a chat in the browser.
 func (v *View) browse(id uuid.UUID) tea.Cmd {
-	return v.act(func(context.Context) (string, error) {
-		link := v.calls.R.ChatLink(id).URL
-		if v.calls.St.OpenURL == nil {
-			return link, nil
-		}
-		return v.env.Locale.Get("Opened %s", link), v.calls.St.OpenURL(link)
-	})
+	return v.act(func(context.Context) (string, error) { return v.opened(v.calls.R.ChatLink(id)) })
 }
 
 // label is the name of a chat out of the list, before it is read.

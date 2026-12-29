@@ -134,6 +134,8 @@ type Printer struct {
 	rewrite func(ctx context.Context, markdown string) string
 	// breaks keeps the line breaks of Markdown (see KeepBreaks).
 	breaks bool
+	// inside is that a full-screen view takes the screen back (see Inside).
+	inside bool
 }
 
 // ResolveMode returns the mode the options ask for: --jq and --json give
@@ -429,7 +431,11 @@ func (p *Printer) styledFields(fields []Field) error {
 	if p.quiet {
 		return p.plainFields(fields)
 	}
-	if _, err := io.WriteString(p.styled(), tui.Card(p.Theme(), "", fields, "")); err != nil {
+	card := tui.Card(p.Theme(), "", fields, "")
+	if p.inside {
+		return p.Page(context.Background(), card)
+	}
+	if _, err := io.WriteString(p.styled(), card); err != nil {
 		return fmt.Errorf("failed to write the result: %w", err)
 	}
 	return nil

@@ -151,8 +151,8 @@ func (f *follower) shown(ctx context.Context, e api.ChatsEventOutput) (change, b
 	if err != nil {
 		return change{}, false
 	}
-	if e.Type == eventUpdated && m.EditedAt == nil {
-		return change{}, false // A call going on, not a text changed.
+	if e.Type == eventUpdated && m.EditedAt == nil && !conversation.Used(m) {
+		return change{}, false // A call going on, not a text changed nor a button used.
 	}
 	list := []api.ChatsMessageOutput{*m}
 	f.o.r.Private().Open(ctx, f.o.chat.Id, list)
