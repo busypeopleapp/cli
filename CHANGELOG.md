@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+<a name="v0.4.0"></a>
+
+## [v0.4.0] - 2026-12-29
+
 ### Docs
 
 #### documentation
@@ -41,7 +45,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 #### translations
 - keep the doctor tests off the system's folders ([#15](https://github.com/busypeopleapp/cli/issues/15)) ([03c5eaf](https://github.com/busypeopleapp/cli/commit/03c5eaf1d3e0957f21dea982bbe8231aeb5352fe))
-
 
 <a name="v0.3.2"></a>
 
@@ -214,7 +217,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Feat
 - first version ([b0855ce](https://github.com/busypeopleapp/cli/commit/b0855ceb59bd6dc85980f2059b805df405942c92))
 
-[Unreleased]: https://github.com/busypeopleapp/cli/compare/v0.3.2...HEAD
+[Unreleased]: https://github.com/busypeopleapp/cli/compare/v0.4.0...HEAD
+[v0.4.0]: https://github.com/busypeopleapp/cli/compare/v0.3.2...v0.4.0
 [v0.3.2]: https://github.com/busypeopleapp/cli/compare/v0.3.1...v0.3.2
 [v0.3.1]: https://github.com/busypeopleapp/cli/compare/v0.3.0...v0.3.1
 [v0.3.0]: https://github.com/busypeopleapp/cli/compare/v0.2.0...v0.3.0
