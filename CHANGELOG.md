@@ -13,6 +13,20 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 #### deps
 - Bump github.com/golang-jwt/jwt/v4 from 4.4.2 to 4.5.2 ([#19](https://github.com/busypeopleapp/cli/issues/19)) ([b054ea2](https://github.com/busypeopleapp/cli/commit/b054ea29d234e11ba6e916d37a76d6fc80c8cb0a))
 
+### Feat
+
+#### documentation
+- describe, show and edit reminders ([#20](https://github.com/busypeopleapp/cli/issues/20)) ([36962f9](https://github.com/busypeopleapp/cli/commit/36962f9db969b46dbe6975ee1540f7e2069592ea))
+
+#### foundation
+- describe, show and edit reminders ([#20](https://github.com/busypeopleapp/cli/issues/20)) ([36962f9](https://github.com/busypeopleapp/cli/commit/36962f9db969b46dbe6975ee1540f7e2069592ea))
+
+#### tooling
+- describe, show and edit reminders ([#20](https://github.com/busypeopleapp/cli/issues/20)) ([36962f9](https://github.com/busypeopleapp/cli/commit/36962f9db969b46dbe6975ee1540f7e2069592ea))
+
+#### translations
+- describe, show and edit reminders ([#20](https://github.com/busypeopleapp/cli/issues/20)) ([36962f9](https://github.com/busypeopleapp/cli/commit/36962f9db969b46dbe6975ee1540f7e2069592ea))
+
 
 <a name="v0.4.0"></a>
 
