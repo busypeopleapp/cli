@@ -7,6 +7,8 @@ import (
 	"strings"
 	"testing"
 
+	"charm.land/bubbles/v2/key"
+	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/x/exp/teatest/v2"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -87,4 +89,30 @@ func TestPagerQuit(t *testing.T) {
 	pager, ok := finish(t, tm).(*tui.Pager)
 	require.True(t, ok)
 	assert.Contains(t, view(pager), "line 100")
+}
+
+func TestPagerActions(t *testing.T) {
+	t.Parallel()
+	ran := []int{}
+	action := func(k string, enabled bool) tui.Action {
+		return tui.Action{
+			Key: key.NewBinding(key.WithKeys(k), key.WithHelp(k, "act "+k)),
+			Run: func(row int) tea.Cmd {
+				ran = append(ran, row)
+				return nil
+			},
+			Enabled: func(int) bool { return enabled },
+		}
+	}
+	pager := newPager(t).QuitHelp("back").Actions(action("d", true), action("x", false))
+	assert.Contains(t, view(pager), "q back • d act d")
+	assert.NotContains(t, view(pager), "act x")
+	send(pager, "d", "x")
+	assert.Equal(t, []int{-1}, ran)
+	assert.Contains(t, view(pager), "line 001", "d no longer scrolls")
+
+	pager.Update(tui.StatusMsg{Text: "Marked done", Level: tui.StatusGood})
+	assert.Contains(t, view(pager), "Marked done")
+	send(pager, "down")
+	assert.NotContains(t, view(pager), "Marked done")
 }

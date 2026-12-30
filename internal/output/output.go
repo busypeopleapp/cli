@@ -252,6 +252,15 @@ func (p *Printer) Object(raw any, fields []Field) error {
 	}
 }
 
+// Titled is Object for one with a title: its value heads the fields, alone
+// on its line, in the interactive mode; it is the first field otherwise.
+func (p *Printer) Titled(raw any, title Field, fields []Field) error {
+	if p.mode == Interactive && !p.quiet {
+		return p.card(title.Value, fields)
+	}
+	return p.Object(raw, append([]Field{title}, fields...))
+}
+
 // Message tells the user what a command did ("Signed in to
 // team.example.com"): raw on stdout in the JSON modes (nothing when it is
 // nil), the text on stderr otherwise, marked as a success in the
@@ -414,6 +423,9 @@ func (p *Printer) encode(v any) error {
 
 func (p *Printer) plainFields(fields []Field) error {
 	for _, f := range fields {
+		if f == (Field{}) {
+			continue // Only sets fields apart in a card.
+		}
 		var err error
 		if p.quiet {
 			_, err = fmt.Fprintln(p.out, f.Value)
@@ -431,7 +443,12 @@ func (p *Printer) styledFields(fields []Field) error {
 	if p.quiet {
 		return p.plainFields(fields)
 	}
-	card := tui.Card(p.Theme(), "", fields, "")
+	return p.card("", fields)
+}
+
+// card prints fields under a title, or without one, for the interactive mode.
+func (p *Printer) card(title string, fields []Field) error {
+	card := tui.Card(p.Theme(), title, fields, "")
 	if p.inside {
 		return p.Page(context.Background(), card)
 	}

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 12:05+0100\n"
+"POT-Creation-Date: 2026-12-30 12:35+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Locale: Nobody <nobody@nomail.com>\n"
 "Language-Team: LANGUAGE <i18n@busypeople.email>\n"
@@ -308,7 +308,7 @@ msgid_plural "%d workspaces don't let their private chats be restored: their pas
 msgstr[0] ""
 msgstr[1] ""
 
-#: internal/tui/pager.go:113
+#: internal/tui/pager.go:153
 msgid "%d%%"
 msgstr ""
 

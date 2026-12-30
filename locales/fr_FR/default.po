@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 12:04+0100\n"
+"POT-Creation-Date: 2026-12-30 12:35+0100\n"
 "PO-Revision-Date: 2026-12-20 07:48+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -302,7 +302,7 @@ msgid_plural "%d workspaces don't let their private chats be restored: their pas
 msgstr[0] "%d espace de travail ne permet pas de restaurer ses discussions privées : leurs anciens messages restent illisibles ici."
 msgstr[1] "%d espaces de travail ne permettent pas de restaurer leurs discussions privées : leurs anciens messages restent illisibles ici."
 
-#: internal/tui/pager.go:113
+#: internal/tui/pager.go:153
 msgid "%d%%"
 msgstr "%d %%"
 

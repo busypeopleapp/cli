@@ -6,7 +6,8 @@ import (
 	"charm.land/lipgloss/v2"
 )
 
-// Field is one labeled value of an object.
+// Field is one labeled value of an object. An empty one is a blank line of a
+// Card, which sets the next fields apart.
 type Field struct {
 	Label string
 	Value string
@@ -28,6 +29,10 @@ func Card(theme Theme, title string, fields []Field, body string) string {
 	label := theme.Label().Width(width + 2)
 	indent := strings.Repeat(" ", width+2)
 	for _, f := range fields {
+		if f == (Field{}) {
+			sb.WriteString("\n")
+			continue
+		}
 		sb.WriteString(label.Render(f.Label))
 		for i, line := range strings.Split(f.Value, "\n") {
 			if i > 0 {
