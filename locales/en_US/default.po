@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 12:35+0100\n"
+"POT-Creation-Date: 2026-12-30 12:37+0100\n"
 "PO-Revision-Date: 2026-12-20 07:48+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -782,7 +782,7 @@ msgstr ""
 msgid "%s is already there: add --yes to replace it"
 msgstr ""
 
-#: internal/refs/links.go:230
+#: internal/refs/links.go:252
 msgid "%s is also %s: add its prefix to open it"
 msgstr ""
 
@@ -10272,7 +10272,7 @@ msgstr ""
 msgid "a `workspace` they join, needed; repeatable"
 msgstr ""
 
-#: internal/refs/messages.go:426 internal/conversation/text.go:90
+#: internal/refs/messages.go:445 internal/conversation/text.go:90
 msgid "a call"
 msgstr ""
 
@@ -10280,7 +10280,7 @@ msgstr ""
 msgid "a capacity is a number from 1 to %d"
 msgstr ""
 
-#: internal/refs/links.go:306
+#: internal/refs/links.go:328
 msgid "a channel (%s)"
 msgstr ""
 
@@ -10391,11 +10391,11 @@ msgstr ""
 msgid "a project"
 msgstr ""
 
-#: internal/refs/links.go:302
+#: internal/refs/links.go:324
 msgid "a project (%s)"
 msgstr ""
 
-#: internal/refs/links.go:304
+#: internal/refs/links.go:326
 msgid "a project group (%s)"
 msgstr ""
 
@@ -12632,7 +12632,7 @@ msgstr ""
 msgid "no call is going on in %s"
 msgstr ""
 
-#: internal/refs/links.go:264
+#: internal/refs/links.go:286
 msgid "no channel #%s in %s"
 msgstr ""
 
@@ -12783,6 +12783,7 @@ msgid "no member's name starts with %s"
 msgstr ""
 
 #: internal/refs/messages.go:55 internal/refs/messages.go:218
+#: internal/refs/messages.go:258
 msgid "no message %s in this chat: see bp messages ls"
 msgstr ""
 
@@ -12814,7 +12815,7 @@ msgstr ""
 msgid "no page %s to read first: see bp p read-first ls"
 msgstr ""
 
-#: internal/refs/links.go:356
+#: internal/refs/links.go:378
 msgid "no page, event or chat %s in %s"
 msgstr ""
 
@@ -12998,7 +12999,7 @@ msgstr ""
 msgid "not a terminal"
 msgstr ""
 
-#: internal/refs/links.go:151 internal/commands/integrations/change.go:218
+#: internal/refs/links.go:173 internal/commands/integrations/change.go:218
 msgid "not a web page"
 msgstr ""
 
@@ -13102,7 +13103,7 @@ msgstr ""
 msgid "nothing done"
 msgstr ""
 
-#: internal/refs/links.go:218
+#: internal/refs/links.go:240
 msgid "nothing named %s in %s: give a task number, a project or group slug, a channel, an email or an id"
 msgstr ""
 

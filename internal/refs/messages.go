@@ -243,6 +243,25 @@ func (r *Resolver) Message(ctx context.Context, chat, root, m uuid.UUID) (*api.C
 	return &list[0], nil
 }
 
+// MessageByID reads the message id of the chat, a reply too, opened in a
+// private chat: when only its id is known. No route reads a message alone:
+// the one that reads around a message starts, for a page of one, at it, or
+// at the first message of its thread.
+func (r *Resolver) MessageByID(ctx context.Context, chat, id uuid.UUID) (*api.ChatsMessageOutput, error) {
+	page, err := r.MessagesPage(ctx, chat, api.ChatsIdMessagesGetParams{Around: &id, Limit: new(int32(1))})
+	if err != nil {
+		return nil, err
+	}
+	switch {
+	case len(page) == 0:
+		return nil, exitcode.New(exitcode.NotFound,
+			r.st.Locale.Errorf("no message %s in this chat: see bp messages ls", id))
+	case page[0].Id == id:
+		return &page[0], nil
+	}
+	return r.Message(ctx, chat, page[0].Id, id)
+}
+
 // Pins reads the pinned messages of the chat, the latest pinned first.
 func (r *Resolver) Pins(ctx context.Context, chat uuid.UUID) ([]api.ChatsPinOutput, error) {
 	res, err := r.c.ChatsIdPinsGetWithResponse(ctx, chat, &api.ChatsIdPinsGetParams{XBusypeopleWorkspace: r.id})
