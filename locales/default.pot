@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 12:37+0100\n"
+"POT-Creation-Date: 2026-12-30 13:07+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Locale: Nobody <nobody@nomail.com>\n"
 "Language-Team: LANGUAGE <i18n@busypeople.email>\n"
@@ -942,7 +942,7 @@ msgstr ""
 msgid "%s is not a picture"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:277
+#: internal/commands/reminders/reminders.go:315
 msgid "%s is not a reminder id: see bp rem ls"
 msgstr ""
 
@@ -950,12 +950,12 @@ msgstr ""
 msgid "%s is not a task number, such as #124"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:146
+#: internal/commands/reminders/edit.go:240
 msgid "%s is not a time zone: use an IANA name such as Europe/Paris"
 msgstr ""
 
 #: internal/commands/poll/create.go:167
-#: internal/commands/reminders/edit.go:154
+#: internal/commands/reminders/edit.go:223
 msgid "%s is not a time: say in 2h, tomorrow 9:00, friday, 17:30 or 2026-12-24 08:00"
 msgstr ""
 
@@ -1011,7 +1011,7 @@ msgstr ""
 
 #: internal/commands/chats/mine.go:297
 #: internal/commands/poll/create.go:174
-#: internal/commands/reminders/edit.go:158
+#: internal/commands/reminders/edit.go:227
 msgid "%s is past"
 msgstr ""
 
@@ -1333,8 +1333,8 @@ msgstr ""
 #: internal/commands/notifications/list.go:50
 #: internal/commands/notifications/notifications.go:70
 #: internal/commands/notifications/watch.go:40
-#: internal/commands/reminders/list.go:52
-#: internal/commands/reminders/reminders.go:140
+#: internal/commands/reminders/list.go:55
+#: internal/commands/reminders/reminders.go:147
 #: internal/commands/workspace/encryption.go:47
 #: internal/commands/workspace/encryption.go:126
 msgid "%s takes no argument"
@@ -1349,8 +1349,7 @@ msgstr ""
 msgid "%s takes one reference at most"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:208
-#: internal/commands/reminders/edit.go:260
+#: internal/commands/reminders/show.go:313
 msgid "%s takes one reminder id"
 msgstr ""
 
@@ -1849,7 +1848,7 @@ msgstr ""
 msgid "--members-can-edit and --no-overlap are for shared calendars"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:75
+#: internal/commands/reminders/edit.go:69
 msgid "--message goes with --chat"
 msgstr ""
 
@@ -1954,7 +1953,7 @@ msgstr ""
 msgid "--start takes a day and time, such as tomorrow 14:00 or 2026-12-24 09:00"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:113
+#: internal/commands/reminders/reminders.go:120
 msgid "--state takes overdue, upcoming, done, sent or disabled, not %s"
 msgstr ""
 
@@ -2499,8 +2498,10 @@ msgstr ""
 msgid "<provider>"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:200
-#: internal/commands/reminders/edit.go:252
+#: internal/commands/reminders/change.go:48
+#: internal/commands/reminders/edit.go:279
+#: internal/commands/reminders/edit.go:332
+#: internal/commands/reminders/show.go:62
 msgid "<reminder id>"
 msgstr ""
 
@@ -2594,7 +2595,7 @@ msgstr ""
 msgid "<user>..."
 msgstr ""
 
-#: internal/commands/reminders/edit.go:31
+#: internal/commands/reminders/edit.go:32
 msgid "<when> [note...]"
 msgstr ""
 
@@ -2683,8 +2684,20 @@ msgstr ""
 msgid "A code of my authenticator app"
 msgstr ""
 
+#: internal/refs/places.go:77
+msgid "A comment"
+msgstr ""
+
+#: internal/refs/places.go:103
+msgid "A comment in %s"
+msgstr ""
+
 #: internal/commands/tasks/comments.go:38
 msgid "A comment is named by its place, as bp t comments ls shows it (1.2: the second comment of the first thread), or by its id. bp t comment writes one."
+msgstr ""
+
+#: internal/refs/places.go:112
+msgid "A comment on %s"
 msgstr ""
 
 #: internal/commands/e2ee/devices.go:204
@@ -2757,6 +2770,10 @@ msgstr ""
 
 #: internal/blocks/widgets.go:355
 msgid "A message of a private chat"
+msgstr ""
+
+#: internal/refs/places.go:82
+msgid "A milestone description"
 msgstr ""
 
 #: internal/commands/planning/milestones.go:39
@@ -2836,6 +2853,10 @@ msgstr ""
 msgid "A storage is named by its name or its id. It is a folder of the server (local), a bucket of S3 or of a compatible service (s3), or a container of Azure Blob Storage (azblob). A new workspace gets the default one."
 msgstr ""
 
+#: internal/refs/places.go:80
+msgid "A task description"
+msgstr ""
+
 #: internal/commands/tasks/tasks.go:30
 msgid "A task is named by its number in the workspace, # optional: #124 or 124. Commands about a project's tasks take --project, else the default-project preference."
 msgstr ""
@@ -2844,7 +2865,7 @@ msgstr ""
 msgid "A task with no status is to do. Each status says which statuses a task may come from: --from-todo for a task with no status, --after for the others."
 msgstr ""
 
-#: internal/commands/reminders/edit.go:172
+#: internal/commands/reminders/edit.go:251
 msgid "A to-do's reminder is done with its to-do: check the to-do in its page, or complete its task."
 msgstr ""
 
@@ -2947,6 +2968,10 @@ msgstr ""
 #: internal/commands/messages/list.go:169
 #: internal/commands/messages/read.go:251
 msgid "AUTHOR"
+msgstr ""
+
+#: internal/commands/reminders/show.go:245
+msgid "About"
 msgstr ""
 
 #: internal/commands/admin/drivers.go:118
@@ -3542,16 +3567,20 @@ msgstr ""
 msgid "Can't open it: %v"
 msgstr ""
 
+#: internal/commands/reminders/details.go:144
+msgid "Can't open the browser (%v): %s"
+msgstr ""
+
 #: internal/refs/links.go:86
 #: internal/commands/integrations/change.go:203
 msgid "Can't open the browser (%v): open the link below."
 msgstr ""
 
-#: internal/commands/notifications/list.go:243
+#: internal/commands/notifications/list.go:246
 msgid "Can't open what it is about: %v"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:251
+#: internal/commands/reminders/edit.go:331
 msgid "Cancel a reminder I set for someone, before it is sent"
 msgstr ""
 
@@ -3693,6 +3722,10 @@ msgstr ""
 msgid "Change the text of a page"
 msgstr ""
 
+#: internal/commands/reminders/change.go:47
+msgid "Change the text or the date of a reminder I set for myself"
+msgstr ""
+
 #: internal/commands/workspace/hours.go:103
 msgid "Change the working hours, the time zone and who is exempt"
 msgstr ""
@@ -3750,6 +3783,7 @@ msgstr ""
 #: internal/commands/chats/mine.go:142
 #: internal/commands/messages/messages.go:126
 #: internal/commands/poll/create.go:82
+#: internal/commands/reminders/show.go:243
 msgid "Chat"
 msgstr ""
 
@@ -3930,7 +3964,7 @@ msgstr ""
 msgid "Copied: %s"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:136
+#: internal/commands/reminders/reminders.go:143
 msgid "Count my reminders"
 msgstr ""
 
@@ -4129,8 +4163,8 @@ msgstr ""
 msgid "Data piped to it is uploaded too (echo test | bp files upload), named by --name; among paths, - is stdin. Every member of the workspace can read the files. --page adds them at the end of a page, saved as a new version: pictures are shown, other files attached. Prints the files, their ids alone with --quiet."
 msgstr ""
 
-#: internal/commands/reminders/list.go:34
-msgid "Dates of the pages I see asking to be reminded, first dates of my to-dos, reminders set from chats (/remindme, or by others for me) and those set alone. In interactive mode, a view of the overdue and upcoming ones (or the --state given): f picks the states, d marks done or not, o turns off or back on, Enter opens the page."
+#: internal/commands/reminders/list.go:37
+msgid "Dates of the pages I see asking to be reminded, first dates of my to-dos, reminders set from chats (/remindme, or by others for me) and those set alone. In interactive mode, a view of the overdue and upcoming ones (or the --state given): f picks the states, d marks done or not, x turns off or back on, Enter shows the details, from which to open the page or the chat, edit it, mark it done or turn it off."
 msgstr ""
 
 #: internal/commands/planning/sprints.go:148
@@ -4432,6 +4466,7 @@ msgstr ""
 #: internal/commands/members/members.go:156
 #: internal/commands/projectgroups/projectgroups.go:136
 #: internal/commands/projects/projects.go:263
+#: internal/commands/reminders/show.go:225
 #: internal/commands/tasks/show.go:202
 #: internal/commands/workspace/settings.go:362
 #: internal/commands/workspace/workspace.go:121
@@ -4445,6 +4480,8 @@ msgstr ""
 #: internal/commands/groups/change.go:107
 #: internal/commands/projectgroups/projectgroups.go:165
 #: internal/commands/projects/edit.go:122
+#: internal/commands/reminders/change.go:251
+#: internal/commands/reminders/edit.go:126
 #: internal/commands/workspace/workspace.go:208
 msgid "Description (optional)"
 msgstr ""
@@ -4807,7 +4844,7 @@ msgstr ""
 #: internal/commands/me/sessions.go:54
 #: internal/commands/planning/sprints.go:76
 #: internal/commands/reminders/list.go:90
-#: internal/commands/reminders/view.go:62
+#: internal/commands/reminders/view.go:81
 msgid "FROM"
 msgstr ""
 
@@ -4910,7 +4947,11 @@ msgstr ""
 msgid "Follow the changes of pages: I get notified of them"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:62
+#: internal/commands/reminders/show.go:219
+msgid "For"
+msgstr ""
+
+#: internal/commands/reminders/edit.go:128
 msgid "For (optional, me without it)"
 msgstr ""
 
@@ -4992,6 +5033,7 @@ msgstr ""
 
 #: internal/commands/notifications/notifications.go:187
 #: internal/commands/reminders/list.go:120
+#: internal/commands/reminders/show.go:213
 #: internal/commands/search/search.go:346
 msgid "Former member"
 msgstr ""
@@ -5130,6 +5172,10 @@ msgstr ""
 msgid "Health"
 msgstr ""
 
+#: internal/commands/reminders/show.go:201
+msgid "Here"
+msgstr ""
+
 #: internal/commands/calendar/manage.go:85
 #: internal/commands/chats/mine.go:144
 #: internal/commands/chats/show.go:113
@@ -5240,6 +5286,7 @@ msgstr ""
 
 #: internal/commands/calendar/manage.go:77
 #: internal/commands/events/show.go:76
+#: internal/commands/reminders/show.go:188
 msgid "Id"
 msgstr ""
 
@@ -5716,6 +5763,7 @@ msgid "Licenses to show (none: all)"
 msgstr ""
 
 #: internal/commands/chats/show.go:122
+#: internal/commands/reminders/show.go:254
 msgid "Link"
 msgstr ""
 
@@ -5775,7 +5823,7 @@ msgstr ""
 msgid "List my open tasks, across projects"
 msgstr ""
 
-#: internal/commands/reminders/list.go:20
+#: internal/commands/reminders/list.go:23
 msgid "List my reminders, by when they are due"
 msgstr ""
 
@@ -5999,7 +6047,7 @@ msgstr ""
 msgid "List the public channels, those I am not in too"
 msgstr ""
 
-#: internal/commands/reminders/list.go:43
+#: internal/commands/reminders/list.go:46
 msgid "List the reminders I set for others, by when they are due"
 msgstr ""
 
@@ -6389,7 +6437,7 @@ msgstr ""
 msgid "Mark a milestone completed; its tasks don't change"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:171
+#: internal/commands/reminders/edit.go:250
 msgid "Mark a reminder done, so that it is not sent"
 msgstr ""
 
@@ -6405,11 +6453,11 @@ msgstr ""
 msgid "Mark tasks completed"
 msgstr ""
 
-#: internal/commands/reminders/view.go:174
+#: internal/commands/reminders/view.go:253
 msgid "Marked done: %s"
 msgstr ""
 
-#: internal/commands/reminders/view.go:176
+#: internal/commands/reminders/view.go:255
 msgid "Marked not done: %s"
 msgstr ""
 
@@ -6469,6 +6517,8 @@ msgid "Mermaid diagram"
 msgstr ""
 
 #: internal/commands/messages/send.go:55
+#: internal/commands/reminders/show.go:250
+#: internal/commands/reminders/show.go:252
 msgid "Message"
 msgstr ""
 
@@ -6589,7 +6639,7 @@ msgstr ""
 msgid "My recovery key opens the key backup without the master password. Keep it somewhere safe: it is shown only now."
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:32
+#: internal/commands/reminders/reminders.go:34
 msgid "My reminders, and those I set for others"
 msgstr ""
 
@@ -7160,7 +7210,8 @@ msgstr ""
 
 #: internal/blocks/blocks.go:328
 #: internal/blocks/blocks.go:330
-#: internal/commands/reminders/edit.go:61
+#: internal/commands/reminders/change.go:249
+#: internal/commands/reminders/edit.go:124
 msgid "Note"
 msgstr ""
 
@@ -7189,7 +7240,7 @@ msgstr ""
 msgid "Nothing to copy"
 msgstr ""
 
-#: internal/commands/reminders/view.go:227
+#: internal/commands/reminders/view.go:329
 msgid "Nothing to open: no page"
 msgstr ""
 
@@ -7316,6 +7367,10 @@ msgstr ""
 
 #: internal/commands/events/occurrences.go:195
 msgid "One occurrence"
+msgstr ""
+
+#: internal/commands/reminders/show.go:63
+msgid "One of my reminders, or one I set for someone: its page, its chat or the message it is about come with the address that opens them."
 msgstr ""
 
 #: internal/commands/calendar/manage.go:215
@@ -7564,6 +7619,7 @@ msgstr ""
 #: internal/commands/docs/edit.go:205
 #: internal/commands/docs/edit.go:257
 #: internal/commands/docs/show.go:54
+#: internal/commands/reminders/show.go:241
 msgid "Page"
 msgstr ""
 
@@ -8035,8 +8091,7 @@ msgstr ""
 msgid "Relays"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:203
-#: internal/commands/reminders/edit.go:255
+#: internal/commands/reminders/show.go:308
 msgid "Reminder"
 msgstr ""
 
@@ -8048,31 +8103,40 @@ msgstr ""
 msgid "Reminder about a message"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:281
+#: internal/commands/reminders/edit.go:353
 msgid "Reminder cancelled"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:222
+#: internal/commands/reminders/change.go:106
+#: internal/commands/reminders/details.go:185
+msgid "Reminder changed: %s, %s"
+msgstr ""
+
+#: internal/commands/reminders/edit.go:293
 msgid "Reminder of %s: %s"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:102
+#: internal/commands/reminders/edit.go:107
 msgid "Reminder set for %s"
+msgstr ""
+
+#: internal/commands/reminders/change.go:101
+msgid "Reminder unchanged"
 msgstr ""
 
 #: internal/commands/notifications/text.go:55
 msgid "Reminder: %s"
 msgstr ""
 
-#: internal/commands/reminders/view.go:124
+#: internal/commands/reminders/view.go:204
 msgid "Reminders"
 msgstr ""
 
-#: internal/commands/reminders/view.go:165
+#: internal/commands/reminders/view.go:245
 msgid "Reminders to show"
 msgstr ""
 
-#: internal/commands/reminders/view.go:126
+#: internal/commands/reminders/view.go:206
 msgid "Reminders: %s"
 msgstr ""
 
@@ -8462,7 +8526,7 @@ msgstr ""
 #: internal/commands/planning/sprints.go:76
 #: internal/commands/reminders/list.go:90
 #: internal/commands/reminders/list.go:92
-#: internal/commands/reminders/view.go:62
+#: internal/commands/reminders/view.go:81
 msgid "STATE"
 msgstr ""
 
@@ -8608,6 +8672,10 @@ msgstr ""
 msgid "Sending..."
 msgstr ""
 
+#: internal/commands/reminders/show.go:205
+msgid "Sent"
+msgstr ""
+
 #: internal/i18n/dates.go:114
 msgid "September"
 msgstr ""
@@ -8652,8 +8720,12 @@ msgstr ""
 msgid "Set a preference back to its default"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:30
+#: internal/commands/reminders/edit.go:31
 msgid "Set a reminder, for me or for another member"
+msgstr ""
+
+#: internal/commands/reminders/show.go:216
+msgid "Set by"
 msgstr ""
 
 #: internal/commands/e2ee/devices.go:52
@@ -8781,6 +8853,10 @@ msgstr ""
 
 #: internal/commands/projects/projects.go:245
 msgid "Show a project: its details, members and sprints"
+msgstr ""
+
+#: internal/commands/reminders/show.go:61
+msgid "Show a reminder, its description and what it is linked to"
 msgstr ""
 
 #: internal/commands/api/routes.go:89
@@ -9086,6 +9162,7 @@ msgstr ""
 #: internal/commands/guests/guests.go:337
 #: internal/commands/integrations/details.go:132
 #: internal/commands/planning/sprints.go:151
+#: internal/commands/reminders/show.go:203
 #: internal/commands/workspace/workspace.go:124
 msgid "State"
 msgstr ""
@@ -9806,6 +9883,8 @@ msgstr ""
 #: internal/commands/admin/users.go:228
 #: internal/commands/me/me.go:158
 #: internal/commands/members/members.go:150
+#: internal/commands/reminders/change.go:267
+#: internal/commands/reminders/show.go:199
 #: internal/commands/workspace/hours.go:88
 msgid "Time zone"
 msgstr ""
@@ -9825,6 +9904,7 @@ msgstr ""
 #: internal/commands/events/show.go:77
 #: internal/commands/members/change.go:48
 #: internal/commands/members/members.go:142
+#: internal/commands/reminders/show.go:94
 msgid "Title"
 msgstr ""
 
@@ -9869,7 +9949,7 @@ msgstr ""
 msgid "Turn %s off? Nobody signs in with it anymore, and the sessions opened with it end."
 msgstr ""
 
-#: internal/commands/reminders/edit.go:185
+#: internal/commands/reminders/edit.go:264
 msgid "Turn a reminder off before it is sent"
 msgstr ""
 
@@ -9877,11 +9957,11 @@ msgstr ""
 msgid "Turn private chats off? Nobody can read or write theirs until they are turned on again."
 msgstr ""
 
-#: internal/commands/reminders/view.go:187
+#: internal/commands/reminders/view.go:265
 msgid "Turned back on: %s"
 msgstr ""
 
-#: internal/commands/reminders/view.go:185
+#: internal/commands/reminders/view.go:263
 msgid "Turned off: %s"
 msgstr ""
 
@@ -9984,7 +10064,13 @@ msgstr ""
 msgid "Until Ctrl+C, the oldest first; those already there are left to bp n ls. Watching marks nothing read. For scripts, use it with --jsonl."
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:303
+#: internal/commands/reminders/change.go:49
+msgid "Until it is sent. Only what is given changes. Without a flag, in interactive mode, a form shows what it is now."
+msgstr ""
+
+#: internal/refs/places.go:86
+#: internal/commands/reminders/reminders.go:350
+#: internal/commands/reminders/show.go:151
 #: internal/commands/search/search.go:300
 #: internal/commands/search/view.go:75
 msgid "Untitled page"
@@ -10128,7 +10214,7 @@ msgstr ""
 #: internal/commands/projects/calendar.go:65
 #: internal/commands/reminders/list.go:90
 #: internal/commands/reminders/list.go:92
-#: internal/commands/reminders/view.go:62
+#: internal/commands/reminders/view.go:81
 #: internal/commands/workspace/activity.go:77
 #: internal/commands/workspace/settings_view.go:93
 msgid "WHAT"
@@ -10143,7 +10229,7 @@ msgstr ""
 #: internal/commands/projects/calendar.go:65
 #: internal/commands/reminders/list.go:90
 #: internal/commands/reminders/list.go:92
-#: internal/commands/reminders/view.go:62
+#: internal/commands/reminders/view.go:81
 #: internal/commands/workspace/activity.go:77
 msgid "WHEN"
 msgstr ""
@@ -10244,10 +10330,12 @@ msgstr ""
 #: internal/agenda/draw.go:227
 #: internal/commands/events/call.go:45
 #: internal/commands/events/show.go:78
+#: internal/commands/reminders/show.go:193
 msgid "When"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:60
+#: internal/commands/reminders/change.go:257
+#: internal/commands/reminders/edit.go:123
 msgid "When (in 2h, tomorrow 9:00, friday...)"
 msgstr ""
 
@@ -10649,13 +10737,17 @@ msgstr ""
 msgid "a date, such as 2026-12-24 or 2026-12-24T09:00:00Z"
 msgstr ""
 
+#: internal/commands/reminders/change.go:355
+msgid "a description needs a note"
+msgstr ""
+
 #: internal/output/blocks.go:115
 msgid "a diagram is edited in the interactive mode"
 msgstr ""
 
 #: internal/refs/blocks.go:268
 #: internal/refs/chats.go:142
-#: internal/commands/reminders/reminders.go:301
+#: internal/commands/reminders/reminders.go:360
 msgid "a direct chat"
 msgstr ""
 
@@ -10753,7 +10845,7 @@ msgstr ""
 msgid "a project group (%s)"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:78
+#: internal/commands/reminders/change.go:353
 msgid "a reminder set without --chat needs a note"
 msgstr ""
 
@@ -11113,7 +11205,12 @@ msgstr ""
 #: internal/tui/source.go:44
 #: internal/agenda/keys.go:27
 #: internal/chatview/keys.go:45
+#: internal/commands/reminders/details.go:84
 msgid "back"
+msgstr ""
+
+#: internal/commands/reminders/details.go:80
+msgid "back on"
 msgstr ""
 
 #: internal/commands/chats/mine.go:188
@@ -11343,7 +11440,7 @@ msgstr ""
 msgid "channel %s created (%s)"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:317
+#: internal/commands/reminders/reminders.go:381
 msgid "chat"
 msgstr ""
 
@@ -11387,6 +11484,10 @@ msgstr ""
 
 #: internal/commands/poll/create.go:52
 msgid "closes the poll at this `time`: in 2h, tomorrow 9:00, 2026-12-24 08:00, or at the end of a day such as friday"
+msgstr ""
+
+#: internal/commands/reminders/reminders.go:371
+msgid "comment"
 msgstr ""
 
 #: internal/commands/docs/comments.go:144
@@ -11560,6 +11661,10 @@ msgstr ""
 msgid "deliveries"
 msgstr ""
 
+#: internal/commands/reminders/view.go:84
+msgid "details"
+msgstr ""
+
 #: internal/commands/admin/nodestate.go:143
 msgid "devices may still be opening a relay, for a minute"
 msgstr ""
@@ -11613,16 +11718,17 @@ msgstr ""
 
 #: internal/commands/me/setup.go:113
 #: internal/commands/planning/planning.go:151
-#: internal/commands/reminders/reminders.go:330
-#: internal/commands/reminders/view.go:65
-#: internal/commands/reminders/view.go:138
+#: internal/commands/reminders/details.go:75
+#: internal/commands/reminders/reminders.go:394
+#: internal/commands/reminders/view.go:88
+#: internal/commands/reminders/view.go:218
 #: internal/commands/search/search.go:285
 #: internal/commands/search/view.go:56
 #: internal/commands/tasks/tasks.go:201
 msgid "done"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:98
+#: internal/commands/reminders/reminders.go:105
 msgid "done, latest first"
 msgstr ""
 
@@ -11671,7 +11777,7 @@ msgstr ""
 msgid "due %s"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:96
+#: internal/commands/reminders/reminders.go:103
 msgid "due, neither done nor turned off"
 msgstr ""
 
@@ -11683,6 +11789,7 @@ msgstr ""
 #: internal/chatview/keys.go:59
 #: internal/commands/groups/view.go:29
 #: internal/commands/members/view.go:28
+#: internal/commands/reminders/details.go:88
 msgid "edit"
 msgstr ""
 
@@ -12717,7 +12824,7 @@ msgstr ""
 msgid "marks every notification read"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:175
+#: internal/commands/reminders/edit.go:254
 msgid "marks it not done"
 msgstr ""
 
@@ -12728,6 +12835,7 @@ msgid "maybe"
 msgstr ""
 
 #: internal/commands/calendar/calendar.go:274
+#: internal/commands/reminders/show.go:211
 msgid "me"
 msgstr ""
 
@@ -12792,6 +12900,7 @@ msgid "messages"
 msgstr ""
 
 #: internal/commands/projects/calendar.go:177
+#: internal/commands/reminders/reminders.go:375
 msgid "milestone"
 msgstr ""
 
@@ -12829,6 +12938,10 @@ msgstr ""
 
 #: internal/kanban/view.go:223
 msgid "more"
+msgstr ""
+
+#: internal/commands/reminders/edit.go:39
+msgid "more about it: a `description` on several lines, - to read it from stdin"
 msgstr ""
 
 #: internal/kanban/view.go:489
@@ -13308,7 +13421,11 @@ msgstr ""
 msgid "no realtime event is of kind %s: give one of %s"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:274
+#: internal/commands/reminders/show.go:119
+msgid "no reminder %s of mine or that I set for someone, or I can't see its page or its chat any more: see bp rem ls"
+msgstr ""
+
+#: internal/commands/reminders/edit.go:346
 msgid "no reminder %s that I set for someone and that is not sent yet: see bp rem others"
 msgstr ""
 
@@ -13465,7 +13582,11 @@ msgstr ""
 msgid "not bp's"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:97
+#: internal/commands/reminders/details.go:77
+msgid "not done"
+msgstr ""
+
+#: internal/commands/reminders/reminders.go:104
 msgid "not due yet"
 msgstr ""
 
@@ -13518,7 +13639,7 @@ msgstr ""
 msgid "not worked"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:319
+#: internal/commands/reminders/reminders.go:383
 msgid "note"
 msgstr ""
 
@@ -13625,6 +13746,10 @@ msgstr ""
 msgid "nothing to change: give --name, --url, --turn-url, --capacity or --region"
 msgstr ""
 
+#: internal/commands/reminders/change.go:82
+msgid "nothing to change: give --note, --description, --when or --tz"
+msgstr ""
+
 #: internal/commands/me/profile.go:125
 msgid "nothing to change: give --position, --locale or --timezone"
 msgstr ""
@@ -13688,9 +13813,10 @@ msgstr ""
 
 #: internal/commands/admin/providers.go:153
 #: internal/commands/projects/projects.go:497
-#: internal/commands/reminders/reminders.go:332
-#: internal/commands/reminders/view.go:66
-#: internal/commands/reminders/view.go:142
+#: internal/commands/reminders/details.go:75
+#: internal/commands/reminders/reminders.go:396
+#: internal/commands/reminders/view.go:92
+#: internal/commands/reminders/view.go:222
 #: internal/commands/workspace/encryption.go:132
 #: internal/commands/workspace/encryption.go:199
 #: internal/commands/workspace/idp.go:606
@@ -13758,6 +13884,10 @@ msgstr ""
 
 #: internal/chatview/poll.go:32
 msgid "only a poll takes votes"
+msgstr ""
+
+#: internal/commands/reminders/change.go:145
+msgid "only a reminder I set for myself can be changed"
 msgstr ""
 
 #: internal/commands/messages/read.go:136
@@ -13898,7 +14028,7 @@ msgstr ""
 msgid "only the projects whose name holds these `words`"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:87
+#: internal/commands/reminders/reminders.go:94
 msgid "only the reminders in these `states`: overdue, upcoming, done, sent or disabled (repeated, or comma-separated)"
 msgstr ""
 
@@ -14052,8 +14182,8 @@ msgstr ""
 msgid "over"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:334
-#: internal/commands/reminders/view.go:134
+#: internal/commands/reminders/reminders.go:398
+#: internal/commands/reminders/view.go:214
 msgid "overdue"
 msgstr ""
 
@@ -14066,7 +14196,7 @@ msgstr ""
 #: internal/commands/docs/list.go:353
 #: internal/commands/docs/trash.go:85
 #: internal/commands/docs/trash_view.go:123
-#: internal/commands/reminders/reminders.go:313
+#: internal/commands/reminders/reminders.go:377
 msgid "page"
 msgstr ""
 
@@ -14693,7 +14823,7 @@ msgstr ""
 msgid "save"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:68
+#: internal/commands/reminders/edit.go:134
 msgid "say when: in 2h, tomorrow 9:00, 2026-12-24..."
 msgstr ""
 
@@ -14744,8 +14874,8 @@ msgstr ""
 msgid "send a file"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:99
-#: internal/commands/reminders/view.go:140
+#: internal/commands/reminders/reminders.go:106
+#: internal/commands/reminders/view.go:220
 msgid "sent"
 msgstr ""
 
@@ -15001,7 +15131,7 @@ msgstr ""
 msgid "starts with a table of contents (html, pdf, docx)"
 msgstr ""
 
-#: internal/commands/reminders/view.go:64
+#: internal/commands/reminders/view.go:86
 msgid "states"
 msgstr ""
 
@@ -15062,6 +15192,7 @@ msgid "takes place `there`"
 msgstr ""
 
 #: internal/commands/projects/calendar.go:181
+#: internal/commands/reminders/reminders.go:373
 msgid "task"
 msgstr ""
 
@@ -15199,7 +15330,7 @@ msgstr ""
 msgid "the `address` of an SFU, in wss:// or ws://"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:39
+#: internal/commands/reminders/edit.go:44
 msgid "the `chat` it is set from, which the member reminded reads"
 msgstr ""
 
@@ -15279,11 +15410,11 @@ msgstr ""
 msgid "the `member` it is assigned to: me, an email, a name or an id; none for nobody"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:36
+#: internal/commands/reminders/edit.go:41
 msgid "the `member` to remind, me without it"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:43
+#: internal/commands/reminders/edit.go:48
 msgid "the `message` of the chat it is about: its number or id"
 msgstr ""
 
@@ -15453,6 +15584,10 @@ msgstr ""
 
 #: internal/commands/admin/workspaces.go:86
 msgid "the deleted ones instead, until they are gone for good"
+msgstr ""
+
+#: internal/commands/reminders/change.go:324
+msgid "the description has %d characters, %d at most"
 msgstr ""
 
 #: internal/commands/notifications/email.go:80
@@ -15627,8 +15762,16 @@ msgstr ""
 msgid "the new Lucide icon `name`; empty removes it"
 msgstr ""
 
+#: internal/commands/reminders/change.go:60
+msgid "the new `date`, as bp rem add reads it, in the time zone of the reminder; a day alone reminds at 9:00"
+msgstr ""
+
 #: internal/commands/workspace/workspace.go:198
 msgid "the new `description`"
+msgstr ""
+
+#: internal/commands/reminders/change.go:56
+msgid "the new `description`, - to read it from stdin; empty removes it"
 msgstr ""
 
 #: internal/commands/projectgroups/projectgroups.go:211
@@ -15645,9 +15788,21 @@ msgstr ""
 msgid "the new `name`"
 msgstr ""
 
+#: internal/commands/reminders/change.go:53
+msgid "the new `note`: its title, up to 140 characters"
+msgstr ""
+
 #: internal/commands/projectgroups/projectgroups.go:210
 #: internal/commands/projects/edit.go:192
 msgid "the new `slug`: lowercase letters, digits and hyphens"
+msgstr ""
+
+#: internal/commands/reminders/change.go:64
+msgid "the new time `zone` (IANA, Europe/Paris)"
+msgstr ""
+
+#: internal/commands/reminders/change.go:312
+msgid "the note has %d characters, %d at most: put the rest in --description"
 msgstr ""
 
 #: internal/chatview/poll.go:118
@@ -15666,9 +15821,17 @@ msgstr ""
 msgid "the occurrence of this `day`: friday, 2026-12-24, 2026-12-24 09:00"
 msgstr ""
 
+#: internal/commands/reminders/show.go:197
+msgid "the one of my profile"
+msgstr ""
+
 #: internal/commands/admin/users.go:214
 #: internal/commands/me/me.go:167
 msgid "the one of the device"
+msgstr ""
+
+#: internal/commands/reminders/show.go:195
+msgid "the one of the member reminded"
 msgstr ""
 
 #: internal/commands/calendar/calendar.go:174
@@ -15737,6 +15900,10 @@ msgstr ""
 msgid "the recovery key is replaced"
 msgstr ""
 
+#: internal/commands/reminders/change.go:141
+msgid "the reminder of a page follows its page: change the date there"
+msgstr ""
+
 #: internal/commands/files/download.go:57
 msgid "the rendition this many `pixels` wide, else the widest"
 msgstr ""
@@ -15767,6 +15934,10 @@ msgstr ""
 
 #: internal/commands/admin/nodes.go:160
 msgid "the server of %s is too old: it doesn't register the servers of its calls"
+msgstr ""
+
+#: internal/commands/reminders/show.go:135
+msgid "the server of %s is too old: its reminders have no description, and can't be shown alone nor edited"
 msgstr ""
 
 #: internal/private/explain.go:41
@@ -15827,7 +15998,7 @@ msgstr ""
 msgid "the time `zone` of the workspace, such as Europe/Paris"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:47
+#: internal/commands/reminders/edit.go:52
 msgid "the time `zone` of when (IANA, Europe/Paris), the local one without it"
 msgstr ""
 
@@ -16092,8 +16263,20 @@ msgstr ""
 msgid "this poll takes one choice"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:238
+#: internal/commands/reminders/change.go:178
+msgid "this reminder can't be changed: it was sent meanwhile, or I did not set it for myself"
+msgstr ""
+
+#: internal/commands/reminders/edit.go:318
 msgid "this reminder can't change so: it was already sent, or it is a to-do's, done with its to-do"
+msgstr ""
+
+#: internal/commands/reminders/edit.go:301
+msgid "this reminder is no longer available"
+msgstr ""
+
+#: internal/commands/reminders/change.go:149
+msgid "this reminder was already sent: it can't be changed any more"
 msgstr ""
 
 #: internal/output/blocks.go:128
@@ -16154,7 +16337,7 @@ msgstr ""
 msgid "to verify"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:315
+#: internal/commands/reminders/reminders.go:379
 msgid "to-do"
 msgstr ""
 
@@ -16200,7 +16383,7 @@ msgstr ""
 msgid "turned off (--no-images)"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:100
+#: internal/commands/reminders/reminders.go:107
 msgid "turned off before sent"
 msgstr ""
 
@@ -16209,7 +16392,7 @@ msgstr ""
 msgid "turned off on the instance"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:186
+#: internal/commands/reminders/edit.go:265
 msgid "turns it back on"
 msgstr ""
 
@@ -16279,8 +16462,8 @@ msgstr ""
 msgid "up to this `day`, excluded: 30 days after --from by default, 366 at most"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:336
-#: internal/commands/reminders/view.go:136
+#: internal/commands/reminders/reminders.go:400
+#: internal/commands/reminders/view.go:216
 msgid "upcoming"
 msgstr ""
 
@@ -16407,8 +16590,8 @@ msgstr ""
 msgid "what its members may do: a `state`, active, read-only or locked"
 msgstr ""
 
-#: internal/commands/reminders/edit.go:32
-msgid "when is in 2h, tomorrow 9:00, friday, 17:30 or 2026-12-24 08:00; a day without a time reminds at 9:00. Without --chat, the reminder stands alone and needs a note."
+#: internal/commands/reminders/edit.go:33
+msgid "when is in 2h, tomorrow 9:00, friday, 17:30 or 2026-12-24 08:00; a day without a time reminds at 9:00. Without --chat, the reminder stands alone and needs a note, its title. A description, on several lines if needed, needs one too. The reminder of a private chat takes neither."
 msgstr ""
 
 #: internal/commands/notifications/email.go:81

@@ -102,6 +102,8 @@ func TestAdd(t *testing.T) {
 	assert.Equal(t, "Europe/Paris", body["zone"])
 	assert.Equal(t, "Call Ada", body["note"])
 	assert.Equal(t, bob, body["for"])
+	assert.Empty(t, body["description"])
+	assert.Contains(t, body, "description", "always sent: the server splits a long note without it")
 
 	code, _, stderr = f.Run(t, "rem", "add", "friday", "--chat", chat, "--tz", "UTC")
 	require.Equal(t, exitcode.OK, code, stderr)

@@ -159,6 +159,9 @@ func (o *opened) command(ctx context.Context, n listed) (string, error) {
 	if project, ok := dataString(n.Data, "project"); ok && n.Kind == "task.assigned" {
 		return "bp p show " + project, nil
 	}
+	if reminder, ok := dataString(n.Data, "reminder"); ok {
+		return "bp rem show " + reminder, nil
+	}
 	if page, ok := dataString(n.Data, "document"); ok {
 		return pageCommand(n.Kind, page), nil
 	}
@@ -215,7 +218,7 @@ func otherCommand(n listed) string {
 	case "workspace.export_failed":
 		return "bp me export ls"
 	case "chat.reminder", "reminder":
-		return "bp rem ls"
+		return "bp rem ls" // Sent by an older server.
 	case "emoji.deleted":
 		return "bp wsp emoji ls"
 	case "integration.update_pending":
@@ -281,6 +284,13 @@ func (o *opened) subjectMarkdown(ctx context.Context, n listed) (string, error) 
 		return b.String(), nil
 	}
 	if page, ok := dataID(n.Data, "document"); ok {
+		if n.Kind == "document.reminder" {
+			// It may be about a comment, which is not read alone.
+			o.r.Locate(ctx, page)
+			if p, _ := o.r.Place(page); p.Profile == refs.ProfileComment {
+				return "", nil
+			}
+		}
 		text, err := o.r.PageMarkdown(ctx, page)
 		return text.Markdown, err
 	}
