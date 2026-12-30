@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/charmbracelet/x/ansi"
 	"github.com/google/uuid"
@@ -272,7 +273,7 @@ func TestShowInteractive(t *testing.T) {
 	f.Env["TZ"], f.Env["LC_ALL"] = "Europe/Paris", "fr_FR"
 	f.Answer("GET "+oneOf, http.StatusOK, mine("note", map[string]any{
 		"note": "Appeler Ada", "description": "Le plan", "date": "2026-12-31", "time": nil,
-		"due_at": "2026-12-31T08:00:00Z",
+		"due_at": time.Date(2026, 12, 31, 9, 0, 0, 0, time.Local).Format(time.RFC3339),
 	}))
 	code, _, stderr := f.Run(t, "interactive")
 	require.Equal(t, exitcode.OK, code, stderr)
