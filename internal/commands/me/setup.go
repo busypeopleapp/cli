@@ -117,7 +117,7 @@ func showSetup(ctx context.Context, st *app.State, list *api.UsersOnboardingOutp
 		}
 		when := ""
 		if since != nil {
-			when = conversation.Moment(*since)
+			when = conversation.Moment(loc, *since)
 		}
 		if err := w.Add(s, s.Key, stepName(st, s.Key), status, when); err != nil {
 			return err

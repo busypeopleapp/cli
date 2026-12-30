@@ -184,22 +184,22 @@ func TestWeek(t *testing.T) {
 	t.Parallel()
 	with(t, agenda.Week, func(u *user, f *testhelpers.SignedIn) {
 		screen := u.screen()
-		assert.Contains(t, screen, "Week 52, 2026-12-21 – 2026-12-27")
-		assert.Contains(t, screen, "Mon 2026-12-21")
-		assert.Contains(t, screen, "› ● 09:00–10:00 Launch party  Paris · maybe", "the day it opens on")
-		assert.Contains(t, screen, "22:00 →     Night train  cancelled")
-		assert.Contains(t, screen, "→ 07:00     Night train")
+		assert.Contains(t, screen, "Week 52, Dec 21, 2026 – Dec 27, 2026")
+		assert.Contains(t, screen, "Mon Dec 21, 2026")
+		assert.Contains(t, screen, "› ● 9:00 AM–10:00 AM  Launch party  Paris · maybe", "the day it opens on")
+		assert.Contains(t, screen, "10:00 PM →        Night train  cancelled")
+		assert.Contains(t, screen, "→ 7:00 AM         Night train")
 		assert.Equal(t, 1, strings.Count(screen, "Holiday"))
-		assert.Less(t, strings.Index(screen, "Fri 2026-12-25"), strings.Index(screen, "Holiday"))
+		assert.Less(t, strings.Index(screen, "Fri Dec 25, 2026"), strings.Index(screen, "Holiday"))
 		assert.NotContains(t, screen, "Later", "next week")
 
 		u.press(tea.KeyUp)
-		assert.Contains(t, u.screen(), "› ● 09:00–10:00 Stand-up", "over the days without an event")
+		assert.Contains(t, u.screen(), "› ● 9:00 AM–10:00 AM  Stand-up", "over the days without an event")
 		u.press(tea.KeyUp)
-		assert.Contains(t, u.screen(), "› ● 09:00–10:00 Stand-up", "the first one")
+		assert.Contains(t, u.screen(), "› ● 9:00 AM–10:00 AM  Stand-up", "the first one")
 		assert.Equal(t, 1, reads(f))
 		u.press('n')
-		assert.Contains(t, u.screen(), "› ● 09:00–10:00 Later")
+		assert.Contains(t, u.screen(), "› ● 9:00 AM–10:00 AM  Later")
 		assert.Equal(t, 2, reads(f))
 		u.press('q')
 		assert.True(t, u.quit)
@@ -209,11 +209,11 @@ func TestWeek(t *testing.T) {
 func TestOpen(t *testing.T) {
 	t.Parallel()
 	with(t, agenda.Day, func(u *user, _ *testhelpers.SignedIn) {
-		assert.Contains(t, u.screen(), "Thu 2026-12-24")
+		assert.Contains(t, u.screen(), "Thu Dec 24, 2026")
 		u.press(tea.KeyEnter)
 		screen := u.screen()
 		for _, text := range []string{
-			"2026-12-24 09:00–10:00", "Paris", "Bob Martin", "Ada Lovelace · maybe · Late", "zoe@example.org · accepted",
+			"Dec 24, 2026 9:00 AM–10:00 AM", "Paris", "Bob Martin", "Ada Lovelace · maybe · Late", "zoe@example.org · accepted",
 			"every week", "Bring cakes", "Work",
 		} {
 			assert.Contains(t, screen, text)
@@ -223,7 +223,7 @@ func TestOpen(t *testing.T) {
 		assert.False(t, u.quit)
 		assert.Contains(t, u.screen(), "Night train")
 		u.press(tea.KeyRight)
-		assert.Contains(t, u.screen(), "all day     Holiday")
+		assert.Contains(t, u.screen(), "all day           Holiday")
 	})
 }
 
@@ -238,7 +238,7 @@ func TestOpenKeys(t *testing.T) {
 		require.Len(t, u.opened, 1)
 		assert.Contains(t, u.opened[0], "/calendar?event=")
 		u.press(tea.KeyEscape, 'w')
-		assert.Contains(t, u.screen(), "Mon 2026-12-21")
+		assert.Contains(t, u.screen(), "Mon Dec 21, 2026")
 		assert.Len(t, u.opened, 1)
 	})
 }
@@ -250,13 +250,13 @@ func TestMonth(t *testing.T) {
 		assert.Contains(t, screen, "December 2026")
 		assert.Contains(t, screen, "●Launch p…")
 		u.v.Update(tea.WindowSizeMsg{Width: 140, Height: 24})
-		assert.Contains(t, ansi.Strip(u.v.View().Content), "●09:00 Launch party", "with its hour when there is room")
+		assert.Contains(t, ansi.Strip(u.v.View().Content), "●9:00 AM Launch p", "with its hour when there is room")
 		u.v.Update(tea.WindowSizeMsg{Width: 80, Height: 24})
 		assert.Contains(t, screen, "Holiday")
 		u.press(tea.KeyRight)
 		assert.Equal(t, 1, reads(f), "the same month")
 		u.press(tea.KeyEnter)
-		assert.Contains(t, u.screen(), "Fri 2026-12-25")
+		assert.Contains(t, u.screen(), "Fri Dec 25, 2026")
 		u.press('m', 'n')
 		assert.Contains(t, u.screen(), "January 2027")
 	})

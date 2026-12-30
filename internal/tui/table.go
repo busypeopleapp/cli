@@ -13,6 +13,8 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
+
+	"busypeople.tech/cli/internal/i18n"
 )
 
 // maxColumnWidth is the widest a column of a Table starts, before it is
@@ -385,7 +387,7 @@ func (t *Table) refresh() {
 	}
 	if t.sortCol >= 0 {
 		slices.SortStableFunc(t.visible, func(a, b int) int {
-			c := compareCells(t.rows[a][t.sortCol], t.rows[b][t.sortCol])
+			c := compareCells(t.env.Locale, t.rows[a][t.sortCol], t.rows[b][t.sortCol])
 			if t.desc {
 				return -c
 			}
@@ -535,13 +537,22 @@ func statusStyle(theme Theme, level StatusLevel) lipgloss.Style {
 
 // compareCells compares two cells as numbers when both are, as text
 // without case otherwise.
-func compareCells(a, b string) int {
+func compareCells(loc i18n.Locale, a, b string) int {
 	fa, errA := strconv.ParseFloat(strings.TrimPrefix(a, "#"), 64)
 	fb, errB := strconv.ParseFloat(strings.TrimPrefix(b, "#"), 64)
 	if errA == nil && errB == nil {
 		return cmp.Compare(fa, fb)
 	}
-	return cmp.Compare(strings.ToLower(a), strings.ToLower(b))
+	// Dates sort by when they are, after the cells that have none.
+	ta, dateA := i18n.ParseMoment(loc, a)
+	tb, dateB := i18n.ParseMoment(loc, b)
+	switch {
+	case dateA && !dateB:
+		return 1
+	case dateB && !dateA:
+		return -1
+	}
+	return cmp.Or(ta.Compare(tb), cmp.Compare(strings.ToLower(a), strings.ToLower(b)))
 }
 
 func sum(values []int) int {

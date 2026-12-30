@@ -9,6 +9,10 @@ description: Translations of bp. Covers gettext catalogs in locales/, i18n.Local
 
 `i18n.Locale` methods (`Get`, `GetC`, `GetN`, `GetCN`, `GetD`, `Errorf`, ...) MUST always receive **static string literals**, never variables or constants. xgettext parses the source statically to extract translatable strings, so anything else is silently missing from the catalogs.
 
+## Dates and times
+
+Never write a date with `t.Format` in what bp shows. Use `i18n.Day`, `Clock`, `Moment` (`conversation.Moment` for local time) in lists and lines, and `i18n.Date`, `DateTime` in the details of one thing; `ISODay` and `ISOClock` for those the API gives as text. In interactive mode, they follow the locale (`Dec 31, 2026 5:30 PM`, `31/12/2026 17:30`); in plain mode, with `--quiet` and in JSON, they are ISO, for scripts (`Locale.LocalDates`, set by `app`). What bp sends to the API, compares, or gives to be typed again (the values of flags, forms and completions) stays ISO: format it with a layout.
+
 ## Product name
 
 The product is written **BusyPeople** (one word, two capitals) in every mail, message, error, description and translation, in every language. Never "busypeople", "Busypeople" or "Busy People". Identifiers, domains and technical names (module paths, DB names, container names) are not user-facing and keep their lowercase form.

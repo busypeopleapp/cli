@@ -3,7 +3,6 @@ package projects
 import (
 	"context"
 	"strings"
-	"time"
 
 	"busypeople.tech/server/pkg/api"
 	"github.com/google/uuid"
@@ -11,6 +10,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/memberscmd"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/session"
@@ -57,7 +57,7 @@ func readFirstListCommand(st *app.State) *cli.Command {
 					page,
 					page.Id.String(),
 					page.Name,
-					page.UpdatedAt.Local().Format(time.DateOnly),
+					i18n.Day(loc, page.UpdatedAt.Local()),
 				); err != nil {
 					return err
 				}

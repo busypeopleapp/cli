@@ -12,6 +12,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/output"
 )
 
@@ -157,7 +158,7 @@ func prefsFields(st *app.State, p api.NotificationsEmailPrefsOutput) []output.Fi
 	loc := st.Locale
 	return []output.Field{
 		{Label: loc.Get("Digest"), Value: p.Mode},
-		{Label: loc.Get("Daily at"), Value: p.DailyTime},
+		{Label: loc.Get("Daily at"), Value: i18n.ISOClock(loc, p.DailyTime)},
 		{Label: loc.Get("Batched, per day"), Value: strconv.FormatInt(p.BatchedPerDay, 10)},
 	}
 }

@@ -17,7 +17,6 @@ import (
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/commands/messages"
 	"busypeople.tech/cli/internal/commands/poll"
-	"busypeople.tech/cli/internal/conversation"
 	"busypeople.tech/cli/internal/exitcode"
 	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/testhelpers"
@@ -50,7 +49,7 @@ func local(text string) string {
 	if err != nil {
 		return err.Error()
 	}
-	return conversation.Moment(at)
+	return at.Local().Format("2006-01-02 15:04")
 }
 
 // withButtons is bp on a workspace whose channel general has the message 7

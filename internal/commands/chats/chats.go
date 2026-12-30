@@ -16,6 +16,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/session"
 )
@@ -157,11 +158,11 @@ func count(n int64) string {
 }
 
 // moment is t in local time, empty when nil.
-func moment(t *time.Time) string {
+func moment(loc i18n.Locale, t *time.Time) string {
 	if t == nil {
 		return ""
 	}
-	return t.Local().Format("2006-01-02 15:04") //nolint:gosmopolitan // Shown to the user, in their time.
+	return i18n.Moment(loc, t.Local()) //nolint:gosmopolitan // Shown to the user, in their time.
 }
 
 func deref[T any](p *T) T {

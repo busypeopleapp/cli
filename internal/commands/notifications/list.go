@@ -14,6 +14,7 @@ import (
 	"github.com/urfave/cli/v3"
 
 	"busypeople.tech/cli/internal/app"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/tui"
 )
@@ -70,7 +71,7 @@ func runList(ctx context.Context, st *app.State, cmd *cli.Command) error {
 		if n.ReadAt == nil {
 			unread = "•"
 		}
-		rows[i] = []string{n.Id.String(), unread, n.CreatedAt.Local().Format("2006-01-02 15:04"), items[i].Text}
+		rows[i] = []string{n.Id.String(), unread, i18n.Moment(loc, n.CreatedAt.Local()), items[i].Text}
 	}
 	columns := []string{loc.Get("ID"), loc.Get("NEW"), loc.Get("WHEN"), loc.Get("WHAT")}
 	if env, views := st.Printer.Views(); views && len(items) > 0 {
@@ -240,7 +241,7 @@ func (o *opened) subject(ctx context.Context, st *app.State, n listed) string {
 		return st.Locale.Get("Can't open what it is about: %v", err)
 	}
 	if markdown == "" {
-		return fmt.Sprintf("%s\n\n%s\n", n.Text, n.CreatedAt.Local().Format("2006-01-02 15:04"))
+		return fmt.Sprintf("%s\n\n%s\n", n.Text, i18n.Moment(st.Locale, n.CreatedAt.Local()))
 	}
 	return markdown
 }

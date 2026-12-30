@@ -14,6 +14,7 @@ import (
 	"busypeople.tech/server/pkg/api"
 
 	"busypeople.tech/cli/internal/config"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/session"
 )
@@ -181,7 +182,7 @@ func (d *doctor) sessionCheck(ctx context.Context, ws *session.Workspace, s *ser
 	case !ws.Expires.IsZero() && time.Now().After(ws.Expires):
 		c.Status, c.Detail, c.Hint = output.CheckError, loc.Get(
 			"ended on %s",
-			ws.Expires.Local().Format(time.DateOnly),
+			i18n.Day(loc, ws.Expires.Local()),
 		), signIn
 		return c
 	case !s.reached || s.incompatible != nil:
@@ -212,7 +213,7 @@ func (d *doctor) sessionCheck(ctx context.Context, ws *session.Workspace, s *ser
 		if res.JSON200 != nil && res.JSON200.User != nil {
 			email = string(res.JSON200.User.Email)
 		}
-		c.Detail = loc.Get("%s, until %s at least", email, ws.Expires.Local().Format(time.DateOnly))
+		c.Detail = loc.Get("%s, until %s at least", email, i18n.Day(loc, ws.Expires.Local()))
 		if ws.Expires.IsZero() {
 			c.Detail = email
 		}

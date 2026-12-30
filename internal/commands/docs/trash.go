@@ -76,13 +76,13 @@ func trashListCommand(st *app.State) *cli.Command {
 					f.Id.String(),
 					loc.Get("folder"),
 					f.Name+refs.PathSeparator,
-					trashedAt(f.TrashedAt),
+					trashedAt(loc, f.TrashedAt),
 				); err != nil {
 					return err
 				}
 			}
 			for _, d := range trash.Documents {
-				if err = w.Add(d, d.Id.String(), loc.Get("page"), d.Name, trashedAt(d.TrashedAt)); err != nil {
+				if err = w.Add(d, d.Id.String(), loc.Get("page"), d.Name, trashedAt(loc, d.TrashedAt)); err != nil {
 					return err
 				}
 			}

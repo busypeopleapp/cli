@@ -87,7 +87,7 @@ func (v *view) View() tea.View {
 func (v *view) rows() [][]string {
 	rows := make([][]string, len(v.chats))
 	for i := range v.chats {
-		rows[i] = row(&v.chats[i])
+		rows[i] = row(v.env.Locale, &v.chats[i])
 	}
 	return rows
 }

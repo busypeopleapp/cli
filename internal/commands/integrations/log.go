@@ -115,10 +115,10 @@ func (o *opened) deliveryRow(d delivery) []string {
 	}
 	next := ""
 	if d.NextAttemptAt != nil {
-		next = conversation.Moment(*d.NextAttemptAt)
+		next = conversation.Moment(o.st.Locale, *d.NextAttemptAt)
 	}
 	return []string{
-		conversation.Moment(d.CreatedAt), d.Type, o.deliveryState(d), strconv.Itoa(int(d.Attempts)),
+		conversation.Moment(o.st.Locale, d.CreatedAt), d.Type, o.deliveryState(d), strconv.Itoa(int(d.Attempts)),
 		strings.Join(append(answer, nonEmpty(deref(d.LastError))...), " "), next,
 	}
 }
@@ -188,7 +188,7 @@ func (o *opened) callRow(c call) []string {
 		about = strings.Join([]string{c.Target.Type, c.Target.Id}, " ")
 	}
 	return []string{
-		conversation.Moment(c.CreatedAt), c.Method, c.Route, strconv.FormatInt(c.Status, 10), o.outcome(c),
+		conversation.Moment(o.st.Locale, c.CreatedAt), c.Method, c.Route, strconv.FormatInt(c.Status, 10), o.outcome(c),
 		deref(c.Scope), about, o.st.Locale.Get("%d ms", c.DurationMs),
 	}
 }

@@ -17,6 +17,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/paging"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/session"
@@ -280,11 +281,11 @@ func reminderID(st *app.State, s string) (uuid.UUID, error) {
 
 // due is when r is due, as shown: its day, and its time unless it is
 // for the whole day.
-func due(r api.DocumentsReminderOutput) string {
+func due(loc i18n.Locale, r api.DocumentsReminderOutput) string {
 	if r.Time == nil {
-		return r.Date
+		return i18n.ISODay(loc, r.Date)
 	}
-	return r.DueAt.Local().Format("2006-01-02 15:04")
+	return i18n.Moment(loc, r.DueAt.Local())
 }
 
 // what is what r reminds of: its note, else its page, else its chat.

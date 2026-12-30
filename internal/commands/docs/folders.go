@@ -601,7 +601,7 @@ func completeTrashedFolders(st *app.State) complete.Func {
 		}
 		values := make([]complete.Value, 0, len(trash.Folders))
 		for _, f := range trash.Folders {
-			values = append(values, refs.Named(f.Id, f.Name, trashedAt(f.TrashedAt)))
+			values = append(values, refs.Named(f.Id, f.Name, trashedAt(st.Locale, f.TrashedAt)))
 		}
 		return values, nil
 	}

@@ -50,7 +50,7 @@ func historyCommand(st *app.State) *cli.Command {
 		// The latest first, under the message as it is.
 		for _, e := range slices.Backward(h.Edits) {
 			b.WriteString("\n---\n\n")
-			b.WriteString(loc.Get("Version %d, until %s", e.Version, conversation.Moment(e.EditedAt)))
+			b.WriteString(loc.Get("Version %d, until %s", e.Version, conversation.Moment(loc, e.EditedAt)))
 			b.WriteString("\n\n")
 			b.WriteString(o.text.Body(versionOf(now, &e)))
 			b.WriteString("\n")
@@ -251,7 +251,7 @@ func (o *opened) printFound(ctx context.Context, found []api.ChatsSearchResultOu
 		loc.Get("AUTHOR"), loc.Get("MESSAGE"))
 	for i := range list {
 		m := &list[i]
-		if err := w.Add(found[i], m.Id.String(), number(m.Seq), chats[i], conversation.Moment(m.CreatedAt),
+		if err := w.Add(found[i], m.Id.String(), number(m.Seq), chats[i], conversation.Moment(loc, m.CreatedAt),
 			o.text.Author(m), o.text.Line(m, wholeLine)); err != nil {
 			return err
 		}

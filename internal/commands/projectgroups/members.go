@@ -9,6 +9,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/memberscmd"
 	"busypeople.tech/cli/internal/paging"
 	"busypeople.tech/cli/internal/refs"
@@ -111,7 +112,7 @@ func membersListCommand(st *app.State) *cli.Command {
 						m.Email,
 						refs.PersonName(m.FirstName, m.LastName, m.Nickname, m.Email),
 						yesNo(st, m.IsAdmin),
-						m.Since.Local().Format("2006-01-02"),
+						i18n.Day(st.Locale, m.Since.Local()),
 					)
 				})
 			if err != nil {

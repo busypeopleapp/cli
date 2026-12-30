@@ -11,6 +11,7 @@ import (
 	"github.com/urfave/cli/v3"
 
 	"busypeople.tech/cli/internal/app"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/session"
 )
 
@@ -65,9 +66,9 @@ func kind(st *app.State, ws *session.Workspace) string {
 }
 
 // date is a time as shown to the user, in their time zone.
-func date(t time.Time) string {
+func date(loc i18n.Locale, t time.Time) string {
 	if t.IsZero() {
 		return ""
 	}
-	return t.Local().Format(time.DateTime)
+	return i18n.ExactMoment(loc, t.Local())
 }

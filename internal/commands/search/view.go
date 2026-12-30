@@ -10,6 +10,7 @@ import (
 	tea "charm.land/bubbletea/v2"
 
 	"busypeople.tech/cli/internal/app"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/paging"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/tui"
@@ -84,7 +85,7 @@ func (s *searcher) items(ctx context.Context, env tui.Env, f found) []tui.Finder
 	if f.Messages != nil {
 		for _, m := range *f.Messages {
 			detail := fmt.Sprintf("%s · %s · %s", chatName(loc, m), f.author(loc, m),
-				m.CreatedAt.Local().Format("2006-01-02 15:04"))
+				i18n.Moment(loc, m.CreatedAt.Local()))
 			title := plain(f.firstLine(loc, m))
 			item := tui.FinderItem{Group: loc.Get("Messages"), Title: title, Detail: detail}
 			items = append(

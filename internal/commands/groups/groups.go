@@ -201,7 +201,7 @@ func (o *opened) fields(g group, members []member) []output.Field {
 		{Label: loc.Get("ID"), Value: g.Id.String()},
 		{Label: loc.Get("Name"), Value: g.Name},
 		{Label: loc.Get("Description"), Value: deref(g.Description)},
-		{Label: loc.Get("Created"), Value: day(g.CreatedAt)},
+		{Label: loc.Get("Created"), Value: day(loc, g.CreatedAt)},
 		{Label: loc.Get("Members"), Value: strings.Join(names, "\n")},
 	}
 }

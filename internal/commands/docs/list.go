@@ -99,7 +99,7 @@ func entryRows(st *app.State, entries []refs.Entry, indented bool) ([][]string, 
 				e.Folder.Id.String(),
 				loc.Get("folder"),
 				name + refs.PathSeparator,
-				day(e.Folder.UpdatedAt),
+				day(loc, e.Folder.UpdatedAt),
 			}
 			continue
 		}
@@ -107,7 +107,7 @@ func entryRows(st *app.State, entries []refs.Entry, indented bool) ([][]string, 
 		if e.Page.IsLink {
 			kind = loc.Get("link")
 		}
-		rows[i] = []string{e.Page.Id.String(), kind, name, day(e.Page.UpdatedAt)}
+		rows[i] = []string{e.Page.Id.String(), kind, name, day(loc, e.Page.UpdatedAt)}
 		pages[i] = listedPage{id: e.Page.Id, name: e.Page.Name}
 	}
 	return rows, pages
@@ -159,7 +159,7 @@ func (o *opened) documents(
 	raw := make([]any, len(docs))
 	pages := make([]listedPage, len(docs))
 	for i, d := range docs {
-		rows[i] = []string{d.Id.String(), d.Name, day(d.UpdatedAt)}
+		rows[i] = []string{d.Id.String(), d.Name, day(loc, d.UpdatedAt)}
 		raw[i] = d
 		pages[i] = listedPage{id: d.Id, name: d.Name}
 	}
@@ -284,7 +284,7 @@ func recentCommand(st *app.State) *cli.Command {
 			raw := make([]any, len(recent))
 			pages := make([]listedPage, len(recent))
 			for i, d := range recent {
-				rows[i] = []string{d.Id.String(), d.Name, day(d.OpenedAt)}
+				rows[i] = []string{d.Id.String(), d.Name, day(loc, d.OpenedAt)}
 				raw[i] = d
 				pages[i] = listedPage{id: d.Id, name: d.Name}
 			}

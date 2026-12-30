@@ -12,6 +12,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/memberscmd"
 	"busypeople.tech/cli/internal/paging"
 	"busypeople.tech/cli/internal/refs"
@@ -65,7 +66,7 @@ func membersListCommand(st *app.State) *cli.Command {
 			}
 			w := st.Printer.List(memberColumns(st)...).Empty(loc.Get("No member."))
 			for _, m := range members {
-				if err = w.Add(m, memberRow(m)...); err != nil {
+				if err = w.Add(m, memberRow(loc, m)...); err != nil {
 					return err
 				}
 			}
@@ -79,8 +80,8 @@ func memberColumns(st *app.State) []string {
 	return []string{loc.Get("EMAIL"), loc.Get("NAME"), loc.Get("POSITION"), loc.Get("ADDED")}
 }
 
-func memberRow(m member) []string {
-	return []string{named(m), name(m), deref(m.Position), day(m.AddedOn)}
+func memberRow(loc i18n.Locale, m member) []string {
+	return []string{named(m), name(m), deref(m.Position), day(loc, m.AddedOn)}
 }
 
 // owner is a group, for memberscmd.
@@ -171,7 +172,7 @@ func person(name, email string) string {
 	return strings.Join([]string{name, " (", email, ")"}, "")
 }
 
-func day(t time.Time) string { return t.Local().Format(time.DateOnly) }
+func day(loc i18n.Locale, t time.Time) string { return i18n.Day(loc, t.Local()) }
 
 func deref(s *string) string {
 	if s == nil {

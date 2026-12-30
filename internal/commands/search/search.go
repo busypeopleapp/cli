@@ -311,7 +311,7 @@ func (f found) messagesText(b *strings.Builder, loc i18n.Locale) {
 	fmt.Fprintf(b, "\n## %s\n\n", loc.GetN("%d message", "%d messages", len(list), len(list)))
 	for _, m := range list {
 		fmt.Fprintf(b, "- %s · %s · %s\n", chatName(loc, m), f.author(loc, m),
-			m.CreatedAt.Local().Format("2006-01-02 15:04"))
+			i18n.Moment(loc, m.CreatedAt.Local()))
 		fmt.Fprintf(b, "  %s\n", f.body(loc, m))
 	}
 }

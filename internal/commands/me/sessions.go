@@ -62,7 +62,7 @@ func sessionsListCommand(st *app.State) *cli.Command {
 					mark = "*"
 				}
 				return w.Add(s, s.Id.String(), appOf(s), device(s), workspace, from(s),
-					conversation.Moment(s.Created), conversation.Moment(s.LastUsedAt), mark)
+					conversation.Moment(loc, s.Created), conversation.Moment(loc, s.LastUsedAt), mark)
 			}); err != nil {
 				return err
 			}

@@ -73,9 +73,9 @@ func mfaListCommand(st *app.State) *cli.Command {
 			for _, f := range factors(all) {
 				expires := ""
 				if f.Expires != nil {
-					expires = conversation.Moment(*f.Expires)
+					expires = conversation.Moment(loc, *f.Expires)
 				}
-				if err = w.Add(f, f.ID.String(), kindName(st, f.Kind), f.Name, conversation.Moment(f.Created),
+				if err = w.Add(f, f.ID.String(), kindName(st, f.Kind), f.Name, conversation.Moment(loc, f.Created),
 					moment(st, f.LastUsed), expires); err != nil {
 					return err
 				}
@@ -160,7 +160,7 @@ func (o *opened) showEnrollment(e *api.MfaEnrollmentOutput) error {
 			lines = append(lines, drawn)
 		}
 	}
-	lines = append(lines, loc.Get("Key: %s", e.Secret), loc.Get("Until %s.", conversation.Moment(e.Expires)))
+	lines = append(lines, loc.Get("Key: %s", e.Secret), loc.Get("Until %s.", conversation.Moment(loc, e.Expires)))
 	return o.st.Printer.Notice(strings.Join(lines, "\n"))
 }
 

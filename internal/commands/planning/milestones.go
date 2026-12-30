@@ -94,9 +94,9 @@ func milestonesListCommand(st *app.State) *cli.Command {
 				if m.CompletedAt != nil && !all {
 					continue
 				}
-				cells := []string{m.Name, day(m.DueDate), strconv.FormatInt(m.TasksCount, 10)}
+				cells := []string{m.Name, day(loc, m.DueDate), strconv.FormatInt(m.TasksCount, 10)}
 				if all {
-					cells = append(cells, day(m.CompletedAt))
+					cells = append(cells, day(loc, m.CompletedAt))
 				}
 				if err = w.Add(m, cells...); err != nil {
 					return err
@@ -122,8 +122,8 @@ func milestoneShowCommand(st *app.State) *cli.Command {
 		fields := []output.Field{
 			{Label: loc.Get("Name"), Value: m.Name},
 			{Label: loc.Get("Project"), Value: o.project.Slug},
-			{Label: loc.Get("Due"), Value: day(m.DueDate)},
-			{Label: loc.Get("Completed"), Value: day(m.CompletedAt)},
+			{Label: loc.Get("Due"), Value: day(loc, m.DueDate)},
+			{Label: loc.Get("Completed"), Value: day(loc, m.CompletedAt)},
 			{Label: loc.Get("Tasks"), Value: taskLines(st, tasks, total,
 				"bp t ls --milestone "+strconv.Quote(m.Name))},
 		}

@@ -27,9 +27,11 @@ func Locale(t testing.TB, code string) i18n.Locale {
 // its own).
 func TUIEnv(t testing.TB) tui.Env {
 	t.Helper()
+	loc := Locale(t, i18n.SourceLocale)
+	loc.SetLocalDates(true)
 	return tui.Env{
 		Theme:   tui.NewTheme(true),
-		Locale:  Locale(t, i18n.SourceLocale),
+		Locale:  loc,
 		Profile: colorprofile.ASCII,
 		Width:   80,
 		Height:  24,

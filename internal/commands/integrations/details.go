@@ -146,13 +146,17 @@ func (o *opened) fields(ctx context.Context, i integration) ([]output.Field, err
 	if i.ManifestWarning != nil {
 		fields = append(fields, output.Field{
 			Label: loc.Get("Manifest problem"),
-			Value: loc.Get("%s, since %s", i.ManifestWarning.Message, conversation.Moment(i.ManifestWarning.Since)),
+			Value: loc.Get(
+				"%s, since %s",
+				i.ManifestWarning.Message,
+				conversation.Moment(loc, i.ManifestWarning.Since),
+			),
 		})
 	}
 	fields = append(fields, about...)
 	return append(fields, known(
 		output.Field{Label: loc.Get("Manifest"), Value: i.ManifestUrl},
-		output.Field{Label: loc.Get("Added"), Value: day(i.AddedAt)},
+		output.Field{Label: loc.Get("Added"), Value: day(loc, i.AddedAt)},
 		output.Field{Label: loc.Get("Added by"), Value: by},
 	)...), nil
 }
@@ -164,9 +168,9 @@ func (o *opened) health(i integration) string {
 	text := loc.Get("working")
 	switch {
 	case w.PausedAt != nil:
-		text = loc.Get("paused since %s: resume it with bp int webhook resume", conversation.Moment(*w.PausedAt))
+		text = loc.Get("paused since %s: resume it with bp int webhook resume", conversation.Moment(loc, *w.PausedAt))
 	case w.FailingSince != nil:
-		text = loc.Get("failing since %s", conversation.Moment(*w.FailingSince))
+		text = loc.Get("failing since %s", conversation.Moment(loc, *w.FailingSince))
 	}
 	return strings.Join([]string{
 		text,

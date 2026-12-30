@@ -166,7 +166,7 @@ func (c Client) Action(ctx context.Context, m *api.ChatsMessageOutput, n int) (*
 			return nil, exitcode.New(exitcode.Conflict, loc.Errorf("the button %d was already used", n))
 		case a.Expired():
 			return nil, exitcode.New(exitcode.Conflict,
-				loc.Errorf("the button %d expired on %s", n, Moment(*a.ExpiresAt)))
+				loc.Errorf("the button %d expired on %s", n, Moment(loc, *a.ExpiresAt)))
 		case a.Target == TargetURL && !a.secure():
 			return nil, loc.Errorf("the button %d leads to %s, which is not https: bp doesn't open it", n, a.URL)
 		}
@@ -314,13 +314,13 @@ func (t *Text) state(a *Action) string {
 	case a.Used != nil && a.Used.At.IsZero():
 		return loc.Get("used by %s", Clean(t.Person(a.Used.By)))
 	case a.Used != nil:
-		return loc.Get("used by %s, %s", Clean(t.Person(a.Used.By)), Moment(a.Used.At))
+		return loc.Get("used by %s, %s", Clean(t.Person(a.Used.By)), Moment(loc, a.Used.At))
 	case a.Expired():
-		return loc.Get("expired on %s", Moment(*a.ExpiresAt))
+		return loc.Get("expired on %s", Moment(loc, *a.ExpiresAt))
 	case a.Target == TargetURL && !a.secure():
 		return loc.Get("not https: bp doesn't open it")
 	case a.ExpiresAt != nil:
-		return loc.Get("until %s", Moment(*a.ExpiresAt))
+		return loc.Get("until %s", Moment(loc, *a.ExpiresAt))
 	case a.Once:
 		return loc.Get("works once")
 	}

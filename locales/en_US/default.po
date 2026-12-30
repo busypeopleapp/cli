@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 10:48+0100\n"
+"POT-Creation-Date: 2026-12-30 12:04+0100\n"
 "PO-Revision-Date: 2026-12-20 07:48+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -19,25 +19,25 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-BusyPeople-Domain: default\n"
 
-#: internal/kanban/view.go:151
+#: internal/kanban/view.go:152
 msgid " · columns %d-%d of %d"
 msgstr ""
 
-#: internal/kanban/view.go:326
+#: internal/kanban/view.go:327
 msgid "#%d can't go from %s to %s"
 msgstr ""
 
-#: internal/kanban/view.go:561
+#: internal/kanban/view.go:562
 msgid "#%d has %d open sub-task: complete it too? y/n, esc cancels"
 msgid_plural "#%d has %d open sub-tasks: complete them too? y/n, esc cancels"
 msgstr[0] ""
 msgstr[1] ""
 
-#: internal/kanban/view.go:418
+#: internal/kanban/view.go:419
 msgid "#%d not moved: %s"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:355
+#: internal/commands/admin/nodes.go:363
 msgid "%.1f Mbit/s"
 msgstr ""
 
@@ -97,7 +97,7 @@ msgid_plural "%d copies, up to date"
 msgstr[0] ""
 msgstr[1] ""
 
-#: internal/commands/projects/projects.go:469
+#: internal/commands/projects/projects.go:470
 msgid "%d days from %s, on %s; current: %d"
 msgstr ""
 
@@ -107,13 +107,13 @@ msgid_plural "%d devices"
 msgstr[0] ""
 msgstr[1] ""
 
-#: internal/commands/integrations/details.go:174
+#: internal/commands/integrations/details.go:178
 msgid "%d event dropped in 7 days"
 msgid_plural "%d events dropped in 7 days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: internal/commands/integrations/details.go:173
+#: internal/commands/integrations/details.go:177
 msgid "%d event waiting"
 msgid_plural "%d events waiting"
 msgstr[0] ""
@@ -143,13 +143,13 @@ msgid_plural "%d licenses"
 msgstr[0] ""
 msgstr[1] ""
 
-#: internal/blocks/widgets.go:339 internal/commands/home/views.go:134
+#: internal/blocks/widgets.go:339 internal/commands/home/views.go:133
 msgid "%d member"
 msgid_plural "%d members"
 msgstr[0] ""
 msgstr[1] ""
 
-#: internal/commands/groups/view.go:122
+#: internal/commands/groups/view.go:123
 msgid "%d member added to %s"
 msgid_plural "%d members added to %s"
 msgstr[0] ""
@@ -183,11 +183,11 @@ msgid_plural "%d notifications marked read"
 msgstr[0] ""
 msgstr[1] ""
 
-#: internal/tui/table.go:481
+#: internal/tui/table.go:483
 msgid "%d of %d"
 msgstr ""
 
-#: internal/blocks/widgets.go:338 internal/commands/home/views.go:96
+#: internal/blocks/widgets.go:338 internal/commands/home/views.go:95
 msgid "%d open task"
 msgid_plural "%d open tasks"
 msgstr[0] ""
@@ -312,11 +312,11 @@ msgid "%d%%"
 msgstr ""
 
 #: internal/commands/projectgroups/projectgroups.go:139
-#: internal/commands/projects/projects.go:266
+#: internal/commands/projects/projects.go:267
 msgid "%d, %d admins"
 msgstr ""
 
-#: internal/commands/me/me.go:146
+#: internal/commands/me/me.go:147
 msgid "%d, and %d recovery codes left"
 msgstr ""
 
@@ -372,7 +372,7 @@ msgstr ""
 msgid "%s %s takes no body"
 msgstr ""
 
-#: internal/commands/auth/sessions.go:152 internal/commands/me/me.go:151
+#: internal/commands/auth/sessions.go:152 internal/commands/me/me.go:152
 msgid "%s (%s)"
 msgstr ""
 
@@ -437,9 +437,9 @@ msgstr ""
 msgid "%s added %s"
 msgstr ""
 
-#: internal/commands/chats/members.go:145
-#: internal/commands/groups/members.go:30
-#: internal/commands/projectgroups/members.go:146
+#: internal/commands/chats/members.go:146
+#: internal/commands/groups/members.go:31
+#: internal/commands/projectgroups/members.go:147
 #: internal/commands/projects/members.go:174
 msgid "%s added to %s"
 msgstr ""
@@ -527,7 +527,7 @@ msgstr ""
 msgid "%s at most"
 msgstr ""
 
-#: internal/commands/chats/members.go:74
+#: internal/commands/chats/members.go:75
 msgid "%s banned from %s"
 msgstr ""
 
@@ -644,7 +644,7 @@ msgstr ""
 msgid "%s did not join the call you invited it to"
 msgstr ""
 
-#: internal/commands/me/apps.go:231
+#: internal/commands/me/apps.go:238
 msgid "%s disconnected"
 msgstr ""
 
@@ -652,7 +652,7 @@ msgstr ""
 msgid "%s doesn't repeat: leave --occurrence and --scope out"
 msgstr ""
 
-#: internal/commands/events/answer.go:67 internal/commands/events/call.go:128
+#: internal/commands/events/answer.go:67 internal/commands/events/call.go:129
 msgid "%s doesn't repeat: leave --occurrence out"
 msgstr ""
 
@@ -787,7 +787,7 @@ msgid "%s is also %s: add its prefix to open it"
 msgstr ""
 
 #: internal/commands/admin/members.go:387
-#: internal/commands/projectgroups/members.go:161
+#: internal/commands/projectgroups/members.go:162
 #: internal/commands/projects/members.go:189
 msgid "%s is an admin of %s"
 msgstr ""
@@ -862,7 +862,7 @@ msgid "%s is no guest of this call"
 msgstr ""
 
 #: internal/commands/admin/members.go:391
-#: internal/commands/projectgroups/members.go:166
+#: internal/commands/projectgroups/members.go:167
 #: internal/commands/projects/members.go:194
 msgid "%s is no longer an admin of %s"
 msgstr ""
@@ -927,7 +927,7 @@ msgstr ""
 msgid "%s is not a picture"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:276
+#: internal/commands/reminders/reminders.go:277
 msgid "%s is not a reminder id: see bp rem ls"
 msgstr ""
 
@@ -967,7 +967,7 @@ msgstr ""
 msgid "%s is not invited"
 msgstr ""
 
-#: internal/commands/events/events.go:85
+#: internal/commands/events/events.go:82
 msgid "%s is not the id of an event: see bp events ls"
 msgstr ""
 
@@ -1013,7 +1013,7 @@ msgstr ""
 msgid "%s is still in use after %s: %s. It still gets nothing new"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:189
+#: internal/commands/admin/nodes.go:190
 msgid "%s is the SFU inside the server: it can't be changed here, only turned off with SFU_EMBEDDED"
 msgstr ""
 
@@ -1115,7 +1115,7 @@ msgstr ""
 msgid "%s never ends, and --json prints one document: use --jsonl"
 msgstr ""
 
-#: internal/commands/chats/members.go:76
+#: internal/commands/chats/members.go:77
 msgid "%s no longer banned from %s"
 msgstr ""
 
@@ -1183,9 +1183,9 @@ msgstr ""
 msgid "%s removed %s"
 msgstr ""
 
-#: internal/commands/admin/members.go:355 internal/commands/chats/members.go:50
-#: internal/commands/groups/members.go:34 internal/commands/groups/view.go:99
-#: internal/commands/projectgroups/members.go:151
+#: internal/commands/admin/members.go:355 internal/commands/chats/members.go:51
+#: internal/commands/groups/members.go:35 internal/commands/groups/view.go:100
+#: internal/commands/projectgroups/members.go:152
 #: internal/commands/projects/members.go:179
 msgid "%s removed from %s"
 msgstr ""
@@ -1227,7 +1227,7 @@ msgstr ""
 msgid "%s runs BusyPeople %s, which doesn't match this bp (made for %s): update the older one"
 msgstr ""
 
-#: internal/commands/events/stream.go:99
+#: internal/commands/events/stream.go:100
 msgid "%s runs without realtime: it sends no events"
 msgstr ""
 
@@ -1235,7 +1235,7 @@ msgstr ""
 msgid "%s sends no body: give the parameters with -Q"
 msgstr ""
 
-#: internal/commands/notifications/email.go:150
+#: internal/commands/notifications/email.go:151
 msgid "%s sends no emails: there is no digest to set"
 msgstr ""
 
@@ -1290,20 +1290,20 @@ msgstr ""
 
 #: internal/commands/admin/nodekeys.go:35 internal/commands/admin/plans.go:542
 #: internal/commands/admin/providers.go:97
-#: internal/commands/calendar/calendar.go:124
-#: internal/commands/calendar/calendar.go:209
-#: internal/commands/calendar/time.go:45 internal/commands/chats/list.go:68
-#: internal/commands/chats/list.go:171 internal/commands/chats/mine.go:170
-#: internal/commands/events/answer.go:136 internal/commands/events/stream.go:72
+#: internal/commands/calendar/calendar.go:121
+#: internal/commands/calendar/calendar.go:206
+#: internal/commands/calendar/time.go:46 internal/commands/chats/list.go:69
+#: internal/commands/chats/list.go:172 internal/commands/chats/mine.go:170
+#: internal/commands/events/answer.go:136 internal/commands/events/stream.go:73
 #: internal/commands/files/list.go:74 internal/commands/home/home.go:75
 #: internal/commands/licences/licences.go:53
-#: internal/commands/notifications/email.go:58
-#: internal/commands/notifications/email.go:94
-#: internal/commands/notifications/list.go:48
+#: internal/commands/notifications/email.go:59
+#: internal/commands/notifications/email.go:95
+#: internal/commands/notifications/list.go:49
 #: internal/commands/notifications/notifications.go:70
-#: internal/commands/notifications/watch.go:39
+#: internal/commands/notifications/watch.go:40
 #: internal/commands/reminders/list.go:52
-#: internal/commands/reminders/reminders.go:139
+#: internal/commands/reminders/reminders.go:140
 #: internal/commands/workspace/encryption.go:47
 #: internal/commands/workspace/encryption.go:126
 msgid "%s takes no argument"
@@ -1324,7 +1324,7 @@ msgid "%s takes one reminder id"
 msgstr ""
 
 #: internal/commands/guests/guests.go:238
-#: internal/commands/planning/sprints.go:140
+#: internal/commands/planning/sprints.go:149
 msgid "%s to %s"
 msgstr ""
 
@@ -1344,7 +1344,7 @@ msgstr ""
 msgid "%s updated a page"
 msgstr ""
 
-#: internal/commands/projects/activity.go:111
+#: internal/commands/projects/activity.go:112
 msgid "%s via %s"
 msgstr ""
 
@@ -1357,7 +1357,7 @@ msgstr ""
 msgid "%s works: the server can write there"
 msgstr ""
 
-#: internal/agenda/agenda.go:124
+#: internal/agenda/agenda.go:121
 msgid "%s, all day"
 msgstr ""
 
@@ -1407,7 +1407,7 @@ msgstr ""
 msgid "%s, instance administrator"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:242
+#: internal/commands/admin/nodes.go:243
 msgid "%s, key used twice"
 msgstr ""
 
@@ -1436,12 +1436,12 @@ msgstr ""
 msgid "%s, set by theme in config.toml"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:340
+#: internal/commands/admin/nodes.go:348
 #: internal/commands/integrations/details.go:149
 msgid "%s, since %s"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:215
+#: internal/commands/doctor/remote.go:216
 msgid "%s, until %s at least"
 msgstr ""
 
@@ -1459,7 +1459,7 @@ msgid_plural "%s: %d votes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: internal/commands/chats/members.go:179 internal/commands/events/answer.go:80
+#: internal/commands/chats/members.go:180 internal/commands/events/answer.go:80
 #: internal/commands/events/answer.go:263
 #: internal/commands/projects/boards.go:344
 msgid "%s: %s"
@@ -1667,10 +1667,10 @@ msgstr ""
 msgid "--%s takes a time such as 90s, 30m or 2h"
 msgstr ""
 
-#: internal/commands/admin/change.go:319 internal/commands/admin/nodes.go:111
+#: internal/commands/admin/change.go:319 internal/commands/admin/nodes.go:112
 #: internal/commands/admin/storages.go:91
 #: internal/commands/admin/usercreate.go:148
-#: internal/commands/admin/users.go:91 internal/commands/chats/chats.go:145
+#: internal/commands/admin/users.go:91 internal/commands/chats/chats.go:146
 #: internal/commands/guests/guests.go:92 internal/commands/members/list.go:123
 #: internal/commands/workspace/activity.go:71
 #: internal/commands/workspace/encryption.go:165
@@ -1696,7 +1696,7 @@ msgstr ""
 msgid "--after and --before place it next to a task, in that task's column or among its siblings; without them, it goes on top. A task moved under a parent leaves its milestone and sprint."
 msgstr ""
 
-#: internal/commands/calendar/time.go:187
+#: internal/commands/calendar/time.go:188
 msgid "--after takes a moment, such as tomorrow, or friday 14:00"
 msgstr ""
 
@@ -1708,11 +1708,11 @@ msgstr ""
 msgid "--answer takes yes, no, maybe or any"
 msgstr ""
 
-#: internal/commands/projects/projects.go:126
+#: internal/commands/projects/projects.go:127
 msgid "--archived takes hide, show or only"
 msgstr ""
 
-#: internal/commands/notifications/email.go:120
+#: internal/commands/notifications/email.go:121
 msgid "--at takes a time of day, such as 08:30"
 msgstr ""
 
@@ -1728,11 +1728,11 @@ msgstr ""
 msgid "--color takes a color such as #0a6cb0"
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:190
+#: internal/commands/calendar/calendar.go:187
 msgid "--date takes a day, such as today, friday or 2026-12-24"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:224
+#: internal/commands/workspace/hours.go:225
 msgid "--day %s is not a day and its hours, such as mon-fri=09:00-12:00,14:00-18:00 or sat=off"
 msgstr ""
 
@@ -1740,7 +1740,7 @@ msgstr ""
 msgid "--desc needs --sort"
 msgstr ""
 
-#: internal/commands/notifications/email.go:115
+#: internal/commands/notifications/email.go:116
 msgid "--digest takes daily, batched or off"
 msgstr ""
 
@@ -1748,7 +1748,7 @@ msgstr ""
 msgid "--due takes a day, such as 2026-12-31, tomorrow, friday or +2w"
 msgstr ""
 
-#: internal/commands/calendar/time.go:202
+#: internal/commands/calendar/time.go:203
 msgid "--duration takes 5m to 24h, by 5 minutes, such as 30m or 1h30m"
 msgstr ""
 
@@ -1776,8 +1776,8 @@ msgstr ""
 msgid "--format takes md, html, pdf or docx"
 msgstr ""
 
-#: internal/commands/events/events.go:213
-#: internal/commands/projects/calendar.go:46
+#: internal/commands/events/events.go:210
+#: internal/commands/projects/calendar.go:47
 msgid "--from takes a day, such as today, 2026-12-01 or -7d"
 msgstr ""
 
@@ -1813,7 +1813,7 @@ msgstr ""
 msgid "--message goes with --chat"
 msgstr ""
 
-#: internal/commands/projects/projects.go:130
+#: internal/commands/projects/projects.go:131
 msgid "--mine and --favorites take neither --archived nor --search"
 msgstr ""
 
@@ -1845,7 +1845,7 @@ msgstr ""
 msgid "--paginate follows the pages of a GET"
 msgstr ""
 
-#: internal/commands/notifications/email.go:125
+#: internal/commands/notifications/email.go:126
 msgid "--per-day takes a number from 1 to 24"
 msgstr ""
 
@@ -1857,7 +1857,7 @@ msgstr ""
 msgid "--repeat is for the whole event: give --scope following or all"
 msgstr ""
 
-#: internal/commands/docs/properties.go:638
+#: internal/commands/docs/properties.go:639
 msgid "--review-date: expected a day, YYYY-MM-DD, not %s"
 msgstr ""
 
@@ -1869,7 +1869,7 @@ msgstr ""
 msgid "--since %s is not a date: give 2h, 3d, yesterday or 2026-12-01"
 msgstr ""
 
-#: internal/commands/projects/activity.go:58
+#: internal/commands/projects/activity.go:59
 #: internal/commands/workspace/activity.go:65
 msgid "--since takes a time, such as 7d, yesterday or 2026-12-01"
 msgstr ""
@@ -1914,7 +1914,7 @@ msgstr ""
 msgid "--start takes a day and time, such as tomorrow 14:00 or 2026-12-24 09:00"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:112
+#: internal/commands/reminders/reminders.go:113
 msgid "--state takes overdue, upcoming, done, sent or disabled, not %s"
 msgstr ""
 
@@ -1922,7 +1922,7 @@ msgstr ""
 msgid "--status takes confirmed, tentative or cancelled"
 msgstr ""
 
-#: internal/commands/docs/properties.go:627
+#: internal/commands/docs/properties.go:628
 msgid "--status: %s is no status: draft, in_progress, in_review, published, archived or none"
 msgstr ""
 
@@ -1930,7 +1930,7 @@ msgstr ""
 msgid "--stdin and --file - can't both read the standard input"
 msgstr ""
 
-#: internal/commands/events/events.go:224
+#: internal/commands/events/events.go:221
 msgid "--to is 1 to 366 days after --from"
 msgstr ""
 
@@ -1942,12 +1942,12 @@ msgstr ""
 msgid "--to moves the page to the folder (/ for the root); with --link, the page stays where it is and shows in that folder too. --unlink takes it out of a folder it is linked into."
 msgstr ""
 
-#: internal/commands/events/events.go:220
-#: internal/commands/projects/calendar.go:52
+#: internal/commands/events/events.go:217
+#: internal/commands/projects/calendar.go:53
 msgid "--to takes a day, such as 2026-12-31 or +2w"
 msgstr ""
 
-#: internal/commands/planning/sprints.go:69
+#: internal/commands/planning/sprints.go:70
 msgid "--upcoming takes a number from 0 to 52"
 msgstr ""
 
@@ -1983,7 +1983,7 @@ msgstr ""
 msgid "<address>"
 msgstr ""
 
-#: internal/commands/me/apps.go:173 internal/commands/me/apps.go:218
+#: internal/commands/me/apps.go:173 internal/commands/me/apps.go:225
 msgid "<app>"
 msgstr ""
 
@@ -1991,7 +1991,7 @@ msgstr ""
 msgid "<background>..."
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:99
+#: internal/commands/calendar/calendar.go:96
 msgid "<calendar>"
 msgstr ""
 
@@ -2005,7 +2005,7 @@ msgstr ""
 
 #: internal/commands/calls/bots.go:20 internal/commands/calls/calls.go:97
 #: internal/commands/chats/edit.go:108 internal/commands/chats/edit.go:144
-#: internal/commands/chats/members.go:87 internal/commands/chats/members.go:192
+#: internal/commands/chats/members.go:88 internal/commands/chats/members.go:193
 #: internal/commands/chats/mine.go:38 internal/commands/chats/mine.go:62
 #: internal/commands/chats/mine.go:96 internal/commands/chats/mine.go:221
 #: internal/commands/chats/show.go:39 internal/commands/messages/list.go:27
@@ -2021,9 +2021,9 @@ msgstr ""
 msgid "<chat> <email>..."
 msgstr ""
 
-#: internal/commands/chats/members.go:40 internal/commands/chats/members.go:61
-#: internal/commands/chats/members.go:66 internal/commands/chats/members.go:119
-#: internal/commands/chats/members.go:157
+#: internal/commands/chats/members.go:41 internal/commands/chats/members.go:62
+#: internal/commands/chats/members.go:67 internal/commands/chats/members.go:120
+#: internal/commands/chats/members.go:158
 msgid "<chat> <member>..."
 msgstr ""
 
@@ -2091,7 +2091,7 @@ msgstr ""
 msgid "<email>..."
 msgstr ""
 
-#: internal/commands/events/bots.go:19 internal/commands/events/events.go:105
+#: internal/commands/events/bots.go:19 internal/commands/events/events.go:102
 msgid "<event>"
 msgstr ""
 
@@ -2136,8 +2136,8 @@ msgstr ""
 #: internal/taskmeta/labels.go:57 internal/taskmeta/statuses.go:50
 #: internal/commands/groups/change.go:136
 #: internal/commands/groups/groups.go:153
-#: internal/commands/groups/members.go:45
-#: internal/commands/projectgroups/members.go:68
+#: internal/commands/groups/members.go:46
+#: internal/commands/projectgroups/members.go:69
 #: internal/commands/projectgroups/projectgroups.go:115
 #: internal/commands/projectgroups/projectgroups.go:207
 #: internal/commands/projectgroups/projectgroups.go:258
@@ -2152,10 +2152,10 @@ msgstr ""
 msgid "<group> <category> <value>"
 msgstr ""
 
-#: internal/commands/groups/members.go:29
-#: internal/commands/groups/members.go:33
-#: internal/commands/projectgroups/members.go:142
-#: internal/commands/projectgroups/members.go:157
+#: internal/commands/groups/members.go:30
+#: internal/commands/groups/members.go:34
+#: internal/commands/projectgroups/members.go:143
+#: internal/commands/projectgroups/members.go:158
 msgid "<group> <member>..."
 msgstr ""
 
@@ -2185,7 +2185,7 @@ msgstr ""
 msgid "<idp>"
 msgstr ""
 
-#: internal/commands/integrations/integrations.go:148
+#: internal/commands/integrations/integrations.go:149
 msgid "<integration>"
 msgstr ""
 
@@ -2210,7 +2210,7 @@ msgstr ""
 msgid "<manifest URL>"
 msgstr ""
 
-#: internal/commands/calendar/time.go:121 internal/commands/chats/private.go:60
+#: internal/commands/calendar/time.go:122 internal/commands/chats/private.go:60
 #: internal/commands/e2ee/verify.go:110 internal/commands/members/change.go:59
 #: internal/commands/members/members.go:88
 msgid "<member>"
@@ -2236,8 +2236,8 @@ msgstr ""
 #: internal/commands/admin/change.go:70 internal/commands/admin/plans.go:304
 #: internal/commands/alias/alias.go:123
 #: internal/commands/calendar/manage.go:102
-#: internal/commands/calendar/sync.go:128
-#: internal/commands/calendar/sync.go:165 internal/commands/chats/edit.go:28
+#: internal/commands/calendar/sync.go:129
+#: internal/commands/calendar/sync.go:166 internal/commands/chats/edit.go:28
 #: internal/commands/docs/folders.go:83 internal/commands/groups/change.go:27
 #: internal/commands/planning/milestones.go:140
 #: internal/commands/projectgroups/projectgroups.go:153
@@ -2254,15 +2254,15 @@ msgid "<name> [value...]"
 msgstr ""
 
 #: internal/commands/admin/nodeedit.go:350
-#: internal/commands/admin/nodeedit.go:447 internal/commands/admin/nodes.go:307
+#: internal/commands/admin/nodeedit.go:447 internal/commands/admin/nodes.go:315
 #: internal/commands/admin/nodestate.go:40
 #: internal/commands/admin/nodestate.go:218
 #: internal/commands/admin/nodestate.go:250
 msgid "<node>"
 msgstr ""
 
-#: internal/commands/docs/properties.go:236
-#: internal/commands/docs/properties.go:273 internal/commands/docs/trash.go:21
+#: internal/commands/docs/properties.go:237
+#: internal/commands/docs/properties.go:274 internal/commands/docs/trash.go:21
 #: internal/commands/docs/trash.go:139 internal/commands/docs/trash.go:175
 #: internal/commands/docs/trash.go:256
 msgid "<page...>"
@@ -2270,12 +2270,12 @@ msgstr ""
 
 #: internal/commands/docs/comments.go:61 internal/commands/docs/comments.go:83
 #: internal/commands/docs/edit.go:188 internal/commands/docs/edit.go:290
-#: internal/commands/docs/properties.go:57
-#: internal/commands/docs/properties.go:76
-#: internal/commands/docs/properties.go:120
-#: internal/commands/docs/properties.go:155
-#: internal/commands/docs/properties.go:328
-#: internal/commands/docs/properties.go:372
+#: internal/commands/docs/properties.go:58
+#: internal/commands/docs/properties.go:77
+#: internal/commands/docs/properties.go:121
+#: internal/commands/docs/properties.go:156
+#: internal/commands/docs/properties.go:329
+#: internal/commands/docs/properties.go:373
 #: internal/commands/docs/sharing.go:63 internal/commands/docs/sharing.go:83
 #: internal/commands/docs/sharing.go:157 internal/commands/docs/sharing.go:255
 #: internal/commands/docs/show.go:41 internal/commands/docs/show.go:96
@@ -2341,18 +2341,18 @@ msgid "<plan>..."
 msgstr ""
 
 #: internal/taskmeta/labels.go:57 internal/taskmeta/statuses.go:50
-#: internal/commands/projects/activity.go:47
+#: internal/commands/projects/activity.go:48
 #: internal/commands/projects/boards.go:61
-#: internal/commands/projects/calendar.go:32
-#: internal/commands/projects/calendar.go:99
-#: internal/commands/projects/calendar.go:124
-#: internal/commands/projects/calendar.go:145
+#: internal/commands/projects/calendar.go:33
+#: internal/commands/projects/calendar.go:100
+#: internal/commands/projects/calendar.go:125
+#: internal/commands/projects/calendar.go:146
 #: internal/commands/projects/edit.go:140
 #: internal/commands/projects/members.go:75
-#: internal/commands/projects/projects.go:245
-#: internal/commands/projects/projects.go:283
-#: internal/commands/projects/projects.go:314
-#: internal/commands/projects/projects.go:352
+#: internal/commands/projects/projects.go:246
+#: internal/commands/projects/projects.go:284
+#: internal/commands/projects/projects.go:315
+#: internal/commands/projects/projects.go:353
 #: internal/commands/projects/readfirst.go:43
 msgid "<project>"
 msgstr ""
@@ -2559,8 +2559,8 @@ msgstr ""
 msgid "A calendar app (bp cal app-passwords add)"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:22
-#: internal/commands/projects/calendar.go:87
+#: internal/commands/calendar/sync.go:23
+#: internal/commands/projects/calendar.go:88
 msgid "A calendar app subscribes to the feed's secret URL, given only when the feed is made: create makes a new one and ends the previous URL; revoke ends it."
 msgstr ""
 
@@ -2580,7 +2580,7 @@ msgstr ""
 msgid "A chat is named as bp chats does: general, ch:general, the number of a topic's task, or its id. Starting and joining a call is done in the apps."
 msgstr ""
 
-#: internal/commands/chats/chats.go:30
+#: internal/commands/chats/chats.go:31
 msgid "A chat is named by the name of its channel, group or topic (general, ch:general or '#general'), by @ and a member for your direct chat with them, by the number of a topic's task, or by its id."
 msgstr ""
 
@@ -2644,7 +2644,7 @@ msgstr ""
 msgid "A label is a value of a category, written category::value (status::draft). A category is single-choice unless --multiple. The page label categories are the workspace's: bp d properties set gives labels to a page."
 msgstr ""
 
-#: internal/commands/docs/properties.go:113
+#: internal/commands/docs/properties.go:114
 msgid "A linked page shows in the project's pages, or in the task's (bp t pages). bp d move --link files a page in one more folder."
 msgstr ""
 
@@ -2676,7 +2676,7 @@ msgstr ""
 msgid "A new record may take a while to be seen. It is checked again every day: keep it."
 msgstr ""
 
-#: internal/commands/admin/nodes.go:45
+#: internal/commands/admin/nodes.go:46
 msgid "A node is named by its name or its id. Registering one gives its key and starts no server; deleting one stops none. To remove a node without cutting calls: bp adm nodes drain <node> --wait, stop its server, then bp adm nodes delete <node>."
 msgstr ""
 
@@ -2696,7 +2696,7 @@ msgstr ""
 msgid "A page is named by its id or its path (Specs/roadmap), as bp d ls shows them."
 msgstr ""
 
-#: internal/commands/docs/docs.go:33
+#: internal/commands/docs/docs.go:34
 msgid "A page is named by its id, or by its path from the root: the names of its folders then its own, separated by /, case ignored (Specs/roadmap). A folder is named the same way; / is the root. bp d ls lists them. Without a subcommand in the interactive mode, the explorer of bp d ls, from the root: Enter opens a folder or a page, ctrl+o previews a page, Backspace goes up."
 msgstr ""
 
@@ -2716,7 +2716,7 @@ msgstr ""
 msgid "A project group gathers projects: its members are members of its projects, and its task statuses and label categories are theirs too."
 msgstr ""
 
-#: internal/commands/projects/projects.go:32
+#: internal/commands/projects/projects.go:33
 msgid "A project is named by its slug or id. Commands about one project's tasks, milestones or boards take --project, or the default-project preference."
 msgstr ""
 
@@ -2740,7 +2740,7 @@ msgstr ""
 msgid "A storage is named by its name or its id. It is a folder of the server (local), a bucket of S3 or of a compatible service (s3), or a container of Azure Blob Storage (azblob). A new workspace gets the default one."
 msgstr ""
 
-#: internal/commands/tasks/tasks.go:29
+#: internal/commands/tasks/tasks.go:30
 msgid "A task is named by its number in the workspace, # optional: #124 or 124. Commands about a project's tasks take --project, else the default-project preference."
 msgstr ""
 
@@ -2781,9 +2781,9 @@ msgstr ""
 msgid "ACS URL to register"
 msgstr ""
 
-#: internal/commands/e2ee/devices.go:432 internal/commands/files/files.go:79
-#: internal/commands/groups/members.go:79
-#: internal/commands/integrations/integrations.go:114
+#: internal/commands/e2ee/devices.go:432 internal/commands/files/files.go:80
+#: internal/commands/groups/members.go:80
+#: internal/commands/integrations/integrations.go:115
 #: internal/commands/me/mfa.go:70 internal/commands/workspace/emoji.go:63
 msgid "ADDED"
 msgstr ""
@@ -2796,7 +2796,7 @@ msgstr ""
 msgid "ADDRESS"
 msgstr ""
 
-#: internal/commands/projectgroups/members.go:90
+#: internal/commands/projectgroups/members.go:91
 #: internal/commands/projects/members.go:101
 msgid "ADMIN"
 msgstr ""
@@ -2821,7 +2821,7 @@ msgstr ""
 msgid "APPROVES"
 msgstr ""
 
-#: internal/commands/projects/projects.go:170
+#: internal/commands/projects/projects.go:171
 msgid "ARCHIVED"
 msgstr ""
 
@@ -2891,7 +2891,7 @@ msgstr ""
 msgid "Add a label category"
 msgstr ""
 
-#: internal/commands/projects/projects.go:351
+#: internal/commands/projects/projects.go:352
 msgid "Add a project to my favorites"
 msgstr ""
 
@@ -2935,11 +2935,11 @@ msgstr ""
 msgid "Add images to my backgrounds"
 msgstr ""
 
-#: internal/commands/chats/members.go:118
+#: internal/commands/chats/members.go:119
 msgid "Add members to a channel or a group"
 msgstr ""
 
-#: internal/commands/groups/members.go:29
+#: internal/commands/groups/members.go:30
 msgid "Add members to a group"
 msgstr ""
 
@@ -2947,7 +2947,7 @@ msgstr ""
 msgid "Add members to a project"
 msgstr ""
 
-#: internal/commands/projectgroups/members.go:144
+#: internal/commands/projectgroups/members.go:145
 msgid "Add members to a project group"
 msgstr ""
 
@@ -2959,7 +2959,7 @@ msgstr ""
 msgid "Add pages to my favorites"
 msgstr ""
 
-#: internal/commands/docs/properties.go:232
+#: internal/commands/docs/properties.go:233
 msgid "Add pages to read first, at the end of the list"
 msgstr ""
 
@@ -2984,15 +2984,15 @@ msgid "Add this machine to my devices, approved from another one"
 msgstr ""
 
 #: internal/commands/files/show.go:100
-#: internal/commands/integrations/details.go:155
+#: internal/commands/integrations/details.go:159
 msgid "Added"
 msgstr ""
 
-#: internal/commands/integrations/details.go:156
+#: internal/commands/integrations/details.go:160
 msgid "Added by"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:339
+#: internal/commands/admin/nodes.go:347
 #: internal/commands/admin/workspaces.go:185
 #: internal/commands/workspace/workspace.go:122
 msgid "Address"
@@ -3034,11 +3034,11 @@ msgstr ""
 msgid "Allowed to"
 msgstr ""
 
-#: internal/commands/me/me.go:27
+#: internal/commands/me/me.go:28
 msgid "Alone, shows my profile in this workspace. My encryption identity and my devices are in bp e2ee, my status in bp presence."
 msgstr ""
 
-#: internal/commands/chats/members.go:141
+#: internal/commands/chats/members.go:142
 msgid "Already in %s, nothing changed"
 msgstr ""
 
@@ -3050,7 +3050,7 @@ msgstr ""
 msgid "An alias stands for the start of a command: with bp alias set mine \"tasks ls --assignee me\", bp mine runs bp tasks ls --assignee me, followed by the words typed after mine. An alias can't have the name of a command, and its expansion is not expanded again."
 msgstr ""
 
-#: internal/commands/calendar/sync.go:88
+#: internal/commands/calendar/sync.go:89
 msgid "An app signs in with my email and one of these passwords, and reads, without changing them, my calendars, the shared ones in my list and my projects'. 20 at most."
 msgstr ""
 
@@ -3086,7 +3086,7 @@ msgstr ""
 msgid "Answer an invitation"
 msgstr ""
 
-#: internal/chatview/draw.go:404
+#: internal/chatview/draw.go:407
 msgid "Answering %s"
 msgstr ""
 
@@ -3094,12 +3094,12 @@ msgstr ""
 msgid "Answers"
 msgstr ""
 
-#: internal/commands/me/apps.go:239
+#: internal/commands/me/apps.go:246
 msgid "App"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:131
-#: internal/commands/calendar/sync.go:168
+#: internal/commands/calendar/sync.go:132
+#: internal/commands/calendar/sync.go:169
 msgid "App or device"
 msgstr ""
 
@@ -3107,11 +3107,11 @@ msgstr ""
 msgid "Approval"
 msgstr ""
 
-#: internal/commands/docs/properties.go:368
+#: internal/commands/docs/properties.go:369
 msgid "Approve a version of a page"
 msgstr ""
 
-#: internal/commands/docs/properties.go:310
+#: internal/commands/docs/properties.go:311
 msgid "Approve a version of a page, or ask for changes"
 msgstr ""
 
@@ -3127,11 +3127,11 @@ msgstr ""
 msgid "Approve the update of an integration, which asks for more"
 msgstr ""
 
-#: internal/agenda/span.go:94
+#: internal/i18n/dates.go:113
 msgid "April"
 msgstr ""
 
-#: internal/commands/projects/projects.go:313
+#: internal/commands/projects/projects.go:314
 msgid "Archive a project: it becomes read-only and leaves the lists"
 msgstr ""
 
@@ -3139,7 +3139,7 @@ msgstr ""
 msgid "Archive tasks: they leave the lists"
 msgstr ""
 
-#: internal/commands/projects/projects.go:265
+#: internal/commands/projects/projects.go:266
 #: internal/commands/tasks/show.go:193
 msgid "Archived"
 msgstr ""
@@ -3152,7 +3152,7 @@ msgstr ""
 msgid "Ask for an export of my data"
 msgstr ""
 
-#: internal/commands/docs/properties.go:370
+#: internal/commands/docs/properties.go:371
 msgid "Ask for changes to a version of a page"
 msgstr ""
 
@@ -3172,7 +3172,7 @@ msgstr ""
 msgid "Asks for the master password, which stays the same, reads the whole backup, then sends it again."
 msgstr ""
 
-#: internal/kanban/view.go:537 internal/commands/tasks/show.go:173
+#: internal/kanban/view.go:538 internal/commands/tasks/show.go:173
 msgid "Assignee"
 msgstr ""
 
@@ -3189,7 +3189,7 @@ msgstr ""
 msgid "At once, and for good: my messages and comments are erased, what only I could see is deleted, and what I shared (pages, tasks, events) stays without my name. My account and my other workspaces stay. Export my data first with bp me export create. It asks twice: a question, then the workspace's slug to type; a script gives --yes and --confirm."
 msgstr ""
 
-#: internal/agenda/span.go:95
+#: internal/i18n/dates.go:114
 msgid "August"
 msgstr ""
 
@@ -3206,7 +3206,7 @@ msgid "BP_TOKEN needs the workspace's address too: set BP_WORKSPACE, or give --w
 msgstr ""
 
 #: internal/callbots/callbots.go:86 internal/commands/calls/backgrounds.go:63
-#: internal/commands/calls/calls.go:133 internal/commands/chats/members.go:207
+#: internal/commands/calls/calls.go:133 internal/commands/chats/members.go:208
 #: internal/commands/guests/guests.go:289
 msgid "BY"
 msgstr ""
@@ -3215,11 +3215,11 @@ msgstr ""
 msgid "Background"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:355
+#: internal/commands/admin/nodes.go:363
 msgid "Bandwidth out"
 msgstr ""
 
-#: internal/commands/notifications/email.go:161
+#: internal/commands/notifications/email.go:162
 msgid "Batched, per day"
 msgstr ""
 
@@ -3235,11 +3235,11 @@ msgstr ""
 msgid "Bot"
 msgstr ""
 
-#: internal/commands/calls/calls.go:171 internal/commands/events/call.go:56
+#: internal/commands/calls/calls.go:171 internal/commands/events/call.go:57
 msgid "Bots"
 msgstr ""
 
-#: internal/commands/projects/projects.go:317
+#: internal/commands/projects/projects.go:318
 msgid "Bring an archived project back"
 msgstr ""
 
@@ -3271,11 +3271,11 @@ msgstr ""
 msgid "BusyPeople"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:135
+#: internal/commands/doctor/remote.go:136
 msgid "BusyPeople %s"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:132
+#: internal/commands/doctor/remote.go:133
 msgid "BusyPeople %s, which doesn't match this bp (made for %s)"
 msgstr ""
 
@@ -3287,7 +3287,7 @@ msgstr ""
 msgid "By"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:166
+#: internal/commands/calendar/sync.go:167
 msgid "By its name or its id. Asks first (--yes in scripts)."
 msgstr ""
 
@@ -3299,12 +3299,12 @@ msgstr ""
 msgid "By its name, or the id of the link. My last way to sign in can't go: set a password first."
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:162
-#: internal/commands/events/events.go:168
+#: internal/commands/calendar/calendar.go:159
+#: internal/commands/events/events.go:165
 msgid "CALENDAR"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:234
+#: internal/commands/admin/nodes.go:235
 msgid "CALLS"
 msgstr ""
 
@@ -3328,7 +3328,7 @@ msgstr ""
 msgid "CHECKED"
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:243
+#: internal/commands/calendar/calendar.go:240
 msgid "COLOR"
 msgstr ""
 
@@ -3352,7 +3352,7 @@ msgstr ""
 msgid "CONNECTED"
 msgstr ""
 
-#: internal/commands/events/stream.go:90
+#: internal/commands/events/stream.go:91
 msgid "CONTENT"
 msgstr ""
 
@@ -3373,12 +3373,12 @@ msgstr ""
 msgid "Cache folder"
 msgstr ""
 
-#: internal/agenda/draw.go:231 internal/commands/calendar/calendar.go:101
+#: internal/agenda/draw.go:228 internal/commands/calendar/calendar.go:98
 #: internal/commands/events/edit.go:92 internal/commands/events/show.go:97
 msgid "Calendar"
 msgstr ""
 
-#: internal/agenda/draw.go:248 internal/commands/calls/calls.go:163
+#: internal/agenda/draw.go:245 internal/commands/calls/calls.go:163
 #: internal/commands/events/show.go:122
 msgid "Call"
 msgstr ""
@@ -3395,7 +3395,7 @@ msgstr ""
 msgid "Call any route of the API"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:350
+#: internal/commands/admin/nodes.go:358
 msgid "Calls"
 msgstr ""
 
@@ -3433,7 +3433,7 @@ msgstr ""
 msgid "Can't open the browser (%v): open the link below."
 msgstr ""
 
-#: internal/commands/notifications/list.go:240
+#: internal/commands/notifications/list.go:241
 msgid "Can't open what it is about: %v"
 msgstr ""
 
@@ -3519,7 +3519,7 @@ msgstr ""
 msgid "Change an identity provider, turn it on or off"
 msgstr ""
 
-#: internal/commands/notifications/email.go:77
+#: internal/commands/notifications/email.go:78
 msgid "Change how my unread notifications are emailed"
 msgstr ""
 
@@ -3571,7 +3571,7 @@ msgstr ""
 msgid "Change the settings of %s? Its files (%s) aren't moved: they have to be there already."
 msgstr ""
 
-#: internal/commands/docs/properties.go:75
+#: internal/commands/docs/properties.go:76
 msgid "Change the status, review date, reviewers or labels of a page"
 msgstr ""
 
@@ -3579,7 +3579,7 @@ msgstr ""
 msgid "Change the text of a page"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:102
+#: internal/commands/workspace/hours.go:103
 msgid "Change the working hours, the time zone and who is exempt"
 msgstr ""
 
@@ -3620,16 +3620,16 @@ msgstr ""
 msgid "Changes only the entries given, and keeps the others: --member alice@example.com=edit, --group design=comment, --project mobile=view, --workspace view; none takes an access away. --restricted=false gives the page the access of its folders again."
 msgstr ""
 
-#: internal/commands/docs/properties.go:77
+#: internal/commands/docs/properties.go:78
 msgid "Changes only what the flags give. A label is category::value, from bp d labels ls; none clears the status or the review date."
 msgstr ""
 
-#: internal/chatview/draw.go:402
+#: internal/chatview/draw.go:405
 msgid "Changing %d"
 msgstr ""
 
 #: internal/commands/calls/bots.go:19 internal/commands/calls/calls.go:100
-#: internal/commands/calls/calls.go:164 internal/commands/chats/chats.go:110
+#: internal/commands/calls/calls.go:164 internal/commands/chats/chats.go:111
 #: internal/commands/chats/mine.go:142
 #: internal/commands/messages/messages.go:126
 #: internal/commands/poll/create.go:82
@@ -3640,7 +3640,7 @@ msgstr ""
 msgid "Chat full screen: my chats, their messages and threads, live"
 msgstr ""
 
-#: internal/chatview/draw.go:421 internal/commands/chats/view.go:47
+#: internal/chatview/draw.go:424 internal/commands/chats/view.go:47
 msgid "Chats"
 msgstr ""
 
@@ -3677,7 +3677,7 @@ msgstr ""
 msgid "Client secret"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:143
+#: internal/commands/doctor/remote.go:144
 msgid "Clock"
 msgstr ""
 
@@ -3685,7 +3685,7 @@ msgstr ""
 msgid "Close a poll: nobody votes on it any more"
 msgstr ""
 
-#: internal/commands/planning/sprints.go:173
+#: internal/commands/planning/sprints.go:183
 msgid "Close sprint %d? Its %d open task moves to sprint %d."
 msgid_plural "Close sprint %d? Its %d open tasks move to sprint %d."
 msgstr[0] ""
@@ -3695,7 +3695,7 @@ msgstr[1] ""
 msgid "Close tasks: done without being completed"
 msgstr ""
 
-#: internal/commands/planning/sprints.go:158
+#: internal/commands/planning/sprints.go:168
 msgid "Close the current sprint: its open tasks move to the next one, which becomes current"
 msgstr ""
 
@@ -3703,7 +3703,7 @@ msgstr ""
 msgid "Close the poll %d of %s for good?"
 msgstr ""
 
-#: internal/commands/events/call.go:47
+#: internal/commands/events/call.go:48
 msgid "Closes"
 msgstr ""
 
@@ -3735,7 +3735,7 @@ msgstr ""
 msgid "Colors"
 msgstr ""
 
-#: internal/kanban/view.go:536
+#: internal/kanban/view.go:537
 msgid "Column"
 msgstr ""
 
@@ -3751,7 +3751,7 @@ msgstr ""
 msgid "Comment on a task, or reply in a thread"
 msgstr ""
 
-#: internal/kanban/view.go:540 internal/commands/tasks/show.go:145
+#: internal/kanban/view.go:541 internal/commands/tasks/show.go:145
 #: internal/commands/tasks/show.go:185
 msgid "Comments"
 msgstr ""
@@ -3794,11 +3794,11 @@ msgstr ""
 msgid "Confirm it is you with"
 msgstr ""
 
-#: internal/commands/events/stream.go:141
+#: internal/commands/events/stream.go:142
 msgid "Connected again: the events sent meanwhile are missing."
 msgstr ""
 
-#: internal/commands/events/stream.go:144
+#: internal/commands/events/stream.go:145
 msgid "Connected: waiting for events, until Ctrl+C."
 msgstr ""
 
@@ -3810,7 +3810,7 @@ msgstr ""
 msgid "Copied: %s"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:135
+#: internal/commands/reminders/reminders.go:136
 msgid "Count my reminders"
 msgstr ""
 
@@ -3818,11 +3818,11 @@ msgstr ""
 msgid "Count my unread notifications"
 msgstr ""
 
-#: internal/commands/calendar/time.go:33
+#: internal/commands/calendar/time.go:34
 msgid "Count the time my events take, by day or by month"
 msgstr ""
 
-#: internal/commands/home/views.go:27
+#: internal/commands/home/views.go:26
 msgid "Count what needs me"
 msgstr ""
 
@@ -3907,7 +3907,7 @@ msgid "Create polls in the chats, vote on them and close them"
 msgstr ""
 
 #: internal/commands/admin/users.go:229 internal/commands/groups/groups.go:204
-#: internal/kanban/view.go:541 internal/commands/tasks/show.go:191
+#: internal/kanban/view.go:542 internal/commands/tasks/show.go:191
 msgid "Created"
 msgstr ""
 
@@ -3931,13 +3931,13 @@ msgstr ""
 msgid "Current workspace: %s (%s)"
 msgstr ""
 
-#: internal/commands/docs/properties.go:351 internal/commands/me/apps.go:184
+#: internal/commands/docs/properties.go:352 internal/commands/me/apps.go:184
 #: internal/commands/messages/list.go:169
 #: internal/commands/messages/read.go:250
 msgid "DATE"
 msgstr ""
 
-#: internal/commands/docs/properties.go:350
+#: internal/commands/docs/properties.go:351
 msgid "DECISION"
 msgstr ""
 
@@ -3947,7 +3947,7 @@ msgstr ""
 msgid "DEFAULT"
 msgstr ""
 
-#: internal/commands/admin/plans.go:552 internal/commands/chats/list.go:196
+#: internal/commands/admin/plans.go:552 internal/commands/chats/list.go:197
 #: internal/commands/groups/groups.go:114
 msgid "DESCRIPTION"
 msgstr ""
@@ -3960,7 +3960,7 @@ msgstr ""
 msgid "DETAIL"
 msgstr ""
 
-#: internal/commands/projects/activity.go:71
+#: internal/commands/projects/activity.go:72
 msgid "DETAILS"
 msgstr ""
 
@@ -3980,8 +3980,8 @@ msgstr ""
 msgid "DOMAIN"
 msgstr ""
 
-#: internal/commands/planning/sprints.go:75
-#: internal/commands/projects/calendar.go:64
+#: internal/commands/planning/sprints.go:76
+#: internal/commands/projects/calendar.go:65
 msgid "DONE"
 msgstr ""
 
@@ -3991,7 +3991,7 @@ msgstr ""
 msgid "DUE"
 msgstr ""
 
-#: internal/commands/notifications/email.go:160
+#: internal/commands/notifications/email.go:161
 msgid "Daily at"
 msgstr ""
 
@@ -4007,15 +4007,15 @@ msgstr ""
 msgid "Dates of the pages I see asking to be reminded, first dates of my to-dos, reminders set from chats (/remindme, or by others for me) and those set alone. In interactive mode, a view of the overdue and upcoming ones (or the --state given): f picks the states, d marks done or not, o turns off or back on, Enter opens the page."
 msgstr ""
 
-#: internal/commands/planning/sprints.go:140
+#: internal/commands/planning/sprints.go:148
 msgid "Days"
 msgstr ""
 
-#: internal/agenda/span.go:96
+#: internal/i18n/dates.go:115
 msgid "December"
 msgstr ""
 
-#: internal/commands/docs/properties.go:311
+#: internal/commands/docs/properties.go:312
 msgid "Decisions are on a version of the page: the latest one unless --version. Members and guests with --can-approve decide."
 msgstr ""
 
@@ -4130,7 +4130,7 @@ msgstr ""
 msgid "Delete a project group; its projects stay, out of any group"
 msgstr ""
 
-#: internal/commands/projects/projects.go:282
+#: internal/commands/projects/projects.go:283
 msgid "Delete a project, its tasks, milestones and boards; workspace admins only"
 msgstr ""
 
@@ -4253,7 +4253,7 @@ msgstr ""
 msgid "Delete the occurrence of %s on %s?"
 msgstr ""
 
-#: internal/commands/projects/projects.go:289
+#: internal/commands/projects/projects.go:290
 msgid "Delete the project %s and its %d open task?"
 msgid_plural "Delete the project %s and its %d open tasks?"
 msgstr[0] ""
@@ -4300,7 +4300,7 @@ msgstr ""
 #: internal/commands/integrations/details.go:93
 #: internal/commands/members/members.go:156
 #: internal/commands/projectgroups/projectgroups.go:136
-#: internal/commands/projects/projects.go:262
+#: internal/commands/projects/projects.go:263
 #: internal/commands/tasks/show.go:202
 #: internal/commands/workspace/settings.go:362
 #: internal/commands/workspace/workspace.go:121
@@ -4325,12 +4325,12 @@ msgstr ""
 msgid "Device"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:326
+#: internal/commands/admin/nodes.go:334
 msgid "Devices"
 msgstr ""
 
 #: internal/commands/integrations/change.go:43
-#: internal/commands/notifications/email.go:159
+#: internal/commands/notifications/email.go:160
 msgid "Digest"
 msgstr ""
 
@@ -4342,11 +4342,11 @@ msgstr ""
 msgid "Disable %s? Their sessions end, and they can't sign in."
 msgstr ""
 
-#: internal/commands/me/apps.go:224
+#: internal/commands/me/apps.go:231
 msgid "Disconnect %s?"
 msgstr ""
 
-#: internal/commands/me/apps.go:217
+#: internal/commands/me/apps.go:224
 msgid "Disconnect an app: it loses its access at once"
 msgstr ""
 
@@ -4372,16 +4372,16 @@ msgstr ""
 msgid "Domain"
 msgstr ""
 
-#: internal/commands/planning/sprints.go:142
+#: internal/commands/planning/sprints.go:152
 #: internal/commands/tasks/show.go:192
 msgid "Done"
 msgstr ""
 
-#: internal/commands/home/views.go:87
+#: internal/commands/home/views.go:86
 msgid "Done this week"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:342
+#: internal/commands/admin/nodes.go:350
 msgid "Down since"
 msgstr ""
 
@@ -4413,7 +4413,7 @@ msgstr ""
 msgid "Drop the secret of %s? It stops until its setup is finished again."
 msgstr ""
 
-#: internal/commands/planning/milestones.go:125 internal/kanban/view.go:538
+#: internal/commands/planning/milestones.go:125 internal/kanban/view.go:539
 #: internal/commands/tasks/show.go:174
 msgid "Due"
 msgstr ""
@@ -4424,10 +4424,10 @@ msgstr ""
 
 #: internal/commands/admin/members.go:101 internal/commands/admin/users.go:134
 #: internal/commands/calls/guests.go:49 internal/commands/docs/sharing.go:165
-#: internal/commands/groups/members.go:79
+#: internal/commands/groups/members.go:80
 #: internal/commands/guests/guests.go:289 internal/commands/me/apps.go:47
 #: internal/commands/members/list.go:222
-#: internal/commands/projectgroups/members.go:90
+#: internal/commands/projectgroups/members.go:91
 #: internal/commands/projects/members.go:101
 msgid "EMAIL"
 msgstr ""
@@ -4488,7 +4488,7 @@ msgstr ""
 #: internal/commands/admin/usercreate.go:68
 #: internal/commands/admin/usercreate.go:279
 #: internal/commands/admin/users.go:218 internal/commands/docs/sharing.go:203
-#: internal/commands/guests/guests.go:334 internal/commands/me/me.go:150
+#: internal/commands/guests/guests.go:334 internal/commands/me/me.go:151
 #: internal/commands/members/invite.go:68
 #: internal/commands/members/members.go:145
 msgid "Email"
@@ -4539,8 +4539,8 @@ msgstr ""
 msgid "End one of my sessions: it is signed out at once"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:72
-#: internal/commands/projects/calendar.go:151
+#: internal/commands/calendar/sync.go:73
+#: internal/commands/projects/calendar.go:152
 msgid "End the calendar feed of %s?"
 msgstr ""
 
@@ -4548,18 +4548,18 @@ msgstr ""
 msgid "End the call going on in a chat, for everyone"
 msgstr ""
 
-#: internal/commands/calls/calls.go:191 internal/commands/events/call.go:81
+#: internal/commands/calls/calls.go:191 internal/commands/events/call.go:82
 msgid "End the call of %s, with %d person in it?"
 msgid_plural "End the call of %s, with %d people in it?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: internal/commands/events/call.go:67
+#: internal/commands/events/call.go:68
 msgid "End the call of an event, for everyone"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:68
-#: internal/commands/projects/calendar.go:144
+#: internal/commands/calendar/sync.go:69
+#: internal/commands/projects/calendar.go:145
 msgid "End the feed: apps subscribed to it stop getting the calendar"
 msgstr ""
 
@@ -4599,16 +4599,16 @@ msgstr ""
 msgid "Erase the data of %s from %s? They leave it for good. This can't be undone."
 msgstr ""
 
-#: internal/commands/events/bots.go:18 internal/commands/events/call.go:43
-#: internal/commands/events/events.go:108
+#: internal/commands/events/bots.go:18 internal/commands/events/call.go:44
+#: internal/commands/events/events.go:105
 msgid "Event"
 msgstr ""
 
-#: internal/commands/calendar/time.go:69
+#: internal/commands/calendar/time.go:70
 msgid "Events"
 msgstr ""
 
-#: internal/commands/home/views.go:89
+#: internal/commands/home/views.go:88
 msgid "Events this week"
 msgstr ""
 
@@ -4620,7 +4620,7 @@ msgstr ""
 msgid "Everything is set up, or skipped."
 msgstr ""
 
-#: internal/commands/workspace/hours.go:91
+#: internal/commands/workspace/hours.go:92
 msgid "Exempt"
 msgstr ""
 
@@ -4645,7 +4645,7 @@ msgstr ""
 msgid "Export the data of a member from a workspace"
 msgstr ""
 
-#: internal/commands/projects/projects.go:222
+#: internal/commands/projects/projects.go:223
 msgid "FAVORITE"
 msgstr ""
 
@@ -4661,8 +4661,8 @@ msgstr ""
 msgid "FOUND"
 msgstr ""
 
-#: internal/commands/home/views.go:187 internal/commands/me/sessions.go:54
-#: internal/commands/planning/sprints.go:75
+#: internal/commands/home/views.go:186 internal/commands/me/sessions.go:54
+#: internal/commands/planning/sprints.go:76
 #: internal/commands/reminders/list.go:90
 #: internal/commands/reminders/view.go:62
 msgid "FROM"
@@ -4688,7 +4688,7 @@ msgstr ""
 msgid "Features it includes"
 msgstr ""
 
-#: internal/agenda/span.go:94
+#: internal/i18n/dates.go:113
 msgid "February"
 msgstr ""
 
@@ -4696,7 +4696,7 @@ msgstr ""
 msgid "Field"
 msgstr ""
 
-#: internal/commands/files/files.go:73
+#: internal/commands/files/files.go:74
 msgid "File"
 msgstr ""
 
@@ -4712,7 +4712,7 @@ msgstr ""
 msgid "Files"
 msgstr ""
 
-#: internal/commands/calendar/time.go:120
+#: internal/commands/calendar/time.go:121
 msgid "Find the next time a member and I are both free"
 msgstr ""
 
@@ -4777,11 +4777,11 @@ msgstr ""
 msgid "For an event that repeats, the answer is to all of it, or to the one --occurrence names. The organizer is told."
 msgstr ""
 
-#: internal/commands/events/call.go:25
+#: internal/commands/events/call.go:26
 msgid "For its organizer and those invited. Starting and joining it is done in the apps: bp events show --web opens the event there."
 msgstr ""
 
-#: internal/commands/events/stream.go:59
+#: internal/commands/events/stream.go:60
 msgid "For scripts and debugging, until Ctrl+C: what the apps receive when something changes, not only in calendars. Events mostly carry ids, to read through the API (bp api). With --jsonl, one JSON object a line. The server sends an event once: those of a lost connection are missing, which is told on stderr. --kind takes a kind (project.event) or the start of several (document), and can be repeated."
 msgstr ""
 
@@ -4793,11 +4793,11 @@ msgstr ""
 msgid "For the admins of the workspace. --description \"\" clears it. The address is changed by the admins of the instance."
 msgstr ""
 
-#: internal/commands/integrations/integrations.go:34
+#: internal/commands/integrations/integrations.go:35
 msgid "For the admins of the workspace. An integration is named by its name, its handle (@acme) or its id. It is a bot, member of the workspace, which reads and writes only what its scopes allow and what it can see."
 msgstr ""
 
-#: internal/commands/workspace/hours.go:103
+#: internal/commands/workspace/hours.go:104
 msgid "For the admins of the workspace. Only what is given changes: --day mon-fri=09:00-12:00,14:00-18:00 --day sat=off. What is refused outside of these hours is in the settings workhours.restrict_*."
 msgstr ""
 
@@ -4821,7 +4821,7 @@ msgstr ""
 msgid "For those who write a manifest. A write scope includes the read one."
 msgstr ""
 
-#: internal/commands/events/call.go:68
+#: internal/commands/events/call.go:69
 msgid "For who started it and the organizer of the event. Asks first (--yes in scripts)."
 msgstr ""
 
@@ -4855,11 +4855,11 @@ msgstr ""
 msgid "Fri"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:311
+#: internal/commands/workspace/hours.go:312
 msgid "Friday"
 msgstr ""
 
-#: internal/commands/calendar/time.go:68
+#: internal/commands/calendar/time.go:69
 msgid "From"
 msgstr ""
 
@@ -4875,8 +4875,8 @@ msgstr ""
 msgid "GLOBAL OPTIONS:"
 msgstr ""
 
-#: internal/commands/projects/projects.go:165
-#: internal/commands/projects/projects.go:221
+#: internal/commands/projects/projects.go:166
+#: internal/commands/projects/projects.go:222
 msgid "GROUP"
 msgstr ""
 
@@ -4884,7 +4884,7 @@ msgstr ""
 msgid "Get a copy of my data in this workspace"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:346
+#: internal/commands/admin/nodes.go:354
 msgid "Gets new calls"
 msgstr ""
 
@@ -4916,11 +4916,11 @@ msgstr ""
 msgid "Grant or take back the admin role of a project"
 msgstr ""
 
-#: internal/commands/projectgroups/members.go:44
+#: internal/commands/projectgroups/members.go:45
 msgid "Grant or take back the admin role of a project group"
 msgstr ""
 
-#: internal/commands/projectgroups/members.go:45
+#: internal/commands/projectgroups/members.go:46
 msgid "Granting the admin role makes the member a member of the group first if needed; taking it back leaves them a member. bp pg members ls --admins lists them."
 msgstr ""
 
@@ -4929,7 +4929,7 @@ msgid "Granting the admin role makes the member a member of the project first if
 msgstr ""
 
 #: internal/commands/groups/groups.go:186
-#: internal/commands/projects/projects.go:263
+#: internal/commands/projects/projects.go:264
 msgid "Group"
 msgstr ""
 
@@ -4941,7 +4941,7 @@ msgstr ""
 msgid "Group (optional)"
 msgstr ""
 
-#: internal/commands/groups/view.go:22 internal/commands/home/views.go:136
+#: internal/commands/groups/view.go:22 internal/commands/home/views.go:135
 msgid "Groups"
 msgstr ""
 
@@ -4961,11 +4961,11 @@ msgstr ""
 msgid "Guides and examples: %s"
 msgstr ""
 
-#: internal/commands/integrations/integrations.go:114
+#: internal/commands/integrations/integrations.go:115
 msgid "HANDLE"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:234
+#: internal/commands/admin/nodes.go:235
 msgid "HEALTH"
 msgstr ""
 
@@ -4977,7 +4977,7 @@ msgstr ""
 msgid "Handle"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:341
+#: internal/commands/admin/nodes.go:349
 msgid "Health"
 msgstr ""
 
@@ -4998,7 +4998,7 @@ msgstr ""
 msgid "Hours of calls a month"
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:243
+#: internal/commands/calendar/calendar.go:240
 msgid "I CAN"
 msgstr ""
 
@@ -5010,39 +5010,39 @@ msgstr ""
 msgid "I left %[1]s, and my data there is being erased. bp auth logout %[1]s forgets its session here."
 msgstr ""
 
-#: internal/commands/admin/nodes.go:335 internal/commands/admin/plans.go:225
+#: internal/commands/admin/nodes.go:343 internal/commands/admin/plans.go:225
 #: internal/commands/admin/storages.go:194 internal/commands/admin/users.go:217
 #: internal/commands/admin/workspaces.go:182
-#: internal/commands/calendar/calendar.go:162
-#: internal/commands/calendar/calendar.go:243
-#: internal/commands/calendar/sync.go:110 internal/callbots/callbots.go:86
+#: internal/commands/calendar/calendar.go:159
+#: internal/commands/calendar/calendar.go:240
+#: internal/commands/calendar/sync.go:111 internal/callbots/callbots.go:86
 #: internal/commands/calls/backgrounds.go:62
 #: internal/commands/calls/calls.go:133 internal/commands/calls/guests.go:49
-#: internal/commands/chats/list.go:106 internal/commands/chats/list.go:196
-#: internal/commands/chats/members.go:102
-#: internal/commands/chats/members.go:207 internal/commands/chats/show.go:85
+#: internal/commands/chats/list.go:107 internal/commands/chats/list.go:197
+#: internal/commands/chats/members.go:103
+#: internal/commands/chats/members.go:208 internal/commands/chats/show.go:85
 #: internal/taskmeta/labels.go:67 internal/taskmeta/statuses.go:60
 #: internal/commands/docs/list.go:82 internal/commands/docs/list.go:166
 #: internal/commands/docs/list.go:241 internal/commands/docs/list.go:292
-#: internal/commands/docs/list.go:358 internal/commands/docs/properties.go:224
+#: internal/commands/docs/list.go:358 internal/commands/docs/properties.go:225
 #: internal/commands/docs/sharing.go:165 internal/commands/docs/sharing.go:269
 #: internal/commands/docs/trash.go:71 internal/commands/e2ee/devices.go:432
 #: internal/commands/e2ee/verify.go:88 internal/commands/events/answer.go:158
-#: internal/commands/events/events.go:168 internal/commands/files/files.go:79
+#: internal/commands/events/events.go:165 internal/commands/files/files.go:80
 #: internal/commands/files/show.go:89 internal/commands/groups/groups.go:101
 #: internal/commands/groups/groups.go:201
 #: internal/commands/guests/guests.go:106
-#: internal/commands/guests/guests.go:333 internal/commands/home/views.go:187
+#: internal/commands/guests/guests.go:333 internal/commands/home/views.go:186
 #: internal/commands/integrations/details.go:130
-#: internal/commands/integrations/integrations.go:100
+#: internal/commands/integrations/integrations.go:101
 #: internal/commands/integrations/log.go:70 internal/commands/me/apps.go:47
 #: internal/commands/me/apps.go:155 internal/commands/me/apps.go:184
 #: internal/commands/me/data.go:99 internal/commands/me/mfa.go:70
 #: internal/commands/me/sessions.go:54 internal/commands/members/members.go:134
 #: internal/commands/messages/list.go:169
 #: internal/commands/messages/read.go:250
-#: internal/commands/notifications/list.go:75
-#: internal/commands/notifications/watch.go:50
+#: internal/commands/notifications/list.go:76
+#: internal/commands/notifications/watch.go:51
 #: internal/commands/presence/presence.go:63
 #: internal/commands/projects/readfirst.go:53
 #: internal/commands/reminders/list.go:90
@@ -5052,7 +5052,7 @@ msgstr ""
 msgid "ID"
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:243
+#: internal/commands/calendar/calendar.go:240
 msgid "IN MY LIST"
 msgstr ""
 
@@ -5109,15 +5109,15 @@ msgstr ""
 msgid "In every workspace. bp auth logout ends the one of this bp."
 msgstr ""
 
-#: internal/commands/notifications/list.go:35
+#: internal/commands/notifications/list.go:36
 msgid "In interactive mode, Enter opens what a notification is about (a page, a task) and marks it read, q goes back to the list, and c copies the bp command that shows it."
 msgstr ""
 
-#: internal/commands/chats/list.go:35
+#: internal/commands/chats/list.go:36
 msgid "In interactive mode, a view: Enter or o shows a chat, r marks it read, m mutes or unmutes it, w opens it in the browser."
 msgstr ""
 
-#: internal/commands/calls/calls.go:168 internal/commands/events/call.go:52
+#: internal/commands/calls/calls.go:168 internal/commands/events/call.go:53
 msgid "In it"
 msgstr ""
 
@@ -5137,7 +5137,7 @@ msgstr ""
 msgid "In the interactive mode, Enter changes the setting selected, and d gives it back its default."
 msgstr ""
 
-#: internal/commands/integrations/integrations.go:82
+#: internal/commands/integrations/integrations.go:83
 msgid "In the interactive mode, a view: Enter or o shows an integration, n adds one, s opens its setup, w its own settings, a approves its update, l lists its webhook deliveries, c its calls, r resumes its webhook, d removes it."
 msgstr ""
 
@@ -5145,7 +5145,7 @@ msgstr ""
 msgid "In the interactive mode, a view: Enter shows a provider, c gives its credentials, o turns it on or off."
 msgstr ""
 
-#: internal/commands/groups/members.go:46
+#: internal/commands/groups/members.go:47
 msgid "In the interactive mode, a view: for the admins, a adds members and d removes one."
 msgstr ""
 
@@ -5161,7 +5161,7 @@ msgstr ""
 msgid "In this directory (%s)"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:349
+#: internal/commands/admin/nodes.go:357
 msgid "In use"
 msgstr ""
 
@@ -5186,7 +5186,7 @@ msgid "Install the bp skill for coding agents (Claude Code, Codex, Cursor...)"
 msgstr ""
 
 #: internal/commands/integrations/change.go:355
-#: internal/commands/integrations/integrations.go:152
+#: internal/commands/integrations/integrations.go:153
 #: internal/commands/members/members.go:155
 msgid "Integration"
 msgstr ""
@@ -5203,7 +5203,7 @@ msgstr ""
 msgid "Into the folder"
 msgstr ""
 
-#: internal/commands/events/answer.go:230 internal/commands/home/views.go:44
+#: internal/commands/events/answer.go:230 internal/commands/home/views.go:43
 msgid "Invitations"
 msgstr ""
 
@@ -5227,7 +5227,7 @@ msgstr ""
 msgid "Invite people to the workspace"
 msgstr ""
 
-#: internal/agenda/draw.go:245 internal/commands/events/show.go:120
+#: internal/agenda/draw.go:242 internal/commands/events/show.go:120
 #: internal/commands/guests/guests.go:338
 msgid "Invited"
 msgstr ""
@@ -5304,7 +5304,7 @@ msgstr ""
 msgid "Its update adds"
 msgstr ""
 
-#: internal/commands/chats/list.go:196
+#: internal/commands/chats/list.go:197
 msgid "JOINED"
 msgstr ""
 
@@ -5324,7 +5324,7 @@ msgstr ""
 msgid "JSON output; implies --non-interactive"
 msgstr ""
 
-#: internal/agenda/span.go:94
+#: internal/i18n/dates.go:113
 msgid "January"
 msgstr ""
 
@@ -5332,11 +5332,11 @@ msgstr ""
 msgid "Join a public channel"
 msgstr ""
 
-#: internal/agenda/span.go:95
+#: internal/i18n/dates.go:114
 msgid "July"
 msgstr ""
 
-#: internal/agenda/span.go:95
+#: internal/i18n/dates.go:114
 msgid "June"
 msgstr ""
 
@@ -5351,11 +5351,11 @@ msgstr ""
 msgid "KEY"
 msgstr ""
 
-#: internal/commands/calls/calls.go:133 internal/commands/chats/list.go:144
+#: internal/commands/calls/calls.go:133 internal/commands/chats/list.go:145
 #: internal/commands/docs/list.go:82 internal/commands/docs/list.go:358
 #: internal/commands/docs/trash.go:71 internal/commands/docs/trash_view.go:129
-#: internal/commands/events/stream.go:90 internal/commands/me/mfa.go:70
-#: internal/commands/projects/calendar.go:64
+#: internal/commands/events/stream.go:91 internal/commands/me/mfa.go:70
+#: internal/commands/projects/calendar.go:65
 #: internal/commands/workspace/idp.go:77
 msgid "KIND"
 msgstr ""
@@ -5402,16 +5402,16 @@ msgstr ""
 msgid "LABELS"
 msgstr ""
 
-#: internal/commands/chats/list.go:145
+#: internal/commands/chats/list.go:146
 msgid "LAST MESSAGE"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:235
+#: internal/commands/admin/nodes.go:236
 #: internal/commands/presence/presence.go:63
 msgid "LAST SEEN"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:110 internal/commands/me/apps.go:48
+#: internal/commands/calendar/sync.go:111 internal/commands/me/apps.go:48
 #: internal/commands/me/apps.go:156 internal/commands/me/mfa.go:70
 #: internal/commands/me/sessions.go:55
 msgid "LAST USED"
@@ -5429,7 +5429,7 @@ msgstr ""
 msgid "LINKED"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:234
+#: internal/commands/admin/nodes.go:235
 msgid "LOAD"
 msgstr ""
 
@@ -5437,7 +5437,7 @@ msgstr ""
 msgid "LaTeX formula"
 msgstr ""
 
-#: internal/commands/docs/properties.go:571 internal/kanban/view.go:551
+#: internal/commands/docs/properties.go:572 internal/kanban/view.go:552
 #: internal/commands/tasks/show.go:183
 msgid "Labels"
 msgstr ""
@@ -5445,7 +5445,7 @@ msgstr ""
 #: internal/commands/admin/accounts.go:154
 #: internal/commands/admin/change.go:115 internal/commands/admin/change.go:424
 #: internal/commands/admin/users.go:227 internal/commands/admin/view.go:79
-#: internal/commands/admin/workspaces.go:191 internal/commands/me/me.go:156
+#: internal/commands/admin/workspaces.go:191 internal/commands/me/me.go:157
 msgid "Language"
 msgstr ""
 
@@ -5466,12 +5466,12 @@ msgstr ""
 msgid "Last name"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:43
-#: internal/commands/projects/calendar.go:113
+#: internal/commands/calendar/sync.go:44
+#: internal/commands/projects/calendar.go:114
 msgid "Last read"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:343
+#: internal/commands/admin/nodes.go:351
 msgid "Last seen"
 msgstr ""
 
@@ -5503,7 +5503,7 @@ msgstr ""
 msgid "Leave without your changes"
 msgstr ""
 
-#: internal/commands/chats/members.go:65
+#: internal/commands/chats/members.go:66
 msgid "Let banned people join a channel again"
 msgstr ""
 
@@ -5528,7 +5528,7 @@ msgstr ""
 msgid "Link"
 msgstr ""
 
-#: internal/commands/docs/properties.go:112
+#: internal/commands/docs/properties.go:113
 msgid "Link a page to projects and tasks"
 msgstr ""
 
@@ -5536,11 +5536,11 @@ msgstr ""
 msgid "Link pages to a task"
 msgstr ""
 
-#: internal/commands/chats/chats.go:29
+#: internal/commands/chats/chats.go:30
 msgid "List and manage the chats: channels, groups, topics and direct chats"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:100
+#: internal/commands/calendar/sync.go:101
 msgid "List my app passwords, the oldest first, without the passwords"
 msgstr ""
 
@@ -5552,11 +5552,11 @@ msgstr ""
 msgid "List my boards and the shared boards of a project"
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:202
+#: internal/commands/calendar/calendar.go:199
 msgid "List my calendars and those I subscribed to, or the ones to subscribe to"
 msgstr ""
 
-#: internal/commands/chats/list.go:34
+#: internal/commands/chats/list.go:35
 msgid "List my chats, the latest active first"
 msgstr ""
 
@@ -5576,7 +5576,7 @@ msgstr ""
 msgid "List my favorite pages"
 msgstr ""
 
-#: internal/commands/notifications/list.go:34
+#: internal/commands/notifications/list.go:35
 msgid "List my notifications, newest first"
 msgstr ""
 
@@ -5628,7 +5628,7 @@ msgstr ""
 msgid "List the custom emoji, with their pictures"
 msgstr ""
 
-#: internal/commands/docs/properties.go:327
+#: internal/commands/docs/properties.go:328
 msgid "List the decisions on a version of a page"
 msgstr ""
 
@@ -5640,7 +5640,7 @@ msgstr ""
 msgid "List the events I am invited to and have not answered"
 msgstr ""
 
-#: internal/commands/events/events.go:136
+#: internal/commands/events/events.go:133
 msgid "List the events of a calendar, or of all those I show"
 msgstr ""
 
@@ -5684,11 +5684,11 @@ msgstr ""
 msgid "List the identity providers"
 msgstr ""
 
-#: internal/commands/integrations/integrations.go:33
+#: internal/commands/integrations/integrations.go:34
 msgid "List the integrations of the workspace, add and manage them"
 msgstr ""
 
-#: internal/commands/integrations/integrations.go:81
+#: internal/commands/integrations/integrations.go:82
 msgid "List the integrations, the first added first"
 msgstr ""
 
@@ -5700,15 +5700,15 @@ msgstr ""
 msgid "List the latest messages of a chat, oldest first"
 msgstr ""
 
-#: internal/commands/chats/members.go:86
+#: internal/commands/chats/members.go:87
 msgid "List the members of a chat, its admins first"
 msgstr ""
 
-#: internal/commands/groups/members.go:25
+#: internal/commands/groups/members.go:26
 msgid "List the members of a group, add and remove some"
 msgstr ""
 
-#: internal/commands/groups/members.go:44
+#: internal/commands/groups/members.go:45
 msgid "List the members of a group, the first added first"
 msgstr ""
 
@@ -5716,7 +5716,7 @@ msgstr ""
 msgid "List the members of a project"
 msgstr ""
 
-#: internal/commands/projectgroups/members.go:67
+#: internal/commands/projectgroups/members.go:68
 msgid "List the members of a project group"
 msgstr ""
 
@@ -5732,7 +5732,7 @@ msgstr ""
 msgid "List the members, by name"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:61
+#: internal/commands/admin/nodes.go:62
 msgid "List the nodes, by name, with their load"
 msgstr ""
 
@@ -5744,7 +5744,7 @@ msgstr ""
 msgid "List the pages I opened last"
 msgstr ""
 
-#: internal/commands/home/views.go:164
+#: internal/commands/home/views.go:163
 msgid "List the pages I read first"
 msgstr ""
 
@@ -5760,7 +5760,7 @@ msgstr ""
 msgid "List the pages linked to a task"
 msgstr ""
 
-#: internal/commands/docs/properties.go:154
+#: internal/commands/docs/properties.go:155
 msgid "List the pages that link to a page"
 msgstr ""
 
@@ -5768,7 +5768,7 @@ msgstr ""
 msgid "List the pages to read first, in order"
 msgstr ""
 
-#: internal/commands/docs/properties.go:194
+#: internal/commands/docs/properties.go:195
 msgid "List the pages to read first, in their order"
 msgstr ""
 
@@ -5792,7 +5792,7 @@ msgstr ""
 msgid "List the project groups"
 msgstr ""
 
-#: internal/commands/projects/projects.go:115
+#: internal/commands/projects/projects.go:116
 msgid "List the projects"
 msgstr ""
 
@@ -5804,7 +5804,7 @@ msgstr ""
 msgid "List the providers: whether they are on, their credentials, the redirect URL to register"
 msgstr ""
 
-#: internal/commands/chats/list.go:163
+#: internal/commands/chats/list.go:164
 msgid "List the public channels, those I am not in too"
 msgstr ""
 
@@ -5832,7 +5832,7 @@ msgstr ""
 msgid "List the settings, with their values"
 msgstr ""
 
-#: internal/commands/planning/sprints.go:54
+#: internal/commands/planning/sprints.go:55
 msgid "List the sprints, oldest first, up to a few after the current one"
 msgstr ""
 
@@ -5888,7 +5888,7 @@ msgstr ""
 msgid "List who has a page open now"
 msgstr ""
 
-#: internal/commands/chats/members.go:191
+#: internal/commands/chats/members.go:192
 msgid "List who is banned from a channel, the latest first"
 msgstr ""
 
@@ -5900,7 +5900,7 @@ msgstr ""
 msgid "List, link and unlink the pages of a task"
 msgstr ""
 
-#: internal/commands/files/files.go:25
+#: internal/commands/files/files.go:26
 msgid "List, upload and download the files of the workspace"
 msgstr ""
 
@@ -5912,7 +5912,7 @@ msgstr ""
 msgid "Lists the third-party packages bp and the server of the workspace ship. A package both ship is there once, unless its version, its license or its text differs. The server is the one of the current workspace, or of --workspace, even when its session ended; when its list can't be read, bp's own packages are still listed. Without any sign-in, only those are, and no request is made. --json gives the full texts too. In interactive mode, without --cli, --server or --name, it opens a view that searches as you type, where Enter shows a package with the text of its license."
 msgstr ""
 
-#: internal/commands/admin/nodes.go:363
+#: internal/commands/admin/nodes.go:371
 msgid "Load read"
 msgstr ""
 
@@ -5920,7 +5920,7 @@ msgstr ""
 msgid "Loading the pictures"
 msgstr ""
 
-#: internal/chatview/draw.go:349
+#: internal/chatview/draw.go:352
 msgid "Loading..."
 msgstr ""
 
@@ -5936,7 +5936,7 @@ msgstr ""
 msgid "Lucide icon (optional)"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:110
+#: internal/commands/calendar/sync.go:111
 msgid "MADE"
 msgstr ""
 
@@ -5944,15 +5944,15 @@ msgstr ""
 msgid "MB"
 msgstr ""
 
-#: internal/commands/chats/list.go:145 internal/commands/chats/list.go:196
+#: internal/commands/chats/list.go:146 internal/commands/chats/list.go:197
 #: internal/commands/groups/groups.go:114
 #: internal/commands/projectgroups/projectgroups.go:80
-#: internal/commands/projects/projects.go:167
-#: internal/commands/projects/projects.go:222
+#: internal/commands/projects/projects.go:168
+#: internal/commands/projects/projects.go:223
 msgid "MEMBERS"
 msgstr ""
 
-#: internal/commands/chats/list.go:144
+#: internal/commands/chats/list.go:145
 msgid "MENTIONS"
 msgstr ""
 
@@ -5989,8 +5989,8 @@ msgstr ""
 msgid "MY ROLE"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:42 internal/commands/e2ee/backup.go:104
-#: internal/commands/projects/calendar.go:112
+#: internal/commands/calendar/sync.go:43 internal/commands/e2ee/backup.go:104
+#: internal/commands/projects/calendar.go:113
 msgid "Made"
 msgstr ""
 
@@ -6006,8 +6006,8 @@ msgstr ""
 msgid "Make %s read-only? Its members can still read and export, but change nothing."
 msgstr ""
 
-#: internal/commands/calendar/sync.go:52
-#: internal/commands/projects/calendar.go:123
+#: internal/commands/calendar/sync.go:53
+#: internal/commands/projects/calendar.go:124
 msgid "Make a feed and print its secret URL, which ends the previous one"
 msgstr ""
 
@@ -6025,7 +6025,7 @@ msgstr ""
 msgid "Make a storage the default one, for the new workspaces"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:127
+#: internal/commands/calendar/sync.go:128
 msgid "Make an app password, and print it with what the app asks for"
 msgstr ""
 
@@ -6033,7 +6033,7 @@ msgstr ""
 msgid "Make members admins of a project"
 msgstr ""
 
-#: internal/commands/projectgroups/members.go:159
+#: internal/commands/projectgroups/members.go:160
 msgid "Make members admins of a project group"
 msgstr ""
 
@@ -6053,7 +6053,7 @@ msgstr ""
 msgid "Make members admins of the workspace, or take it back"
 msgstr ""
 
-#: internal/commands/chats/members.go:156
+#: internal/commands/chats/members.go:157
 msgid "Make members of a channel its admins, or members again"
 msgstr ""
 
@@ -6089,11 +6089,11 @@ msgstr ""
 msgid "Manage the guests of a call: people from outside the workspace"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:21
+#: internal/commands/calendar/sync.go:22
 msgid "Manage the iCal feed of a calendar"
 msgstr ""
 
-#: internal/commands/projects/calendar.go:86
+#: internal/commands/projects/calendar.go:87
 msgid "Manage the iCal feed of a project's calendar"
 msgstr ""
 
@@ -6105,7 +6105,7 @@ msgstr ""
 msgid "Manage the label categories and their values"
 msgstr ""
 
-#: internal/commands/chats/members.go:45
+#: internal/commands/chats/members.go:46
 msgid "Manage the members of a chat"
 msgstr ""
 
@@ -6113,7 +6113,7 @@ msgstr ""
 msgid "Manage the members of a project"
 msgstr ""
 
-#: internal/commands/projectgroups/members.go:28
+#: internal/commands/projectgroups/members.go:29
 msgid "Manage the members of a project group"
 msgstr ""
 
@@ -6125,7 +6125,7 @@ msgstr ""
 msgid "Manage the pages to read first in a project"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:87
+#: internal/commands/calendar/sync.go:88
 msgid "Manage the passwords of the calendar apps that read my calendars (CalDAV)"
 msgstr ""
 
@@ -6133,7 +6133,7 @@ msgstr ""
 msgid "Manage the project groups"
 msgstr ""
 
-#: internal/commands/projects/projects.go:31
+#: internal/commands/projects/projects.go:32
 msgid "Manage the projects"
 msgstr ""
 
@@ -6145,7 +6145,7 @@ msgstr ""
 msgid "Manage the task statuses"
 msgstr ""
 
-#: internal/commands/tasks/tasks.go:28
+#: internal/commands/tasks/tasks.go:29
 msgid "Manage the tasks of the projects"
 msgstr ""
 
@@ -6161,7 +6161,7 @@ msgstr ""
 msgid "Manage the workspace's own identity providers (OpenID Connect, SAML, LDAP)"
 msgstr ""
 
-#: internal/commands/chats/members.go:70
+#: internal/commands/chats/members.go:71
 msgid "Manage who is banned from a channel"
 msgstr ""
 
@@ -6174,7 +6174,7 @@ msgstr ""
 msgid "Managed"
 msgstr ""
 
-#: internal/commands/integrations/details.go:154
+#: internal/commands/integrations/details.go:158
 msgid "Manifest"
 msgstr ""
 
@@ -6182,7 +6182,7 @@ msgstr ""
 msgid "Manifest problem"
 msgstr ""
 
-#: internal/agenda/span.go:94
+#: internal/i18n/dates.go:113
 msgid "March"
 msgstr ""
 
@@ -6227,21 +6227,21 @@ msgid "Master password"
 msgstr ""
 
 #: internal/commands/admin/members.go:427
-#: internal/commands/calendar/time.go:139 internal/commands/chats/private.go:27
+#: internal/commands/calendar/time.go:140 internal/commands/chats/private.go:27
 #: internal/commands/chats/private.go:66 internal/commands/docs/sharing.go:120
 #: internal/commands/e2ee/verify.go:113 internal/commands/e2ee/verify.go:165
 #: internal/commands/members/members.go:123
 msgid "Member"
 msgstr ""
 
-#: internal/commands/me/me.go:154 internal/commands/members/members.go:149
+#: internal/commands/me/me.go:155 internal/commands/members/members.go:149
 msgid "Member since"
 msgstr ""
 
 #: internal/commands/chats/show.go:118 internal/commands/groups/groups.go:205
 #: internal/commands/members/view.go:25
 #: internal/commands/projectgroups/projectgroups.go:139
-#: internal/commands/projects/projects.go:266
+#: internal/commands/projects/projects.go:267
 msgid "Members"
 msgstr ""
 
@@ -6258,7 +6258,7 @@ msgstr ""
 msgid "Members of %s"
 msgstr ""
 
-#: internal/commands/groups/view.go:112
+#: internal/commands/groups/view.go:113
 msgid "Members to add to %s"
 msgstr ""
 
@@ -6271,7 +6271,7 @@ msgid "Message"
 msgstr ""
 
 #: internal/commands/admin/plans.go:58 internal/commands/chats/show.go:100
-#: internal/commands/search/view.go:89
+#: internal/commands/search/view.go:90
 msgid "Messages"
 msgstr ""
 
@@ -6292,7 +6292,7 @@ msgstr ""
 msgid "Milestone"
 msgstr ""
 
-#: internal/commands/projects/projects.go:269
+#: internal/commands/projects/projects.go:270
 msgid "Milestones"
 msgstr ""
 
@@ -6304,7 +6304,7 @@ msgstr ""
 msgid "Mon"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:303
+#: internal/commands/workspace/hours.go:304
 msgid "Monday"
 msgstr ""
 
@@ -6384,7 +6384,7 @@ msgstr ""
 msgid "My recovery key opens the key backup without the master password. Keep it somewhere safe: it is shown only now."
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:31
+#: internal/commands/reminders/reminders.go:32
 msgid "My reminders, and those I set for others"
 msgstr ""
 
@@ -6405,43 +6405,43 @@ msgstr ""
 msgid "My time zone (bp me update --timezone)"
 msgstr ""
 
-#: internal/commands/home/views.go:58
+#: internal/commands/home/views.go:57
 msgid "My week in figures, and my most active projects"
 msgstr ""
 
-#: internal/blocks/widgets.go:124 internal/commands/admin/nodes.go:234
+#: internal/blocks/widgets.go:124 internal/commands/admin/nodes.go:235
 #: internal/commands/admin/plans.go:159 internal/commands/admin/storages.go:128
 #: internal/commands/admin/users.go:353
 #: internal/commands/admin/workspaces.go:130
 #: internal/commands/alias/alias.go:105 internal/commands/auth/sessions.go:52
-#: internal/commands/calendar/calendar.go:243
-#: internal/commands/calendar/sync.go:110 internal/callbots/callbots.go:86
+#: internal/commands/calendar/calendar.go:240
+#: internal/commands/calendar/sync.go:111 internal/callbots/callbots.go:86
 #: internal/commands/calls/backgrounds.go:62
-#: internal/commands/calls/guests.go:49 internal/commands/chats/list.go:144
-#: internal/commands/chats/list.go:196 internal/commands/chats/members.go:102
-#: internal/commands/chats/members.go:207 internal/taskmeta/labels.go:67
+#: internal/commands/calls/guests.go:49 internal/commands/chats/list.go:145
+#: internal/commands/chats/list.go:197 internal/commands/chats/members.go:103
+#: internal/commands/chats/members.go:208 internal/taskmeta/labels.go:67
 #: internal/taskmeta/statuses.go:60 internal/commands/docs/folders_view.go:120
 #: internal/commands/docs/list.go:82 internal/commands/docs/list.go:166
 #: internal/commands/docs/list.go:241 internal/commands/docs/list.go:292
-#: internal/commands/docs/list.go:358 internal/commands/docs/properties.go:224
+#: internal/commands/docs/list.go:358 internal/commands/docs/properties.go:225
 #: internal/commands/docs/sharing.go:165 internal/commands/docs/sharing.go:269
 #: internal/commands/docs/trash.go:71 internal/commands/docs/trash_view.go:129
 #: internal/commands/e2ee/devices.go:432 internal/commands/e2ee/verify.go:88
-#: internal/commands/files/files.go:79 internal/commands/groups/groups.go:114
-#: internal/commands/groups/members.go:79
-#: internal/commands/guests/guests.go:289 internal/commands/home/views.go:187
-#: internal/commands/integrations/integrations.go:114
+#: internal/commands/files/files.go:80 internal/commands/groups/groups.go:114
+#: internal/commands/groups/members.go:80
+#: internal/commands/guests/guests.go:289 internal/commands/home/views.go:186
+#: internal/commands/integrations/integrations.go:115
 #: internal/commands/licences/licences.go:83 internal/commands/me/apps.go:155
 #: internal/commands/me/mfa.go:70 internal/commands/members/list.go:222
 #: internal/commands/planning/milestones.go:88
 #: internal/commands/presence/presence.go:63
-#: internal/commands/projectgroups/members.go:90
+#: internal/commands/projectgroups/members.go:91
 #: internal/commands/projectgroups/projectgroups.go:80
 #: internal/commands/projects/boards.go:71
 #: internal/commands/projects/boards.go:354
 #: internal/commands/projects/members.go:101
-#: internal/commands/projects/projects.go:164
-#: internal/commands/projects/projects.go:221
+#: internal/commands/projects/projects.go:165
+#: internal/commands/projects/projects.go:222
 #: internal/commands/projects/readfirst.go:53
 #: internal/commands/tasks/list.go:131 internal/commands/tasks/list.go:369
 #: internal/commands/tasks/list.go:439 internal/commands/tasks/pages.go:58
@@ -6453,7 +6453,7 @@ msgstr ""
 msgid "NAME:"
 msgstr ""
 
-#: internal/commands/notifications/list.go:75
+#: internal/commands/notifications/list.go:76
 msgid "NEW"
 msgstr ""
 
@@ -6465,7 +6465,7 @@ msgstr ""
 msgid "NEXT TRY"
 msgstr ""
 
-#: internal/commands/docs/properties.go:350
+#: internal/commands/docs/properties.go:351
 #: internal/commands/e2ee/devices.go:432 internal/commands/e2ee/verify.go:88
 msgid "NOTE"
 msgstr ""
@@ -6477,7 +6477,7 @@ msgstr ""
 
 #: internal/commands/admin/change.go:103 internal/commands/admin/change.go:403
 #: internal/commands/admin/drivers.go:468
-#: internal/commands/admin/nodeedit.go:263 internal/commands/admin/nodes.go:336
+#: internal/commands/admin/nodeedit.go:263 internal/commands/admin/nodes.go:344
 #: internal/commands/admin/planbody.go:358 internal/commands/admin/plans.go:226
 #: internal/commands/admin/storages.go:195 internal/commands/admin/users.go:221
 #: internal/commands/admin/view.go:77 internal/commands/admin/workspaces.go:183
@@ -6490,7 +6490,7 @@ msgstr ""
 #: internal/commands/groups/groups.go:202
 #: internal/commands/guests/guests.go:335
 #: internal/commands/integrations/details.go:91
-#: internal/commands/licences/view.go:203 internal/commands/me/me.go:149
+#: internal/commands/licences/view.go:203 internal/commands/me/me.go:150
 #: internal/commands/members/members.go:135
 #: internal/commands/planning/milestones.go:123
 #: internal/commands/planning/milestones.go:208
@@ -6498,7 +6498,7 @@ msgstr ""
 #: internal/commands/projectgroups/projectgroups.go:164
 #: internal/commands/projects/boards.go:143
 #: internal/commands/projects/edit.go:121
-#: internal/commands/projects/projects.go:260
+#: internal/commands/projects/projects.go:261
 #: internal/commands/tasks/edit.go:134 internal/commands/workspace/idp.go:564
 #: internal/commands/workspace/workspace.go:120
 msgid "Name"
@@ -6508,7 +6508,7 @@ msgstr ""
 msgid "Name (optional)"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:129
+#: internal/commands/calendar/sync.go:130
 msgid "Name it after the app or device. The password is shown only now."
 msgstr ""
 
@@ -6565,7 +6565,7 @@ msgstr ""
 msgid "No"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:111
+#: internal/commands/calendar/sync.go:112
 msgid "No app password."
 msgstr ""
 
@@ -6589,7 +6589,7 @@ msgstr ""
 msgid "No bp skill to update there: install it with bp skill add."
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:244
+#: internal/commands/calendar/calendar.go:241
 msgid "No calendar."
 msgstr ""
 
@@ -6602,11 +6602,11 @@ msgstr ""
 msgid "No call."
 msgstr ""
 
-#: internal/chatview/draw.go:433 internal/commands/chats/list.go:106
+#: internal/chatview/draw.go:436 internal/commands/chats/list.go:107
 msgid "No chat."
 msgstr ""
 
-#: internal/kanban/view.go:431
+#: internal/kanban/view.go:432
 msgid "No column."
 msgstr ""
 
@@ -6622,7 +6622,7 @@ msgstr ""
 msgid "No custom emoji."
 msgstr ""
 
-#: internal/commands/docs/properties.go:351
+#: internal/commands/docs/properties.go:352
 msgid "No decision on this version."
 msgstr ""
 
@@ -6638,8 +6638,8 @@ msgstr ""
 msgid "No event in the next 7 days."
 msgstr ""
 
-#: internal/agenda/draw.go:113 internal/commands/calendar/calendar.go:163
-#: internal/commands/events/events.go:170
+#: internal/agenda/draw.go:110 internal/commands/calendar/calendar.go:160
+#: internal/commands/events/events.go:167
 msgid "No event."
 msgstr ""
 
@@ -6668,7 +6668,7 @@ msgstr ""
 msgid "No identity provider: add one with bp wsp idp add."
 msgstr ""
 
-#: internal/commands/integrations/integrations.go:101
+#: internal/commands/integrations/integrations.go:102
 msgid "No integration: add one with bp int add."
 msgstr ""
 
@@ -6688,9 +6688,9 @@ msgstr ""
 msgid "No longer show somebody as verified"
 msgstr ""
 
-#: internal/commands/admin/members.go:88 internal/commands/chats/members.go:103
-#: internal/commands/groups/members.go:66 internal/commands/members/list.go:91
-#: internal/commands/projectgroups/members.go:91
+#: internal/commands/admin/members.go:88 internal/commands/chats/members.go:104
+#: internal/commands/groups/members.go:67 internal/commands/members/list.go:91
+#: internal/commands/projectgroups/members.go:92
 #: internal/commands/projects/members.go:102
 msgid "No member."
 msgstr ""
@@ -6699,7 +6699,7 @@ msgstr ""
 msgid "No message found."
 msgstr ""
 
-#: internal/chatview/draw.go:242 internal/commands/messages/list.go:150
+#: internal/chatview/draw.go:243 internal/commands/messages/list.go:150
 #: internal/commands/messages/read.go:210
 msgid "No message."
 msgstr ""
@@ -6708,11 +6708,11 @@ msgstr ""
 msgid "No milestone."
 msgstr ""
 
-#: internal/commands/admin/nodes.go:94
+#: internal/commands/admin/nodes.go:95
 msgid "No node."
 msgstr ""
 
-#: internal/commands/notifications/list.go:79
+#: internal/commands/notifications/list.go:80
 msgid "No notification."
 msgstr ""
 
@@ -6740,7 +6740,7 @@ msgstr ""
 msgid "No page linked to %s."
 msgstr ""
 
-#: internal/commands/docs/properties.go:183
+#: internal/commands/docs/properties.go:184
 msgid "No page links to it."
 msgstr ""
 
@@ -6748,7 +6748,7 @@ msgstr ""
 msgid "No page opened yet."
 msgstr ""
 
-#: internal/commands/docs/properties.go:223
+#: internal/commands/docs/properties.go:224
 #: internal/commands/projects/readfirst.go:54
 msgid "No page to read first."
 msgstr ""
@@ -6765,8 +6765,8 @@ msgstr ""
 msgid "No project group."
 msgstr ""
 
-#: internal/commands/projects/projects.go:172
-#: internal/commands/projects/projects.go:222
+#: internal/commands/projects/projects.go:173
+#: internal/commands/projects/projects.go:223
 msgid "No project."
 msgstr ""
 
@@ -6778,7 +6778,7 @@ msgstr ""
 msgid "No provider."
 msgstr ""
 
-#: internal/commands/chats/list.go:197
+#: internal/commands/chats/list.go:198
 msgid "No public channel."
 msgstr ""
 
@@ -6803,7 +6803,7 @@ msgstr ""
 msgid "No setting."
 msgstr ""
 
-#: internal/commands/planning/sprints.go:76
+#: internal/commands/planning/sprints.go:77
 msgid "No sprint: sprints are off in this project."
 msgstr ""
 
@@ -6844,7 +6844,7 @@ msgstr ""
 msgid "Nobody has the page open."
 msgstr ""
 
-#: internal/commands/chats/members.go:208
+#: internal/commands/chats/members.go:209
 msgid "Nobody is banned."
 msgstr ""
 
@@ -6860,11 +6860,11 @@ msgstr ""
 msgid "Nobody verified."
 msgstr ""
 
-#: internal/commands/home/views.go:151
+#: internal/commands/home/views.go:150
 msgid "Nobody yet."
 msgstr ""
 
-#: internal/commands/admin/nodes.go:169
+#: internal/commands/admin/nodes.go:170
 msgid "Node"
 msgstr ""
 
@@ -6880,7 +6880,7 @@ msgstr ""
 msgid "Not available"
 msgstr ""
 
-#: internal/commands/events/stream.go:148
+#: internal/commands/events/stream.go:149
 msgid "Not connected (%s): trying again in %s."
 msgstr ""
 
@@ -6909,16 +6909,16 @@ msgstr ""
 msgid "Note"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:366
+#: internal/commands/admin/nodes.go:374
 msgid "Notes"
 msgstr ""
 
-#: internal/commands/projects/activity.go:72
+#: internal/commands/projects/activity.go:73
 #: internal/commands/workspace/activity.go:78
 msgid "Nothing happened."
 msgstr ""
 
-#: internal/commands/projects/calendar.go:65
+#: internal/commands/projects/calendar.go:66
 msgid "Nothing in these days."
 msgstr ""
 
@@ -6938,7 +6938,7 @@ msgstr ""
 msgid "Nothing to open: no page"
 msgstr ""
 
-#: internal/commands/home/views.go:208
+#: internal/commands/home/views.go:207
 msgid "Nothing to read first."
 msgstr ""
 
@@ -6947,15 +6947,15 @@ msgid "Nothing to show: turn on bp (%s) or the server (%s)."
 msgstr ""
 
 #: internal/commands/chats/mine.go:143 internal/commands/chats/show.go:108
-#: internal/commands/notifications/list.go:115
+#: internal/commands/notifications/list.go:116
 msgid "Notifications"
 msgstr ""
 
-#: internal/agenda/span.go:96
+#: internal/i18n/dates.go:115
 msgid "November"
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:243
+#: internal/commands/calendar/calendar.go:240
 msgid "OF"
 msgstr ""
 
@@ -6964,8 +6964,8 @@ msgstr ""
 msgid "ON"
 msgstr ""
 
-#: internal/commands/projects/projects.go:166
-#: internal/commands/projects/projects.go:221
+#: internal/commands/projects/projects.go:167
+#: internal/commands/projects/projects.go:222
 msgid "OPEN TASKS"
 msgstr ""
 
@@ -6985,7 +6985,7 @@ msgstr ""
 msgid "OUTCOME"
 msgstr ""
 
-#: internal/agenda/span.go:95
+#: internal/i18n/dates.go:114
 msgid "October"
 msgstr ""
 
@@ -7157,12 +7157,12 @@ msgstr ""
 msgid "Open config.toml in the editor"
 msgstr ""
 
-#: internal/commands/home/views.go:86
-#: internal/commands/projects/projects.go:267
+#: internal/commands/home/views.go:85
+#: internal/commands/projects/projects.go:268
 msgid "Open tasks"
 msgstr ""
 
-#: internal/commands/home/views.go:59
+#: internal/commands/home/views.go:58
 msgid "Open tasks and tasks done this week in your projects, pages in review, your events this week, and your 10 most recently active projects with their current sprint. The week starts on Monday."
 msgstr ""
 
@@ -7191,7 +7191,7 @@ msgstr ""
 msgid "Opened %s"
 msgstr ""
 
-#: internal/commands/events/call.go:46 internal/commands/guests/guests.go:336
+#: internal/commands/events/call.go:47 internal/commands/guests/guests.go:336
 msgid "Opens"
 msgstr ""
 
@@ -7227,11 +7227,11 @@ msgstr ""
 msgid "Options, one a line"
 msgstr ""
 
-#: internal/commands/docs/properties.go:272
+#: internal/commands/docs/properties.go:273
 msgid "Order the pages to read first"
 msgstr ""
 
-#: internal/agenda/draw.go:243 internal/commands/events/show.go:118
+#: internal/agenda/draw.go:240 internal/commands/events/show.go:118
 msgid "Organizer"
 msgstr ""
 
@@ -7243,11 +7243,11 @@ msgstr ""
 msgid "Overdue first, then by due date; then the tasks without one, those of their project's current sprint first."
 msgstr ""
 
-#: internal/commands/home/views.go:47
+#: internal/commands/home/views.go:46
 msgid "Overdue reminders"
 msgstr ""
 
-#: internal/commands/home/views.go:42
+#: internal/commands/home/views.go:41
 msgid "Overdue tasks"
 msgstr ""
 
@@ -7271,7 +7271,7 @@ msgstr ""
 msgid "PLAN"
 msgstr ""
 
-#: internal/commands/groups/members.go:79 internal/commands/members/list.go:222
+#: internal/commands/groups/members.go:80 internal/commands/members/list.go:222
 msgid "POSITION"
 msgstr ""
 
@@ -7293,7 +7293,7 @@ msgstr ""
 msgid "PROVIDER"
 msgstr ""
 
-#: internal/commands/docs/docs.go:261 internal/commands/docs/edit.go:205
+#: internal/commands/docs/docs.go:263 internal/commands/docs/edit.go:205
 #: internal/commands/docs/edit.go:257 internal/commands/docs/show.go:54
 msgid "Page"
 msgstr ""
@@ -7306,7 +7306,7 @@ msgstr ""
 msgid "Pager"
 msgstr ""
 
-#: internal/commands/docs/list.go:240 internal/commands/search/view.go:76
+#: internal/commands/docs/list.go:240 internal/commands/search/view.go:77
 #: internal/commands/tasks/show.go:226
 msgid "Pages"
 msgstr ""
@@ -7315,11 +7315,11 @@ msgstr ""
 msgid "Pages in %s"
 msgstr ""
 
-#: internal/commands/home/views.go:88
+#: internal/commands/home/views.go:87
 msgid "Pages in review"
 msgstr ""
 
-#: internal/commands/docs/properties.go:182
+#: internal/commands/docs/properties.go:183
 msgid "Pages linking to %s"
 msgstr ""
 
@@ -7331,7 +7331,7 @@ msgstr ""
 msgid "Pages to read first are pinned on the project's home, in order. pin takes page ids; unpin and order take pinned pages by name or id."
 msgstr ""
 
-#: internal/commands/home/views.go:45
+#: internal/commands/home/views.go:44
 msgid "Pages to review"
 msgstr ""
 
@@ -7355,7 +7355,7 @@ msgstr ""
 msgid "Passphrase of the encryption keys of this machine"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:152 internal/commands/me/me.go:158
+#: internal/commands/calendar/sync.go:153 internal/commands/me/me.go:159
 msgid "Password"
 msgstr ""
 
@@ -7373,7 +7373,7 @@ msgstr ""
 msgid "Path-style addresses"
 msgstr ""
 
-#: internal/commands/home/views.go:149
+#: internal/commands/home/views.go:148
 msgid "People"
 msgstr ""
 
@@ -7393,7 +7393,7 @@ msgstr ""
 msgid "People verified"
 msgstr ""
 
-#: internal/commands/me/me.go:155 internal/commands/members/members.go:152
+#: internal/commands/me/me.go:156 internal/commands/members/members.go:152
 msgid "Picture"
 msgstr ""
 
@@ -7431,7 +7431,7 @@ msgstr ""
 msgid "Platform"
 msgstr ""
 
-#: internal/commands/me/me.go:153 internal/commands/members/change.go:49
+#: internal/commands/me/me.go:154 internal/commands/members/change.go:49
 #: internal/commands/members/members.go:147
 msgid "Position"
 msgstr ""
@@ -7452,7 +7452,7 @@ msgstr ""
 msgid "Print a preference's value, empty for the default"
 msgstr ""
 
-#: internal/commands/notifications/watch.go:28
+#: internal/commands/notifications/watch.go:29
 msgid "Print my new notifications as they come"
 msgstr ""
 
@@ -7460,11 +7460,11 @@ msgstr ""
 msgid "Print the bp skill, or where it goes"
 msgstr ""
 
-#: internal/app/app.go:497
+#: internal/app/app.go:499
 msgid "Print the completion script of %s"
 msgstr ""
 
-#: internal/app/app.go:480
+#: internal/app/app.go:482
 msgid "Print the completion script of a shell (bash, zsh, fish, pwsh)"
 msgstr ""
 
@@ -7480,7 +7480,7 @@ msgstr ""
 msgid "Print the path of a folder"
 msgstr ""
 
-#: internal/commands/events/stream.go:58
+#: internal/commands/events/stream.go:59
 msgid "Print the realtime events of the workspace as they come"
 msgstr ""
 
@@ -7496,7 +7496,7 @@ msgstr ""
 msgid "Prints the path of the folder from the root (/Specs/2026), for a folder named by its id."
 msgstr ""
 
-#: internal/app/app.go:481
+#: internal/app/app.go:483
 msgid ""
 "Prints the script that completes the commands, flags and values of bp in a shell. To load it:\n"
 "\n"
@@ -7521,7 +7521,7 @@ msgstr ""
 
 #: internal/commands/events/show.go:128
 #: internal/commands/projectgroups/projectgroups.go:137
-#: internal/commands/projects/projects.go:264
+#: internal/commands/projects/projects.go:265
 msgid "Private"
 msgstr ""
 
@@ -7545,14 +7545,14 @@ msgstr ""
 msgid "Private key (.p8 file)"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:360
+#: internal/commands/admin/nodes.go:368
 msgid "Processor"
 msgstr ""
 
 #: internal/taskmeta/taskmeta.go:274
 #: internal/commands/planning/milestones.go:124
 #: internal/commands/planning/milestones.go:201
-#: internal/commands/planning/sprints.go:139
+#: internal/commands/planning/sprints.go:146
 #: internal/commands/projects/boards.go:142 internal/commands/tasks/edit.go:128
 #: internal/commands/tasks/show.go:165
 msgid "Project"
@@ -7566,8 +7566,8 @@ msgstr ""
 msgid "Project group (optional)"
 msgstr ""
 
-#: internal/commands/admin/plans.go:63 internal/commands/home/views.go:93
-#: internal/commands/home/views.go:143
+#: internal/commands/admin/plans.go:63 internal/commands/home/views.go:92
+#: internal/commands/home/views.go:142
 #: internal/commands/projectgroups/projectgroups.go:140
 msgid "Projects"
 msgstr ""
@@ -7585,7 +7585,7 @@ msgstr ""
 msgid "Public"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:365
+#: internal/commands/admin/nodes.go:373
 msgid "Public IPs"
 msgstr ""
 
@@ -7614,7 +7614,7 @@ msgid "REDIRECT URL"
 msgstr ""
 
 #: internal/commands/events/answer.go:201
-#: internal/commands/events/events.go:169
+#: internal/commands/events/events.go:166
 msgid "REPEATS"
 msgstr ""
 
@@ -7623,7 +7623,7 @@ msgid "RESULT"
 msgstr ""
 
 #: internal/commands/admin/members.go:101 internal/commands/admin/users.go:134
-#: internal/commands/admin/users.go:353 internal/commands/chats/members.go:102
+#: internal/commands/admin/users.go:353 internal/commands/chats/members.go:103
 #: internal/commands/members/list.go:222
 msgid "ROLE"
 msgstr ""
@@ -7653,7 +7653,7 @@ msgstr ""
 msgid "Read and change the settings of the workspace"
 msgstr ""
 
-#: internal/commands/docs/properties.go:44
+#: internal/commands/docs/properties.go:45
 msgid "Read and change the status, review and labels of a page"
 msgstr ""
 
@@ -7665,7 +7665,7 @@ msgstr ""
 msgid "Read and change who may open a page"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:41
+#: internal/commands/workspace/hours.go:42
 msgid "Read and set the working days and hours"
 msgstr ""
 
@@ -7673,11 +7673,11 @@ msgstr ""
 msgid "Read and write the comments of a page"
 msgstr ""
 
-#: internal/commands/docs/docs.go:32
+#: internal/commands/docs/docs.go:33
 msgid "Read and write the pages"
 msgstr ""
 
-#: internal/commands/docs/properties.go:223 internal/commands/home/views.go:193
+#: internal/commands/docs/properties.go:224 internal/commands/home/views.go:192
 msgid "Read first"
 msgstr ""
 
@@ -7726,7 +7726,7 @@ msgstr ""
 msgid "Refuse the previous turn keys at once? The devices that use a relay lose it within 10 minutes: they find another path, or join again."
 msgstr ""
 
-#: internal/commands/workspace/hours.go:89
+#: internal/commands/workspace/hours.go:90
 msgid "Refused outside"
 msgstr ""
 
@@ -7734,7 +7734,7 @@ msgstr ""
 msgid "Refuses overlaps"
 msgstr ""
 
-#: internal/commands/admin/drivers.go:114 internal/commands/admin/nodes.go:338
+#: internal/commands/admin/drivers.go:114 internal/commands/admin/nodes.go:346
 msgid "Region"
 msgstr ""
 
@@ -7746,7 +7746,7 @@ msgstr ""
 msgid "Register an SFU or a TURN server, and get its key"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:328
+#: internal/commands/admin/nodes.go:336
 msgid "Relays"
 msgstr ""
 
@@ -7831,7 +7831,7 @@ msgstr ""
 msgid "Remove a member from a workspace for good, and erase their data from it"
 msgstr ""
 
-#: internal/commands/projects/projects.go:357
+#: internal/commands/projects/projects.go:358
 msgid "Remove a project from my favorites"
 msgstr ""
 
@@ -7851,15 +7851,15 @@ msgstr ""
 msgid "Remove integrations from the workspace"
 msgstr ""
 
-#: internal/commands/chats/members.go:39
+#: internal/commands/chats/members.go:40
 msgid "Remove members from a channel or a group"
 msgstr ""
 
-#: internal/commands/groups/members.go:32
+#: internal/commands/groups/members.go:33
 msgid "Remove members from a group"
 msgstr ""
 
-#: internal/commands/projectgroups/members.go:149
+#: internal/commands/projectgroups/members.go:150
 msgid "Remove members from a project group; they keep what they have through other groups"
 msgstr ""
 
@@ -7891,7 +7891,7 @@ msgstr ""
 msgid "Remove owners of a page"
 msgstr ""
 
-#: internal/commands/chats/members.go:60
+#: internal/commands/chats/members.go:61
 msgid "Remove people from a channel, and keep them from joining it again"
 msgstr ""
 
@@ -7963,7 +7963,7 @@ msgstr ""
 msgid "Reopen closed tasks, in their status"
 msgstr ""
 
-#: internal/agenda/draw.go:246 internal/commands/events/show.go:86
+#: internal/agenda/draw.go:243 internal/commands/events/show.go:86
 msgid "Repeats"
 msgstr ""
 
@@ -8039,19 +8039,19 @@ msgstr ""
 msgid "Resume the webhook of an integration, paused after failing for a day"
 msgstr ""
 
-#: internal/commands/docs/properties.go:569
+#: internal/commands/docs/properties.go:570
 msgid "Review by"
 msgstr ""
 
-#: internal/commands/docs/properties.go:570
+#: internal/commands/docs/properties.go:571
 msgid "Reviewers"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:164
+#: internal/commands/calendar/sync.go:165
 msgid "Revoke an app password: the apps using it can't sign in any more"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:189
+#: internal/commands/calendar/sync.go:190
 msgid "Revoke the app password %s?"
 msgstr ""
 
@@ -8082,7 +8082,7 @@ msgstr ""
 #: internal/commands/admin/accounts.go:167
 #: internal/commands/admin/usercreate.go:74
 #: internal/commands/admin/usercreate.go:283
-#: internal/commands/admin/users.go:224 internal/commands/me/me.go:152
+#: internal/commands/admin/users.go:224 internal/commands/me/me.go:153
 #: internal/commands/members/invite.go:75
 #: internal/commands/members/members.go:146
 msgid "Role"
@@ -8124,16 +8124,16 @@ msgid "SIGNED IN"
 msgstr ""
 
 #: internal/commands/admin/members.go:101 internal/commands/admin/users.go:353
-#: internal/commands/chats/members.go:102
-#: internal/commands/chats/members.go:207 internal/commands/me/setup.go:108
+#: internal/commands/chats/members.go:103
+#: internal/commands/chats/members.go:208 internal/commands/me/setup.go:108
 #: internal/commands/members/list.go:222
-#: internal/commands/projectgroups/members.go:90
+#: internal/commands/projectgroups/members.go:91
 #: internal/commands/projects/members.go:101
 msgid "SINCE"
 msgstr ""
 
 #: internal/commands/calls/backgrounds.go:62
-#: internal/commands/files/files.go:79 internal/commands/me/data.go:100
+#: internal/commands/files/files.go:80 internal/commands/me/data.go:100
 msgid "SIZE"
 msgstr ""
 
@@ -8141,12 +8141,12 @@ msgstr ""
 #: internal/commands/admin/workspaces.go:130
 #: internal/commands/projectgroups/projectgroups.go:80
 #: internal/commands/projects/boards.go:71
-#: internal/commands/projects/projects.go:163
-#: internal/commands/projects/projects.go:221
+#: internal/commands/projects/projects.go:164
+#: internal/commands/projects/projects.go:222
 msgid "SLUG"
 msgstr ""
 
-#: internal/commands/planning/sprints.go:75
+#: internal/commands/planning/sprints.go:76
 msgid "SPRINT"
 msgstr ""
 
@@ -8154,18 +8154,18 @@ msgstr ""
 msgid "STARTED"
 msgstr ""
 
-#: internal/commands/admin/nodekeys.go:46 internal/commands/admin/nodes.go:234
+#: internal/commands/admin/nodekeys.go:46 internal/commands/admin/nodes.go:235
 #: internal/commands/admin/providers.go:148
 #: internal/commands/admin/users.go:353
 #: internal/commands/admin/workspaces.go:130
-#: internal/commands/calendar/calendar.go:162 internal/callbots/callbots.go:86
+#: internal/commands/calendar/calendar.go:159 internal/callbots/callbots.go:86
 #: internal/commands/calls/guests.go:49 internal/commands/docs/sharing.go:165
 #: internal/commands/events/answer.go:201
-#: internal/commands/events/events.go:169
+#: internal/commands/events/events.go:166
 #: internal/commands/guests/guests.go:289
-#: internal/commands/integrations/integrations.go:114
+#: internal/commands/integrations/integrations.go:115
 #: internal/commands/integrations/log.go:106
-#: internal/commands/planning/sprints.go:75
+#: internal/commands/planning/sprints.go:76
 #: internal/commands/reminders/list.go:90
 #: internal/commands/reminders/list.go:92
 #: internal/commands/reminders/view.go:62
@@ -8208,7 +8208,7 @@ msgstr ""
 msgid "Sat"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:313
+#: internal/commands/workspace/hours.go:314
 msgid "Saturday"
 msgstr ""
 
@@ -8224,15 +8224,15 @@ msgstr ""
 msgid "Saving…"
 msgstr ""
 
-#: internal/commands/events/call.go:36
+#: internal/commands/events/call.go:37
 msgid "Say where the call of an event stands, and who is in it"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:33
+#: internal/commands/calendar/sync.go:34
 msgid "Say whether the calendar has a feed, and when an app last read it"
 msgstr ""
 
-#: internal/commands/projects/calendar.go:98
+#: internal/commands/projects/calendar.go:99
 msgid "Say whether the project has a feed, and when an app last read it"
 msgstr ""
 
@@ -8240,7 +8240,7 @@ msgstr ""
 msgid "Scan this with the authenticator app, or type its key there."
 msgstr ""
 
-#: internal/commands/search/view.go:29
+#: internal/commands/search/view.go:30
 msgid "Search"
 msgstr ""
 
@@ -8264,7 +8264,7 @@ msgstr ""
 msgid "Search: %s"
 msgstr ""
 
-#: internal/commands/admin/users.go:226 internal/commands/me/me.go:159
+#: internal/commands/admin/users.go:226 internal/commands/me/me.go:160
 msgid "Second factors"
 msgstr ""
 
@@ -8280,7 +8280,7 @@ msgstr ""
 msgid "See the bots listening to the call going on, invite and remove them"
 msgstr ""
 
-#: internal/commands/events/call.go:24
+#: internal/commands/events/call.go:25
 msgid "See the call of an event, end it, and manage its bots"
 msgstr ""
 
@@ -8305,20 +8305,20 @@ msgstr ""
 msgid "Send again the invitation of members who never chose a password"
 msgstr ""
 
-#: internal/chatview/draw.go:400
+#: internal/chatview/draw.go:403
 msgid "Sending..."
 msgstr ""
 
-#: internal/agenda/span.go:95
+#: internal/i18n/dates.go:114
 msgid "September"
 msgstr ""
 
 #: internal/commands/auth/sessions.go:156
-#: internal/commands/calendar/sync.go:150
+#: internal/commands/calendar/sync.go:151
 msgid "Server"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:75
+#: internal/commands/doctor/remote.go:76
 msgid "Servers"
 msgstr ""
 
@@ -8338,8 +8338,8 @@ msgstr ""
 msgid "Session of %s refreshed, until %s"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:44 internal/commands/doctor/remote.go:50
-#: internal/commands/doctor/remote.go:57 internal/commands/doctor/remote.go:76
+#: internal/commands/doctor/remote.go:45 internal/commands/doctor/remote.go:51
+#: internal/commands/doctor/remote.go:58 internal/commands/doctor/remote.go:77
 msgid "Sessions"
 msgstr ""
 
@@ -8453,7 +8453,7 @@ msgstr ""
 msgid "Show a milestone and its tasks"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:306
+#: internal/commands/admin/nodes.go:314
 msgid "Show a node and its load"
 msgstr ""
 
@@ -8473,11 +8473,11 @@ msgstr ""
 msgid "Show a project group: its details and projects"
 msgstr ""
 
-#: internal/commands/projects/calendar.go:31
+#: internal/commands/projects/calendar.go:32
 msgid "Show a project's calendar: due dates of tasks and milestones, and sprints"
 msgstr ""
 
-#: internal/commands/projects/projects.go:244
+#: internal/commands/projects/projects.go:245
 msgid "Show a project: its details, members and sprints"
 msgstr ""
 
@@ -8490,7 +8490,7 @@ msgstr ""
 msgid "Show a setting: its value, what it does and what it takes"
 msgstr ""
 
-#: internal/commands/planning/sprints.go:107
+#: internal/commands/planning/sprints.go:114
 msgid "Show a sprint and its tasks; the current one by default"
 msgstr ""
 
@@ -8522,19 +8522,19 @@ msgstr ""
 msgid "Show an identity provider: its configuration, and the URLs to register there"
 msgstr ""
 
-#: internal/commands/integrations/integrations.go:198
+#: internal/commands/integrations/integrations.go:199
 msgid "Show an integration: what it is, what it may do, and how it fares"
 msgstr ""
 
-#: internal/commands/planning/sprints.go:34
+#: internal/commands/planning/sprints.go:35
 msgid "Show and close the sprints of a project"
 msgstr ""
 
-#: internal/commands/notifications/email.go:55
+#: internal/commands/notifications/email.go:56
 msgid "Show how my unread notifications are emailed"
 msgstr ""
 
-#: internal/commands/me/me.go:26
+#: internal/commands/me/me.go:27
 msgid "Show my profile, and manage my account: password, second factors, sessions, apps, data"
 msgstr ""
 
@@ -8566,7 +8566,7 @@ msgstr ""
 msgid "Show the state of the keys of the calls, never the keys"
 msgstr ""
 
-#: internal/commands/docs/properties.go:56
+#: internal/commands/docs/properties.go:57
 msgid "Show the status, review date, reviewers and labels of a page"
 msgstr ""
 
@@ -8574,7 +8574,7 @@ msgstr ""
 msgid "Show the user, workspace and session, and the server's version"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:50
+#: internal/commands/workspace/hours.go:51
 msgid "Show the working hours, and what is refused outside of them"
 msgstr ""
 
@@ -8598,7 +8598,7 @@ msgstr ""
 msgid "Show what changed in the workspace, newest first"
 msgstr ""
 
-#: internal/commands/projects/activity.go:46
+#: internal/commands/projects/activity.go:47
 msgid "Show what happened in a project, newest first"
 msgstr ""
 
@@ -8662,7 +8662,7 @@ msgstr ""
 msgid "Sign in to the administration of an instance"
 msgstr ""
 
-#: internal/commands/auth/auth.go:23
+#: internal/commands/auth/auth.go:24
 msgid "Sign in to workspaces and manage their sessions"
 msgstr ""
 
@@ -8694,7 +8694,7 @@ msgstr ""
 msgid "Signs in on the instance's administration host (admin.example.com), as an instance administrator; bp admin and bp api admin use this session. Any address of the instance will do: its administration host, its domain or a workspace."
 msgstr ""
 
-#: internal/commands/auth/auth.go:24
+#: internal/commands/auth/auth.go:25
 msgid "Signs in through the browser, with any sign-in method of the workspace and its second factor. Sessions last 31 days without use. Tokens are kept in the OS keychain, or in the tokens folder of the config folder when there is none."
 msgstr ""
 
@@ -8713,7 +8713,7 @@ msgstr ""
 #: internal/commands/admin/change.go:405
 #: internal/commands/admin/workspaces.go:184
 #: internal/commands/projectgroups/projectgroups.go:135
-#: internal/commands/projects/projects.go:261
+#: internal/commands/projects/projects.go:262
 msgid "Slug"
 msgstr ""
 
@@ -8729,7 +8729,7 @@ msgstr ""
 msgid "Someone"
 msgstr ""
 
-#: internal/commands/chats/list.go:164
+#: internal/commands/chats/list.go:165
 msgid "Sorted by name, the default channel first, or by members, the largest first."
 msgstr ""
 
@@ -8741,20 +8741,20 @@ msgstr ""
 msgid "Source code"
 msgstr ""
 
-#: internal/commands/planning/sprints.go:138 internal/kanban/view.go:544
+#: internal/commands/planning/sprints.go:145 internal/kanban/view.go:545
 #: internal/commands/tasks/show.go:177
 msgid "Sprint"
 msgstr ""
 
-#: internal/commands/projects/calendar.go:190
+#: internal/commands/projects/calendar.go:191
 msgid "Sprint %d"
 msgstr ""
 
-#: internal/commands/projects/projects.go:270
+#: internal/commands/projects/projects.go:271
 msgid "Sprints"
 msgstr ""
 
-#: internal/commands/planning/sprints.go:35
+#: internal/commands/planning/sprints.go:36
 msgid "Sprints are periods of the same length, numbered from 1, that follow each other from the project's sprint settings (bp p update --sprints). A sprint is named by its number, or current, in the project of --project or the default-project preference."
 msgstr ""
 
@@ -8762,7 +8762,7 @@ msgstr ""
 msgid "Start again with a new identity, this machine being its only device"
 msgstr ""
 
-#: internal/commands/calls/calls.go:166 internal/commands/events/call.go:51
+#: internal/commands/calls/calls.go:166 internal/commands/events/call.go:52
 msgid "Started"
 msgstr ""
 
@@ -8770,18 +8770,18 @@ msgstr ""
 msgid "Starts (tomorrow 14:00, 2026-12-24 09:00; a day alone: all day)"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:340
+#: internal/commands/admin/nodes.go:348
 #: internal/commands/admin/providers.go:418
-#: internal/commands/admin/workspaces.go:203 internal/agenda/draw.go:239
-#: internal/commands/chats/show.go:91 internal/commands/events/call.go:45
+#: internal/commands/admin/workspaces.go:203 internal/agenda/draw.go:236
+#: internal/commands/chats/show.go:91 internal/commands/events/call.go:46
 #: internal/commands/events/show.go:101 internal/commands/guests/guests.go:337
 #: internal/commands/integrations/details.go:132
-#: internal/commands/planning/sprints.go:141
+#: internal/commands/planning/sprints.go:151
 #: internal/commands/workspace/workspace.go:124
 msgid "State"
 msgstr ""
 
-#: internal/commands/api/routes.go:189 internal/commands/docs/properties.go:568
+#: internal/commands/api/routes.go:189 internal/commands/docs/properties.go:569
 #: internal/commands/files/show.go:98 internal/commands/members/members.go:148
 #: internal/commands/tasks/show.go:172
 #: internal/commands/workspace/domains.go:89
@@ -8835,7 +8835,7 @@ msgstr ""
 msgid "Strength of the master password, in bits (optional)"
 msgstr ""
 
-#: internal/kanban/view.go:539 internal/commands/tasks/show.go:205
+#: internal/kanban/view.go:540 internal/commands/tasks/show.go:205
 msgid "Sub-tasks"
 msgstr ""
 
@@ -8851,7 +8851,7 @@ msgstr ""
 msgid "Sun"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:315
+#: internal/commands/workspace/hours.go:316
 msgid "Sunday"
 msgstr ""
 
@@ -8880,11 +8880,11 @@ msgstr ""
 msgid "THROUGH"
 msgstr ""
 
-#: internal/commands/events/stream.go:90
+#: internal/commands/events/stream.go:91
 msgid "TIME"
 msgstr ""
 
-#: internal/commands/planning/sprints.go:75
+#: internal/commands/planning/sprints.go:76
 msgid "TO"
 msgstr ""
 
@@ -8908,8 +8908,8 @@ msgstr ""
 msgid "TXT record"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:234 internal/commands/admin/storages.go:128
-#: internal/commands/files/files.go:79
+#: internal/commands/admin/nodes.go:235 internal/commands/admin/storages.go:128
+#: internal/commands/files/files.go:80
 msgid "TYPE"
 msgstr ""
 
@@ -8942,7 +8942,7 @@ msgstr ""
 msgid "Take back the admin role of members"
 msgstr ""
 
-#: internal/commands/projectgroups/members.go:164
+#: internal/commands/projectgroups/members.go:165
 msgid "Take back the admin role of members of a project group; they stay members"
 msgstr ""
 
@@ -8974,7 +8974,7 @@ msgstr ""
 msgid "Take pages out of my favorites"
 msgstr ""
 
-#: internal/commands/docs/properties.go:234
+#: internal/commands/docs/properties.go:235
 msgid "Take pages out of the pages to read first"
 msgstr ""
 
@@ -8987,17 +8987,17 @@ msgstr ""
 msgid "Takes"
 msgstr ""
 
-#: internal/commands/projects/projects.go:268
+#: internal/commands/projects/projects.go:269
 msgid "Task statuses"
 msgstr ""
 
 #: internal/commands/planning/milestones.go:127
-#: internal/commands/planning/sprints.go:143
-#: internal/commands/search/view.go:63
+#: internal/commands/planning/sprints.go:153
+#: internal/commands/search/view.go:64
 msgid "Tasks"
 msgstr ""
 
-#: internal/commands/home/views.go:43
+#: internal/commands/home/views.go:42
 msgid "Tasks due today"
 msgstr ""
 
@@ -9005,7 +9005,7 @@ msgstr ""
 msgid "Team ID"
 msgstr ""
 
-#: internal/commands/docs/properties.go:572
+#: internal/commands/docs/properties.go:573
 msgid "Template"
 msgstr ""
 
@@ -9021,7 +9021,7 @@ msgstr ""
 msgid "Terms of service"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:226
+#: internal/commands/admin/nodes.go:227
 msgid "The SFU inside the server gets all the calls: the other SFUs get none until SFU_EMBEDDED is turned off on the server."
 msgstr ""
 
@@ -9073,7 +9073,7 @@ msgstr ""
 msgid "The comment is Markdown, without headings or tables, from --body, --body-file or the editor; without them, the editor opens in interactive mode. --reply-to answers in the thread of a comment."
 msgstr ""
 
-#: internal/commands/notifications/email.go:42
+#: internal/commands/notifications/email.go:43
 msgid "The email digest of my unread notifications"
 msgstr ""
 
@@ -9125,7 +9125,7 @@ msgstr ""
 msgid "The master password opens the key backup when no device of mine is at hand. It never leaves this machine: nobody can recover it."
 msgstr ""
 
-#: internal/commands/projectgroups/members.go:29
+#: internal/commands/projectgroups/members.go:30
 msgid "The members of a group are members of each of its projects. Its admins manage it: bp pg admins."
 msgstr ""
 
@@ -9151,7 +9151,7 @@ msgstr ""
 msgid "The new text comes from the arguments, data piped to it, --body, --body-file or the editor, opened on the message; without them, the editor opens in interactive mode."
 msgstr ""
 
-#: internal/commands/events/events.go:138
+#: internal/commands/events/events.go:135
 msgid "The next 30 days without --from and --to. bp calendar shows them full screen, bp projects calendar those of a project."
 msgstr ""
 
@@ -9171,11 +9171,11 @@ msgstr ""
 msgid "The page has no version yet."
 msgstr ""
 
-#: internal/commands/docs/properties.go:274
+#: internal/commands/docs/properties.go:275
 msgid "The pages given come first, in this order; the other pinned pages keep their order after them."
 msgstr ""
 
-#: internal/commands/docs/docs.go:94
+#: internal/commands/docs/docs.go:95
 msgid "The pages newcomers read first: of the workspace, a group or a project"
 msgstr ""
 
@@ -9235,7 +9235,7 @@ msgstr ""
 msgid "The search is looked for in the names. In the interactive mode, a view: Enter shows a workspace, m opens its members, n makes one, e changes one, d deletes one, r brings back a deleted one."
 msgstr ""
 
-#: internal/commands/admin/nodes.go:63
+#: internal/commands/admin/nodes.go:64
 msgid "The search is looked for in the names. The load is the devices of an SFU, or the relays of a TURN server, out of its capacity. In the interactive mode, a view: Enter shows a node, n registers one, e changes one, x drains one, a puts one back in service, r replaces a key, d deletes one."
 msgstr ""
 
@@ -9264,7 +9264,7 @@ msgstr ""
 msgid "The server's packages are missing: %s"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:44
+#: internal/commands/admin/nodes.go:45
 msgid "The servers of the calls: the SFUs, which carry them, and the TURN servers, which relay them"
 msgstr ""
 
@@ -9317,7 +9317,7 @@ msgstr ""
 msgid "The words of the search, of 3 characters or more, are looked for in the names and emails. In the interactive mode, a view: Enter shows a member, and for the admins e changes them, a makes them an admin or takes it back, i sends their invitation again, x signs them out, d removes them."
 msgstr ""
 
-#: internal/commands/docs/docs.go:95
+#: internal/commands/docs/docs.go:96
 msgid "The workspace's list by default; --group for a group of members, --project for a project's members. Pinning, unpinning and ordering take a workspace admin."
 msgstr ""
 
@@ -9325,7 +9325,7 @@ msgstr ""
 msgid "The workspace's own identity providers (bp wsp idp) only sign in emails of its verified domains."
 msgstr ""
 
-#: internal/commands/home/views.go:165
+#: internal/commands/home/views.go:164
 msgid "The workspace's pages to read first, then those of your groups, then those of your projects, each list in its order; a page once, at most 100. In interactive mode, Enter opens the selected page, q goes back to the list."
 msgstr ""
 
@@ -9405,7 +9405,7 @@ msgstr ""
 msgid "This bot only sends messages: you can read and react to them, and use their buttons."
 msgstr ""
 
-#: internal/commands/chats/members.go:345
+#: internal/commands/chats/members.go:346
 msgid "This chat is encrypted: its keys follow its members once the app of one of them has seen the change (%s)"
 msgstr ""
 
@@ -9442,11 +9442,11 @@ msgstr ""
 msgid "This system has no keychain to keep the encryption keys of this machine: choose a passphrase to protect them. Nobody can recover it."
 msgstr ""
 
-#: internal/commands/home/views.go:85
+#: internal/commands/home/views.go:84
 msgid "This week"
 msgstr ""
 
-#: internal/commands/calendar/time.go:34
+#: internal/commands/calendar/time.go:35
 msgid "This week's, by day; --month and --year count a whole month or year. Counts the events of my own calendars and the invitations I accepted or answered maybe; the time is that of busy events with hours, once when they overlap."
 msgstr ""
 
@@ -9466,7 +9466,7 @@ msgstr ""
 msgid "Those of the coming year without --from and --to; an event that repeats shows once, at its next occurrence with that answer. In the interactive mode, y, m and n answer yes, maybe or no to all of the event selected."
 msgstr ""
 
-#: internal/chatview/draw.go:353
+#: internal/chatview/draw.go:356
 msgid "Thread of %d in %s"
 msgstr ""
 
@@ -9474,17 +9474,17 @@ msgstr ""
 msgid "Thu"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:309
+#: internal/commands/workspace/hours.go:310
 msgid "Thursday"
 msgstr ""
 
-#: internal/commands/calendar/time.go:70
+#: internal/commands/calendar/time.go:71
 msgid "Time"
 msgstr ""
 
-#: internal/commands/admin/users.go:228 internal/commands/me/me.go:157
+#: internal/commands/admin/users.go:228 internal/commands/me/me.go:158
 #: internal/commands/members/members.go:150
-#: internal/commands/workspace/hours.go:87
+#: internal/commands/workspace/hours.go:88
 msgid "Time zone"
 msgstr ""
 
@@ -9536,7 +9536,7 @@ msgstr ""
 msgid "Tue"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:305
+#: internal/commands/workspace/hours.go:306
 msgid "Tuesday"
 msgstr ""
 
@@ -9564,7 +9564,7 @@ msgstr ""
 msgid "Two groups can't have the same name, whatever its case."
 msgstr ""
 
-#: internal/commands/admin/nodes.go:337 internal/commands/admin/storages.go:196
+#: internal/commands/admin/nodes.go:345 internal/commands/admin/storages.go:196
 #: internal/commands/api/routes.go:153 internal/commands/api/routes.go:213
 #: internal/commands/files/show.go:91
 msgid "Type"
@@ -9578,7 +9578,7 @@ msgstr ""
 msgid "Type the workspace's slug to erase my data"
 msgstr ""
 
-#: internal/commands/chats/list.go:144
+#: internal/commands/chats/list.go:145
 msgid "UNREAD"
 msgstr ""
 
@@ -9587,8 +9587,8 @@ msgid "UNTIL"
 msgstr ""
 
 #: internal/commands/docs/folders_view.go:120 internal/commands/docs/list.go:82
-#: internal/commands/docs/list.go:166 internal/commands/docs/properties.go:224
-#: internal/commands/home/views.go:187
+#: internal/commands/docs/list.go:166 internal/commands/docs/properties.go:225
+#: internal/commands/home/views.go:186
 #: internal/commands/projects/readfirst.go:53
 #: internal/commands/tasks/pages.go:58
 msgid "UPDATED"
@@ -9619,7 +9619,7 @@ msgstr ""
 msgid "Unlink %s (%s)? It no longer signs me in."
 msgstr ""
 
-#: internal/commands/docs/properties.go:118
+#: internal/commands/docs/properties.go:119
 msgid "Unlink a page from projects and tasks"
 msgstr ""
 
@@ -9639,11 +9639,11 @@ msgstr ""
 msgid "Unpin pages to read first"
 msgstr ""
 
-#: internal/commands/home/views.go:46
+#: internal/commands/home/views.go:45
 msgid "Unread mentions"
 msgstr ""
 
-#: internal/commands/home/views.go:48
+#: internal/commands/home/views.go:47
 msgid "Unread notifications"
 msgstr ""
 
@@ -9651,12 +9651,12 @@ msgstr ""
 msgid "Until %s."
 msgstr ""
 
-#: internal/commands/notifications/watch.go:29
+#: internal/commands/notifications/watch.go:30
 msgid "Until Ctrl+C, the oldest first; those already there are left to bp n ls. Watching marks nothing read. For scripts, use it with --jsonl."
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:302
-#: internal/commands/search/search.go:300 internal/commands/search/view.go:74
+#: internal/commands/reminders/reminders.go:303
+#: internal/commands/search/search.go:300 internal/commands/search/view.go:75
 msgid "Untitled page"
 msgstr ""
 
@@ -9694,7 +9694,7 @@ msgstr ""
 msgid "User filter"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:151
+#: internal/commands/calendar/sync.go:152
 msgid "User name"
 msgstr ""
 
@@ -9721,8 +9721,8 @@ msgstr ""
 msgid "VERIFIED"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:235
-#: internal/commands/docs/properties.go:350
+#: internal/commands/admin/nodes.go:236
+#: internal/commands/docs/properties.go:351
 #: internal/commands/docs/versions.go:83
 #: internal/commands/licences/licences.go:83
 msgid "VERSION"
@@ -9732,7 +9732,7 @@ msgstr ""
 msgid "VIA"
 msgstr ""
 
-#: internal/commands/chats/list.go:144
+#: internal/commands/chats/list.go:145
 msgid "VISIBILITY"
 msgstr ""
 
@@ -9744,7 +9744,7 @@ msgstr ""
 msgid "Value"
 msgstr ""
 
-#: internal/app/version.go:41 internal/commands/admin/nodes.go:364
+#: internal/app/version.go:41 internal/commands/admin/nodes.go:372
 #: internal/commands/docs/versions.go:331 internal/commands/doctor/doctor.go:75
 #: internal/commands/licences/view.go:204
 msgid "Version"
@@ -9779,15 +9779,15 @@ msgid "Vote:"
 msgstr ""
 
 #: internal/commands/admin/plans.go:552 internal/commands/admin/settings.go:123
-#: internal/commands/calendar/calendar.go:162
+#: internal/commands/calendar/calendar.go:159
 #: internal/commands/events/answer.go:201
-#: internal/commands/events/events.go:168
-#: internal/commands/integrations/integrations.go:114
+#: internal/commands/events/events.go:165
+#: internal/commands/integrations/integrations.go:115
 #: internal/commands/integrations/log.go:231 internal/commands/me/setup.go:108
-#: internal/commands/notifications/list.go:75
-#: internal/commands/notifications/watch.go:50
-#: internal/commands/projects/activity.go:71
-#: internal/commands/projects/calendar.go:64
+#: internal/commands/notifications/list.go:76
+#: internal/commands/notifications/watch.go:51
+#: internal/commands/projects/activity.go:72
+#: internal/commands/projects/calendar.go:65
 #: internal/commands/reminders/list.go:90
 #: internal/commands/reminders/list.go:92
 #: internal/commands/reminders/view.go:62
@@ -9796,13 +9796,13 @@ msgstr ""
 msgid "WHAT"
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:162
+#: internal/commands/calendar/calendar.go:159
 #: internal/commands/events/answer.go:201
-#: internal/commands/events/events.go:168
-#: internal/commands/notifications/list.go:75
-#: internal/commands/notifications/watch.go:50
-#: internal/commands/projects/activity.go:71
-#: internal/commands/projects/calendar.go:64
+#: internal/commands/events/events.go:165
+#: internal/commands/notifications/list.go:76
+#: internal/commands/notifications/watch.go:51
+#: internal/commands/projects/activity.go:72
+#: internal/commands/projects/calendar.go:65
 #: internal/commands/reminders/list.go:90
 #: internal/commands/reminders/list.go:92
 #: internal/commands/reminders/view.go:62
@@ -9811,15 +9811,15 @@ msgid "WHEN"
 msgstr ""
 
 #: internal/commands/admin/storages.go:128
-#: internal/commands/calendar/calendar.go:162
+#: internal/commands/calendar/calendar.go:159
 #: internal/commands/events/answer.go:201
-#: internal/commands/events/events.go:168
+#: internal/commands/events/events.go:165
 msgid "WHERE"
 msgstr ""
 
-#: internal/commands/docs/properties.go:350
+#: internal/commands/docs/properties.go:351
 #: internal/commands/docs/versions.go:83
-#: internal/commands/projects/activity.go:71
+#: internal/commands/projects/activity.go:72
 #: internal/commands/workspace/activity.go:77
 msgid "WHO"
 msgstr ""
@@ -9840,7 +9840,7 @@ msgstr ""
 msgid "Waiting for %s: %s"
 msgstr ""
 
-#: internal/commands/notifications/watch.go:115
+#: internal/commands/notifications/watch.go:116
 msgid "Waiting for new notifications, until Ctrl+C."
 msgstr ""
 
@@ -9864,7 +9864,7 @@ msgstr ""
 msgid "Wed"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:307
+#: internal/commands/workspace/hours.go:308
 msgid "Wednesday"
 msgstr ""
 
@@ -9901,7 +9901,7 @@ msgstr ""
 msgid "What the workspace allows of its private chats, end-to-end encrypted"
 msgstr ""
 
-#: internal/agenda/draw.go:230 internal/commands/events/call.go:44
+#: internal/agenda/draw.go:227 internal/commands/events/call.go:45
 #: internal/commands/events/show.go:78
 msgid "When"
 msgstr ""
@@ -9910,7 +9910,7 @@ msgstr ""
 msgid "When (in 2h, tomorrow 9:00, friday...)"
 msgstr ""
 
-#: internal/agenda/draw.go:238 internal/commands/events/show.go:98
+#: internal/agenda/draw.go:235 internal/commands/events/show.go:98
 msgid "Where"
 msgstr ""
 
@@ -9930,7 +9930,7 @@ msgstr ""
 msgid "Which one?"
 msgstr ""
 
-#: internal/commands/home/views.go:110
+#: internal/commands/home/views.go:109
 msgid "Who I work with: my groups, my projects and their people"
 msgstr ""
 
@@ -9976,7 +9976,7 @@ msgstr ""
 msgid "With their recovery codes and their trusted browsers: they sign in with their password alone, then add a second factor again. Be sure it is them who ask. It is written to the admin log."
 msgstr ""
 
-#: internal/commands/calendar/time.go:122
+#: internal/commands/calendar/time.go:123
 msgid "Within the working hours of the workspace and the next 30 days; me finds when I am free. Exit code 4 when there is none."
 msgstr ""
 
@@ -10031,7 +10031,7 @@ msgstr ""
 #: internal/commands/admin/usercreate.go:72
 #: internal/commands/admin/usercreate.go:198
 #: internal/commands/admin/workspaces.go:239
-#: internal/commands/auth/sessions.go:152 internal/commands/me/me.go:151
+#: internal/commands/auth/sessions.go:152 internal/commands/me/me.go:152
 msgid "Workspace"
 msgstr ""
 
@@ -10080,7 +10080,7 @@ msgstr ""
 msgid "Your data export is ready"
 msgstr ""
 
-#: internal/commands/home/views.go:111
+#: internal/commands/home/views.go:110
 msgid "Your groups and projects with their member counts, then up to 20 people you share the most of them with."
 msgstr ""
 
@@ -10105,7 +10105,7 @@ msgid "[<ref>]"
 msgstr ""
 
 #: internal/commands/calendar/manage.go:40
-#: internal/commands/events/events.go:137
+#: internal/commands/events/events.go:134
 msgid "[calendar]"
 msgstr ""
 
@@ -10161,7 +10161,7 @@ msgstr ""
 msgid "[project]"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:62 internal/commands/admin/plans.go:121
+#: internal/commands/admin/nodes.go:63 internal/commands/admin/plans.go:121
 #: internal/commands/admin/settings.go:52
 #: internal/commands/admin/storages.go:46 internal/commands/admin/users.go:71
 #: internal/commands/admin/workspaces.go:81
@@ -10169,7 +10169,7 @@ msgstr ""
 msgid "[search]"
 msgstr ""
 
-#: internal/commands/planning/sprints.go:108
+#: internal/commands/planning/sprints.go:115
 msgid "[sprint|current]"
 msgstr ""
 
@@ -10228,11 +10228,11 @@ msgstr ""
 msgid "a `label`: category::value, a value or an id (repeat it); none for none"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:123
+#: internal/commands/workspace/hours.go:124
 msgid "a `member` no longer exempt; repeatable"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:121
+#: internal/commands/workspace/hours.go:122
 msgid "a `member` nothing is refused to; repeatable"
 msgstr ""
 
@@ -10248,11 +10248,11 @@ msgstr ""
 msgid "a `member` to make an admin, repeatable"
 msgstr ""
 
-#: internal/commands/docs/properties.go:377
+#: internal/commands/docs/properties.go:378
 msgid "a `note` with the decision"
 msgstr ""
 
-#: internal/commands/docs/properties.go:123
+#: internal/commands/docs/properties.go:124
 msgid "a `project`, by slug or id (repeat it)"
 msgstr ""
 
@@ -10264,7 +10264,7 @@ msgstr ""
 msgid "a `status` column, repeatable, in order; every status without"
 msgstr ""
 
-#: internal/commands/docs/properties.go:128
+#: internal/commands/docs/properties.go:129
 msgid "a `task`, such as #124 (repeat it)"
 msgstr ""
 
@@ -10301,7 +10301,7 @@ msgid "a diagram is edited in the interactive mode"
 msgstr ""
 
 #: internal/refs/blocks.go:268 internal/refs/chats.go:142
-#: internal/commands/reminders/reminders.go:300
+#: internal/commands/reminders/reminders.go:301
 msgid "a direct chat"
 msgstr ""
 
@@ -10309,7 +10309,7 @@ msgstr ""
 msgid "a direct chat isn't left but hidden: bp chats prefs %s --hide"
 msgstr ""
 
-#: internal/commands/notifications/email.go:86
+#: internal/commands/notifications/email.go:87
 msgid "a few emails a day, none while online"
 msgstr ""
 
@@ -10321,7 +10321,7 @@ msgstr ""
 msgid "a folder %s is already there"
 msgstr ""
 
-#: internal/commands/projects/activity.go:103
+#: internal/commands/projects/activity.go:104
 msgid "a former member"
 msgstr ""
 
@@ -10443,7 +10443,7 @@ msgstr ""
 msgid "a workspace doesn't let its private chats be restored: a new recovery key would lose their part of the backup"
 msgstr ""
 
-#: internal/agenda/agenda.go:170 internal/commands/guests/guests.go:273
+#: internal/agenda/agenda.go:167 internal/commands/guests/guests.go:273
 msgid "accepted"
 msgstr ""
 
@@ -10463,16 +10463,16 @@ msgstr ""
 msgid "activate"
 msgstr ""
 
-#: internal/commands/admin/accounts.go:164 internal/commands/admin/nodes.go:253
+#: internal/commands/admin/accounts.go:164 internal/commands/admin/nodes.go:261
 #: internal/commands/admin/users.go:166
 #: internal/commands/admin/workspaces.go:151
-#: internal/commands/integrations/integrations.go:255
+#: internal/commands/integrations/integrations.go:256
 #: internal/commands/members/members.go:206
 #: internal/commands/workspace/workspace.go:178
 msgid "active"
 msgstr ""
 
-#: internal/commands/admin/view.go:147 internal/commands/groups/view.go:92
+#: internal/commands/admin/view.go:147 internal/commands/groups/view.go:93
 msgid "add"
 msgstr ""
 
@@ -10524,11 +10524,11 @@ msgstr ""
 msgid "adds them to this `project`; repeatable"
 msgstr ""
 
-#: internal/commands/docs/properties.go:89 internal/commands/tasks/edit.go:150
+#: internal/commands/docs/properties.go:90 internal/commands/tasks/edit.go:150
 msgid "adds this `label` (repeat it)"
 msgstr ""
 
-#: internal/commands/docs/properties.go:84
+#: internal/commands/docs/properties.go:85
 msgid "adds this `member` as a reviewer (repeat it)"
 msgstr ""
 
@@ -10540,7 +10540,7 @@ msgstr ""
 msgid "admin"
 msgstr ""
 
-#: internal/commands/me/me.go:138
+#: internal/commands/me/me.go:139
 msgid "admin of the workspace"
 msgstr ""
 
@@ -10552,7 +10552,7 @@ msgstr ""
 msgid "alias %s removed"
 msgstr ""
 
-#: internal/agenda/draw.go:296
+#: internal/agenda/draw.go:300
 msgid "all day"
 msgstr ""
 
@@ -10670,7 +10670,7 @@ msgstr ""
 msgid "anyone in the workspace"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:196
+#: internal/commands/calendar/sync.go:197
 msgid "app password %s revoked"
 msgstr ""
 
@@ -10690,11 +10690,11 @@ msgstr ""
 msgid "approved: the new device finishes by itself"
 msgstr ""
 
-#: internal/commands/tasks/tasks.go:196
+#: internal/commands/tasks/tasks.go:197
 msgid "archived"
 msgstr ""
 
-#: internal/commands/projects/projects.go:103
+#: internal/commands/projects/projects.go:104
 msgid "archived projects: hide (the default), show or only"
 msgstr ""
 
@@ -10846,7 +10846,7 @@ msgstr ""
 msgid "browser"
 msgstr ""
 
-#: internal/agenda/agenda.go:138 internal/commands/events/events.go:260
+#: internal/agenda/agenda.go:135 internal/commands/events/events.go:257
 msgid "busy"
 msgstr ""
 
@@ -10866,17 +10866,17 @@ msgstr ""
 msgid "calendar %s deleted"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:78
+#: internal/commands/workspace/hours.go:79
 msgid "calendar events"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:79
-#: internal/commands/projects/calendar.go:159
+#: internal/commands/calendar/sync.go:80
+#: internal/commands/projects/calendar.go:160
 msgid "calendar feed of %s ended"
 msgstr ""
 
 #: internal/commands/integrations/view.go:78
-#: internal/commands/workspace/hours.go:79
+#: internal/commands/workspace/hours.go:80
 msgid "calls"
 msgstr ""
 
@@ -10934,7 +10934,7 @@ msgstr ""
 msgid "can't write to %s: %v"
 msgstr ""
 
-#: internal/agenda/agenda.go:155
+#: internal/agenda/agenda.go:152
 msgid "cancelled"
 msgstr ""
 
@@ -10943,7 +10943,7 @@ msgstr ""
 msgid "change"
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:293
+#: internal/commands/calendar/calendar.go:290
 msgid "change its events"
 msgstr ""
 
@@ -10951,7 +10951,7 @@ msgstr ""
 msgid "changes"
 msgstr ""
 
-#: internal/commands/docs/properties.go:403
+#: internal/commands/docs/properties.go:404
 msgid "changes asked for version %d of %s"
 msgstr ""
 
@@ -10963,11 +10963,11 @@ msgstr ""
 msgid "channel %s created (%s)"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:316
+#: internal/commands/reminders/reminders.go:317
 msgid "chat"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:80
+#: internal/commands/workspace/hours.go:81
 msgid "chat messages"
 msgstr ""
 
@@ -10979,7 +10979,7 @@ msgstr ""
 msgid "check"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:129
+#: internal/commands/doctor/remote.go:130
 msgid "check the network, a proxy (HTTPS_PROXY) or a VPN; --timeout gives it longer"
 msgstr ""
 
@@ -10995,8 +10995,8 @@ msgstr ""
 msgid "client_secret isn't shown: add it to change it."
 msgstr ""
 
-#: internal/conversation/poll.go:183 internal/commands/planning/sprints.go:219
-#: internal/commands/tasks/tasks.go:198
+#: internal/conversation/poll.go:183 internal/commands/planning/sprints.go:229
+#: internal/commands/tasks/tasks.go:199
 msgid "closed"
 msgstr ""
 
@@ -11053,11 +11053,11 @@ msgstr ""
 msgid "confirms in the browser, without asking how"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:262
+#: internal/commands/admin/nodes.go:270
 msgid "connected"
 msgstr ""
 
-#: internal/commands/me/apps.go:277
+#: internal/commands/me/apps.go:284
 msgid "connected on %s"
 msgstr ""
 
@@ -11069,19 +11069,19 @@ msgstr ""
 msgid "copy"
 msgstr ""
 
-#: internal/commands/notifications/list.go:130
+#: internal/commands/notifications/list.go:131
 msgid "copy command"
 msgstr ""
 
-#: internal/commands/calendar/time.go:39
+#: internal/commands/calendar/time.go:40
 msgid "counts a month"
 msgstr ""
 
-#: internal/commands/calendar/time.go:38
+#: internal/commands/calendar/time.go:39
 msgid "counts a week, from Monday (the default)"
 msgstr ""
 
-#: internal/commands/calendar/time.go:40
+#: internal/commands/calendar/time.go:41
 msgid "counts a year"
 msgstr ""
 
@@ -11101,7 +11101,7 @@ msgstr ""
 msgid "credentials"
 msgstr ""
 
-#: internal/commands/planning/sprints.go:217
+#: internal/commands/planning/sprints.go:227
 msgid "current"
 msgstr ""
 
@@ -11109,7 +11109,7 @@ msgstr ""
 msgid "current sprint"
 msgstr ""
 
-#: internal/commands/notifications/email.go:43
+#: internal/commands/notifications/email.go:44
 msgid "daily sends one email a day at a time of yours (08:00 by default); batched sends up to a number of emails a day (4 by default), none while you are online; off sends none."
 msgstr ""
 
@@ -11121,7 +11121,7 @@ msgstr ""
 msgid "day"
 msgstr ""
 
-#: internal/agenda/agenda.go:172
+#: internal/agenda/agenda.go:169
 msgid "declined"
 msgstr ""
 
@@ -11192,7 +11192,7 @@ msgstr ""
 msgid "disabled: they can't sign in"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:264
+#: internal/commands/admin/nodes.go:272
 msgid "disconnected"
 msgstr ""
 
@@ -11224,16 +11224,16 @@ msgstr ""
 msgid "don't open the browser: open the link on any device, then type the code it shows"
 msgstr ""
 
-#: internal/commands/me/setup.go:113 internal/commands/planning/planning.go:150
-#: internal/commands/reminders/reminders.go:329
+#: internal/commands/me/setup.go:113 internal/commands/planning/planning.go:151
+#: internal/commands/reminders/reminders.go:330
 #: internal/commands/reminders/view.go:65
 #: internal/commands/reminders/view.go:138
-#: internal/commands/search/search.go:285 internal/commands/search/view.go:55
-#: internal/commands/tasks/tasks.go:200
+#: internal/commands/search/search.go:285 internal/commands/search/view.go:56
+#: internal/commands/tasks/tasks.go:201
 msgid "done"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:97
+#: internal/commands/reminders/reminders.go:98
 msgid "done, latest first"
 msgstr ""
 
@@ -11250,7 +11250,7 @@ msgstr ""
 msgid "drain"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:251
+#: internal/commands/admin/nodes.go:259
 msgid "draining"
 msgstr ""
 
@@ -11278,7 +11278,7 @@ msgstr ""
 msgid "due %s"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:95
+#: internal/commands/reminders/reminders.go:96
 msgid "due, neither done nor turned off"
 msgstr ""
 
@@ -11314,7 +11314,7 @@ msgstr ""
 msgid "emoji :%s: deleted"
 msgstr ""
 
-#: internal/chatview/draw.go:359
+#: internal/chatview/draw.go:362
 msgid "encrypted, closed here"
 msgstr ""
 
@@ -11330,11 +11330,11 @@ msgstr ""
 msgid "encryption is set up on my other devices: add this machine with bp e2ee link, or bp e2ee restore without them"
 msgstr ""
 
-#: internal/chatview/draw.go:361
+#: internal/chatview/draw.go:364
 msgid "end-to-end encrypted"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:182
+#: internal/commands/doctor/remote.go:183
 msgid "ended on %s"
 msgstr ""
 
@@ -11370,7 +11370,7 @@ msgstr ""
 msgid "every month, on day %s"
 msgstr ""
 
-#: internal/commands/docs/properties.go:199
+#: internal/commands/docs/properties.go:200
 msgid "every pinned page, those I can't open too (workspace admins)"
 msgstr ""
 
@@ -11395,24 +11395,24 @@ msgid "everything"
 msgstr ""
 
 #: internal/commands/admin/admin.go:116
-#: internal/commands/calendar/calendar.go:311 internal/callbots/callbots.go:292
+#: internal/commands/calendar/calendar.go:308 internal/callbots/callbots.go:292
 #: internal/commands/calls/calls.go:302 internal/commands/chat/chat.go:37
-#: internal/memberscmd/memberscmd.go:55 internal/commands/chats/chats.go:135
+#: internal/memberscmd/memberscmd.go:55 internal/commands/chats/chats.go:136
 #: internal/taskmeta/labels.go:106 internal/taskmeta/labels.go:516
-#: internal/taskmeta/taskmeta.go:258 internal/commands/docs/docs.go:149
-#: internal/commands/e2ee/e2ee.go:241 internal/commands/events/events.go:270
-#: internal/commands/files/files.go:68 internal/commands/groups/groups.go:190
+#: internal/taskmeta/taskmeta.go:258 internal/commands/docs/docs.go:151
+#: internal/commands/e2ee/e2ee.go:241 internal/commands/events/events.go:267
+#: internal/commands/files/files.go:69 internal/commands/groups/groups.go:190
 #: internal/commands/guests/guests.go:137
-#: internal/commands/integrations/integrations.go:173
-#: internal/commands/me/data.go:135 internal/commands/me/me.go:200
+#: internal/commands/integrations/integrations.go:174
+#: internal/commands/me/data.go:135 internal/commands/me/me.go:201
 #: internal/commands/members/members.go:127
 #: internal/commands/messages/messages.go:188
 #: internal/commands/planning/milestones.go:374
 #: internal/commands/poll/poll.go:123 internal/commands/presence/presence.go:99
 #: internal/commands/projectgroups/projectgroups.go:173
 #: internal/commands/projectgroups/projectgroups.go:299
-#: internal/commands/projects/projects.go:421
-#: internal/commands/tasks/tasks.go:235
+#: internal/commands/projects/projects.go:422
+#: internal/commands/tasks/tasks.go:236
 #: internal/commands/workspace/helpers.go:31
 #: internal/commands/workspace/settings.go:215
 msgid "expected arguments: %s"
@@ -11474,7 +11474,7 @@ msgstr ""
 msgid "failed to write %s: %s"
 msgstr ""
 
-#: internal/commands/integrations/details.go:169
+#: internal/commands/integrations/details.go:173
 msgid "failing since %s"
 msgstr ""
 
@@ -11495,7 +11495,7 @@ msgstr ""
 msgid "fix or remove %s; bp uses its defaults meanwhile, and only bp doctor runs"
 msgstr ""
 
-#: internal/refs/complete.go:430 internal/commands/docs/list.go:100
+#: internal/refs/complete.go:432 internal/commands/docs/list.go:100
 #: internal/commands/docs/list.go:348 internal/commands/docs/trash.go:77
 #: internal/commands/docs/trash_view.go:125
 msgid "folder"
@@ -11550,7 +11550,7 @@ msgstr ""
 msgid "for this `directory` (the current one by default)"
 msgstr ""
 
-#: internal/commands/calendar/time.go:128
+#: internal/commands/calendar/time.go:129
 msgid "for this `long`: 30m, 1h30m, up to 24h; the workspace's setting by default"
 msgstr ""
 
@@ -11558,12 +11558,12 @@ msgstr ""
 msgid "from %s"
 msgstr ""
 
-#: internal/commands/events/events.go:199
-#: internal/commands/projects/calendar.go:34
+#: internal/commands/events/events.go:196
+#: internal/commands/projects/calendar.go:35
 msgid "from this `day`: today (the default), 2026-12-01, -7d..."
 msgstr ""
 
-#: internal/commands/calendar/time.go:132
+#: internal/commands/calendar/time.go:133
 msgid "from this `moment` on: now (the default), in 2h, tomorrow, friday 14:00, 2026-12-24 08:00"
 msgstr ""
 
@@ -11575,7 +11575,7 @@ msgstr ""
 msgid "give --after, --before, --status or --parent"
 msgstr ""
 
-#: internal/commands/notifications/email.go:97
+#: internal/commands/notifications/email.go:98
 msgid "give --digest, --at or --per-day"
 msgstr ""
 
@@ -11587,7 +11587,7 @@ msgstr ""
 msgid "give --end or --duration, not both"
 msgstr ""
 
-#: internal/commands/docs/properties.go:424
+#: internal/commands/docs/properties.go:425
 msgid "give --group or --project, not both"
 msgstr ""
 
@@ -11595,11 +11595,11 @@ msgstr ""
 msgid "give --occurrence, with the day of the one meant"
 msgstr ""
 
-#: internal/commands/docs/properties.go:136
+#: internal/commands/docs/properties.go:137
 msgid "give --project or --task"
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:212
+#: internal/commands/calendar/calendar.go:209
 msgid "give --shared or --member, not both"
 msgstr ""
 
@@ -11648,7 +11648,7 @@ msgstr ""
 msgid "give a name and what it stands for, such as bp alias set mine \"tasks ls --assignee me\""
 msgstr ""
 
-#: internal/commands/planning/sprints.go:121
+#: internal/commands/planning/sprints.go:128
 msgid "give a sprint number, or current"
 msgstr ""
 
@@ -11664,11 +11664,11 @@ msgstr ""
 msgid "give one address, such as team.example.com"
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:136
+#: internal/commands/calendar/calendar.go:133
 msgid "give one of --day, --week and --month"
 msgstr ""
 
-#: internal/commands/calendar/time.go:96
+#: internal/commands/calendar/time.go:97
 msgid "give one of --week, --month and --year"
 msgstr ""
 
@@ -11704,7 +11704,7 @@ msgstr ""
 msgid "give the new password alone on the standard input"
 msgstr ""
 
-#: internal/refs/complete.go:254
+#: internal/refs/complete.go:256
 msgid "give the project first"
 msgstr ""
 
@@ -11758,7 +11758,7 @@ msgstr ""
 msgid "go to start"
 msgstr ""
 
-#: internal/commands/calls/calls.go:138 internal/commands/events/call.go:196
+#: internal/commands/calls/calls.go:138 internal/commands/events/call.go:197
 msgid "going on"
 msgstr ""
 
@@ -11784,7 +11784,7 @@ msgstr ""
 msgid "has a call, joined in the apps (=false: none)"
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:249
+#: internal/commands/calendar/calendar.go:246
 msgid "hidden"
 msgstr ""
 
@@ -11800,7 +11800,7 @@ msgstr ""
 msgid "hides who voted"
 msgstr ""
 
-#: internal/commands/planning/sprints.go:60
+#: internal/commands/planning/sprints.go:61
 msgid "how many sprints after the current one to show, up to 52"
 msgstr ""
 
@@ -11840,7 +11840,7 @@ msgstr ""
 msgid "in the thread of %d"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:159
+#: internal/commands/doctor/remote.go:160
 msgid "in time with %s"
 msgstr ""
 
@@ -11870,7 +11870,7 @@ msgstr ""
 msgid "instance admin"
 msgstr ""
 
-#: internal/app/workspaces.go:25 internal/commands/auth/auth.go:62
+#: internal/app/workspaces.go:25 internal/commands/auth/auth.go:63
 msgid "instance administration"
 msgstr ""
 
@@ -12043,7 +12043,7 @@ msgstr ""
 msgid "its due `day`: 2026-12-31, tomorrow, friday, +2w...; none removes it"
 msgstr ""
 
-#: internal/commands/projects/projects.go:257
+#: internal/commands/projects/projects.go:258
 msgid "its group's"
 msgstr ""
 
@@ -12080,15 +12080,15 @@ msgstr ""
 msgid "its new `title`"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:381
+#: internal/commands/admin/nodes.go:390
 msgid "its new key wasn't used yet: the previous one still works"
 msgstr ""
 
-#: internal/commands/projects/projects.go:255
+#: internal/commands/projects/projects.go:256
 msgid "its own"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:188
+#: internal/commands/doctor/remote.go:189
 msgid "its server is not usable, see above"
 msgstr ""
 
@@ -12096,7 +12096,7 @@ msgstr ""
 msgid "its text is gone from the page"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:176
+#: internal/commands/doctor/remote.go:177
 msgid "its token is lost"
 msgstr ""
 
@@ -12192,7 +12192,7 @@ msgstr ""
 msgid "links it to this `project`"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:387
+#: internal/commands/admin/nodes.go:396
 msgid "listed in INIT_CALLS_NODES"
 msgstr ""
 
@@ -12200,11 +12200,11 @@ msgstr ""
 msgid "listening"
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:204
+#: internal/commands/calendar/calendar.go:201
 msgid "lists every shared calendar of the workspace"
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:205
+#: internal/commands/calendar/calendar.go:202
 msgid "lists the calendars of this `member`"
 msgstr ""
 
@@ -12216,8 +12216,8 @@ msgstr ""
 msgid "lists the subfolders' content too"
 msgstr ""
 
-#: internal/tui/table.go:483 internal/agenda/draw.go:57
-#: internal/kanban/view.go:479
+#: internal/tui/table.go:485 internal/agenda/draw.go:54
+#: internal/kanban/view.go:480
 msgid "loading…"
 msgstr ""
 
@@ -12246,7 +12246,7 @@ msgstr ""
 msgid "looks for the user of this `email` too"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:266
+#: internal/commands/admin/nodes.go:274
 msgid "lost"
 msgstr ""
 
@@ -12274,7 +12274,7 @@ msgstr ""
 msgid "makes no key backup"
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:291
+#: internal/commands/calendar/calendar.go:288
 msgid "manage it"
 msgstr ""
 
@@ -12282,7 +12282,7 @@ msgstr ""
 msgid "mark read"
 msgstr ""
 
-#: internal/tui/finder.go:122 internal/tui/table.go:176
+#: internal/tui/finder.go:122 internal/tui/table.go:178
 msgid "markdown"
 msgstr ""
 
@@ -12294,17 +12294,17 @@ msgstr ""
 msgid "marks it not done"
 msgstr ""
 
-#: internal/agenda/agenda.go:174 internal/commands/events/answer.go:82
+#: internal/agenda/agenda.go:171 internal/commands/events/answer.go:82
 #: internal/commands/events/answer.go:232
 msgid "maybe"
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:277
+#: internal/commands/calendar/calendar.go:274
 msgid "me"
 msgstr ""
 
 #: internal/commands/admin/members.go:106 internal/commands/admin/users.go:357
-#: internal/commands/me/me.go:136 internal/commands/members/invite.go:76
+#: internal/commands/me/me.go:137 internal/commands/members/invite.go:76
 #: internal/commands/members/members.go:179
 #: internal/commands/projectgroups/projectgroups.go:313
 msgid "member"
@@ -12359,7 +12359,7 @@ msgstr ""
 msgid "messages"
 msgstr ""
 
-#: internal/commands/projects/calendar.go:176
+#: internal/commands/projects/calendar.go:177
 msgid "milestone"
 msgstr ""
 
@@ -12395,19 +12395,19 @@ msgstr ""
 msgid "month"
 msgstr ""
 
-#: internal/kanban/view.go:222
+#: internal/kanban/view.go:223
 msgid "more"
 msgstr ""
 
-#: internal/kanban/view.go:488
+#: internal/kanban/view.go:489
 msgid "more: m"
 msgstr ""
 
-#: internal/commands/docs/folders_view.go:137 internal/kanban/view.go:214
+#: internal/commands/docs/folders_view.go:137 internal/kanban/view.go:215
 msgid "move"
 msgstr ""
 
-#: internal/kanban/view.go:220
+#: internal/kanban/view.go:221
 msgid "move to"
 msgstr ""
 
@@ -12511,7 +12511,7 @@ msgstr ""
 msgid "name of this machine in my sessions; its host name otherwise, none to send none"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:231 internal/commands/me/me.go:181
+#: internal/commands/calendar/sync.go:232 internal/commands/me/me.go:182
 #: internal/commands/workspace/helpers.go:51
 msgid "never"
 msgstr ""
@@ -12520,14 +12520,14 @@ msgstr ""
 msgid "never changed"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:260
+#: internal/commands/admin/nodes.go:268
 msgid "never connected"
 msgstr ""
 
 #: internal/commands/admin/nodeview.go:39
 #: internal/commands/admin/planbody.go:480
 #: internal/commands/admin/storages.go:593 internal/commands/admin/view.go:49
-#: internal/commands/admin/view.go:246 internal/chatview/draw.go:218
+#: internal/commands/admin/view.go:246 internal/chatview/draw.go:219
 #: internal/commands/docs/folders_view.go:133
 #: internal/commands/groups/view.go:28
 #: internal/commands/integrations/view.go:52
@@ -12552,17 +12552,17 @@ msgstr ""
 msgid "next chat"
 msgstr ""
 
-#: internal/commands/admin/drivers.go:489 internal/commands/admin/nodes.go:324
+#: internal/commands/admin/drivers.go:489 internal/commands/admin/nodes.go:332
 #: internal/commands/admin/storages.go:197
-#: internal/commands/calendar/calendar.go:246
+#: internal/commands/calendar/calendar.go:243
 #: internal/commands/calendar/manage.go:70
 #: internal/commands/calls/backgrounds.go:65
-#: internal/commands/chats/chats.go:152 internal/taskmeta/taskmeta.go:285
+#: internal/commands/chats/chats.go:153 internal/taskmeta/taskmeta.go:285
 #: internal/commands/docs/sharing.go:641 internal/commands/e2ee/status.go:282
 #: internal/commands/events/answer.go:83 internal/commands/events/answer.go:233
-#: internal/commands/events/show.go:125 internal/commands/me/me.go:175
+#: internal/commands/events/show.go:125 internal/commands/me/me.go:176
 #: internal/commands/projectgroups/projectgroups.go:323
-#: internal/commands/projects/projects.go:489
+#: internal/commands/projects/projects.go:490
 #: internal/commands/skill/skill.go:97
 msgid "no"
 msgstr ""
@@ -12583,7 +12583,7 @@ msgstr ""
 msgid "no alias %s: see bp alias ls"
 msgstr ""
 
-#: internal/commands/calendar/sync.go:185
+#: internal/commands/calendar/sync.go:186
 msgid "no app password %s: see bp calendar app-passwords ls"
 msgstr ""
 
@@ -12628,7 +12628,7 @@ msgid "no call %s: see bp calls ls"
 msgstr ""
 
 #: internal/commands/calls/calls.go:240 internal/commands/events/bots.go:42
-#: internal/commands/events/call.go:78
+#: internal/commands/events/call.go:79
 msgid "no call is going on in %s"
 msgstr ""
 
@@ -12660,7 +12660,7 @@ msgstr ""
 msgid "no comment %s on this task: see bp t comments ls"
 msgstr ""
 
-#: internal/commands/me/apps.go:257
+#: internal/commands/me/apps.go:264
 msgid "no connected app %s: see bp me apps ls"
 msgstr ""
 
@@ -12686,7 +12686,7 @@ msgstr ""
 msgid "no editor %s: set $EDITOR, or the editor preference"
 msgstr ""
 
-#: internal/commands/notifications/email.go:87
+#: internal/commands/notifications/email.go:88
 msgid "no email"
 msgstr ""
 
@@ -12718,7 +12718,7 @@ msgstr ""
 msgid "no folder %s: give --parents to create it"
 msgstr ""
 
-#: internal/commands/calendar/time.go:165
+#: internal/commands/calendar/time.go:166
 msgid "no free time of %d minutes before %s"
 msgstr ""
 
@@ -12734,7 +12734,7 @@ msgstr ""
 msgid "no identity provider %s: see bp wsp idp ls"
 msgstr ""
 
-#: internal/commands/integrations/integrations.go:139
+#: internal/commands/integrations/integrations.go:140
 msgid "no integration %s: see bp int ls"
 msgstr ""
 
@@ -12794,7 +12794,7 @@ msgstr ""
 msgid "no milestone %s in this project: see bp ms ls"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:152
+#: internal/commands/admin/nodes.go:153
 msgid "no node %s in %s: see bp adm nodes ls"
 msgstr ""
 
@@ -12851,7 +12851,7 @@ msgstr ""
 msgid "no provider %s: there are %s"
 msgstr ""
 
-#: internal/commands/events/stream.go:80
+#: internal/commands/events/stream.go:81
 msgid "no realtime event is of kind %s: give one of %s"
 msgstr ""
 
@@ -12903,7 +12903,7 @@ msgstr ""
 msgid "no such file"
 msgstr ""
 
-#: internal/commands/events/occurrences.go:285
+#: internal/commands/events/occurrences.go:286
 msgid "no such occurrence of %s"
 msgstr ""
 
@@ -12943,7 +12943,7 @@ msgstr ""
 msgid "no: open it with bp e2ee restore"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:91
+#: internal/commands/workspace/hours.go:92
 msgid "nobody"
 msgstr ""
 
@@ -12964,12 +12964,12 @@ msgstr ""
 #: internal/commands/admin/users.go:206
 #: internal/commands/admin/workspaces.go:198
 #: internal/commands/doctor/doctor.go:178
-#: internal/commands/doctor/terminal.go:37 internal/commands/me/me.go:140
-#: internal/commands/me/me.go:144
+#: internal/commands/doctor/terminal.go:37 internal/commands/me/me.go:141
+#: internal/commands/me/me.go:145
 msgid "none"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:54
+#: internal/commands/doctor/remote.go:55
 msgid "none stored: commands use BP_TOKEN"
 msgstr ""
 
@@ -13010,7 +13010,7 @@ msgstr ""
 msgid "not bp's"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:96
+#: internal/commands/reminders/reminders.go:97
 msgid "not due yet"
 msgstr ""
 
@@ -13031,11 +13031,11 @@ msgstr ""
 msgid "not one of my devices: bp e2ee link, or bp e2ee restore"
 msgstr ""
 
-#: internal/commands/events/call.go:192
+#: internal/commands/events/call.go:193
 msgid "not open yet"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:128
+#: internal/commands/doctor/remote.go:129
 msgid "not reached: %s"
 msgstr ""
 
@@ -13043,7 +13043,7 @@ msgstr ""
 msgid "not signed by my identity: ignored"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:50
+#: internal/commands/doctor/remote.go:51
 msgid "not signed in"
 msgstr ""
 
@@ -13059,15 +13059,15 @@ msgstr ""
 msgid "not uploaded yet"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:290
+#: internal/commands/workspace/hours.go:291
 msgid "not worked"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:318
+#: internal/commands/reminders/reminders.go:319
 msgid "note"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:89
+#: internal/commands/workspace/hours.go:90
 msgid "nothing"
 msgstr ""
 
@@ -13118,7 +13118,7 @@ msgstr ""
 msgid "nothing to change: give --assignee, --due, --milestone or --sprint"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:145
+#: internal/commands/workspace/hours.go:146
 msgid "nothing to change: give --day, --timezone, --add-exempt or --rm-exempt"
 msgstr ""
 
@@ -13179,7 +13179,7 @@ msgstr ""
 msgid "nothing to change: give --restricted, --workspace, --member, --group or --project"
 msgstr ""
 
-#: internal/commands/docs/properties.go:587
+#: internal/commands/docs/properties.go:588
 msgid "nothing to change: give --status, --review-date, --add-reviewer, --rm-reviewer, --add-label or --rm-label"
 msgstr ""
 
@@ -13228,8 +13228,8 @@ msgid "object of %s"
 msgstr ""
 
 #: internal/commands/admin/providers.go:153
-#: internal/commands/projects/projects.go:496
-#: internal/commands/reminders/reminders.go:331
+#: internal/commands/projects/projects.go:497
+#: internal/commands/reminders/reminders.go:332
 #: internal/commands/reminders/view.go:66
 #: internal/commands/reminders/view.go:142
 #: internal/commands/workspace/encryption.go:132
@@ -13248,7 +13248,7 @@ msgstr ""
 
 #: internal/commands/admin/providers.go:155
 #: internal/commands/admin/users.go:211
-#: internal/commands/projects/projects.go:494
+#: internal/commands/projects/projects.go:495
 #: internal/commands/workspace/encryption.go:132
 #: internal/commands/workspace/encryption.go:197
 #: internal/commands/workspace/idp.go:604
@@ -13271,7 +13271,7 @@ msgstr ""
 msgid "one change at a time: --skip, --unskip, --dismiss or --reset"
 msgstr ""
 
-#: internal/commands/notifications/email.go:85
+#: internal/commands/notifications/email.go:86
 msgid "one email a day"
 msgstr ""
 
@@ -13323,11 +13323,11 @@ msgstr ""
 msgid "only me: others see when I am busy"
 msgstr ""
 
-#: internal/commands/projects/projects.go:95
+#: internal/commands/projects/projects.go:96
 msgid "only my favorite projects"
 msgstr ""
 
-#: internal/commands/projects/projects.go:93
+#: internal/commands/projects/projects.go:94
 msgid "only my projects: favorites first, then the most recently active"
 msgstr ""
 
@@ -13335,7 +13335,7 @@ msgstr ""
 msgid "only say what it would change"
 msgstr ""
 
-#: internal/commands/projectgroups/members.go:58
+#: internal/commands/projectgroups/members.go:59
 msgid "only the admins of the group"
 msgstr ""
 
@@ -13343,15 +13343,15 @@ msgstr ""
 msgid "only the admins of the project"
 msgstr ""
 
-#: internal/commands/chats/list.go:166
+#: internal/commands/chats/list.go:167
 msgid "only the channels whose name has this `text`"
 msgstr ""
 
-#: internal/commands/chats/list.go:54
+#: internal/commands/chats/list.go:55
 msgid "only the chats of this `kind`: channel, direct, group or topic"
 msgstr ""
 
-#: internal/commands/chats/list.go:50
+#: internal/commands/chats/list.go:51
 msgid "only the chats with something to read"
 msgstr ""
 
@@ -13359,7 +13359,7 @@ msgstr ""
 msgid "only the essential output (ids, no headers)"
 msgstr ""
 
-#: internal/commands/events/stream.go:63
+#: internal/commands/events/stream.go:64
 msgid "only the events of this `kind`"
 msgstr ""
 
@@ -13387,7 +13387,7 @@ msgstr ""
 msgid "only the invitations in this `state`: pending (not come in yet), accepted, expired or revoked"
 msgstr ""
 
-#: internal/commands/projectgroups/members.go:61
+#: internal/commands/projectgroups/members.go:62
 #: internal/commands/projects/members.go:68
 msgid "only the members whose names or email hold these `words` (3 characters or more)"
 msgstr ""
@@ -13428,15 +13428,15 @@ msgstr ""
 msgid "only the project's own members (project), or its group's (group)"
 msgstr ""
 
-#: internal/commands/projects/projects.go:99
+#: internal/commands/projects/projects.go:100
 msgid "only the projects of this `group`, or none for those in no group"
 msgstr ""
 
-#: internal/commands/projects/projects.go:109
+#: internal/commands/projects/projects.go:110
 msgid "only the projects whose name holds these `words`"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:86
+#: internal/commands/reminders/reminders.go:87
 msgid "only the reminders in these `states`: overdue, upcoming, done, sent or disabled (repeated, or comma-separated)"
 msgstr ""
 
@@ -13468,7 +13468,7 @@ msgstr ""
 msgid "only the tasks of this `sprint`: a number, repeatable, or current"
 msgstr ""
 
-#: internal/commands/notifications/list.go:39
+#: internal/commands/notifications/list.go:40
 msgid "only the unread ones"
 msgstr ""
 
@@ -13501,7 +13501,7 @@ msgstr ""
 msgid "only those of this `type`: local, s3 or azblob"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:67
+#: internal/commands/admin/nodes.go:68
 msgid "only those of this `type`: sfu or turn"
 msgstr ""
 
@@ -13517,12 +13517,12 @@ msgstr ""
 msgid "only those the workspace changed"
 msgstr ""
 
-#: internal/commands/projects/activity.go:36
+#: internal/commands/projects/activity.go:37
 #: internal/commands/workspace/activity.go:47
 msgid "only what happened since this `time`: 7d, yesterday, 2026-12-01..."
 msgstr ""
 
-#: internal/commands/projects/activity.go:40
+#: internal/commands/projects/activity.go:41
 msgid "only what is about this `kind` of thing: task, milestone, member..."
 msgstr ""
 
@@ -13548,7 +13548,7 @@ msgstr ""
 msgid "open the editor"
 msgstr ""
 
-#: internal/commands/events/call.go:194
+#: internal/commands/events/call.go:195
 msgid "open, nobody is in it"
 msgstr ""
 
@@ -13581,11 +13581,11 @@ msgstr ""
 msgid "outside the instance: it can't be changed here"
 msgstr ""
 
-#: internal/commands/events/call.go:198
+#: internal/commands/events/call.go:199
 msgid "over"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:333
+#: internal/commands/reminders/reminders.go:334
 #: internal/commands/reminders/view.go:134
 msgid "overdue"
 msgstr ""
@@ -13594,10 +13594,10 @@ msgstr ""
 msgid "package or license"
 msgstr ""
 
-#: internal/refs/complete.go:432 internal/commands/docs/list.go:106
+#: internal/refs/complete.go:434 internal/commands/docs/list.go:106
 #: internal/commands/docs/list.go:353 internal/commands/docs/trash.go:85
 #: internal/commands/docs/trash_view.go:123
-#: internal/commands/reminders/reminders.go:312
+#: internal/commands/reminders/reminders.go:313
 msgid "page"
 msgstr ""
 
@@ -13629,8 +13629,8 @@ msgstr ""
 msgid "page %s linked into %s"
 msgstr ""
 
-#: internal/commands/docs/properties.go:713
-#: internal/commands/docs/properties.go:743
+#: internal/commands/docs/properties.go:714
+#: internal/commands/docs/properties.go:744
 msgid "page %s linked to %s"
 msgstr ""
 
@@ -13638,7 +13638,7 @@ msgstr ""
 msgid "page %s moved to %s"
 msgstr ""
 
-#: internal/commands/docs/properties.go:256
+#: internal/commands/docs/properties.go:257
 msgid "page %s pinned to read first in %s"
 msgstr ""
 
@@ -13666,12 +13666,12 @@ msgstr ""
 msgid "page %s unchanged"
 msgstr ""
 
-#: internal/commands/docs/edit.go:378 internal/commands/docs/properties.go:718
-#: internal/commands/docs/properties.go:748
+#: internal/commands/docs/edit.go:378 internal/commands/docs/properties.go:719
+#: internal/commands/docs/properties.go:749
 msgid "page %s unlinked from %s"
 msgstr ""
 
-#: internal/commands/docs/properties.go:258
+#: internal/commands/docs/properties.go:259
 msgid "page %s unpinned from %s"
 msgstr ""
 
@@ -13699,7 +13699,7 @@ msgstr ""
 msgid "pages"
 msgstr ""
 
-#: internal/commands/docs/properties.go:301
+#: internal/commands/docs/properties.go:302
 #: internal/commands/projects/readfirst.go:158
 msgid "pages to read first in %s ordered"
 msgstr ""
@@ -13721,7 +13721,7 @@ msgstr ""
 msgid "password set"
 msgstr ""
 
-#: internal/commands/integrations/details.go:167
+#: internal/commands/integrations/details.go:171
 msgid "paused since %s: resume it with bp int webhook resume"
 msgstr ""
 
@@ -13861,11 +13861,11 @@ msgstr ""
 msgid "project"
 msgstr ""
 
-#: internal/commands/projects/projects.go:332
+#: internal/commands/projects/projects.go:333
 msgid "project %s archived"
 msgstr ""
 
-#: internal/commands/projects/projects.go:340
+#: internal/commands/projects/projects.go:341
 msgid "project %s brought back"
 msgstr ""
 
@@ -13877,7 +13877,7 @@ msgstr ""
 msgid "project %s created (%s)"
 msgstr ""
 
-#: internal/commands/projects/projects.go:303
+#: internal/commands/projects/projects.go:304
 msgid "project %s deleted"
 msgstr ""
 
@@ -13885,11 +13885,11 @@ msgstr ""
 msgid "project %s has its own task statuses"
 msgstr ""
 
-#: internal/commands/projects/projects.go:377
+#: internal/commands/projects/projects.go:378
 msgid "project %s is a favorite"
 msgstr ""
 
-#: internal/commands/projects/projects.go:379
+#: internal/commands/projects/projects.go:380
 msgid "project %s is no longer a favorite"
 msgstr ""
 
@@ -13913,7 +13913,7 @@ msgstr ""
 msgid "project group %s deleted"
 msgstr ""
 
-#: internal/commands/docs/properties.go:607
+#: internal/commands/docs/properties.go:608
 msgid "properties of page %s changed"
 msgstr ""
 
@@ -13960,7 +13960,7 @@ msgstr ""
 msgid "read and export, but change nothing"
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:297
+#: internal/commands/calendar/calendar.go:294
 msgid "read its events"
 msgstr ""
 
@@ -14029,11 +14029,11 @@ msgstr ""
 msgid "refuses the previous keys at once: the devices in a call reconnect (room), or lose their relay within 10 minutes (turn)"
 msgstr ""
 
-#: internal/agenda/keys.go:40 internal/kanban/view.go:223
+#: internal/agenda/keys.go:40 internal/kanban/view.go:224
 msgid "reload"
 msgstr ""
 
-#: internal/commands/admin/view.go:180 internal/commands/groups/view.go:95
+#: internal/commands/admin/view.go:180 internal/commands/groups/view.go:96
 #: internal/commands/integrations/view.go:87
 #: internal/commands/members/view.go:50
 msgid "remove"
@@ -14043,11 +14043,11 @@ msgstr ""
 msgid "removed"
 msgstr ""
 
-#: internal/commands/docs/properties.go:90 internal/commands/tasks/edit.go:151
+#: internal/commands/docs/properties.go:91 internal/commands/tasks/edit.go:151
 msgid "removes this `label` (repeat it)"
 msgstr ""
 
-#: internal/commands/docs/properties.go:87
+#: internal/commands/docs/properties.go:88
 msgid "removes this `member` from the reviewers (repeat it)"
 msgstr ""
 
@@ -14060,7 +14060,7 @@ msgstr ""
 msgid "rename them there"
 msgstr ""
 
-#: internal/kanban/view.go:216
+#: internal/kanban/view.go:217
 msgid "reorder"
 msgstr ""
 
@@ -14153,15 +14153,15 @@ msgstr ""
 msgid "run bp skill update --all"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:171
+#: internal/commands/doctor/remote.go:172
 msgid "run: bp auth instance %s"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:169
+#: internal/commands/doctor/remote.go:170
 msgid "run: bp auth workspace %s"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:51
+#: internal/commands/doctor/remote.go:52
 msgid "run: bp auth workspace <address>, such as bp auth workspace team.example.com"
 msgstr ""
 
@@ -14230,7 +14230,7 @@ msgstr ""
 msgid "see bp completion --help"
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:295
+#: internal/commands/calendar/calendar.go:292
 msgid "see when it is busy"
 msgstr ""
 
@@ -14243,7 +14243,7 @@ msgid "seen only by its members, or open with --private=false"
 msgstr ""
 
 #: internal/agenda/keys.go:42 internal/agenda/keys.go:45
-#: internal/kanban/view.go:213
+#: internal/kanban/view.go:214
 msgid "select"
 msgstr ""
 
@@ -14255,7 +14255,7 @@ msgstr ""
 msgid "send a file"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:98
+#: internal/commands/reminders/reminders.go:99
 #: internal/commands/reminders/view.go:140
 msgid "sent"
 msgstr ""
@@ -14293,8 +14293,8 @@ msgstr ""
 msgid "set filter"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:153
-#: internal/commands/doctor/remote.go:157
+#: internal/commands/doctor/remote.go:154
+#: internal/commands/doctor/remote.go:158
 msgid "set the clock to update itself (NTP)"
 msgstr ""
 
@@ -14306,7 +14306,7 @@ msgstr ""
 msgid "setup"
 msgstr ""
 
-#: internal/commands/integrations/integrations.go:241
+#: internal/commands/integrations/integrations.go:242
 msgid "setup to finish"
 msgstr ""
 
@@ -14322,7 +14322,7 @@ msgstr ""
 msgid "several files go to a folder: %s is not one"
 msgstr ""
 
-#: internal/commands/events/occurrences.go:280
+#: internal/commands/events/occurrences.go:281
 msgid "several occurrences that day: give the time too, one of %s"
 msgstr ""
 
@@ -14454,7 +14454,7 @@ msgstr ""
 msgid "sorts by `name`, joined (the latest first) or role (the admins first)"
 msgstr ""
 
-#: internal/app/list.go:50 internal/commands/chats/list.go:167
+#: internal/app/list.go:50 internal/commands/chats/list.go:168
 msgid "sorts by this `field`: %s"
 msgstr ""
 
@@ -14462,15 +14462,15 @@ msgstr ""
 msgid "sorts in descending order"
 msgstr ""
 
-#: internal/commands/projects/calendar.go:178
+#: internal/commands/projects/calendar.go:179
 msgid "sprint"
 msgstr ""
 
-#: internal/commands/planning/sprints.go:187
+#: internal/commands/planning/sprints.go:197
 msgid "sprint %d closed; sprint %d is current, %s to %s"
 msgstr ""
 
-#: internal/commands/home/views.go:98
+#: internal/commands/home/views.go:97
 msgid "sprint %d: %d/%d done, %s to %s"
 msgstr ""
 
@@ -14486,7 +14486,7 @@ msgstr ""
 msgid "sprints %s"
 msgstr ""
 
-#: internal/commands/planning/sprints.go:196
+#: internal/commands/planning/sprints.go:206
 msgid "sprints are off in %s: bp p update %s --sprints turns them on"
 msgstr ""
 
@@ -14530,15 +14530,15 @@ msgstr ""
 msgid "status set: %s"
 msgstr ""
 
-#: internal/commands/integrations/integrations.go:253
+#: internal/commands/integrations/integrations.go:254
 msgid "stopped"
 msgstr ""
 
-#: internal/commands/integrations/integrations.go:249
+#: internal/commands/integrations/integrations.go:250
 msgid "stopped by the instance"
 msgstr ""
 
-#: internal/commands/integrations/integrations.go:251
+#: internal/commands/integrations/integrations.go:252
 msgid "stopped by the workspace"
 msgstr ""
 
@@ -14568,7 +14568,7 @@ msgstr ""
 msgid "takes place `there`"
 msgstr ""
 
-#: internal/commands/projects/calendar.go:180
+#: internal/commands/projects/calendar.go:181
 msgid "task"
 msgstr ""
 
@@ -14684,7 +14684,7 @@ msgstr ""
 msgid "tells the bot"
 msgstr ""
 
-#: internal/agenda/agenda.go:161
+#: internal/agenda/agenda.go:158
 msgid "tentative"
 msgstr ""
 
@@ -14696,7 +14696,7 @@ msgstr ""
 msgid "that is not right: nothing was confirmed"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:384
+#: internal/commands/admin/nodes.go:393
 msgid "the SFU inside the server: it can't be changed here"
 msgstr ""
 
@@ -14716,7 +14716,7 @@ msgstr ""
 msgid "the `day` of the week sprints start on, such as monday"
 msgstr ""
 
-#: internal/commands/docs/properties.go:83
+#: internal/commands/docs/properties.go:84
 msgid "the `day` to review it by, YYYY-MM-DD, or none"
 msgstr ""
 
@@ -14808,8 +14808,8 @@ msgstr ""
 msgid "the `project` the call is about, told to the bot when it sees it"
 msgstr ""
 
-#: internal/commands/planning/planning.go:52
-#: internal/commands/tasks/tasks.go:251
+#: internal/commands/planning/planning.go:53
+#: internal/commands/tasks/tasks.go:252
 msgid "the `project`: its slug or id; the default-project preference otherwise"
 msgstr ""
 
@@ -14825,7 +14825,7 @@ msgstr ""
 msgid "the `sprint` it is planned in: a number or current; none for none"
 msgstr ""
 
-#: internal/commands/docs/properties.go:81
+#: internal/commands/docs/properties.go:82
 msgid "the `status`: draft, in_progress, in_review, published, archived or none"
 msgstr ""
 
@@ -14861,7 +14861,7 @@ msgstr ""
 msgid "the alias %s is taken by %s"
 msgstr ""
 
-#: internal/commands/chats/list.go:57
+#: internal/commands/chats/list.go:58
 msgid "the archived chats too"
 msgstr ""
 
@@ -14905,7 +14905,7 @@ msgstr ""
 msgid "the call of %s"
 msgstr ""
 
-#: internal/commands/calls/calls.go:200 internal/commands/events/call.go:92
+#: internal/commands/calls/calls.go:200 internal/commands/events/call.go:93
 msgid "the call of %s is over"
 msgstr ""
 
@@ -14913,11 +14913,11 @@ msgstr ""
 msgid "the call of an event"
 msgstr ""
 
-#: internal/commands/events/call.go:115
+#: internal/commands/events/call.go:116
 msgid "the call of the occurrence of this `day`: friday, 2026-12-24; the one now or the next otherwise"
 msgstr ""
 
-#: internal/commands/chats/list.go:56
+#: internal/commands/chats/list.go:57
 msgid "the chats I hid too"
 msgstr ""
 
@@ -14958,7 +14958,7 @@ msgstr ""
 msgid "the deleted ones instead, until they are gone for good"
 msgstr ""
 
-#: internal/commands/notifications/email.go:79
+#: internal/commands/notifications/email.go:80
 msgid "the digest's `mode`: daily, batched or off"
 msgstr ""
 
@@ -15002,7 +15002,7 @@ msgstr ""
 msgid "the header %s is not Key: value"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:111
+#: internal/commands/workspace/hours.go:112
 msgid "the hours of a `day`, or of several: mon=09:00-18:00, mon-fri=..., sat=off; repeatable"
 msgstr ""
 
@@ -15086,7 +15086,7 @@ msgstr ""
 msgid "the messages of this chat are end-to-end encrypted: they can't be searched"
 msgstr ""
 
-#: internal/commands/notifications/email.go:81
+#: internal/commands/notifications/email.go:82
 msgid "the most batched emails a `day`, 1 to 24"
 msgstr ""
 
@@ -15167,16 +15167,16 @@ msgstr ""
 msgid "the occurrence of this `day`: friday, 2026-12-24, 2026-12-24 09:00"
 msgstr ""
 
-#: internal/commands/admin/users.go:214 internal/commands/me/me.go:166
+#: internal/commands/admin/users.go:214 internal/commands/me/me.go:167
 msgid "the one of the device"
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:177
+#: internal/commands/calendar/calendar.go:174
 msgid "the one of this `day`: today (the default), tomorrow, friday, 2026-12-24, +2w..."
 msgstr ""
 
 #: internal/commands/admin/accounts.go:87 internal/commands/me/profile.go:55
-#: internal/commands/workspace/hours.go:133
+#: internal/commands/workspace/hours.go:134
 msgid "the one of this computer"
 msgstr ""
 
@@ -15200,11 +15200,11 @@ msgstr ""
 msgid "the page has no version %d"
 msgstr ""
 
-#: internal/commands/docs/properties.go:534
+#: internal/commands/docs/properties.go:535
 msgid "the pages of this `group` of members"
 msgstr ""
 
-#: internal/commands/docs/properties.go:536
+#: internal/commands/docs/properties.go:537
 msgid "the pages of this `project`'s members"
 msgstr ""
 
@@ -15252,7 +15252,7 @@ msgstr ""
 msgid "the server can't reach %s over TLS"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:149
+#: internal/commands/doctor/remote.go:150
 msgid "the server didn't tell its time"
 msgstr ""
 
@@ -15264,7 +15264,7 @@ msgstr ""
 msgid "the server of %s is too old: it doesn't list its packages"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:159
+#: internal/commands/admin/nodes.go:160
 msgid "the server of %s is too old: it doesn't register the servers of its calls"
 msgstr ""
 
@@ -15272,7 +15272,7 @@ msgstr ""
 msgid "the server shows another key than the one in the code: nothing was sent"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:207
+#: internal/commands/doctor/remote.go:208
 msgid "the session ended"
 msgstr ""
 
@@ -15321,7 +15321,7 @@ msgstr ""
 msgid "the thread of this `message` instead: its number or id"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:118
+#: internal/commands/workspace/hours.go:119
 msgid "the time `zone` of the workspace, such as Europe/Paris"
 msgstr ""
 
@@ -15338,12 +15338,12 @@ msgstr ""
 msgid "the value of %s is not JSON: quote a string as key=value"
 msgstr ""
 
-#: internal/commands/docs/properties.go:330
-#: internal/commands/docs/properties.go:375
+#: internal/commands/docs/properties.go:331
+#: internal/commands/docs/properties.go:376
 msgid "the version `number`, the latest by default"
 msgstr ""
 
-#: internal/commands/calendar/calendar.go:279
+#: internal/commands/calendar/calendar.go:276
 msgid "the workspace"
 msgstr ""
 
@@ -15358,7 +15358,7 @@ msgstr ""
 msgid "their `position`, such as Designer"
 msgstr ""
 
-#: internal/commands/chats/members.go:159
+#: internal/commands/chats/members.go:160
 msgid "their `role`: admin or member"
 msgstr ""
 
@@ -15469,16 +15469,16 @@ msgid "this code expired, or was used: start again on the new device"
 msgstr ""
 
 #: internal/commands/guests/guests.go:82
-#: internal/commands/integrations/integrations.go:87
+#: internal/commands/integrations/integrations.go:88
 #: internal/commands/integrations/log.go:221
 msgid "this command takes no argument"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:156
+#: internal/commands/doctor/remote.go:157
 msgid "this computer is %s ahead of %s"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:152
+#: internal/commands/doctor/remote.go:153
 msgid "this computer is %s behind %s"
 msgstr ""
 
@@ -15634,16 +15634,16 @@ msgstr ""
 msgid "thread of %s marked read"
 msgstr ""
 
-#: internal/agenda/agenda.go:176
+#: internal/agenda/agenda.go:173
 msgid "to answer"
 msgstr ""
 
-#: internal/commands/planning/sprints.go:221
+#: internal/commands/planning/sprints.go:231
 msgid "to come"
 msgstr ""
 
-#: internal/commands/me/setup.go:110 internal/commands/planning/planning.go:117
-#: internal/commands/tasks/tasks.go:133
+#: internal/commands/me/setup.go:110 internal/commands/planning/planning.go:118
+#: internal/commands/tasks/tasks.go:134
 msgid "to do"
 msgstr ""
 
@@ -15651,11 +15651,11 @@ msgstr ""
 msgid "to verify"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:314
+#: internal/commands/reminders/reminders.go:315
 msgid "to-do"
 msgstr ""
 
-#: internal/agenda/draw.go:126 internal/agenda/keys.go:34
+#: internal/agenda/draw.go:123 internal/agenda/keys.go:34
 msgid "today"
 msgstr ""
 
@@ -15695,7 +15695,7 @@ msgstr ""
 msgid "turned off (--no-images)"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:99
+#: internal/commands/reminders/reminders.go:100
 msgid "turned off before sent"
 msgstr ""
 
@@ -15708,7 +15708,7 @@ msgstr ""
 msgid "turns it back on"
 msgstr ""
 
-#: internal/commands/admin/nodes.go:376
+#: internal/commands/admin/nodes.go:384
 msgid "two servers use its key, seen %s: give each its own node, or replace the key"
 msgstr ""
 
@@ -15716,7 +15716,7 @@ msgstr ""
 msgid "type to search"
 msgstr ""
 
-#: internal/commands/e2ee/e2ee.go:234 internal/commands/me/me.go:192
+#: internal/commands/e2ee/e2ee.go:234 internal/commands/me/me.go:193
 #: internal/commands/workspace/helpers.go:19
 msgid "unexpected argument: %s"
 msgstr ""
@@ -15759,15 +15759,15 @@ msgstr ""
 msgid "up to %s"
 msgstr ""
 
-#: internal/commands/events/events.go:200
+#: internal/commands/events/events.go:197
 msgid "up to this `day`, excluded, 366 days after --from at most"
 msgstr ""
 
-#: internal/commands/projects/calendar.go:37
+#: internal/commands/projects/calendar.go:38
 msgid "up to this `day`, excluded: 30 days after --from by default, 366 at most"
 msgstr ""
 
-#: internal/commands/reminders/reminders.go:335
+#: internal/commands/reminders/reminders.go:336
 #: internal/commands/reminders/view.go:136
 msgid "upcoming"
 msgstr ""
@@ -15776,11 +15776,11 @@ msgstr ""
 msgid "update of %s approved"
 msgstr ""
 
-#: internal/commands/doctor/remote.go:133
+#: internal/commands/doctor/remote.go:134
 msgid "update the older one"
 msgstr ""
 
-#: internal/commands/integrations/integrations.go:243
+#: internal/commands/integrations/integrations.go:244
 msgid "update to approve"
 msgstr ""
 
@@ -15834,7 +15834,7 @@ msgstr ""
 msgid "verified"
 msgstr ""
 
-#: internal/commands/docs/properties.go:400
+#: internal/commands/docs/properties.go:401
 msgid "version %d of %s approved"
 msgstr ""
 
@@ -15878,7 +15878,7 @@ msgstr ""
 msgid "webhook of %s resumed"
 msgstr ""
 
-#: internal/commands/integrations/integrations.go:245
+#: internal/commands/integrations/integrations.go:246
 msgid "webhook paused"
 msgstr ""
 
@@ -15898,7 +15898,7 @@ msgstr ""
 msgid "when is in 2h, tomorrow 9:00, friday, 17:30 or 2026-12-24 08:00; a day without a time reminds at 9:00. Without --chat, the reminder stands alone and needs a note."
 msgstr ""
 
-#: internal/commands/notifications/email.go:80
+#: internal/commands/notifications/email.go:81
 msgid "when the daily email goes, as `HH:MM` in my time zone"
 msgstr ""
 
@@ -15918,11 +15918,11 @@ msgstr ""
 msgid "with no: takes the event out of my calendar too"
 msgstr ""
 
-#: internal/commands/integrations/details.go:164
+#: internal/commands/integrations/details.go:168
 msgid "working"
 msgstr ""
 
-#: internal/commands/workspace/hours.go:181
+#: internal/commands/workspace/hours.go:182
 msgid "working hours changed"
 msgstr ""
 
@@ -15930,7 +15930,7 @@ msgstr ""
 msgid "works once"
 msgstr ""
 
-#: internal/commands/auth/auth.go:64 internal/commands/home/views.go:241
+#: internal/commands/auth/auth.go:65 internal/commands/home/views.go:240
 msgid "workspace"
 msgstr ""
 
@@ -16012,18 +16012,18 @@ msgstr ""
 msgid "wrong passphrase for the encryption keys of this machine"
 msgstr ""
 
-#: internal/commands/admin/drivers.go:489 internal/commands/admin/nodes.go:322
-#: internal/commands/calendar/calendar.go:251
+#: internal/commands/admin/drivers.go:489 internal/commands/admin/nodes.go:330
+#: internal/commands/calendar/calendar.go:248
 #: internal/commands/calendar/manage.go:68
 #: internal/commands/calls/backgrounds.go:67 internal/chatview/keys.go:34
-#: internal/commands/chats/chats.go:150 internal/commands/chats/show.go:113
+#: internal/commands/chats/chats.go:151 internal/commands/chats/show.go:113
 #: internal/taskmeta/taskmeta.go:283 internal/commands/docs/sharing.go:639
 #: internal/commands/e2ee/backup.go:101 internal/commands/e2ee/status.go:280
 #: internal/commands/events/answer.go:82 internal/commands/events/answer.go:231
-#: internal/commands/events/events.go:190 internal/commands/events/show.go:128
-#: internal/commands/me/me.go:173
+#: internal/commands/events/events.go:187 internal/commands/events/show.go:128
+#: internal/commands/me/me.go:174
 #: internal/commands/projectgroups/projectgroups.go:321
-#: internal/commands/projects/projects.go:487
+#: internal/commands/projects/projects.go:488
 #: internal/commands/skill/skill.go:99
 msgid "yes"
 msgstr ""
@@ -16032,7 +16032,7 @@ msgstr ""
 msgid "yes, for the new workspaces"
 msgstr ""
 
-#: internal/agenda/draw.go:248 internal/commands/events/show.go:122
+#: internal/agenda/draw.go:245 internal/commands/events/show.go:122
 msgid "yes, joined in the apps"
 msgstr ""
 
@@ -16068,7 +16068,7 @@ msgstr ""
 msgid "½ page up"
 msgstr ""
 
-#: internal/commands/planning/planning.go:155
+#: internal/commands/planning/planning.go:156
 msgid "… %d more: %s"
 msgstr ""
 
@@ -16078,7 +16078,7 @@ msgid_plural "… and %d more"
 msgstr[0] ""
 msgstr[1] ""
 
-#: internal/chatview/draw.go:406
+#: internal/chatview/draw.go:409
 msgid "↓ more below"
 msgstr ""
 
@@ -16086,7 +16086,72 @@ msgstr ""
 msgid "✓ marks what I chose. An anonymous poll doesn't say who voted."
 msgstr ""
 
-#: internal/agenda/span.go:94
+#: internal/i18n/dates.go:84
+msgctxt "date"
+msgid "%[1]s, %[2]s %[3]s, %[4]d"
+msgstr ""
+
+#: internal/i18n/dates.go:99
+msgctxt "date and time"
+msgid "%s at %s"
+msgstr ""
+
+#: internal/i18n/dates.go:81
+msgctxt "first day of a month, in a date"
+msgid "1"
+msgstr ""
+
+#: internal/i18n/dates.go:151
+msgctxt "in a date"
+msgid "Friday"
+msgstr ""
+
+#: internal/i18n/dates.go:150
+msgctxt "in a date"
+msgid "Monday"
+msgstr ""
+
+#: internal/i18n/dates.go:152
+msgctxt "in a date"
+msgid "Saturday"
+msgstr ""
+
+#: internal/i18n/dates.go:150
+msgctxt "in a date"
+msgid "Sunday"
+msgstr ""
+
+#: internal/i18n/dates.go:151
+msgctxt "in a date"
+msgid "Thursday"
+msgstr ""
+
+#: internal/i18n/dates.go:150
+msgctxt "in a date"
+msgid "Tuesday"
+msgstr ""
+
+#: internal/i18n/dates.go:151
+msgctxt "in a date"
+msgid "Wednesday"
+msgstr ""
+
+#: internal/i18n/dates.go:113
 msgctxt "month"
 msgid "May"
+msgstr ""
+
+#: internal/i18n/dates.go:141
+msgctxt "short date, a Go layout"
+msgid "Jan 2, 2006"
+msgstr ""
+
+#: internal/i18n/dates.go:40
+msgctxt "time with seconds, a Go layout"
+msgid "3:04:05 PM"
+msgstr ""
+
+#: internal/i18n/dates.go:145
+msgctxt "time, a Go layout"
+msgid "3:04 PM"
 msgstr ""

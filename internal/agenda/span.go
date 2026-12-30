@@ -59,12 +59,12 @@ func (s Span) Name(loc i18n.Locale, day time.Time) string {
 	from, to := s.Range(day)
 	switch s {
 	case Day:
-		return fmt.Sprintf("%s %s", weekday(loc, from), from.Format(time.DateOnly))
+		return fmt.Sprintf("%s %s", weekday(loc, from), i18n.Day(loc, from))
 	case Month:
-		return fmt.Sprintf("%s %d", monthName(loc, from.Month()), from.Year())
+		return fmt.Sprintf("%s %d", i18n.Month(loc, from.Month()), from.Year())
 	case Week:
 		_, week := from.ISOWeek()
-		return loc.Get("Week %d, %s – %s", week, from.Format(time.DateOnly), to.AddDate(0, 0, -1).Format(time.DateOnly))
+		return loc.Get("Week %d, %s – %s", week, i18n.Day(loc, from), i18n.Day(loc, to.AddDate(0, 0, -1)))
 	}
 	return ""
 }
@@ -87,12 +87,4 @@ func weekday(loc i18n.Locale, day time.Time) string {
 		return loc.Get("Sun")
 	}
 	return ""
-}
-
-func monthName(loc i18n.Locale, m time.Month) string {
-	return [...]string{
-		loc.Get("January"), loc.Get("February"), loc.Get("March"), loc.Get("April"), loc.GetC("month", "May"),
-		loc.Get("June"), loc.Get("July"), loc.Get("August"), loc.Get("September"), loc.Get("October"),
-		loc.Get("November"), loc.Get("December"),
-	}[m-1]
 }

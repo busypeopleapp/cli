@@ -50,7 +50,7 @@ func guestsListCommand(st *app.State) *cli.Command {
 			Empty(loc.Get("No guest."))
 		for _, g := range list {
 			if err = w.Add(
-				g, g.Id.String(), g.Email, g.Name, string(g.State), conversation.Moment(g.CreatedAt),
+				g, g.Id.String(), g.Email, g.Name, string(g.State), conversation.Moment(loc, g.CreatedAt),
 			); err != nil {
 				return err
 			}
@@ -203,8 +203,10 @@ func completeCalls(st *app.State) complete.Func {
 		values := make([]complete.Value, len(list))
 		for i := range list {
 			values[i] = complete.Value{
-				Value:       list[i].Id.String(),
-				Description: strings.TrimSpace(conversation.Moment(list[i].StartedAt) + " " + list[i].StartedByName),
+				Value: list[i].Id.String(),
+				Description: strings.TrimSpace(
+					conversation.Moment(st.Locale, list[i].StartedAt) + " " + list[i].StartedByName,
+				),
 			}
 		}
 		return values, nil

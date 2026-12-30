@@ -24,9 +24,6 @@ import (
 // atOnce is how many calendars are read at the same time.
 const atOnce = 4
 
-// clockFormat is a time of day.
-const clockFormat = "15:04"
-
 // Client reads the calendars of a workspace.
 type Client struct {
 	St *app.State
@@ -121,14 +118,14 @@ func When(loc i18n.Locale, e api.CalendarsOccurrenceOutput) string {
 	start, end := e.Start.Local(), e.End.Local()
 	switch {
 	case e.AllDay && first.Equal(last):
-		return loc.Get("%s, all day", first.Format(time.DateOnly))
+		return loc.Get("%s, all day", i18n.Day(loc, first))
 	case e.AllDay:
-		return fmt.Sprintf("%s – %s", first.Format(time.DateOnly), last.Format(time.DateOnly))
+		return fmt.Sprintf("%s – %s", i18n.Day(loc, first), i18n.Day(loc, last))
 	case first.Equal(last):
-		return fmt.Sprintf("%s %s–%s", first.Format(time.DateOnly), start.Format(clockFormat), end.Format(clockFormat))
+		return fmt.Sprintf("%s %s–%s", i18n.Day(loc, first), i18n.Clock(loc, start), i18n.Clock(loc, end))
 	default:
-		return fmt.Sprintf("%s %s – %s %s", start.Format(time.DateOnly), start.Format(clockFormat),
-			end.Format(time.DateOnly), end.Format(clockFormat))
+		return fmt.Sprintf("%s %s – %s %s", i18n.Day(loc, start), i18n.Clock(loc, start),
+			i18n.Day(loc, end), i18n.Clock(loc, end))
 	}
 }
 

@@ -68,7 +68,7 @@ func emojiListCommand(st *app.State) *cli.Command {
 				if e.CreatedBy != nil {
 					by = names[*e.CreatedBy]
 				}
-				if err = w.Add(e, e.Shortcode, by, conversation.Moment(e.CreatedAt), e.File.String()); err != nil {
+				if err = w.Add(e, e.Shortcode, by, conversation.Moment(loc, e.CreatedAt), e.File.String()); err != nil {
 					return err
 				}
 			}

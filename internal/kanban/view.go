@@ -15,6 +15,7 @@ import (
 	"github.com/charmbracelet/x/ansi"
 	"github.com/google/uuid"
 
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/tui"
 )
 
@@ -509,7 +510,7 @@ func (v *View) cardInfo(t Task) []string {
 		info = append(info, v.person(*t.Assignee))
 	}
 	if t.DueDate != nil {
-		info = append(info, t.DueDate.Local().Format(time.DateOnly))
+		info = append(info, i18n.Day(v.env.Locale, t.DueDate.Local()))
 	}
 	if n := deref(t.SubTasksCount); n > 0 {
 		info = append(info, fmt.Sprintf("%d/%d", deref(t.SubTasksDoneCount), n))
@@ -535,10 +536,10 @@ func (v *View) details() string {
 	fields := []tui.Field{
 		{Label: loc.Get("Column"), Value: c.Name},
 		{Label: loc.Get("Assignee"), Value: v.assignee(t)},
-		{Label: loc.Get("Due"), Value: day(t.DueDate)},
+		{Label: loc.Get("Due"), Value: day(loc, t.DueDate)},
 		{Label: loc.Get("Sub-tasks"), Value: fmt.Sprintf("%d/%d", deref(t.SubTasksDoneCount), deref(t.SubTasksCount))},
 		{Label: loc.Get("Comments"), Value: strconv.FormatInt(t.CommentsCount, 10)},
-		{Label: loc.Get("Created"), Value: t.CreatedAt.Local().Format(time.DateOnly)},
+		{Label: loc.Get("Created"), Value: i18n.Day(loc, t.CreatedAt.Local())},
 	}
 	if t.Sprint != nil {
 		fields = append(fields, tui.Field{Label: loc.Get("Sprint"), Value: strconv.FormatInt(*t.Sprint, 10)})
@@ -602,9 +603,9 @@ func (v *View) person(id uuid.UUID) string {
 	return id.String()[:8]
 }
 
-func day(t *time.Time) string {
+func day(loc i18n.Locale, t *time.Time) string {
 	if t == nil {
 		return "-"
 	}
-	return t.Local().Format(time.DateOnly)
+	return i18n.Day(loc, t.Local())
 }

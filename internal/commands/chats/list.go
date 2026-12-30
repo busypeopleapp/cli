@@ -8,6 +8,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 )
 
 // kinds are the values of --kind.
@@ -105,7 +106,7 @@ func runList(ctx context.Context, st *app.State, cmd *cli.Command) error {
 	}
 	w := st.Printer.List(append([]string{loc.Get("ID")}, columns(st)...)...).Empty(loc.Get("No chat."))
 	for _, c := range chats {
-		if err = w.Add(c, append([]string{c.Id.String()}, row(&c)...)...); err != nil {
+		if err = w.Add(c, append([]string{c.Id.String()}, row(loc, &c)...)...); err != nil {
 			return err
 		}
 	}
@@ -147,10 +148,10 @@ func columns(st *app.State) []string {
 }
 
 // row is a chat in a list, but its id.
-func row(c *listed) []string {
+func row(loc i18n.Locale, c *listed) []string {
 	return []string{
 		c.Label, string(c.Kind), string(c.Visibility), count(c.Unread), count(c.Mentions), count(c.MembersCount),
-		moment(c.LastMessageAt),
+		moment(loc, c.LastMessageAt),
 	}
 }
 

@@ -58,7 +58,7 @@ func pagesListCommand(st *app.State) *cli.Command {
 			w := st.Printer.List(loc.Get("ID"), loc.Get("NAME"), loc.Get("UPDATED")).
 				Empty(loc.Get("No page linked to %s.", number(t.Number)))
 			for _, p := range pages {
-				if err = w.Add(p, p.Id.String(), p.Name, day(&p.UpdatedAt)); err != nil {
+				if err = w.Add(p, p.Id.String(), p.Name, day(loc, &p.UpdatedAt)); err != nil {
 					return err
 				}
 			}

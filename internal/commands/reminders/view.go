@@ -109,7 +109,7 @@ func (v *view) rows() [][]string {
 	now := time.Now()
 	rows := make([][]string, len(v.items))
 	for i, r := range v.items {
-		rows[i] = []string{due(r), what(v.st, r), source(v.st, r), stateOf(v.st, r, now)}
+		rows[i] = []string{due(v.st.Locale, r), what(v.st, r), source(v.st, r), stateOf(v.st, r, now)}
 	}
 	return rows
 }

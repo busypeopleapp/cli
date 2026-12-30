@@ -6,7 +6,6 @@ import (
 	"slices"
 	"strings"
 	"sync"
-	"time"
 
 	"busypeople.tech/server/pkg/api"
 	"github.com/google/uuid"
@@ -14,6 +13,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/paging"
 	"busypeople.tech/cli/internal/tui"
 )
@@ -111,7 +111,7 @@ func (o *opened) memberRow(m member) []string {
 		string(m.Email),
 		role,
 		o.accountText(m.UsersUserOutput),
-		m.Membership.Since.Local().Format(time.DateOnly),
+		i18n.Day(loc, m.Membership.Since.Local()),
 	}
 }
 

@@ -91,7 +91,7 @@ func (h Host) list(st *app.State) *cli.Command {
 				by = b.InvitedBy.Name
 			}
 			if err := w.Add(
-				b, b.Id.String(), b.Name, state(loc, b.State), conversation.Moment(b.InvitedAt), by,
+				b, b.Id.String(), b.Name, state(loc, b.State), conversation.Moment(loc, b.InvitedAt), by,
 			); err != nil {
 				return err
 			}

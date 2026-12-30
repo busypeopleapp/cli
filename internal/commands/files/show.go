@@ -97,7 +97,7 @@ func fields(st *app.State, f *api.FilesFileOutput) []output.Field {
 	if f.Status != string(api.FilesGetParamsStatusReady) {
 		list = append(list, output.Field{Label: loc.Get("Status"), Value: loc.Get("not uploaded yet")})
 	}
-	list = append(list, output.Field{Label: loc.Get("Added"), Value: added(f)})
+	list = append(list, output.Field{Label: loc.Get("Added"), Value: added(loc, f)})
 	if len(f.Variants) > 0 {
 		list = append(list, output.Field{Label: loc.Get("Renditions"), Value: renditions(f)})
 	}

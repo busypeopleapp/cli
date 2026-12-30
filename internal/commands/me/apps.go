@@ -47,7 +47,7 @@ func identitiesListCommand(st *app.State) *cli.Command {
 			w := st.Printer.List(loc.Get("ID"), loc.Get("PROVIDER"), loc.Get("EMAIL"), loc.Get("LINKED"),
 				loc.Get("LAST USED")).Empty(loc.Get("No provider linked."))
 			for _, i := range res.JSON200.List {
-				if err = w.Add(i, i.Id.String(), i.Name, i.Email, conversation.Moment(i.Created),
+				if err = w.Add(i, i.Id.String(), i.Name, i.Email, conversation.Moment(loc, i.Created),
 					moment(st, i.LastUsed)); err != nil {
 					return err
 				}
@@ -156,7 +156,7 @@ func appsListCommand(st *app.State) *cli.Command {
 				loc.Get("LAST USED"), loc.Get("CALLS IN 30 DAYS")).Empty(loc.Get("No connected app."))
 			for _, a := range list {
 				if err = w.Add(a, a.Id.String(), a.Client.Name, strings.Join(a.Scopes, " "),
-					conversation.Moment(a.CreatedAt), moment(st, a.LastUsedAt), count(a.Calls30d)); err != nil {
+					conversation.Moment(loc, a.CreatedAt), moment(st, a.LastUsedAt), count(a.Calls30d)); err != nil {
 					return err
 				}
 			}
@@ -199,8 +199,15 @@ func appsCallsCommand(st *app.State) *cli.Command {
 					if c.Target != nil {
 						target = c.Target.Label
 					}
-					return w.Add(c, c.Id.String(), conversation.Moment(c.CreatedAt), c.Tool, target, string(c.Outcome),
-						deref(c.ErrorMessage))
+					return w.Add(
+						c,
+						c.Id.String(),
+						conversation.Moment(loc, c.CreatedAt),
+						c.Tool,
+						target,
+						string(c.Outcome),
+						deref(c.ErrorMessage),
+					)
 				}); err != nil {
 				return err
 			}
@@ -274,7 +281,7 @@ func completeApps(st *app.State) complete.Func {
 			var values []complete.Value
 			for _, a := range list {
 				values = append(values, refs.Named(a.Id, a.Client.Name,
-					st.Locale.Get("connected on %s", conversation.Moment(a.CreatedAt))))
+					st.Locale.Get("connected on %s", conversation.Moment(st.Locale, a.CreatedAt))))
 			}
 			return values, err
 		})

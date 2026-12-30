@@ -171,7 +171,7 @@ func (o *opened) card(ctx context.Context, st *app.State, t shown) (string, erro
 	}
 	field(loc.Get("Status"), o.state(ctx, st, r))
 	field(loc.Get("Assignee"), o.personName(ctx, t.Project, t.Assignee))
-	field(loc.Get("Due"), day(t.DueDate))
+	field(loc.Get("Due"), day(loc, t.DueDate))
 	field(loc.Get("Milestone"), o.milestoneName(ctx, t.Project, t.Milestone))
 	if t.Sprint != nil {
 		field(loc.Get("Sprint"), strconv.FormatInt(*t.Sprint, 10))
@@ -184,13 +184,13 @@ func (o *opened) card(ctx context.Context, st *app.State, t shown) (string, erro
 	if t.CommentsCount > 0 {
 		field(loc.Get("Comments"), strconv.FormatInt(t.CommentsCount, 10))
 	}
-	created := day(&t.CreatedAt)
+	created := day(loc, &t.CreatedAt)
 	if t.CreatedBy != nil {
 		created = loc.Get("%s by %s", created, o.personName(ctx, t.Project, t.CreatedBy))
 	}
 	field(loc.Get("Created"), created)
-	field(loc.Get("Done"), day(t.CompletedAt))
-	field(loc.Get("Archived"), day(t.ArchivedAt))
+	field(loc.Get("Done"), day(loc, t.CompletedAt))
+	field(loc.Get("Archived"), day(loc, t.ArchivedAt))
 	o.sections(ctx, st, &b, t)
 	return b.String(), nil
 }

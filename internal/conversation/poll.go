@@ -182,7 +182,7 @@ func (t *Text) poll(m *api.ChatsMessageOutput) string {
 	case p.Closed:
 		how = append(how, loc.Get("closed"))
 	case p.ClosesAt != nil:
-		how = append(how, loc.Get("closes %s", Moment(*p.ClosesAt)))
+		how = append(how, loc.Get("closes %s", Moment(t.Locale, *p.ClosesAt)))
 	}
 	if p.OpenOptions && !p.Closed {
 		how = append(how, loc.Get("anyone can add an option"))

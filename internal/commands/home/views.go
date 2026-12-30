@@ -6,7 +6,6 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
-	"time"
 
 	"busypeople.tech/server/pkg/api"
 	tea "charm.land/bubbletea/v2"
@@ -96,7 +95,7 @@ func pulseText(loc i18n.Locale, p api.HomePulseOutput) string {
 			loc.GetN("%d open task", "%d open tasks", int(pr.OpenedTasksCount), pr.OpenedTasksCount))
 		if s := pr.Sprint; s != nil {
 			fmt.Fprintf(&b, " · %s", loc.Get("sprint %d: %d/%d done, %s to %s",
-				s.Number, s.DoneTasksCount, s.TasksCount, s.StartDate, s.EndDate))
+				s.Number, s.DoneTasksCount, s.TasksCount, i18n.ISODay(loc, s.StartDate), i18n.ISODay(loc, s.EndDate)))
 		}
 		b.WriteString("\n")
 	}
@@ -187,7 +186,7 @@ func runReadFirst(ctx context.Context, st *app.State, cmd *cli.Command) error {
 	columns := []string{loc.Get("ID"), loc.Get("NAME"), loc.Get("FROM"), loc.Get("UPDATED")}
 	rows := make([][]string, len(pages))
 	for i, p := range pages {
-		rows[i] = []string{p.Id.String(), p.Name, from(loc, p.From), p.UpdatedAt.Local().Format(time.DateOnly)}
+		rows[i] = []string{p.Id.String(), p.Name, from(loc, p.From), i18n.Day(loc, p.UpdatedAt.Local())}
 	}
 	if env, views := st.Printer.Views(); views && len(pages) > 0 {
 		table := tui.NewTable(env, columns[1:], cellsAfterID(rows)).Title(loc.Get("Read first")).

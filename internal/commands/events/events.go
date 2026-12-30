@@ -59,9 +59,6 @@ const (
 	maxDays  = 366
 )
 
-// momentFormat is a date and time.
-const momentFormat = "2006-01-02 15:04"
-
 // opened is a session on the workspace.
 type opened struct {
 	st     *app.State

@@ -101,9 +101,9 @@ func (o *opened) printList(ctx context.Context, st *app.State, list []api.Docume
 	w := st.Printer.List(columns...).Empty(loc.Get("No reminder."))
 	now := time.Now()
 	for _, r := range list {
-		row := []string{r.Id.String(), due(r), what(st, r), source(st, r), stateOf(st, r, now)}
+		row := []string{r.Id.String(), due(loc, r), what(st, r), source(st, r), stateOf(st, r, now)}
 		if others {
-			row = []string{r.Id.String(), o.name(st, r.User), due(r), what(st, r), stateOf(st, r, now)}
+			row = []string{r.Id.String(), o.name(st, r.User), due(loc, r), what(st, r), stateOf(st, r, now)}
 		}
 		if err := w.Add(r, row...); err != nil {
 			return err
@@ -138,7 +138,10 @@ func completeReminders(st *app.State, others bool) complete.Func {
 		}
 		values := make([]complete.Value, 0, len(list))
 		for _, r := range list {
-			values = append(values, complete.Value{Value: r.Id.String(), Description: due(r) + " " + what(st, r)})
+			values = append(
+				values,
+				complete.Value{Value: r.Id.String(), Description: due(st.Locale, r) + " " + what(st, r)},
+			)
 		}
 		if !others {
 			overdue, errOverdue := o.fetch(ctx, st, pagingAll,
@@ -147,7 +150,10 @@ func completeReminders(st *app.State, others bool) complete.Func {
 				return nil, errOverdue
 			}
 			for _, r := range overdue {
-				values = append(values, complete.Value{Value: r.Id.String(), Description: due(r) + " " + what(st, r)})
+				values = append(
+					values,
+					complete.Value{Value: r.Id.String(), Description: due(st.Locale, r) + " " + what(st, r)},
+				)
 			}
 		}
 		return values, nil

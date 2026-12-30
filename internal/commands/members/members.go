@@ -6,7 +6,6 @@ import (
 	"cmp"
 	"context"
 	"strings"
-	"time"
 
 	"busypeople.tech/server/pkg/api"
 	"github.com/google/uuid"
@@ -14,6 +13,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/session"
@@ -146,7 +146,7 @@ func (o *opened) fields(m member) []output.Field {
 	add(loc.Get("Role"), o.role(m))
 	add(loc.Get("Position"), deref(m.Position))
 	add(loc.Get("Status"), o.status(m))
-	add(loc.Get("Member since"), since(m))
+	add(loc.Get("Member since"), since(loc, m))
 	add(loc.Get("Time zone"), deref(m.TimeZone))
 	if m.Picture != nil {
 		add(loc.Get("Picture"), m.Picture.Id.String())
@@ -207,7 +207,7 @@ func (o *opened) status(m member) string {
 	}
 }
 
-func since(m member) string { return m.Since.Local().Format(time.DateOnly) }
+func since(loc i18n.Locale, m member) string { return i18n.Day(loc, m.Since.Local()) }
 
 // named is how m is named in the commands: their email, the id of a bot.
 func named(m member) string { return cmp.Or(m.Email, m.UserId.String()) }

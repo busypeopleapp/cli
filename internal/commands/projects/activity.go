@@ -11,6 +11,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/paging"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/when"
@@ -84,7 +85,7 @@ func activityCommand(st *app.State) *cli.Command {
 					}, nil
 				},
 				func(a api.ProjectsProjectActivityOutput) error {
-					return w.Add(a, a.CreatedAt.Local().Format("2006-01-02 15:04"), who(st, people, a),
+					return w.Add(a, i18n.Moment(loc, a.CreatedAt.Local()), who(st, people, a),
 						a.Action+" "+a.Subject, details(a))
 				})
 			if err != nil {

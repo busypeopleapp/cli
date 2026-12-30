@@ -99,7 +99,7 @@ func runAdd(ctx context.Context, st *app.State, cmd *cli.Command) error {
 	if err != nil {
 		return st.APIError(o.ws, err)
 	}
-	return st.Printer.Message(res.JSON201, loc.Get("Reminder set for %s", due(*res.JSON201)))
+	return st.Printer.Message(res.JSON201, loc.Get("Reminder set for %s", due(loc, *res.JSON201)))
 }
 
 // setChat sets the chat and message of in from --chat and --message.
@@ -219,7 +219,7 @@ func patchCommand(
 		if err != nil {
 			return err
 		}
-		return st.Printer.Message(r, loc.Get("Reminder of %s: %s", due(r), stateOf(st, r, time.Now())))
+		return st.Printer.Message(r, loc.Get("Reminder of %s: %s", due(loc, r), stateOf(st, r, time.Now())))
 	}
 	return complete.Set(cmd, complete.Spec{Args: []complete.Func{completeReminders(st, false)}})
 }

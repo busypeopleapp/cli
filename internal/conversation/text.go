@@ -128,7 +128,7 @@ func (t *Text) Markdown(messages []api.ChatsMessageOutput, head func(i int) stri
 		if i > 0 {
 			b.WriteString("\n")
 		}
-		title := []string{Moment(m.CreatedAt), number(m.Seq)}
+		title := []string{Moment(t.Locale, m.CreatedAt), number(m.Seq)}
 		if author := t.Author(m); author != "" {
 			title = slices.Insert(title, 0, "**"+Escape(author)+"**")
 		}
@@ -253,8 +253,8 @@ func (t *Text) people(ids []uuid.UUID) string {
 }
 
 // Moment is t in local time.
-func Moment(t time.Time) string {
-	return t.Local().Format("2006-01-02 15:04") //nolint:gosmopolitan // Shown to the user, in their time.
+func Moment(loc i18n.Locale, t time.Time) string {
+	return i18n.Moment(loc, t.Local()) //nolint:gosmopolitan // Shown to the user, in their time.
 }
 
 // Escape keeps the characters of a name Markdown would read as its own.

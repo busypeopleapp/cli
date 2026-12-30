@@ -65,7 +65,7 @@ func getCommand(st *app.State) *cli.Command {
 			for _, p := range list {
 				seen := ""
 				if p.Status == offline && p.LastSeen != nil {
-					seen = conversation.Moment(*p.LastSeen)
+					seen = conversation.Moment(loc, *p.LastSeen)
 				}
 				if err = w.Add(p, p.User.String(), p.Name, string(p.Status), seen); err != nil {
 					return err

@@ -167,7 +167,7 @@ func guestsListCommand(st *app.State) *cli.Command {
 					for _, g := range guests {
 						expires := "-"
 						if g.ExpiresAt != nil {
-							expires = day(*g.ExpiresAt)
+							expires = day(loc, *g.ExpiresAt)
 						}
 						err = w.Add(
 							g,

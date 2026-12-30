@@ -16,6 +16,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/images"
 	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/refs"
@@ -115,7 +116,7 @@ func columns(st *app.State) []string {
 }
 
 func (o *opened) row(i integration) []string {
-	return []string{i.Name, handle(i), o.state(i), day(i.AddedAt), deref(i.Summary)}
+	return []string{i.Name, handle(i), o.state(i), day(o.st.Locale, i.AddedAt), deref(i.Summary)}
 }
 
 // list reads the integrations of the workspace.
@@ -257,7 +258,7 @@ func (o *opened) state(i integration) string {
 	return string(i.State)
 }
 
-func day(t time.Time) string { return t.Local().Format(time.DateOnly) }
+func day(loc i18n.Locale, t time.Time) string { return i18n.Day(loc, t.Local()) }
 
 func deref[T any](p *T) T {
 	if p == nil {

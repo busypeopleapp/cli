@@ -137,7 +137,7 @@ func runList(ctx context.Context, st *app.State, cmd *cli.Command) error {
 				due: t.DueDate, completedAt: t.CompletedAt, archivedAt: t.ArchivedAt, closed: t.Closed,
 			}
 			return w.Add(t, number(t.Number), t.Name, o.state(ctx, st, r),
-				o.personName(ctx, t.Project, t.Assignee), day(t.DueDate))
+				o.personName(ctx, t.Project, t.Assignee), day(loc, t.DueDate))
 		})
 	if err != nil {
 		return st.APIError(o.ws, err)
@@ -389,7 +389,7 @@ func runMine(ctx context.Context, st *app.State, cmd *cli.Command) error {
 				return errKeep
 			}
 			r := row{number: t.Number, project: t.Project.Id, status: t.Status}
-			return w.Add(t, number(t.Number), t.Name, t.Project.Slug, o.state(ctx, st, r), day(t.DueDate))
+			return w.Add(t, number(t.Number), t.Name, t.Project.Slug, o.state(ctx, st, r), day(loc, t.DueDate))
 		})
 	if err != nil && !errors.Is(err, errEnough) {
 		return st.APIError(o.ws, err)

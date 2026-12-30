@@ -49,8 +49,8 @@ func callKeysCommand(st *app.State) *cli.Command {
 				if err = w.Add(
 					k,
 					k.Kind,
-					minute(k.CreatedAt),
-					minute(k.NextRotationAt),
+					minute(loc, k.CreatedAt),
+					minute(loc, k.NextRotationAt),
 					callKeyText(st, k),
 				); err != nil {
 					return err
@@ -82,7 +82,7 @@ func callKeyText(st *app.State, k callKey) string {
 		}
 		return loc.Get("being replaced: waiting for %s", strings.Join(names, ", "))
 	case k.PreviousValidUntil != nil:
-		return loc.Get("in use; the previous one works until %s", minute(k.PreviousValidUntil))
+		return loc.Get("in use; the previous one works until %s", minute(loc, k.PreviousValidUntil))
 	default:
 		return loc.Get("in use")
 	}

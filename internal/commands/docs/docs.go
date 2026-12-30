@@ -17,6 +17,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/session"
 	"busypeople.tech/cli/internal/taskmeta"
@@ -131,8 +132,9 @@ const (
 
 // opened is a session on the workspace.
 type opened struct {
-	ws *session.Workspace
-	r  *refs.Resolver
+	loc i18n.Locale
+	ws  *session.Workspace
+	r   *refs.Resolver
 }
 
 // open opens the workspace's session.
@@ -141,7 +143,7 @@ func open(ctx context.Context, st *app.State) (*opened, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &opened{ws: ws, r: refs.New(st, ws, c)}, nil
+	return &opened{loc: st.Locale, ws: ws, r: refs.New(st, ws, c)}, nil
 }
 
 // usage is the error of a command given the wrong arguments.
@@ -219,8 +221,8 @@ func (o *opened) list(
 }
 
 // day is a time as the lists show it.
-func day(t time.Time) string {
-	return t.Local().Format("2006-01-02 15:04")
+func day(loc i18n.Locale, t time.Time) string {
+	return i18n.Moment(loc, t.Local())
 }
 
 // pageDetails is a page as bp d show prints it in JSON.
@@ -233,11 +235,11 @@ type pageDetails struct {
 }
 
 // trashedAt is when an item went to the trash, as the lists show it.
-func trashedAt(t *time.Time) string {
+func trashedAt(loc i18n.Locale, t *time.Time) string {
 	if t == nil {
 		return "-"
 	}
-	return day(*t)
+	return day(loc, *t)
 }
 
 // withPage runs do on the page the first argument of cmd names, with the

@@ -274,7 +274,8 @@ func (o *opened) named(
 	}
 	times := make([]string, len(list))
 	for i := range list {
-		times[i] = list[i].Start.Local().Format(momentFormat)
+		// As the flag reads them.
+		times[i] = list[i].Start.Local().Format("2006-01-02 15:04")
 	}
 	return nil, app.UsageError{
 		Err: loc.Errorf("several occurrences that day: give the time too, one of %s", strings.Join(times, ", ")),

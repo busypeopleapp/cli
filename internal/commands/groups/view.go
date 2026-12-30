@@ -86,7 +86,8 @@ func (o *opened) membersView(ctx context.Context, env tui.Env, g group, opts pag
 		return err
 	}
 	return tui.Records[member]{ //nolint:wrapcheck // The view's own error.
-		Title: loc.Get("Members of %s", g.Name), Columns: memberColumns(o.st), Row: memberRow, List: list,
+		Title: loc.Get("Members of %s", g.Name), Columns: memberColumns(o.st),
+		Row: func(m member) []string { return memberRow(loc, m) }, List: list,
 		Actions: []tui.RecordAction[member]{
 			{
 				Key: "a", Help: loc.Get("add"), Always: true,
