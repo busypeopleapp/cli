@@ -101,8 +101,8 @@ func showBackup(ctx context.Context, _ *cli.Command, o *opened) error {
 		here = loc.Get("yes")
 	}
 	return o.st.Printer.Object(b, []output.Field{
-		{Label: loc.Get("Made"), Value: conversation.Moment(b.CreatedAt)},
-		{Label: loc.Get("Changed"), Value: conversation.Moment(b.UpdatedAt)},
+		{Label: loc.Get("Made"), Value: conversation.Moment(loc, b.CreatedAt)},
+		{Label: loc.Get("Changed"), Value: conversation.Moment(loc, b.UpdatedAt)},
 		{Label: loc.Get("Kept up to date by this machine"), Value: here},
 	})
 }

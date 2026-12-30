@@ -11,6 +11,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/memberscmd"
 	"busypeople.tech/cli/internal/paging"
 	"busypeople.tech/cli/internal/private"
@@ -102,7 +103,7 @@ func membersListCommand(st *app.State) *cli.Command {
 			w := st.Printer.List(loc.Get("ID"), loc.Get("NAME"), loc.Get("ROLE"), loc.Get("SINCE")).
 				Empty(loc.Get("No member."))
 			for _, m := range list {
-				if err = w.Add(m, m.User.String(), m.Name, string(m.Role), day(m.JoinedAt)); err != nil {
+				if err = w.Add(m, m.User.String(), m.Name, string(m.Role), day(loc, m.JoinedAt)); err != nil {
 					return err
 				}
 			}
@@ -207,7 +208,7 @@ func bansListCommand(st *app.State) *cli.Command {
 			w := st.Printer.List(loc.Get("ID"), loc.Get("NAME"), loc.Get("BY"), loc.Get("SINCE")).
 				Empty(loc.Get("Nobody is banned."))
 			for _, b := range list {
-				if err = w.Add(b, b.User.String(), b.Name, b.BannedByName, day(b.CreatedAt)); err != nil {
+				if err = w.Add(b, b.User.String(), b.Name, b.BannedByName, day(loc, b.CreatedAt)); err != nil {
 					return err
 				}
 			}
@@ -362,6 +363,6 @@ func removeBan(ctx context.Context, c *api.ClientWithResponses, chat, user uuid.
 		ctx, chat, user, &api.ChatsIdBansUserIdDeleteParams{XBusypeopleWorkspace: ws}))
 }
 
-func day(t time.Time) string {
-	return t.Local().Format(time.DateOnly) //nolint:gosmopolitan // Shown to the user, in their time.
+func day(loc i18n.Locale, t time.Time) string {
+	return i18n.Day(loc, t.Local()) //nolint:gosmopolitan // Shown to the user, in their time.
 }

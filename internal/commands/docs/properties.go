@@ -15,6 +15,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/paging"
 	"busypeople.tech/cli/internal/refs"
@@ -216,7 +217,7 @@ func readFirstListCommand(st *app.State) *cli.Command {
 			raw := make([]any, len(pinned))
 			pages := make([]listedPage, len(pinned))
 			for i, d := range pinned {
-				rows[i] = []string{strconv.Itoa(i + 1), d.Id.String(), d.Name, day(d.UpdatedAt)}
+				rows[i] = []string{strconv.Itoa(i + 1), d.Id.String(), d.Name, day(loc, d.UpdatedAt)}
 				raw[i] = d
 				pages[i] = listedPage{id: d.Id, name: d.Name}
 			}
@@ -351,7 +352,7 @@ func approvalsListCommand(st *app.State) *cli.Command {
 						loc.Get("DATE")).Empty(loc.Get("No decision on this version."))
 					for _, a := range res.JSON200.List {
 						err = w.Add(a, strconv.Itoa(int(a.Version)), approver(a, names), a.Decision, deref(a.Note),
-							day(a.CreatedAt))
+							day(loc, a.CreatedAt))
 						if err != nil {
 							return err
 						}
@@ -566,7 +567,7 @@ func (o *opened) propertyFields(ctx context.Context, st *app.State, p *api.Docum
 	}
 	return []output.Field{
 		{Label: loc.Get("Status"), Value: cmp.Or(deref(p.Status), "-")},
-		{Label: loc.Get("Review by"), Value: cmp.Or(deref(p.ReviewDate), "-")},
+		{Label: loc.Get("Review by"), Value: cmp.Or(i18n.ISODay(loc, deref(p.ReviewDate)), "-")},
 		{Label: loc.Get("Reviewers"), Value: cmp.Or(strings.Join(reviewers, ", "), "-")},
 		{Label: loc.Get("Labels"), Value: cmp.Or(strings.Join(labelNames(p.Labels), ", "), "-")},
 		{Label: loc.Get("Template"), Value: yesNo(st, p.Template)},

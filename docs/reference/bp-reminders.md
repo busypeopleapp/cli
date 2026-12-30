@@ -6,7 +6,7 @@ My reminders, and those I set for others
 bp reminders [options] [command [command options]]
 ```
 
-Dates of the pages I see asking to be reminded, first dates of my to-dos, reminders set from chats (/remindme, or by others for me) and those set alone. In interactive mode, a view of the overdue and upcoming ones (or the --state given): f picks the states, d marks done or not, o turns off or back on, Enter opens the page.
+Dates of the pages I see asking to be reminded, first dates of my to-dos, reminders set from chats (/remindme, or by others for me) and those set alone. In interactive mode, a view of the overdue and upcoming ones (or the --state given): f picks the states, d marks done or not, x turns off or back on, Enter shows the details, from which to open the page or the chat, edit it, mark it done or turn it off.
 
 **Flags**
 
@@ -24,7 +24,7 @@ List my reminders, by when they are due
 bp reminders list [options]
 ```
 
-Dates of the pages I see asking to be reminded, first dates of my to-dos, reminders set from chats (/remindme, or by others for me) and those set alone. In interactive mode, a view of the overdue and upcoming ones (or the --state given): f picks the states, d marks done or not, o turns off or back on, Enter opens the page.
+Dates of the pages I see asking to be reminded, first dates of my to-dos, reminders set from chats (/remindme, or by others for me) and those set alone. In interactive mode, a view of the overdue and upcoming ones (or the --state given): f picks the states, d marks done or not, x turns off or back on, Enter shows the details, from which to open the page or the chat, edit it, mark it done or turn it off.
 
 **Flags**
 
@@ -48,6 +48,22 @@ bp reminders count [options]
 |---|---|
 | `--state <states>` | only the reminders in these states: overdue, upcoming, done, sent or disabled (repeated, or comma-separated) |
 
+## bp reminders show (view)
+
+Show a reminder, its description and what it is linked to
+
+```sh
+bp reminders show [options] <reminder id>
+```
+
+One of my reminders, or one I set for someone: its page, its chat or the message it is about come with the address that opens them.
+
+**Flags**
+
+| Flag | Does |
+|---|---|
+| `--web, -W` | opens it in the browser rather than showing it |
+
 ## bp reminders add (set)
 
 Set a reminder, for me or for another member
@@ -56,16 +72,36 @@ Set a reminder, for me or for another member
 bp reminders add [options] <when> [note...]
 ```
 
-when is in 2h, tomorrow 9:00, friday, 17:30 or 2026-12-24 08:00; a day without a time reminds at 9:00. Without --chat, the reminder stands alone and needs a note.
+when is in 2h, tomorrow 9:00, friday, 17:30 or 2026-12-24 08:00; a day without a time reminds at 9:00. Without --chat, the reminder stands alone and needs a note, its title. A description, on several lines if needed, needs one too. The reminder of a private chat takes neither.
 
 **Flags**
 
 | Flag | Does |
 |---|---|
+| `--description <description>` | more about it: a description on several lines, - to read it from stdin |
 | `--for <member>` | the member to remind, me without it |
 | `--chat <chat>` | the chat it is set from, which the member reminded reads |
 | `--message <message>` | the message of the chat it is about: its number or id |
 | `--tz <zone>` | the time zone of when (IANA, Europe/Paris), the local one without it |
+
+## bp reminders edit (update)
+
+Change the text or the date of a reminder I set for myself
+
+```sh
+bp reminders edit [options] <reminder id>
+```
+
+Until it is sent. Only what is given changes. Without a flag, in interactive mode, a form shows what it is now.
+
+**Flags**
+
+| Flag | Does |
+|---|---|
+| `--note <note>` | the new note: its title, up to 140 characters |
+| `--description <description>` | the new description, - to read it from stdin; empty removes it |
+| `--when <date>` | the new date, as bp rem add reads it, in the time zone of the reminder; a day alone reminds at 9:00 |
+| `--tz <zone>` | the new time zone (IANA, Europe/Paris) |
 
 ## bp reminders done
 

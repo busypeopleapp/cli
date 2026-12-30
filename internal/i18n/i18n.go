@@ -23,6 +23,11 @@ const DefaultDomain = "default"
 type Locale interface {
 	// Code is the locale's code, like fr_FR.
 	Code() string
+	// LocalDates is whether dates and times are written as people of the
+	// locale do, rather than in ISO, for scripts: ISO until SetLocalDates.
+	LocalDates() bool
+	// SetLocalDates sets LocalDates, before anything is written.
+	SetLocalDates(local bool)
 	// Get translates msgid; vars format it like fmt.Sprintf.
 	Get(msgid string, vars ...any) string
 	// GetC translates msgid in a context.
@@ -93,10 +98,20 @@ func Load(data fs.FS, code string) (Locale, error) {
 type locale struct {
 	code    string
 	domains map[string]*gotext.Po
+	// localDates is LocalDates.
+	localDates bool
 }
 
 func (l *locale) Code() string {
 	return l.code
+}
+
+func (l *locale) LocalDates() bool {
+	return l.localDates
+}
+
+func (l *locale) SetLocalDates(local bool) {
+	l.localDates = local
 }
 
 func (l *locale) Get(msgid string, vars ...any) string {

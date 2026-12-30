@@ -26,6 +26,7 @@ type SignedIn struct {
 	mu       sync.Mutex
 	calls    []Call
 	bodies   []string
+	answers  map[string]given
 }
 
 // Call is a request Answer recorded: its method, path, query and JSON body,
@@ -34,6 +35,12 @@ type SignedIn struct {
 type Call struct {
 	Method, Path, Query string
 	Body                map[string]any
+}
+
+// given is what a route gives: see SignedIn.Answer.
+type given struct {
+	status int
+	out    any
 }
 
 // SignIn seeds a fake instance and signs in to its workspace team, with
@@ -60,8 +67,16 @@ func (s *SignedIn) Run(t *testing.T, args ...string) (int, string, string) {
 
 // Answer records the requests of pattern and answers them with status and
 // out, or no body when out is nil. An out that is a func(*http.Request)
-// any gives the answer to each request.
+// any gives the answer to each request. Answering a pattern again replaces
+// its answer.
 func (s *SignedIn) Answer(pattern string, status int, out any) {
+	s.mu.Lock()
+	_, known := s.answers[pattern]
+	s.answers[pattern] = given{status: status, out: out}
+	s.mu.Unlock()
+	if known {
+		return
+	}
 	s.Instance.Handle(pattern, func(w http.ResponseWriter, r *http.Request) {
 		data, _ := io.ReadAll(r.Body)
 		var body map[string]any
@@ -77,16 +92,17 @@ func (s *SignedIn) Answer(pattern string, status int, out any) {
 		s.mu.Lock()
 		s.calls = append(s.calls, Call{Method: r.Method, Path: r.URL.Path, Query: r.URL.RawQuery, Body: body})
 		s.bodies = append(s.bodies, string(data))
+		a := s.answers[pattern]
 		s.mu.Unlock()
-		if out == nil {
-			w.WriteHeader(status)
+		if a.out == nil {
+			w.WriteHeader(a.status)
 			return
 		}
-		if of, ok := out.(func(r *http.Request) any); ok {
-			writeJSON(w, status, of(r))
+		if of, ok := a.out.(func(r *http.Request) any); ok {
+			writeJSON(w, a.status, of(r))
 			return
 		}
-		writeJSON(w, status, out)
+		writeJSON(w, a.status, a.out)
 	})
 }
 
@@ -126,6 +142,7 @@ func signIn(t *testing.T, in *Instance, commands []app.CommandFunc) *SignedIn {
 		Sys:      System{Transport: in.Transport(), OpenURL: in.Browser(), Keyring: &Keyring{}},
 		Env:      map[string]string{"BP_CONFIG_DIR": t.TempDir(), "BP_CACHE_DIR": t.TempDir()},
 		commands: commands,
+		answers:  map[string]given{},
 	}
 	code, _, stderr := s.Run(t, "auth", "ws", "http://team.example.com")
 	require.Equal(t, exitcode.OK, code, stderr)

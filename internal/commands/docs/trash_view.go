@@ -113,10 +113,10 @@ func (v *trashView) show(trash *api.DocumentsTrashOutput) {
 	v.items = v.items[:0]
 	for _, f := range trash.Folders {
 		v.items = append(v.items,
-			trashed{id: f.Id, name: f.Name + refs.PathSeparator, folder: true, at: trashedAt(f.TrashedAt)})
+			trashed{id: f.Id, name: f.Name + refs.PathSeparator, folder: true, at: trashedAt(v.st.Locale, f.TrashedAt)})
 	}
 	for _, d := range trash.Documents {
-		v.items = append(v.items, trashed{id: d.Id, name: d.Name, at: trashedAt(d.TrashedAt)})
+		v.items = append(v.items, trashed{id: d.Id, name: d.Name, at: trashedAt(v.st.Locale, d.TrashedAt)})
 	}
 	rows := make([][]string, len(v.items))
 	for i, item := range v.items {

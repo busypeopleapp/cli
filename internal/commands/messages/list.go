@@ -180,7 +180,7 @@ func (o *opened) row(w *output.ListWriter, raw any, m *api.ChatsMessageOutput) e
 		raw,
 		m.Id.String(),
 		number(m.Seq),
-		conversation.Moment(m.CreatedAt),
+		conversation.Moment(o.st.Locale, m.CreatedAt),
 		o.text.Author(m),
 		o.text.Line(m, wholeLine),
 	)

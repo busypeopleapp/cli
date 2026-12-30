@@ -14,6 +14,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/paging"
 )
 
@@ -176,7 +177,8 @@ func CompleteSprints(st *app.State, from ...ProjectSource) complete.Func {
 			for _, s := range paging.Body(res.JSON200, res.JSON206).List {
 				if !s.Closed {
 					values = append(values, complete.Value{
-						Value: strconv.FormatInt(s.Number, 10), Description: s.StartDate + " - " + s.EndDate,
+						Value:       strconv.FormatInt(s.Number, 10),
+						Description: i18n.ISODay(st.Locale, s.StartDate) + " - " + i18n.ISODay(st.Locale, s.EndDate),
 					})
 				}
 			}

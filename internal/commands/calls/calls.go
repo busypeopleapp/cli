@@ -139,7 +139,7 @@ func listCommand(st *app.State) *cli.Command {
 			if c.EndedAt != nil {
 				lasted = c.EndedAt.Sub(c.StartedAt).Round(time.Second).String()
 			}
-			if err = w.Add(c, c.Id.String(), conversation.Moment(c.StartedAt), lasted, string(c.Kind),
+			if err = w.Add(c, c.Id.String(), conversation.Moment(loc, c.StartedAt), lasted, string(c.Kind),
 				c.StartedByName, strings.Join(names(c, false), ", "), deref(c.EndReason)); err != nil {
 				return err
 			}
@@ -163,7 +163,7 @@ func currentCommand(st *app.State) *cli.Command {
 			{Label: loc.Get("Call"), Value: c.Id.String()},
 			{Label: loc.Get("Chat"), Value: o.label},
 			{Label: loc.Get("Kind"), Value: string(c.Kind)},
-			{Label: loc.Get("Started"), Value: conversation.Moment(c.StartedAt)},
+			{Label: loc.Get("Started"), Value: conversation.Moment(loc, c.StartedAt)},
 			{Label: loc.Get("By"), Value: c.StartedByName},
 			{Label: loc.Get("In it"), Value: strings.Join(names(c, true), ", ")},
 		}

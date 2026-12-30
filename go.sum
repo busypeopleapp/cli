@@ -2,8 +2,8 @@
 4d63.com/gocheckcompilerdirectives v1.4.0/go.mod h1:9ZOAiMOjqC/nRwci2fcUXVHUNLG/cH6r6rhUh+jTFtQ=
 4d63.com/gochecknoglobals v0.2.2 h1:H1vdnwnMaZdQW/N+NrkT1SZMTBmcwHe9Vq8lJcYYTtU=
 4d63.com/gochecknoglobals v0.2.2/go.mod h1:lLxwTQjL5eIesRbvnzIP3jZtG140FnTdz+AlMa+ogt0=
-busypeople.tech/server/pkg/api v1.16.0 h1:VZ+LQs09cqSwJinMaeHjiiyaEw7HT9eC5yGuG4+5yBk=
-busypeople.tech/server/pkg/api v1.16.0/go.mod h1:mrAyM4/gULommVsaCK2LQAJjVhotgLJR8ZPcsJHAl1Y=
+busypeople.tech/server/pkg/api v1.18.1-0.20261230120133-4f980857c02d h1:6pMH/q6f2FSFvVOWbL/fG7w4qJk2QinkN49oL+TlyKo=
+busypeople.tech/server/pkg/api v1.18.1-0.20261230120133-4f980857c02d/go.mod h1:mrAyM4/gULommVsaCK2LQAJjVhotgLJR8ZPcsJHAl1Y=
 busypeople.tech/server/pkg/e2ee v1.16.0 h1:y/yze5G0TvRL8qLLjYQEoGt175mhjMVTsy7rNTxgedE=
 busypeople.tech/server/pkg/e2ee v1.16.0/go.mod h1:Tfa5PwJh8RXFr9Gw/iVCFidZe4l4uKufo/gqk38YxPY=
 busypeople.tech/server/pkg/realtime v1.16.0 h1:hp4CddUYMfi/6SaTpcV5kGIOOK61w6+U3iFux9fnDTo=

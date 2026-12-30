@@ -13,7 +13,8 @@ import (
 )
 
 // Pager is a full-screen view of long text, such as rendered Markdown:
-// the arrows, the page keys, g and G scroll, q or Esc quits.
+// the arrows, the page keys, g and G scroll, q or Esc quits. Keys can act on
+// what it shows (Actions).
 type Pager struct {
 	env      Env
 	keys     Keys
@@ -21,6 +22,8 @@ type Pager struct {
 	title    string
 	vp       viewport.Model
 	pictures []Picture
+	actions  []Action
+	status   StatusMsg
 	width    int
 	height   int
 }
@@ -73,6 +76,21 @@ func (p *Pager) Wrap() *Pager {
 	return p
 }
 
+// Actions adds keys acting on what the pager shows: they run with the row -1,
+// and take their key from the scrolling ones. A StatusMsg shows what they did,
+// until the next key.
+func (p *Pager) Actions(actions ...Action) *Pager {
+	p.actions = append(p.actions, actions...)
+	return p
+}
+
+// QuitHelp sets what the help line says q does, when the pager is part of a
+// model that goes back to something else.
+func (p *Pager) QuitHelp(does string) *Pager {
+	p.keys.Quit.SetHelp(p.keys.Quit.Help().Key, does)
+	return p
+}
+
 // Init starts nothing.
 func (p *Pager) Init() tea.Cmd {
 	return nil
@@ -84,10 +102,23 @@ func (p *Pager) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 	case tea.WindowSizeMsg:
 		p.resize(msg.Width, msg.Height)
 		return p, nil
+	case StatusMsg:
+		p.status = msg
+		return p, nil
 	case tea.KeyPressMsg:
-		switch {
-		case key.Matches(msg, p.keys.Quit):
+		p.status = StatusMsg{}
+		if key.Matches(msg, p.keys.Quit) {
 			return p, tea.Quit
+		}
+		for _, a := range p.actions {
+			if key.Matches(msg, a.Key) {
+				if a.Enabled != nil && !a.Enabled(-1) {
+					return p, nil
+				}
+				return p, a.Run(-1)
+			}
+		}
+		switch {
 		case key.Matches(msg, p.keys.Top):
 			p.vp.GotoTop()
 			return p, nil
@@ -110,20 +141,36 @@ func (p *Pager) View() tea.View {
 	}
 	sb.WriteString(p.vp.View())
 	sb.WriteString("\n")
-	percent := p.env.Locale.Get("%d%%", int(p.vp.ScrollPercent()*100))
-	sb.WriteString(p.env.Theme.Faint().Render(percent))
-	sb.WriteString("  ")
-	line := p.help.ShortHelpView(
-		[]key.Binding{p.keys.Quit, p.keys.Up, p.keys.Down, p.keys.PageDn, p.keys.Top, p.keys.Bottom},
-	)
-	if p.width > 0 {
-		line = ansi.Truncate(line, max(p.width-lipgloss.Width(percent)-2, 0), "…")
-	}
-	sb.WriteString(line)
+	sb.WriteString(p.footer())
 	v := tea.NewView(sb.String())
 	v.AltScreen = true
 	v.Images = p.images()
 	return v
+}
+
+// footer is how far the text is scrolled, or the status, then the help.
+func (p *Pager) footer() string {
+	said := p.env.Theme.Faint().Render(p.env.Locale.Get("%d%%", int(p.vp.ScrollPercent()*100)))
+	if p.status.Text != "" {
+		text := p.status.Text
+		if p.width > 0 {
+			text = ansi.Truncate(text, p.width, "…")
+		}
+		said = statusStyle(p.env.Theme, p.status.Level).Render(text)
+	}
+	bindings := []key.Binding{p.keys.Quit}
+	for _, a := range p.actions {
+		if a.Enabled == nil || a.Enabled(-1) {
+			bindings = append(bindings, a.Key)
+		}
+	}
+	line := p.help.ShortHelpView(
+		append(bindings, p.keys.Up, p.keys.Down, p.keys.PageDn, p.keys.Top, p.keys.Bottom),
+	)
+	if p.width > 0 {
+		line = ansi.Truncate(line, max(p.width-lipgloss.Width(said)-2, 0), "…")
+	}
+	return said + "  " + line
 }
 
 // images are the pictures on the screen, cut to the text's rows.

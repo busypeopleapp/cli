@@ -23,14 +23,14 @@ bp n email set --digest daily --at 08:30
   - **Sentences:** they follow the web app's wording, one per kind. They name no subject, because that would take one call per notification; an unknown kind shows the kind itself.
   - **JSON:** the API's notifications, each with its `text`.
   - **Interactive mode:** a `tui.Table`.
-    - Enter opens what the notification is about as Markdown in glow's reader (`output.Printer.OpenMarkdown`), ctrl+o as a preview, its pictures drawn, until Enter (`PrintMarkdown`): the task (its name and description) or the page. Otherwise it shows the sentence and the date. Both also mark the notification read.
+    - Enter opens what the notification is about as Markdown in glow's reader (`output.Printer.OpenMarkdown`), ctrl+o as a preview, its pictures drawn, until Enter (`PrintMarkdown`): the task (its name and description) or the page. Otherwise, as for the reminder of a date in a comment, it shows the sentence, the date and, for a reminder, the excerpt of its description. Both also mark the notification read.
     - `c` copies the bp command that shows the subject to the clipboard (OSC 52). The footer says what was copied (green), that there is nothing to copy (blue), or the error (red). Some of these commands come with later milestones, all before publication.
       - Tasks: `bp t c ls <n>` for a comment, `bp p show <project>` for several assigned at once, `bp t show <n>` otherwise.
       - Pages: `bp d comments ls`, `bp d approvals ls` or `bp d show <page>`.
       - Events: `bp ev show <event>` (with `--occurrence`), or `bp ev call show` for a guest waiting or a bot that didn't join its call.
       - Calls of chats: `bp calls current <chat>`, for a bot that didn't join.
       - Exports: `bp me export download <export>` or `bp me export ls`.
-      - Reminders: `bp rem ls`. Emoji: `bp wsp emoji ls`.
+      - Reminders: `bp rem show <id>`, or `bp rem ls` for older notifications, which don't name theirs. Emoji: `bp wsp emoji ls`.
       - Integrations: `bp int approve`, `bp int webhook resume` or `bp int show`.
     - `q` goes back to the list, then quits.
 - **Watch** (`w`): prints the notifications that come after it started, the oldest first, until Ctrl+C. A `notification` frame only carries a kind, so [`live`](../../live/README.md) has the list read again: nothing is missed over a lost connection, and a server without realtime is read every 5 s. It marks nothing read, and refuses `--json`, whose document would never end (`--jsonl`).

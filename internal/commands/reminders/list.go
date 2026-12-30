@@ -12,10 +12,13 @@ import (
 	"busypeople.tech/cli/internal/complete"
 )
 
+// verbList is the name of bp rem ls, and of the commands that list comments.
+const verbList = "list"
+
 func listCommand(st *app.State) *cli.Command {
 	loc := st.Locale
 	return complete.Set(&cli.Command{
-		Name:        "list",
+		Name:        verbList,
 		Aliases:     []string{"ls"},
 		Usage:       loc.Get("List my reminders, by when they are due"),
 		Description: listDescription(st),
@@ -32,7 +35,7 @@ func listFlags(st *app.State) []cli.Flag {
 // listDescription describes bp reminders and bp rem ls.
 func listDescription(st *app.State) string {
 	return st.Locale.Get(
-		"Dates of the pages I see asking to be reminded, first dates of my to-dos, reminders set from chats (/remindme, or by others for me) and those set alone. In interactive mode, a view of the overdue and upcoming ones (or the --state given): f picks the states, d marks done or not, o turns off or back on, Enter opens the page.",
+		"Dates of the pages I see asking to be reminded, first dates of my to-dos, reminders set from chats (/remindme, or by others for me) and those set alone. In interactive mode, a view of the overdue and upcoming ones (or the --state given): f picks the states, d marks done or not, x turns off or back on, Enter shows the details, from which to open the page or the chat, edit it, mark it done or turn it off.",
 	)
 }
 
@@ -61,15 +64,12 @@ func runList(ctx context.Context, st *app.State, cmd *cli.Command, others bool) 
 			return err
 		}
 	}
+	if env, views := st.Printer.Views(); views && !others {
+		return showView(ctx, st, env, opts.Options, picked)
+	}
 	o, err := open(ctx, st)
 	if err != nil {
 		return err
-	}
-	if env, views := st.Printer.Views(); views && !others {
-		if len(picked) == 0 {
-			picked = viewStates
-		}
-		return o.view(ctx, st, env, opts.Options, picked)
 	}
 	var list []api.DocumentsReminderOutput
 	if others {
@@ -101,9 +101,9 @@ func (o *opened) printList(ctx context.Context, st *app.State, list []api.Docume
 	w := st.Printer.List(columns...).Empty(loc.Get("No reminder."))
 	now := time.Now()
 	for _, r := range list {
-		row := []string{r.Id.String(), due(r), what(st, r), source(st, r), stateOf(st, r, now)}
+		row := []string{r.Id.String(), due(loc, r), o.what(st, r), o.source(st, r), stateOf(st, r, now)}
 		if others {
-			row = []string{r.Id.String(), o.name(st, r.User), due(r), what(st, r), stateOf(st, r, now)}
+			row = []string{r.Id.String(), o.name(st, r.User), due(loc, r), o.what(st, r), stateOf(st, r, now)}
 		}
 		if err := w.Add(r, row...); err != nil {
 			return err
@@ -123,31 +123,66 @@ func (o *opened) name(st *app.State, id uuid.UUID) string {
 // completeReminders completes the ids of the user's reminders not done
 // yet, or with others of those they set for others, with when and what.
 func completeReminders(st *app.State, others bool) complete.Func {
+	return completeKept(st, !others, others, func(api.DocumentsReminderOutput) bool { return true })
+}
+
+// completeShown completes all of them: the user's, then those they set for
+// others.
+func completeShown(st *app.State) complete.Func {
+	return completeKept(st, true, true, func(api.DocumentsReminderOutput) bool { return true })
+}
+
+// completeEditable completes the user's reminders set from a chat or alone,
+// and not sent. Who set them is left to the server.
+func completeEditable(st *app.State) complete.Func {
+	return completeKept(st, true, false, func(r api.DocumentsReminderOutput) bool {
+		return !r.Sent && (r.Source == sourceChat || r.Source == sourceNote)
+	})
+}
+
+// kept is a list completion reads: the user's reminders in a state, or
+// those they set for others.
+type kept struct {
+	state  *string
+	others bool
+}
+
+// completeKept completes the ids of the reminders that keep takes: the
+// user's, upcoming then overdue, when mine, and those they set for others
+// when others.
+func completeKept(
+	st *app.State,
+	mine, others bool,
+	keep func(r api.DocumentsReminderOutput) bool,
+) complete.Func {
 	return func(ctx context.Context, _ *cli.Command) ([]complete.Value, error) {
 		o, err := open(ctx, st)
 		if err != nil {
 			return nil, err
 		}
-		var s *string
-		if !others {
-			s = new(string(api.DocumentsRemindersGetParamsStateUpcoming))
+		var lists []kept
+		if mine {
+			lists = append(lists,
+				kept{state: new(string(api.DocumentsRemindersGetParamsStateUpcoming))},
+				kept{state: new(string(api.DocumentsRemindersGetParamsStateOverdue))},
+			)
 		}
-		list, err := o.fetch(ctx, st, pagingAll, s, others)
-		if err != nil {
-			return nil, err
+		if others {
+			lists = append(lists, kept{others: true})
 		}
-		values := make([]complete.Value, 0, len(list))
-		for _, r := range list {
-			values = append(values, complete.Value{Value: r.Id.String(), Description: due(r) + " " + what(st, r)})
-		}
-		if !others {
-			overdue, errOverdue := o.fetch(ctx, st, pagingAll,
-				new(string(api.DocumentsRemindersGetParamsStateOverdue)), false)
-			if errOverdue != nil {
-				return nil, errOverdue
+		var values []complete.Value
+		for _, l := range lists {
+			list, errFetch := o.fetch(ctx, st, pagingAll, l.state, l.others)
+			if errFetch != nil {
+				return nil, errFetch
 			}
-			for _, r := range overdue {
-				values = append(values, complete.Value{Value: r.Id.String(), Description: due(r) + " " + what(st, r)})
+			for _, r := range list {
+				if keep(r) {
+					values = append(
+						values,
+						complete.Value{Value: r.Id.String(), Description: due(st.Locale, r) + " " + o.what(st, r)},
+					)
+				}
 			}
 		}
 		return values, nil

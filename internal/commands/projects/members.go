@@ -3,7 +3,6 @@ package projects
 import (
 	"context"
 	"strings"
-	"time"
 
 	"busypeople.tech/server/pkg/api"
 	"github.com/google/uuid"
@@ -11,6 +10,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/memberscmd"
 	"busypeople.tech/cli/internal/paging"
 	"busypeople.tech/cli/internal/refs"
@@ -103,7 +103,7 @@ func membersListCommand(st *app.State) *cli.Command {
 			err = paging.Fetch(ctx, opts.Options, membersPage(r, p.Id, params),
 				func(m api.ProjectsProjectMemberOutput) error {
 					return w.Add(m, m.Email, refs.PersonName(m.FirstName, m.LastName, m.Nickname, m.Email),
-						yesNo(st, m.IsAdmin), through(st, m), m.Since.Local().Format(time.DateOnly))
+						yesNo(st, m.IsAdmin), through(st, m), i18n.Day(loc, m.Since.Local()))
 				})
 			if err != nil {
 				return st.APIError(ws, err)

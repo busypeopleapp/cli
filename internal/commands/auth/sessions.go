@@ -63,7 +63,7 @@ func listCommand(st *app.State) *cli.Command {
 					name = loc.Get("%s (alias %s)", ws.Name, ws.Alias)
 				}
 				if err = w.Add(Item{Workspace: ws, Current: current},
-					ws.Host, name, ws.Email, kind(st, &ws), date(ws.Expires), mark); err != nil {
+					ws.Host, name, ws.Email, kind(st, &ws), date(loc, ws.Expires), mark); err != nil {
 					return err
 				}
 			}
@@ -152,7 +152,7 @@ func statusCommand(st *app.State) *cli.Command {
 				{Label: loc.Get("Workspace"), Value: loc.Get("%s (%s)", name, ws.Host)},
 				{Label: loc.Get("User"), Value: user},
 				{Label: loc.Get("Signed in with"), Value: status.Method},
-				{Label: loc.Get("Expires"), Value: date(status.Expires)},
+				{Label: loc.Get("Expires"), Value: date(loc, status.Expires)},
 				{Label: loc.Get("Server"), Value: loc.Get("%s, version %s", ws.APIURL, status.ServerVersion)},
 			})
 		},
@@ -185,7 +185,7 @@ func refreshCommand(st *app.State) *cli.Command {
 			if err = list.Save(st.ConfigDir); err != nil {
 				return err
 			}
-			return st.Printer.Message(ws, loc.Get("Session of %s refreshed, until %s", ws.Host, date(ws.Expires)))
+			return st.Printer.Message(ws, loc.Get("Session of %s refreshed, until %s", ws.Host, date(loc, ws.Expires)))
 		},
 	}, workspaceArg(st))
 }

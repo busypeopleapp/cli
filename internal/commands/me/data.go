@@ -104,9 +104,9 @@ func exportListCommand(st *app.State) *cli.Command {
 					size = blocks.Size(loc, *e.SizeBytes)
 				}
 				if e.ExpiresAt != nil {
-					until = conversation.Moment(*e.ExpiresAt)
+					until = conversation.Moment(loc, *e.ExpiresAt)
 				}
-				if err = w.Add(e, e.Id.String(), e.WorkspaceName, conversation.Moment(e.RequestedAt),
+				if err = w.Add(e, e.Id.String(), e.WorkspaceName, conversation.Moment(loc, e.RequestedAt),
 					exportStatus(st, e.Status), size, until); err != nil {
 					return err
 				}
@@ -263,7 +263,7 @@ func completeExports(st *app.State) complete.Func {
 				if e.Status == exportReady {
 					values = append(values, complete.Value{
 						Value:       e.Id.String(),
-						Description: joined(", ", e.WorkspaceName, conversation.Moment(e.RequestedAt)),
+						Description: joined(", ", e.WorkspaceName, conversation.Moment(st.Locale, e.RequestedAt)),
 					})
 				}
 			}

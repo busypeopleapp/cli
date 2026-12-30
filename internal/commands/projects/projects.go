@@ -13,6 +13,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/paging"
 	"busypeople.tech/cli/internal/refs"
@@ -195,7 +196,7 @@ func listAll(
 				count(p.MembersCount),
 			}
 			if archived != archivedHide {
-				cells = append(cells, date(p.ArchivedAt))
+				cells = append(cells, date(loc, p.ArchivedAt))
 			}
 			return w.Add(p, cells...)
 		})
@@ -262,7 +263,7 @@ func showCommand(st *app.State) *cli.Command {
 				{Label: loc.Get("Description"), Value: deref(p.Description)},
 				{Label: loc.Get("Group"), Value: groupName(p)},
 				{Label: loc.Get("Private"), Value: yesNo(st, p.Private)},
-				{Label: loc.Get("Archived"), Value: date(p.ArchivedAt)},
+				{Label: loc.Get("Archived"), Value: date(loc, p.ArchivedAt)},
 				{Label: loc.Get("Members"), Value: loc.Get("%d, %d admins", p.MembersCount, p.AdminsCount)},
 				{Label: loc.Get("Open tasks"), Value: count(p.OpenedTasksCount)},
 				{Label: loc.Get("Task statuses"), Value: statuses},
@@ -475,11 +476,11 @@ func count(n int64) string {
 }
 
 // date is the day of t in local time, - without one.
-func date(t *time.Time) string {
+func date(loc i18n.Locale, t *time.Time) string {
 	if t == nil {
 		return "-"
 	}
-	return t.Local().Format(time.DateOnly)
+	return i18n.Day(loc, t.Local())
 }
 
 func yesNo(st *app.State, b bool) string {

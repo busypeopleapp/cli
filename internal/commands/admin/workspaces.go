@@ -3,7 +3,6 @@ package admin
 import (
 	"context"
 	"strings"
-	"time"
 
 	"busypeople.tech/server/pkg/api"
 	"github.com/google/uuid"
@@ -11,6 +10,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/paging"
 )
@@ -139,7 +139,7 @@ func (o *opened) stateText(w workspace, l *labels) string {
 	loc := o.st.Locale
 	if w.DeletedAt != nil {
 		return loc.Get("deleted, kept until %s",
-			w.DeletedAt.AddDate(0, 0, l.purgeDays).Local().Format(time.DateOnly))
+			i18n.Day(loc, w.DeletedAt.AddDate(0, 0, l.purgeDays).Local()))
 	}
 	switch api.WorkspacesPatchIDInputState(w.State) {
 	case api.WorkspacesPatchIDInputStateReadOnly:
@@ -204,7 +204,7 @@ func (o *opened) workspaceFields(w workspace, l *labels) []output.Field {
 	)
 	if w.DeletedAt != nil {
 		fields = append(fields, output.Field{
-			Label: loc.Get("Deleted"), Value: w.DeletedAt.Local().Format(time.DateOnly),
+			Label: loc.Get("Deleted"), Value: i18n.Day(loc, w.DeletedAt.Local()),
 		})
 	}
 	if w.Managed {

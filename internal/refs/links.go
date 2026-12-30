@@ -120,9 +120,31 @@ func (r *Resolver) PageLink(id uuid.UUID) Link {
 	return Link{Kind: KindPage, ID: id.String(), URL: r.WebLink("/docs/" + id.String() + "/open")}
 }
 
+// BlockLink is PageLink, at a block of the page: its busypeople.id, or nil
+// for the page alone.
+func (r *Resolver) BlockLink(page uuid.UUID, block *uuid.UUID) Link {
+	link := r.PageLink(page)
+	if block != nil {
+		link.URL += "#block-" + block.String()
+	}
+	return link
+}
+
 // ChatLink is the web page of the chat id.
 func (r *Resolver) ChatLink(id uuid.UUID) Link {
 	return Link{Kind: KindChat, ID: id.String(), URL: r.WebLink("/chats/" + id.String())}
+}
+
+// MessageLink is the web page of the chat of m, at m: a reply shows in its
+// thread, opened at the first message of it.
+func (r *Resolver) MessageLink(m *api.ChatsMessageOutput) Link {
+	link := r.ChatLink(m.Chat)
+	if m.ThreadRoot != nil {
+		link.URL += "?message=" + m.ThreadRoot.String() + "&thread=" + m.ThreadRoot.String()
+	} else {
+		link.URL += "?message=" + m.Id.String()
+	}
+	return link
 }
 
 // RemindersLink is the web page of the user's reminders.

@@ -11,6 +11,7 @@ import (
 	"github.com/urfave/cli/v3"
 
 	"busypeople.tech/cli/internal/app"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/live"
 	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/paging"
@@ -90,7 +91,7 @@ func (w *watcher) read(ctx context.Context) error {
 		if err = w.rows.Add(
 			item,
 			n.Id.String(),
-			n.CreatedAt.Local().Format("2006-01-02 15:04"),
+			i18n.Moment(w.st.Locale, n.CreatedAt.Local()),
 			item.Text,
 		); err != nil {
 			return err

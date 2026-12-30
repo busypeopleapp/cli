@@ -95,3 +95,30 @@ func TestInvalidOptions(t *testing.T) {
 	_, err = output.New(&bytes.Buffer{}, output.Options{Preference: "yaml"})
 	require.ErrorIs(t, err, output.ErrInvalidPreference)
 }
+
+func TestTitled(t *testing.T) {
+	t.Parallel()
+	fields := []output.Field{{Label: "State", Value: "done"}, {}, {Label: "Description", Value: "One\nTwo"}}
+	for _, tt := range []struct {
+		name string
+		opts output.Options
+		want string
+	}{
+		{name: "plain", want: "Title: Call\nState: done\nDescription: One\nTwo\n"},
+		{name: "quiet", opts: output.Options{Terminal: true, Quiet: true}, want: "Call\ndone\nOne\nTwo\n"},
+		{name: "jsonl", opts: output.Options{JSONL: true}, want: "{\"id\":1}\n"},
+		{
+			name: "interactive", opts: output.Options{Terminal: true, NoColor: true},
+			want: "Call\n\nState        done\n\nDescription  One\n             Two\n",
+		},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			var out bytes.Buffer
+			p, err := output.New(&out, tt.opts)
+			require.NoError(t, err)
+			require.NoError(t, p.Titled(map[string]int{"id": 1}, output.Field{Label: "Title", Value: "Call"}, fields))
+			assert.Equal(t, tt.want, out.String())
+		})
+	}
+}

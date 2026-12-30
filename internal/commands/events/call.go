@@ -14,6 +14,7 @@ import (
 	"busypeople.tech/cli/internal/callbots"
 	"busypeople.tech/cli/internal/complete"
 	"busypeople.tech/cli/internal/exitcode"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/output"
 )
 
@@ -43,12 +44,12 @@ func callShowCommand(st *app.State) *cli.Command {
 			{Label: loc.Get("Event"), Value: title(st, e)},
 			{Label: loc.Get("When"), Value: agenda.When(loc, *occ)},
 			{Label: loc.Get("State"), Value: callState(st, c.State)},
-			{Label: loc.Get("Opens"), Value: c.OpensAt.Local().Format(momentFormat)},
-			{Label: loc.Get("Closes"), Value: c.ClosesAt.Local().Format(momentFormat)},
+			{Label: loc.Get("Opens"), Value: i18n.Moment(loc, c.OpensAt.Local())},
+			{Label: loc.Get("Closes"), Value: i18n.Moment(loc, c.ClosesAt.Local())},
 		}
 		if c.Call != nil {
 			fields = append(fields,
-				output.Field{Label: loc.Get("Started"), Value: c.Call.StartedAt.Local().Format(momentFormat)},
+				output.Field{Label: loc.Get("Started"), Value: i18n.Moment(loc, c.Call.StartedAt.Local())},
 				output.Field{Label: loc.Get("In it"), Value: strings.Join(o.inCall(ctx, c), ", ")},
 			)
 			if len(c.Call.Bots) > 0 {

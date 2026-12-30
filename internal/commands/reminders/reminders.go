@@ -1,7 +1,8 @@
 // Package reminders is bp reminders (rem): the user's reminders (dates of
 // pages, to-dos, /remindme from chats, and reminders set alone), those
 // they set for others, and setting, marking done, turning off and
-// cancelling them.
+// cancelling them. A reminder shows what it is linked to, and those the user
+// set for themselves can be edited.
 package reminders
 
 import (
@@ -17,6 +18,8 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/conversation"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/paging"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/session"
@@ -35,7 +38,9 @@ func Command(st *app.State) *cli.Command {
 		Commands: []*cli.Command{
 			listCommand(st),
 			countCommand(st),
+			showCommand(st),
 			addCommand(st),
+			editCommand(st),
 			doneCommand(st),
 			offCommand(st),
 			othersCommand(st),
@@ -46,12 +51,15 @@ func Command(st *app.State) *cli.Command {
 
 // The flags of bp reminders.
 const (
-	flagState   = "state"
-	flagFor     = "for"
-	flagChat    = "chat"
-	flagMessage = "message"
-	flagTZ      = "tz"
-	flagUndo    = "undo"
+	flagState       = "state"
+	flagFor         = "for"
+	flagChat        = "chat"
+	flagMessage     = "message"
+	flagNote        = "note"
+	flagDescription = "description"
+	flagWhen        = "when"
+	flagTZ          = "tz"
+	flagUndo        = "undo"
 )
 
 // The states a list or a count picks.
@@ -238,7 +246,38 @@ func (o *opened) fetch(
 	if err != nil {
 		return nil, st.APIError(o.ws, err)
 	}
+	o.locate(ctx, list...)
 	return list, nil
+}
+
+// locate reads where the documents without a name of list are: comments and
+// descriptions have none of their own.
+func (o *opened) locate(ctx context.Context, list ...api.DocumentsReminderOutput) {
+	var ids []uuid.UUID
+	for _, r := range list {
+		if r.Document != nil && deref(r.DocumentName) == "" {
+			ids = append(ids, *r.Document)
+		}
+	}
+	o.r.Locate(ctx, ids...)
+}
+
+// place is where the document of r is: a page the reminder names, else what
+// locate read of it. It is false without a document, or for one unknown.
+func (o *opened) place(r *api.DocumentsReminderOutput) (refs.Place, bool) {
+	if r.Document == nil {
+		return refs.Place{}, false
+	}
+	if name := conversation.Clean(deref(r.DocumentName)); name != "" {
+		return refs.Place{Profile: refs.ProfilePage, Label: name, Link: o.r.BlockLink(*r.Document, r.Block)}, true
+	}
+	p, ok := o.r.Place(*r.Document)
+	p.Label = conversation.Clean(p.Label)
+	if ok && p.Profile != refs.ProfileComment {
+		// The block of a comment is in the comment, not where it shows.
+		p.Link = o.r.BlockLink(*r.Document, r.Block)
+	}
+	return p, ok
 }
 
 // page reads one page of reminders, as fetch, with its Content-Range.
@@ -280,41 +319,67 @@ func reminderID(st *app.State, s string) (uuid.UUID, error) {
 
 // due is when r is due, as shown: its day, and its time unless it is
 // for the whole day.
-func due(r api.DocumentsReminderOutput) string {
+func due(loc i18n.Locale, r api.DocumentsReminderOutput) string {
 	if r.Time == nil {
-		return r.Date
+		return i18n.ISODay(loc, r.Date)
 	}
-	return r.DueAt.Local().Format("2006-01-02 15:04")
+	return i18n.Moment(loc, r.DueAt.Local())
 }
 
-// what is what r reminds of: its note, else its page, else its chat.
-func what(st *app.State, r api.DocumentsReminderOutput) string {
+// dueSaid is due in words, for a message.
+func dueSaid(loc i18n.Locale, r api.DocumentsReminderOutput) string {
+	if r.Time == nil {
+		return inWords(loc, r.Date)
+	}
+	return i18n.DateTime(loc, r.DueAt.Local())
+}
+
+// what is what r reminds of, on one line: its note, else its page, comment
+// or description, else its chat.
+func (o *opened) what(st *app.State, r api.DocumentsReminderOutput) string {
+	if note := conversation.Clean(deref(r.Note)); note != "" {
+		return note
+	}
+	if p, ok := o.place(&r); ok {
+		return p.Label
+	}
 	switch {
-	case r.Note != nil && *r.Note != "":
-		return *r.Note
-	case r.DocumentName != nil && *r.DocumentName != "":
-		return *r.DocumentName
-	case r.ChatName != nil && *r.ChatName != "":
-		return "#" + *r.ChatName
 	case r.Chat != nil:
-		return st.Locale.Get("a direct chat")
+		return chatName(st, &r)
 	case r.Document != nil:
 		return st.Locale.Get("Untitled page")
 	}
 	return ""
 }
 
+// chatName is the chat of r, as the reminder alone names it.
+func chatName(st *app.State, r *api.DocumentsReminderOutput) string {
+	if name := conversation.Clean(deref(r.ChatName)); name != "" {
+		return "#" + name
+	}
+	return st.Locale.Get("a direct chat")
+}
+
 // source says where r comes from.
-func source(st *app.State, r api.DocumentsReminderOutput) string {
+func (o *opened) source(st *app.State, r api.DocumentsReminderOutput) string {
 	loc := st.Locale
 	switch r.Source {
 	case "mention":
+		p, _ := o.place(&r)
+		switch p.Profile {
+		case refs.ProfileComment:
+			return loc.Get("comment")
+		case refs.ProfileTaskDescription:
+			return loc.Get("task")
+		case refs.ProfileMilestoneDescription:
+			return loc.Get("milestone")
+		}
 		return loc.Get("page")
-	case "todo":
+	case sourceTodo:
 		return loc.Get("to-do")
-	case "chat":
+	case sourceChat:
 		return loc.Get("chat")
-	case "note":
+	case sourceNote:
 		return loc.Get("note")
 	}
 	return r.Source

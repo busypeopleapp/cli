@@ -372,7 +372,7 @@ func listCards(ctx context.Context, st *app.State, ws *session.Workspace, b *ope
 					people = b.store.r.ProjectPeople(ctx, b.store.project)
 				}
 				return w.Add(boardCard{Task: t, Column: c.Name}, c.Name, "#"+strconv.FormatInt(t.Number, 10), t.Name,
-					assigneeName(people, t.Assignee), date(t.DueDate))
+					assigneeName(people, t.Assignee), date(loc, t.DueDate))
 			})
 		if err != nil {
 			return st.APIError(ws, err)

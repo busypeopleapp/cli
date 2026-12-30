@@ -9,6 +9,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/memberscmd"
 	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/refs"
@@ -66,7 +67,7 @@ func calendarCommand(st *app.State) *cli.Command {
 			for _, item := range res.JSON200.List {
 				if err = w.Add(
 					item,
-					itemWhen(item),
+					itemWhen(loc, item),
 					itemKind(st, item),
 					itemTitle(st, item),
 					yesNo(st, item.Done),
@@ -109,8 +110,8 @@ func feedShowCommand(st *app.State) *cli.Command {
 			}
 			f := res.JSON200
 			return st.Printer.Object(f, []output.Field{
-				{Label: loc.Get("Made"), Value: f.CreatedAt.Local().Format("2006-01-02 15:04")},
-				{Label: loc.Get("Last read"), Value: date(f.LastUsedAt)},
+				{Label: loc.Get("Made"), Value: i18n.Moment(loc, f.CreatedAt.Local())},
+				{Label: loc.Get("Last read"), Value: date(loc, f.LastUsedAt)},
 			})
 		},
 	}, complete.Spec{Args: []complete.Func{refs.CompleteProjects(st)}})
@@ -162,12 +163,12 @@ func feedRevokeCommand(st *app.State) *cli.Command {
 }
 
 // itemWhen is the day of a calendar item, or the days of a sprint.
-func itemWhen(item api.CalendarsProjectItemOutput) string {
-	start := item.Start.Local().Format(time.DateOnly)
+func itemWhen(loc i18n.Locale, item api.CalendarsProjectItemOutput) string {
+	start := i18n.Day(loc, item.Start.Local())
 	if item.Kind != api.CalendarsProjectItemOutputKindSprint {
 		return start
 	}
-	return start + " – " + item.End.Local().AddDate(0, 0, -1).Format(time.DateOnly)
+	return start + " – " + i18n.Day(loc, item.End.Local().AddDate(0, 0, -1))
 }
 
 func itemKind(st *app.State, item api.CalendarsProjectItemOutput) string {

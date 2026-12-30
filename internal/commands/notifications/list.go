@@ -14,6 +14,8 @@ import (
 	"github.com/urfave/cli/v3"
 
 	"busypeople.tech/cli/internal/app"
+	"busypeople.tech/cli/internal/conversation"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/tui"
 )
@@ -70,7 +72,7 @@ func runList(ctx context.Context, st *app.State, cmd *cli.Command) error {
 		if n.ReadAt == nil {
 			unread = "•"
 		}
-		rows[i] = []string{n.Id.String(), unread, n.CreatedAt.Local().Format("2006-01-02 15:04"), items[i].Text}
+		rows[i] = []string{n.Id.String(), unread, i18n.Moment(loc, n.CreatedAt.Local()), items[i].Text}
 	}
 	columns := []string{loc.Get("ID"), loc.Get("NEW"), loc.Get("WHEN"), loc.Get("WHAT")}
 	if env, views := st.Printer.Views(); views && len(items) > 0 {
@@ -157,6 +159,9 @@ func (o *opened) command(ctx context.Context, n listed) (string, error) {
 	if project, ok := dataString(n.Data, "project"); ok && n.Kind == "task.assigned" {
 		return "bp p show " + project, nil
 	}
+	if reminder, ok := dataString(n.Data, "reminder"); ok {
+		return "bp rem show " + reminder, nil
+	}
 	if page, ok := dataString(n.Data, "document"); ok {
 		return pageCommand(n.Kind, page), nil
 	}
@@ -213,7 +218,7 @@ func otherCommand(n listed) string {
 	case "workspace.export_failed":
 		return "bp me export ls"
 	case "chat.reminder", "reminder":
-		return "bp rem ls"
+		return "bp rem ls" // Sent by an older server.
 	case "emoji.deleted":
 		return "bp wsp emoji ls"
 	case "integration.update_pending":
@@ -233,16 +238,27 @@ func otherCommand(n listed) string {
 }
 
 // subject is the Markdown of what n is about: the page or the task it
-// names, else its sentence and when it happened.
+// names, else its sentence, the start of the description of a reminder, and
+// when it happened.
 func (o *opened) subject(ctx context.Context, st *app.State, n listed) string {
 	markdown, err := o.subjectMarkdown(ctx, n)
 	if err != nil {
 		return st.Locale.Get("Can't open what it is about: %v", err)
 	}
 	if markdown == "" {
-		return fmt.Sprintf("%s\n\n%s\n", n.Text, n.CreatedAt.Local().Format("2006-01-02 15:04"))
+		return fmt.Sprintf("%s\n\n%s%s\n", n.Text, excerpt(n), i18n.Moment(st.Locale, n.CreatedAt.Local()))
 	}
 	return markdown
+}
+
+// excerpt is the start of the description of the reminder n tells of, a
+// paragraph of Markdown that keeps its lines; empty for the others.
+func excerpt(n listed) string {
+	text, _ := dataString(n.Data, "excerpt")
+	if text = strings.TrimSpace(conversation.CleanLines(text)); text == "" {
+		return ""
+	}
+	return strings.ReplaceAll(conversation.Escape(text), "\n", "  \n") + "\n\n"
 }
 
 // subjectMarkdown is the Markdown of the page or task n names; empty
@@ -268,6 +284,13 @@ func (o *opened) subjectMarkdown(ctx context.Context, n listed) (string, error) 
 		return b.String(), nil
 	}
 	if page, ok := dataID(n.Data, "document"); ok {
+		if n.Kind == "document.reminder" {
+			// It may be about a comment, which is not read alone.
+			o.r.Locate(ctx, page)
+			if p, _ := o.r.Place(page); p.Profile == refs.ProfileComment {
+				return "", nil
+			}
+		}
 		text, err := o.r.PageMarkdown(ctx, page)
 		return text.Markdown, err
 	}

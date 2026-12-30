@@ -254,3 +254,34 @@ func TestListReadsMembersByFifty(t *testing.T) {
 	}
 	assert.Equal(t, []int{50, 10}, sizes, "the server reads 50 members at most")
 }
+
+func TestReminders(t *testing.T) {
+	t.Parallel()
+	f := testhelpers.SignIn(t, notifications.Command)
+	f.Answer("GET /notifications", http.StatusOK, map[string]any{"list": []any{
+		notification(first, "reminder", nil, map[string]any{
+			"note": "Call\x1b[2J Ada", "reminder": fifth, "excerpt": "About\nthe plan",
+		}, readTime),
+		notification(second, "chat.reminder", nil, map[string]any{"chat": fourth}, readTime),
+	}})
+	code, stdout, stderr := f.Run(t, "n", "ls")
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Contains(t, stdout, "\tReminder: Call Ada\n", "one line, without the escape sequence")
+	assert.Contains(t, stdout, "\tReminder about a message\n")
+	code, stdout, stderr = f.Run(t, "n", "ls", "--jq", ".[0].data.excerpt")
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Equal(t, `"About\nthe plan"`+"\n", stdout)
+}
+
+func TestCommentReminder(t *testing.T) {
+	t.Parallel()
+	f := testhelpers.SignIn(t, notifications.Command)
+	f.Answer("GET /notifications", http.StatusOK, map[string]any{"list": []any{
+		notification(first, "document.reminder", nil, map[string]any{
+			"document": fourth, "reminder": fifth, "block": sixth, "date": "2026-12-20",
+		}, readTime),
+	}})
+	code, stdout, stderr := f.Run(t, "n", "ls")
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Contains(t, stdout, "\tReminder about a date\n", "of a page, a comment or a description")
+}

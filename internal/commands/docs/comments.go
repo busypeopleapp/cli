@@ -450,7 +450,7 @@ func writeComment(b *strings.Builder, st *app.State, place string, c *api.Docume
 	names map[uuid.UUID]string,
 ) {
 	loc := st.Locale
-	when := day(c.CreatedAt)
+	when := day(loc, c.CreatedAt)
 	if c.EditedAt != nil {
 		when = loc.Get("%s, edited", when)
 	}

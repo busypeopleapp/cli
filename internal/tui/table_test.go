@@ -135,6 +135,17 @@ func TestTableSort(t *testing.T) {
 	assert.NotContains(t, view(table), "STATUS ↑")
 }
 
+func TestTableSortDates(t *testing.T) {
+	t.Parallel()
+	table := tui.NewTable(testhelpers.TUIEnv(t), []string{"WHEN"}, [][]string{
+		{"Jan 5, 2027 9:00 AM"}, {"Apr 1, 2026"}, {""}, {"Dec 31, 2026 10:00 AM–11:00 AM"}, {"Dec 31, 2026 9:00 AM"},
+	})
+	send(table, "s") // by when they are, not by the letters of their months
+	assert.Equal(t, []int{2, 1, 4, 3, 0}, table.Visible())
+	send(table, "r")
+	assert.Equal(t, []int{0, 3, 4, 1, 2}, table.Visible())
+}
+
 func TestTableFilter(t *testing.T) {
 	t.Parallel()
 	table := newTable(t)

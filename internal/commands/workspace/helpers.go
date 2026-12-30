@@ -50,7 +50,7 @@ func moment(st *app.State, t *time.Time) string {
 	if t == nil {
 		return st.Locale.Get("never")
 	}
-	return conversation.Moment(*t)
+	return conversation.Moment(st.Locale, *t)
 }
 
 // openItem opens the session, and finds the item the only argument names,

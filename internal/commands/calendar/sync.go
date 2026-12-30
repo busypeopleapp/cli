@@ -10,6 +10,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/refs"
 )
@@ -39,7 +40,7 @@ func feedShowCommand(st *app.State) *cli.Command {
 				return st.APIError(o.ws, err)
 			}
 			return st.Printer.Object(res.JSON200, []output.Field{
-				{Label: loc.Get("Made"), Value: res.JSON200.CreatedAt.Local().Format(momentFormat)},
+				{Label: loc.Get("Made"), Value: i18n.Moment(loc, res.JSON200.CreatedAt.Local())},
 				{Label: loc.Get("Last read"), Value: moment(st, res.JSON200.LastUsedAt)},
 			})
 		})
@@ -110,7 +111,7 @@ func passwordsListCommand(st *app.State) *cli.Command {
 			w := st.Printer.List(loc.Get("ID"), loc.Get("NAME"), loc.Get("MADE"), loc.Get("LAST USED")).
 				Empty(loc.Get("No app password."))
 			for _, p := range list {
-				if err = w.Add(p, p.Id.String(), p.Name, p.CreatedAt.Local().Format(momentFormat),
+				if err = w.Add(p, p.Id.String(), p.Name, i18n.Moment(loc, p.CreatedAt.Local()),
 					moment(st, p.LastUsedAt)); err != nil {
 					return err
 				}
@@ -230,5 +231,5 @@ func moment(st *app.State, t *time.Time) string {
 	if t == nil {
 		return st.Locale.Get("never")
 	}
-	return t.Local().Format(momentFormat)
+	return i18n.Moment(st.Locale, t.Local())
 }

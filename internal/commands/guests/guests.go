@@ -291,7 +291,7 @@ func columns(st *app.State) []string {
 }
 
 func (o *opened) row(g invitation) []string {
-	return []string{g.Email, g.Name, o.opens(g), o.state(g), conversation.Moment(g.CreatedAt), o.by(g)}
+	return []string{g.Email, g.Name, o.opens(g), o.state(g), conversation.Moment(o.st.Locale, g.CreatedAt), o.by(g)}
 }
 
 // by is who sent an invitation.
@@ -335,20 +335,20 @@ func (o *opened) fields(g invitation) []output.Field {
 		{Label: loc.Get("Name"), Value: g.Name},
 		{Label: loc.Get("Opens"), Value: o.opens(g)},
 		{Label: loc.Get("State"), Value: o.state(g)},
-		{Label: loc.Get("Invited"), Value: conversation.Moment(g.CreatedAt)},
+		{Label: loc.Get("Invited"), Value: conversation.Moment(loc, g.CreatedAt)},
 		{Label: loc.Get("Invited by"), Value: o.by(g)},
 	}
 	if g.Document != nil && g.CanApprove {
 		fields = append(fields, output.Field{Label: loc.Get("Approval"), Value: loc.Get("they may approve the page")})
 	}
 	if g.OpenedAt != nil {
-		fields = append(fields, output.Field{Label: loc.Get("Came in"), Value: conversation.Moment(*g.OpenedAt)})
+		fields = append(fields, output.Field{Label: loc.Get("Came in"), Value: conversation.Moment(loc, *g.OpenedAt)})
 	}
 	if g.ExpiresAt != nil {
-		fields = append(fields, output.Field{Label: loc.Get("Expires"), Value: conversation.Moment(*g.ExpiresAt)})
+		fields = append(fields, output.Field{Label: loc.Get("Expires"), Value: conversation.Moment(loc, *g.ExpiresAt)})
 	}
 	if g.RevokedAt != nil {
-		fields = append(fields, output.Field{Label: loc.Get("Revoked"), Value: conversation.Moment(*g.RevokedAt)})
+		fields = append(fields, output.Field{Label: loc.Get("Revoked"), Value: conversation.Moment(loc, *g.RevokedAt)})
 	}
 	return fields
 }

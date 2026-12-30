@@ -15,6 +15,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/session"
 )
@@ -217,11 +218,11 @@ func numbers(tasks []api.ProjectsTaskOutput) string {
 }
 
 // day is the local day of t, - without one.
-func day(t *time.Time) string {
+func day(loc i18n.Locale, t *time.Time) string {
 	if t == nil {
 		return "-"
 	}
-	return t.Local().Format(time.DateOnly)
+	return i18n.Day(loc, t.Local())
 }
 
 // printMarkdown prints markdown, with the pictures of the workspace's

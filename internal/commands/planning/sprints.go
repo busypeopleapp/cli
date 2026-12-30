@@ -12,6 +12,7 @@ import (
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
 	"busypeople.tech/cli/internal/exitcode"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/paging"
 	"busypeople.tech/cli/internal/refs"
@@ -89,8 +90,14 @@ func sprintsListCommand(st *app.State) *cli.Command {
 					}, nil
 				},
 				func(s api.ProjectsSprintOutput) error {
-					return w.Add(s, strconv.FormatInt(s.Number, 10), s.StartDate, s.EndDate, progress(s),
-						sprintState(st, s))
+					return w.Add(
+						s,
+						strconv.FormatInt(s.Number, 10),
+						i18n.ISODay(loc, s.StartDate),
+						i18n.ISODay(loc, s.EndDate),
+						progress(s),
+						sprintState(st, s),
+					)
 				})
 			if err != nil {
 				return st.APIError(o.ws, err)
@@ -137,7 +144,10 @@ func sprintShowCommand(st *app.State) *cli.Command {
 			fields := []output.Field{
 				{Label: loc.Get("Sprint"), Value: strconv.FormatInt(s.Number, 10)},
 				{Label: loc.Get("Project"), Value: o.project.Slug},
-				{Label: loc.Get("Days"), Value: loc.Get("%s to %s", s.StartDate, s.EndDate)},
+				{
+					Label: loc.Get("Days"),
+					Value: loc.Get("%s to %s", i18n.ISODay(loc, s.StartDate), i18n.ISODay(loc, s.EndDate)),
+				},
 				{Label: loc.Get("State"), Value: sprintState(st, *s)},
 				{Label: loc.Get("Done"), Value: progress(*s)},
 				{Label: loc.Get("Tasks"), Value: taskLines(st, tasks, total,
@@ -185,7 +195,7 @@ func sprintCloseCommand(st *app.State) *cli.Command {
 			}
 			next := res.JSON200
 			return st.Printer.Message(next, loc.Get("sprint %d closed; sprint %d is current, %s to %s",
-				s.Number, next.Number, next.StartDate, next.EndDate))
+				s.Number, next.Number, i18n.ISODay(loc, next.StartDate), i18n.ISODay(loc, next.EndDate)))
 		},
 	}, complete.Spec{Flags: map[string]complete.Func{refs.FlagProject: refs.CompleteProjects(st)}})
 }

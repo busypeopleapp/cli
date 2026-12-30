@@ -82,7 +82,7 @@ func activityCommand(st *app.State) *cli.Command {
 					if a.Project != nil {
 						project = a.Project.Name
 					}
-					return w.Add(a, conversation.Moment(a.At), who, happened(st, a.Type), target(a), project)
+					return w.Add(a, conversation.Moment(loc, a.At), who, happened(st, a.Type), target(a), project)
 				}); err != nil {
 				return err
 			}

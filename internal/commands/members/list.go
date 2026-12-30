@@ -224,5 +224,5 @@ func columns(st *app.State) []string {
 }
 
 func (o *opened) row(m member) []string {
-	return []string{named(m), refs.MemberName(m), o.role(m), deref(m.Position), o.status(m), since(m)}
+	return []string{named(m), refs.MemberName(m), o.role(m), deref(m.Position), o.status(m), since(o.st.Locale, m)}
 }

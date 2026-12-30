@@ -98,7 +98,7 @@ func fields(st *app.State, s *shown) []output.Field {
 	}
 	list = append(list,
 		output.Field{Label: loc.Get("Messages"), Value: count(s.MessagesCount)},
-		output.Field{Label: loc.Get("Last message"), Value: moment(s.LastMessageAt)},
+		output.Field{Label: loc.Get("Last message"), Value: moment(loc, s.LastMessageAt)},
 	)
 	if m := s.Membership; m != nil {
 		list = append(

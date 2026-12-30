@@ -306,7 +306,7 @@ func notifications(st *app.State, level string, muted bool, until *time.Time) st
 	loc := st.Locale
 	switch {
 	case muted && until != nil:
-		return loc.Get("%s, muted until %s", level, moment(until))
+		return loc.Get("%s, muted until %s", level, moment(loc, until))
 	case muted:
 		return loc.Get("%s, muted", level)
 	}

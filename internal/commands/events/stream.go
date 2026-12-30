@@ -14,6 +14,7 @@ import (
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
 	"busypeople.tech/cli/internal/exitcode"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/live"
 	"busypeople.tech/cli/internal/output"
 )
@@ -132,7 +133,7 @@ func (p *streamed) frame(f realtime.Frame) error {
 	if err != nil {
 		return err //nolint:wrapcheck // Never: the frame was read from JSON.
 	}
-	return p.rows.Add(f, f.Type, time.Now().Format("15:04:05"), string(text))
+	return p.rows.Add(f, f.Type, i18n.ExactClock(p.st.Locale, time.Now()), string(text))
 }
 
 func (p *streamed) opened(again bool) {

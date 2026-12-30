@@ -17,6 +17,7 @@ import (
 	"busypeople.tech/cli/internal/complete"
 	"busypeople.tech/cli/internal/conversation"
 	"busypeople.tech/cli/internal/exitcode"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/paging"
 	"busypeople.tech/cli/internal/refs"
@@ -242,7 +243,14 @@ func nodeRow(st *app.State, n node) []string {
 		health = st.Locale.Get("%s, key used twice", health)
 	}
 	return []string{
-		n.Name, n.Kind, nodeState(st, n), health, loadText(n), amount(n.Calls), deref(n.Version), minute(n.LastSeenAt),
+		n.Name,
+		n.Kind,
+		nodeState(st, n),
+		health,
+		loadText(n),
+		amount(n.Calls),
+		deref(n.Version),
+		minute(st.Locale, n.LastSeenAt),
 	}
 }
 
@@ -292,11 +300,11 @@ func amount(n *int64) string {
 }
 
 // minute is t here, or nothing when there is none.
-func minute(t *time.Time) string {
+func minute(loc i18n.Locale, t *time.Time) string {
 	if t == nil {
 		return ""
 	}
-	return conversation.Moment(*t)
+	return conversation.Moment(loc, *t)
 }
 
 func nodeShowCommand(st *app.State) *cli.Command {
@@ -337,10 +345,10 @@ func nodeFields(st *app.State, n node) []output.Field {
 		{Label: loc.Get("Type"), Value: n.Kind},
 		{Label: loc.Get("Region"), Value: deref(n.Region)},
 		{Label: loc.Get("Address"), Value: strings.Join(addresses, "\n")},
-		{Label: loc.Get("State"), Value: loc.Get("%s, since %s", nodeState(st, n), minute(&n.StateChangedAt))},
+		{Label: loc.Get("State"), Value: loc.Get("%s, since %s", nodeState(st, n), minute(loc, &n.StateChangedAt))},
 		{Label: loc.Get("Health"), Value: healthText(st, n)},
-		{Label: loc.Get("Down since"), Value: minute(n.DownSince)},
-		{Label: loc.Get("Last seen"), Value: minute(n.LastSeenAt)},
+		{Label: loc.Get("Down since"), Value: minute(loc, n.DownSince)},
+		{Label: loc.Get("Last seen"), Value: minute(loc, n.LastSeenAt)},
 	}
 	if n.AcceptsCalls != nil {
 		fields = append(fields, output.Field{Label: loc.Get("Gets new calls"), Value: yesNo(*n.AcceptsCalls)})
@@ -360,7 +368,7 @@ func nodeFields(st *app.State, n node) []output.Field {
 		fields = append(fields, output.Field{Label: loc.Get("Processor"), Value: fmt.Sprintf("%.0f%%", *n.Cpu)})
 	}
 	fields = append(fields,
-		output.Field{Label: loc.Get("Load read"), Value: minute(n.LoadAt)},
+		output.Field{Label: loc.Get("Load read"), Value: minute(loc, n.LoadAt)},
 		output.Field{Label: loc.Get("Version"), Value: deref(n.Version)},
 		output.Field{Label: loc.Get("Public IPs"), Value: strings.Join(n.PublicIps, "\n")},
 		output.Field{Label: loc.Get("Notes"), Value: strings.Join(nodeNotes(st, n), "\n")},
@@ -374,7 +382,8 @@ func nodeNotes(st *app.State, n node) []string {
 	var notes []string
 	if n.KeyConflictAt != nil {
 		notes = append(notes, loc.Get(
-			"two servers use its key, seen %s: give each its own node, or replace the key", minute(n.KeyConflictAt),
+			"two servers use its key, seen %s: give each its own node, or replace the key",
+			minute(loc, n.KeyConflictAt),
 		))
 	}
 	if n.KeyPending {

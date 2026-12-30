@@ -414,7 +414,7 @@ func showLink(st *app.State, link *e2ee.Link) error {
 	lines = append(lines,
 		loc.Get("Code: %s", link.Code),
 		loc.Get("Approve only if it shows these digits: %s", link.Fingerprint),
-		loc.Get("Waiting for the approval, until %s.", conversation.Moment(link.ExpiresAt)),
+		loc.Get("Waiting for the approval, until %s.", conversation.Moment(loc, link.ExpiresAt)),
 	)
 	return st.Printer.Notice(strings.Join(lines, "\n"))
 }
@@ -439,7 +439,7 @@ func listDevices(ctx context.Context, st *app.State) error {
 		case d.This:
 			note = loc.Get("this machine")
 		}
-		if err = w.Add(d, d.ID.String(), d.Name, conversation.Moment(d.CreatedAt), note); err != nil {
+		if err = w.Add(d, d.ID.String(), d.Name, conversation.Moment(loc, d.CreatedAt), note); err != nil {
 			return err
 		}
 	}
@@ -533,7 +533,7 @@ func completeDevices(st *app.State) complete.Func {
 			var values []complete.Value
 			for _, d := range res.JSON200.Devices {
 				values = append(values, refs.Named(d.Id, d.Name,
-					st.Locale.Get("added on %s", conversation.Moment(d.CreatedAt))))
+					st.Locale.Get("added on %s", conversation.Moment(st.Locale, d.CreatedAt))))
 			}
 			return values, nil
 		})

@@ -172,7 +172,7 @@ func dashboardText(loc i18n.Locale, d dashboard) string {
 	for _, t := range d.Tasks {
 		fmt.Fprintf(&b, "- #%d %s · %s", t.Number, t.Name, t.Project.Slug)
 		if t.DueDate != nil {
-			fmt.Fprintf(&b, " · %s", loc.Get("due %s", t.DueDate.Local().Format(time.DateOnly)))
+			fmt.Fprintf(&b, " · %s", loc.Get("due %s", i18n.Day(loc, t.DueDate.Local())))
 		}
 		b.WriteString("\n")
 	}

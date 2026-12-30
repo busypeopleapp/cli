@@ -368,7 +368,7 @@ func (o *opened) settingFields(ctx context.Context, s api.WorkspacesWorkspaceSet
 		add(loc.Get("Not available"), reason)
 	}
 	if s.UpdatedAt != nil {
-		changed := conversation.Moment(*s.UpdatedAt)
+		changed := conversation.Moment(loc, *s.UpdatedAt)
 		if s.UpdatedBy != nil {
 			// Without its name, the change still has its date.
 			names, _ := o.r.MemberNames(ctx, nil, *s.UpdatedBy)

@@ -5,7 +5,6 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
-	"time"
 
 	"busypeople.tech/server/pkg/api"
 	"github.com/google/uuid"
@@ -14,6 +13,7 @@ import (
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
 	"busypeople.tech/cli/internal/exitcode"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/richtext"
 )
@@ -379,7 +379,7 @@ func (o *opened) commentsText(
 			fmt.Fprintf(&b, "*%s*\n\n", o.statusChange(ctx, st, t, th))
 		}
 		for j, c := range th.Comments {
-			when := c.CreatedAt.Local().Format(time.DateTime[:16])
+			when := i18n.Moment(loc, c.CreatedAt.Local())
 			if c.EditedAt != nil {
 				when = loc.Get("%s, edited", when)
 			}

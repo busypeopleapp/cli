@@ -197,7 +197,7 @@ func (r *renderer) column(t Task, column string) string {
 		if t.Due == nil {
 			return ""
 		}
-		return t.Due.Format(time.DateOnly)
+		return i18n.Day(r.loc, *t.Due)
 	case columnMilestone:
 		return t.Milestone
 	}
@@ -359,7 +359,7 @@ func (r *renderer) card(kind, link string) string {
 			head += " " + r.loc.Get("in %s", m.Chat)
 		}
 		if !m.At.IsZero() {
-			head += " · " + m.At.Local().Format("2006-01-02 15:04")
+			head += " · " + i18n.Moment(r.loc, m.At.Local())
 		}
 		return quote(head, strings.Split(strings.TrimSpace(m.Body), "\n")...)
 	}
@@ -367,25 +367,25 @@ func (r *renderer) card(kind, link string) string {
 	if !found {
 		return "> 📅 *" + r.loc.Get("An event") + "*"
 	}
-	return quote("> 📅 **"+e.Title+"**", dotted(eventTime(e), e.Location))
+	return quote("> 📅 **"+e.Title+"**", dotted(eventTime(r.loc, e), e.Location))
 }
 
 // eventTime is when e takes place.
-func eventTime(e Event) string {
+func eventTime(loc i18n.Locale, e Event) string {
 	if e.AllDay {
-		start := e.Start.Format(time.DateOnly)
+		start := i18n.Day(loc, e.Start)
 		// An all-day event ends the day after its last.
-		last := e.End.AddDate(0, 0, -1).Format(time.DateOnly)
+		last := i18n.Day(loc, e.End.AddDate(0, 0, -1))
 		if last <= start {
 			return start
 		}
 		return start + " → " + last
 	}
 	start, end := e.Start.Local(), e.End.Local()
-	if start.Format(time.DateOnly) == end.Format(time.DateOnly) {
-		return start.Format("2006-01-02 15:04") + "–" + end.Format("15:04")
+	if i18n.Day(loc, start) == i18n.Day(loc, end) {
+		return i18n.Moment(loc, start) + "–" + i18n.Clock(loc, end)
 	}
-	return start.Format("2006-01-02 15:04") + " → " + end.Format("2006-01-02 15:04")
+	return i18n.Moment(loc, start) + " → " + i18n.Moment(loc, end)
 }
 
 // quote is a quote of head and the lines that aren't empty.
@@ -412,7 +412,7 @@ func dueText(loc i18n.Locale, due *time.Time) string {
 	if due == nil {
 		return ""
 	}
-	return loc.Get("due %s", due.Format(time.DateOnly))
+	return loc.Get("due %s", i18n.Day(loc, *due))
 }
 
 // firstLine is the first line of text.

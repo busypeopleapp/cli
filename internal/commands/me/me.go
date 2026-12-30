@@ -13,6 +13,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/conversation"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/session"
@@ -151,7 +152,7 @@ func show(ctx context.Context, st *app.State) error {
 		{Label: loc.Get("Workspace"), Value: loc.Get("%s (%s)", o.ws.Name, o.ws.Host)},
 		{Label: loc.Get("Role"), Value: role},
 		{Label: loc.Get("Position"), Value: deref(p.Member.Position)},
-		{Label: loc.Get("Member since"), Value: p.Member.Since.Local().Format(time.DateOnly)},
+		{Label: loc.Get("Member since"), Value: i18n.Day(loc, p.Member.Since.Local())},
 		{Label: loc.Get("Picture"), Value: picture},
 		{Label: loc.Get("Language"), Value: p.User.Locale},
 		{Label: loc.Get("Time zone"), Value: zoneName(st, p.User.TimeZone)},
@@ -180,7 +181,7 @@ func moment(st *app.State, t *time.Time) string {
 	if t == nil {
 		return st.Locale.Get("never")
 	}
-	return conversation.Moment(*t)
+	return conversation.Moment(st.Locale, *t)
 }
 
 // count is n as a cell of a table.

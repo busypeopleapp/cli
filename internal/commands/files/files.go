@@ -12,6 +12,7 @@ import (
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/blocks"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/session"
 )
@@ -81,12 +82,12 @@ func columns(st *app.State) []string {
 
 // row is a file in a list, its id first.
 func row(st *app.State, f *api.FilesFileOutput) []string {
-	return []string{f.Id.String(), f.Name, f.MimeType, blocks.Size(st.Locale, f.Size), added(f)}
+	return []string{f.Id.String(), f.Name, f.MimeType, blocks.Size(st.Locale, f.Size), added(st.Locale, f)}
 }
 
 // added is when f was added, in local time.
-func added(f *api.FilesFileOutput) string {
-	return f.CreatedAt.Local().Format("2006-01-02 15:04") //nolint:gosmopolitan // Shown to the user, in their time.
+func added(loc i18n.Locale, f *api.FilesFileOutput) string {
+	return i18n.Moment(loc, f.CreatedAt.Local()) //nolint:gosmopolitan // Shown to the user, in their time.
 }
 
 // pageTries is how many times a file is added to a page others are saving.

@@ -12,6 +12,7 @@ import (
 	"github.com/charmbracelet/x/ansi"
 	"github.com/google/uuid"
 
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/private"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/tui"
@@ -209,7 +210,7 @@ func (v *View) lay() page {
 	day, fresh := "", false
 	for i := range v.room.list {
 		m := &v.room.list[i]
-		if d := local(m.CreatedAt).Format(time.DateOnly); d != day {
+		if d := i18n.Date(loc, local(m.CreatedAt)); d != day {
 			day = d
 			p.lines = append(p.lines, faint.Render(rule(" "+d+" ", width)), "")
 		}
@@ -246,7 +247,9 @@ func (v *View) lay() page {
 
 // title is the first line of a message: who, when, its number.
 func (v *View) title(m *api.ChatsMessageOutput, width int) string {
-	faint := append([]string{local(m.CreatedAt).Format("15:04"), strconv.FormatInt(m.Seq, 10)}, v.text.Marks(m)...)
+	faint := append(
+		[]string{i18n.Clock(v.env.Locale, local(m.CreatedAt)), strconv.FormatInt(m.Seq, 10)},
+		v.text.Marks(m)...)
 	text := v.env.Theme.Faint().Render(strings.Join(faint, " · "))
 	if author := v.text.Author(m); author != "" {
 		text = v.env.Theme.Heading().Render(oneLine(author)) + "  " + text

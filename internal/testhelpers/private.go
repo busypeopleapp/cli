@@ -390,6 +390,19 @@ func (p *PrivateChats) getMessages(w http.ResponseWriter, r *http.Request, c *Pr
 		return none
 	}
 	after, before, limit := number("after", -1), number("before", 1<<40), int(number("limit", 50))
+	if around, err := uuid.Parse(q.Get("around")); err == nil {
+		// Only what a page of one gives: the message, or the first one of its thread.
+		m := c.message(around)
+		if m != nil && m.ThreadRoot != nil {
+			m = c.message(*m.ThreadRoot)
+		}
+		if m == nil {
+			writeError(w, http.StatusNotFound, "NotFound")
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"list": []api.ChatsMessageOutput{*m}})
+		return
+	}
 	list := []api.ChatsMessageOutput{}
 	for i := range c.Messages {
 		if m := &c.Messages[i]; m.ThreadRoot == nil && m.Seq > after && m.Seq < before {

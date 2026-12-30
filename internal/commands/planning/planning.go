@@ -13,6 +13,7 @@ import (
 	"github.com/urfave/cli/v3"
 
 	"busypeople.tech/cli/internal/app"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/paging"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/session"
@@ -158,9 +159,9 @@ func taskLines(st *app.State, tasks []shownTask, total int, more string) string 
 }
 
 // day is the local day of t, - without one.
-func day(t *time.Time) string {
+func day(loc i18n.Locale, t *time.Time) string {
 	if t == nil {
 		return "-"
 	}
-	return t.Local().Format(time.DateOnly)
+	return i18n.Day(loc, t.Local())
 }

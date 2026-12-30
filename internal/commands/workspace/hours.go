@@ -13,6 +13,7 @@ import (
 
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/refs"
 )
@@ -291,7 +292,7 @@ func ranges(st *app.State, list []api.WorkspacesWorkRange) string {
 	}
 	parts := make([]string, len(list))
 	for i, r := range list {
-		parts[i] = r.Start + "-" + r.End
+		parts[i] = i18n.ISOClock(st.Locale, r.Start) + "-" + i18n.ISOClock(st.Locale, r.End)
 	}
 	return strings.Join(parts, ", ")
 }

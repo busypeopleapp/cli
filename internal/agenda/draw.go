@@ -24,9 +24,6 @@ const (
 	aroundLines   = 3
 )
 
-// hoursWidth is the hours of an event: 09:00–10:00.
-const hoursWidth = 11
-
 // hourCell is the width from which a day of the grid shows the hours of
 // its events.
 const hourCell = 16
@@ -121,7 +118,7 @@ func (v *View) list(width, rows int) []string {
 			drawn = append(drawn, v.event(l, i == v.row, width))
 			continue
 		}
-		text := weekday(loc, l.day) + " " + l.day.Format(time.DateOnly)
+		text := weekday(loc, l.day) + " " + i18n.Day(loc, l.day)
 		if l.day.Equal(today) {
 			text += " · " + loc.Get("today")
 		}
@@ -148,8 +145,8 @@ func (v *View) event(l line, selected bool, width int) string {
 	if len(about) > 0 {
 		more = "  " + strings.Join(about, " · ")
 	}
-	hours := fmt.Sprintf("%-*s", hoursWidth, hoursOn(loc, e, l.day))
-	room := max(width-hoursWidth-6, 1)
+	hours := pad(hoursOn(loc, e, l.day), hoursWidth(loc))
+	room := max(width-ansi.StringWidth(hours)-6, 1)
 	title = ansi.Truncate(title, room, "…")
 	more = ansi.Truncate(more, max(room-ansi.StringWidth(title), 0), "…")
 	style := e.style()
@@ -216,7 +213,7 @@ func (v *View) cell(day time.Time, width, tall int) []string {
 		e := *events[i]
 		text := Title(loc, e.CalendarsOccurrenceOutput)
 		if first, _ := Days(e.CalendarsOccurrenceOutput); width >= hourCell && !e.AllDay && first.Equal(day) {
-			text = e.Start.Local().Format(clockFormat) + " " + text
+			text = i18n.Clock(loc, e.Start.Local()) + " " + text
 		}
 		lines[i+1] = e.dot() + e.style().Render(ansi.Truncate(text, max(width-1, 1), "…"))
 	}
@@ -287,10 +284,17 @@ func (e Event) style() lipgloss.Style {
 		Strikethrough(declined || e.Status == api.CalendarsOccurrenceOutputStatusCancelled)
 }
 
+// hoursWidth is the width of the hours of an event, such as 09:00–10:00, or
+// 9:00 AM–10:00 AM.
+func hoursWidth(loc i18n.Locale) int {
+	widest := i18n.Clock(loc, time.Date(2000, time.January, 1, 22, 0, 0, 0, time.UTC))
+	return 2*ansi.StringWidth(widest) + 1
+}
+
 // hoursOn are the hours of e on one of its days.
 func hoursOn(loc i18n.Locale, e Event, day time.Time) string {
 	first, last := Days(e.CalendarsOccurrenceOutput)
-	start, end := e.Start.Local().Format(clockFormat), e.End.Local().Format(clockFormat)
+	start, end := i18n.Clock(loc, e.Start.Local()), i18n.Clock(loc, e.End.Local())
 	switch {
 	case e.AllDay || (first.Before(day) && last.After(day)):
 		return loc.Get("all day")

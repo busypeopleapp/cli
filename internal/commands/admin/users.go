@@ -6,7 +6,6 @@ import (
 	"maps"
 	"slices"
 	"strings"
-	"time"
 
 	"busypeople.tech/server/pkg/api"
 	"github.com/urfave/cli/v3"
@@ -14,6 +13,7 @@ import (
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
 	"busypeople.tech/cli/internal/exitcode"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/paging"
 )
@@ -137,7 +137,7 @@ func userColumns(st *app.State) []string {
 func (o *opened) userRow(u user) []string {
 	return []string{
 		string(u.Email), o.roleText(u.InstanceAdmin), o.accountText(u),
-		u.CreatedAt.Local().Format(time.DateOnly),
+		i18n.Day(o.st.Locale, u.CreatedAt.Local()),
 	}
 }
 
@@ -226,7 +226,7 @@ func (o *opened) userFields(ctx context.Context, a account) ([]output.Field, err
 		output.Field{Label: loc.Get("Second factors"), Value: factors},
 		output.Field{Label: loc.Get("Language"), Value: a.Locale},
 		output.Field{Label: loc.Get("Time zone"), Value: zone},
-		output.Field{Label: loc.Get("Created"), Value: a.CreatedAt.Local().Format(time.DateOnly)},
+		output.Field{Label: loc.Get("Created"), Value: i18n.Day(loc, a.CreatedAt.Local())},
 	)
 	// The workspaces of a are given by slug: their names are read.
 	in, err := o.workspacesOf(ctx, person{a.Id, string(a.Email)})
@@ -360,6 +360,6 @@ func (o *opened) membershipRow(m membership) []string {
 	}
 	return []string{
 		m.Slug, m.Name, role, o.stateText(workspace{State: m.State}, &labels{}),
-		m.Since.Local().Format(time.DateOnly),
+		i18n.Day(o.st.Locale, m.Since.Local()),
 	}
 }

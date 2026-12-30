@@ -43,7 +43,7 @@ func TestButtons(t *testing.T) {
 	with(t, s, func(u *user) {
 		screen := u.screen()
 		assert.Contains(t, screen, "[1] Approve → tells the bot")
-		assert.Contains(t, screen, "[2] Old → my reminders · expired on 2026-01-05")
+		assert.Contains(t, screen, "[2] Old → my reminders · expired on Jan 5,")
 		assert.Contains(t, screen, "[4] Site →")
 		assert.Contains(t, screen, "https://example.com/a")
 		assert.NotContains(t, screen, "Settings", "for admins")

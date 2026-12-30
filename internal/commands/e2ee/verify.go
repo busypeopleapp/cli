@@ -92,7 +92,7 @@ func verificationsCommand(st *app.State) *cli.Command {
 				if v.Changed {
 					note = loc.Get("identity changed since: verify again")
 				}
-				if err = w.Add(v, v.User.String(), v.Name, conversation.Moment(v.VerifiedAt), note); err != nil {
+				if err = w.Add(v, v.User.String(), v.Name, conversation.Moment(loc, v.VerifiedAt), note); err != nil {
 					return err
 				}
 			}

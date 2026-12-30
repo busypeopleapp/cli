@@ -342,6 +342,8 @@ func (st *State) fill(cmd *cli.Command) error {
 	if err != nil {
 		return UsageError{Err: err}
 	}
+	// People read the dates of their locale; scripts, and --quiet, ISO ones.
+	st.Locale.SetLocalDates(st.Printer.Mode() == output.Interactive && !st.Quiet)
 	return nil
 }
 

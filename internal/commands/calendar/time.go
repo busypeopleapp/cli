@@ -15,6 +15,7 @@ import (
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
 	"busypeople.tech/cli/internal/exitcode"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/when"
@@ -65,12 +66,12 @@ func statsCommand(st *app.State) *cli.Command {
 			}
 			s := res.JSON200
 			fields := []output.Field{
-				{Label: loc.Get("From"), Value: p.start.Format(time.DateOnly)},
+				{Label: loc.Get("From"), Value: i18n.Day(loc, p.start)},
 				{Label: loc.Get("Events"), Value: strconv.FormatInt(s.Events, 10)},
 				{Label: loc.Get("Time"), Value: hours(s.Hours)},
 			}
 			for i, h := range s.Buckets {
-				fields = append(fields, output.Field{Label: p.bucket(i), Value: hours(h)})
+				fields = append(fields, output.Field{Label: p.bucket(loc, i), Value: hours(h)})
 			}
 			return st.Printer.Object(s, fields)
 		},
@@ -106,11 +107,11 @@ func periodOf(st *app.State, cmd *cli.Command, day time.Time) (period, error) {
 }
 
 // bucket names the i-th day or month counted.
-func (p period) bucket(i int) string {
+func (p period) bucket(loc i18n.Locale, i int) string {
 	if p.kind == api.Year {
-		return p.start.AddDate(0, i, 0).Format("2006-01")
+		return i18n.MonthYear(loc, p.start.AddDate(0, i, 0))
 	}
-	return p.start.AddDate(0, 0, i).Format(time.DateOnly)
+	return i18n.Day(loc, p.start.AddDate(0, 0, i))
 }
 
 func freeCommand(st *app.State) *cli.Command {
@@ -163,10 +164,10 @@ func freeCommand(st *app.State) *cli.Command {
 			slot := res.JSON200
 			if slot.Start == nil || slot.End == nil {
 				return exitcode.New(exitcode.NotFound, loc.Errorf("no free time of %d minutes before %s",
-					slot.Duration, slot.SearchedUntil.Local().Format(time.DateOnly)))
+					slot.Duration, i18n.Day(loc, slot.SearchedUntil.Local())))
 			}
 			return st.Printer.Value(slot, fmt.Sprintf("%s – %s",
-				slot.Start.Local().Format(momentFormat), slot.End.Local().Format("15:04")))
+				i18n.Moment(loc, slot.Start.Local()), i18n.Clock(loc, slot.End.Local())))
 		},
 	}, complete.Spec{Args: []complete.Func{refs.CompleteMembers(st)}})
 }

@@ -166,7 +166,7 @@ func (c Client) Action(ctx context.Context, m *api.ChatsMessageOutput, n int) (*
 			return nil, exitcode.New(exitcode.Conflict, loc.Errorf("the button %d was already used", n))
 		case a.Expired():
 			return nil, exitcode.New(exitcode.Conflict,
-				loc.Errorf("the button %d expired on %s", n, Moment(*a.ExpiresAt)))
+				loc.Errorf("the button %d expired on %s", n, Moment(loc, *a.ExpiresAt)))
 		case a.Target == TargetURL && !a.secure():
 			return nil, loc.Errorf("the button %d leads to %s, which is not https: bp doesn't open it", n, a.URL)
 		}
@@ -292,7 +292,24 @@ func (t *Text) Leads(a *Action) string {
 // Clean is text on one line, without what would act on the terminal or
 // change the order its characters show in: for what a bot names.
 func Clean(text string) string {
-	text = strings.Map(func(r rune) rune {
+	return strings.Join(strings.Fields(visible(text)), " ")
+}
+
+// CleanLines is Clean for a text of several lines: they stay, with their
+// spaces.
+func CleanLines(text string) string {
+	lines := strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
+	for i, line := range lines {
+		// Line by line: a sequence left open hides no more than its line.
+		lines[i] = strings.TrimRight(visible(line), " ")
+	}
+	return strings.Join(lines, "\n")
+}
+
+// visible is text without escape sequences, control characters (spaces
+// instead) nor what reorders characters.
+func visible(text string) string {
+	return strings.Map(func(r rune) rune {
 		switch {
 		case unicode.IsControl(r), unicode.Is(unicode.Zl, r), unicode.Is(unicode.Zp, r):
 			return ' '
@@ -301,7 +318,6 @@ func Clean(text string) string {
 		}
 		return r
 	}, ansi.Strip(text))
-	return strings.Join(strings.Fields(text), " ")
 }
 
 // state says what a says after where it leads: who used it, until when it
@@ -314,13 +330,13 @@ func (t *Text) state(a *Action) string {
 	case a.Used != nil && a.Used.At.IsZero():
 		return loc.Get("used by %s", Clean(t.Person(a.Used.By)))
 	case a.Used != nil:
-		return loc.Get("used by %s, %s", Clean(t.Person(a.Used.By)), Moment(a.Used.At))
+		return loc.Get("used by %s, %s", Clean(t.Person(a.Used.By)), Moment(loc, a.Used.At))
 	case a.Expired():
-		return loc.Get("expired on %s", Moment(*a.ExpiresAt))
+		return loc.Get("expired on %s", Moment(loc, *a.ExpiresAt))
 	case a.Target == TargetURL && !a.secure():
 		return loc.Get("not https: bp doesn't open it")
 	case a.ExpiresAt != nil:
-		return loc.Get("until %s", Moment(*a.ExpiresAt))
+		return loc.Get("until %s", Moment(loc, *a.ExpiresAt))
 	case a.Once:
 		return loc.Get("works once")
 	}

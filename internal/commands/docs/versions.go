@@ -320,7 +320,7 @@ func (o *opened) historyMarkdown(ctx context.Context, revisions []api.DocumentsB
 		if r.Markdown != nil {
 			text = strings.TrimSpace(*r.Markdown)
 		}
-		fmt.Fprintf(&b, "**%s** · %s\n\n%s\n", day(r.CreatedAt), who, text)
+		fmt.Fprintf(&b, "**%s** · %s\n\n%s\n", day(o.loc, r.CreatedAt), who, text)
 	}
 	return b.String()
 }
@@ -365,7 +365,7 @@ func versionValues(ctx context.Context, o *opened, id uuid.UUID) ([]complete.Val
 	}
 	values := make([]complete.Value, len(versions))
 	for i, v := range versions {
-		values[i] = complete.Value{Value: strconv.FormatInt(v.Version, 10), Description: day(v.CreatedAt)}
+		values[i] = complete.Value{Value: strconv.FormatInt(v.Version, 10), Description: day(o.loc, v.CreatedAt)}
 	}
 	return values, nil
 }
@@ -539,7 +539,7 @@ func (o *opened) versionRows(ctx context.Context, versions []api.DocumentsVersio
 			via = v.ViaApp.Name
 		}
 		rows[i] = []string{
-			strconv.FormatInt(v.Version, 10), day(v.CreatedAt), names[i], via, changeCounts(changesOf(v.Diff)),
+			strconv.FormatInt(v.Version, 10), day(o.loc, v.CreatedAt), names[i], via, changeCounts(changesOf(v.Diff)),
 		}
 	}
 	return rows

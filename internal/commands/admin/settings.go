@@ -222,7 +222,7 @@ func settingFields(st *app.State, s setting, reveal bool) []output.Field {
 		add(loc.Get("Public"), loc.Get("anyone can read it, signed in or not"))
 	}
 	if s.LastEdited != nil {
-		add(loc.Get("Changed"), conversation.Moment(*s.LastEdited))
+		add(loc.Get("Changed"), conversation.Moment(loc, *s.LastEdited))
 	}
 	return fields
 }

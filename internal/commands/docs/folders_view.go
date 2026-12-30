@@ -115,7 +115,7 @@ func (v *folderView) show(selected uuid.UUID) {
 		if f.Restricted {
 			restricted = loc.Get("restricted")
 		}
-		rows[i] = []string{f.Name + refs.PathSeparator, string(f.Access), restricted, day(f.UpdatedAt)}
+		rows[i] = []string{f.Name + refs.PathSeparator, string(f.Access), restricted, day(loc, f.UpdatedAt)}
 	}
 	columns := []string{loc.Get("NAME"), loc.Get("MY ACCESS"), loc.Get("ACCESS"), loc.Get("UPDATED")}
 	binding := func(k, help string) key.Binding { return key.NewBinding(key.WithKeys(k), key.WithHelp(k, help)) }
