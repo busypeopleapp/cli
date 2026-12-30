@@ -23,7 +23,7 @@ bp n email set --digest daily --at 08:30
   - **Sentences:** they follow the web app's wording, one per kind. They name no subject, because that would take one call per notification; an unknown kind shows the kind itself.
   - **JSON:** the API's notifications, each with its `text`.
   - **Interactive mode:** a `tui.Table`.
-    - Enter opens what the notification is about as Markdown in glow's reader (`output.Printer.OpenMarkdown`), ctrl+o as a preview, its pictures drawn, until Enter (`PrintMarkdown`): the task (its name and description) or the page. Otherwise it shows the sentence and the date. Both also mark the notification read.
+    - Enter opens what the notification is about as Markdown in glow's reader (`output.Printer.OpenMarkdown`), ctrl+o as a preview, its pictures drawn, until Enter (`PrintMarkdown`): the task (its name and description) or the page. Otherwise it shows the sentence, the date and, for a reminder, the excerpt of its description. Both also mark the notification read.
     - `c` copies the bp command that shows the subject to the clipboard (OSC 52). The footer says what was copied (green), that there is nothing to copy (blue), or the error (red). Some of these commands come with later milestones, all before publication.
       - Tasks: `bp t c ls <n>` for a comment, `bp p show <project>` for several assigned at once, `bp t show <n>` otherwise.
       - Pages: `bp d comments ls`, `bp d approvals ls` or `bp d show <page>`.

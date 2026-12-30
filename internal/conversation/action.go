@@ -292,7 +292,24 @@ func (t *Text) Leads(a *Action) string {
 // Clean is text on one line, without what would act on the terminal or
 // change the order its characters show in: for what a bot names.
 func Clean(text string) string {
-	text = strings.Map(func(r rune) rune {
+	return strings.Join(strings.Fields(visible(text)), " ")
+}
+
+// CleanLines is Clean for a text of several lines: they stay, with their
+// spaces.
+func CleanLines(text string) string {
+	lines := strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
+	for i, line := range lines {
+		// Line by line: a sequence left open hides no more than its line.
+		lines[i] = strings.TrimRight(visible(line), " ")
+	}
+	return strings.Join(lines, "\n")
+}
+
+// visible is text without escape sequences, control characters (spaces
+// instead) nor what reorders characters.
+func visible(text string) string {
+	return strings.Map(func(r rune) rune {
 		switch {
 		case unicode.IsControl(r), unicode.Is(unicode.Zl, r), unicode.Is(unicode.Zp, r):
 			return ' '
@@ -301,7 +318,6 @@ func Clean(text string) string {
 		}
 		return r
 	}, ansi.Strip(text))
-	return strings.Join(strings.Fields(text), " ")
 }
 
 // state says what a says after where it leads: who used it, until when it

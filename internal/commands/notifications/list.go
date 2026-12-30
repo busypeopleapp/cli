@@ -14,6 +14,7 @@ import (
 	"github.com/urfave/cli/v3"
 
 	"busypeople.tech/cli/internal/app"
+	"busypeople.tech/cli/internal/conversation"
 	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/tui"
@@ -234,16 +235,27 @@ func otherCommand(n listed) string {
 }
 
 // subject is the Markdown of what n is about: the page or the task it
-// names, else its sentence and when it happened.
+// names, else its sentence, the start of the description of a reminder, and
+// when it happened.
 func (o *opened) subject(ctx context.Context, st *app.State, n listed) string {
 	markdown, err := o.subjectMarkdown(ctx, n)
 	if err != nil {
 		return st.Locale.Get("Can't open what it is about: %v", err)
 	}
 	if markdown == "" {
-		return fmt.Sprintf("%s\n\n%s\n", n.Text, i18n.Moment(st.Locale, n.CreatedAt.Local()))
+		return fmt.Sprintf("%s\n\n%s%s\n", n.Text, excerpt(n), i18n.Moment(st.Locale, n.CreatedAt.Local()))
 	}
 	return markdown
+}
+
+// excerpt is the start of the description of the reminder n tells of, a
+// paragraph of Markdown that keeps its lines; empty for the others.
+func excerpt(n listed) string {
+	text, _ := dataString(n.Data, "excerpt")
+	if text = strings.TrimSpace(conversation.CleanLines(text)); text == "" {
+		return ""
+	}
+	return strings.ReplaceAll(conversation.Escape(text), "\n", "  \n") + "\n\n"
 }
 
 // subjectMarkdown is the Markdown of the page or task n names; empty

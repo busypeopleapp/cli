@@ -6,6 +6,7 @@ import (
 
 	"busypeople.tech/server/pkg/api"
 
+	"busypeople.tech/cli/internal/conversation"
 	"busypeople.tech/cli/internal/i18n"
 )
 
@@ -41,7 +42,7 @@ func documentSentence(loc i18n.Locale, n api.NotificationsNotificationOutput, wh
 	case "document.review_due":
 		return loc.Get("A page is due for review"), true
 	case "document.reminder":
-		return loc.Get("Reminder about a page"), true
+		return loc.Get("Reminder about a date"), true
 	case "task.comment":
 		return taskCommentSentence(loc, n, who), true
 	case "task.assigned":
@@ -51,7 +52,7 @@ func documentSentence(loc i18n.Locale, n api.NotificationsNotificationOutput, wh
 		return loc.Get("%s assigned you a task", who), true
 	case "chat.reminder", "reminder":
 		if note, ok := dataString(n.Data, "note"); ok {
-			return loc.Get("Reminder: %s", note), true
+			return loc.Get("Reminder: %s", conversation.Clean(note)), true
 		}
 		return loc.Get("Reminder about a message"), true
 	}

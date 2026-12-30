@@ -428,7 +428,7 @@ msgstr ""
 msgid "%s (version %d)"
 msgstr ""
 
-#: internal/commands/notifications/text.go:82
+#: internal/commands/notifications/text.go:83
 msgid "%s accepted an event"
 msgstr ""
 
@@ -482,7 +482,7 @@ msgstr ""
 msgid "%s answer"
 msgstr ""
 
-#: internal/commands/notifications/text.go:86
+#: internal/commands/notifications/text.go:87
 msgid "%s answered maybe to an event"
 msgstr ""
 
@@ -498,7 +498,7 @@ msgstr ""
 msgid "%s answers, but has no user of this email, or several"
 msgstr ""
 
-#: internal/commands/notifications/text.go:40
+#: internal/commands/notifications/text.go:41
 msgid "%s approved a page"
 msgstr ""
 
@@ -510,21 +510,21 @@ msgstr ""
 msgid "%s arrived damaged and was not kept: try again"
 msgstr ""
 
-#: internal/commands/notifications/text.go:38
+#: internal/commands/notifications/text.go:39
 msgid "%s asked for changes to a page"
 msgstr ""
 
-#: internal/commands/notifications/text.go:113
+#: internal/commands/notifications/text.go:114
 msgid "%s asks for more access: approve its update"
 msgstr ""
 
-#: internal/commands/notifications/text.go:49
+#: internal/commands/notifications/text.go:50
 msgid "%s assigned you %d task"
 msgid_plural "%s assigned you %d tasks"
 msgstr[0] ""
 msgstr[1] ""
 
-#: internal/commands/notifications/text.go:51
+#: internal/commands/notifications/text.go:52
 msgid "%s assigned you a task"
 msgstr ""
 
@@ -581,11 +581,11 @@ msgstr ""
 msgid "%s changed"
 msgstr ""
 
-#: internal/commands/notifications/text.go:117
+#: internal/commands/notifications/text.go:118
 msgid "%s changed its terms, privacy policy, license or publisher"
 msgstr ""
 
-#: internal/commands/notifications/text.go:102
+#: internal/commands/notifications/text.go:103
 msgid "%s changed your profile picture"
 msgstr ""
 
@@ -601,19 +601,19 @@ msgstr ""
 msgid "%s closed a poll"
 msgstr ""
 
-#: internal/commands/notifications/text.go:35
+#: internal/commands/notifications/text.go:36
 msgid "%s commented in a page"
 msgstr ""
 
-#: internal/commands/notifications/text.go:72
+#: internal/commands/notifications/text.go:73
 msgid "%s commented on a task"
 msgstr ""
 
-#: internal/commands/notifications/text.go:66
+#: internal/commands/notifications/text.go:67
 msgid "%s commented on a task assigned to you"
 msgstr ""
 
-#: internal/commands/notifications/text.go:68
+#: internal/commands/notifications/text.go:69
 msgid "%s commented on a task you created"
 msgstr ""
 
@@ -625,7 +625,7 @@ msgstr ""
 msgid "%s created in %s: %s (%s)"
 msgstr ""
 
-#: internal/commands/notifications/text.go:84
+#: internal/commands/notifications/text.go:85
 msgid "%s declined an event"
 msgstr ""
 
@@ -643,7 +643,7 @@ msgstr ""
 msgid "%s deleted from %s on"
 msgstr ""
 
-#: internal/commands/notifications/text.go:107
+#: internal/commands/notifications/text.go:108
 msgid "%s deleted your emoji :%s:"
 msgstr ""
 
@@ -651,7 +651,7 @@ msgstr ""
 msgid "%s deleted, all its occurrences"
 msgstr ""
 
-#: internal/commands/notifications/text.go:136
+#: internal/commands/notifications/text.go:137
 msgid "%s did not join the call you invited it to"
 msgstr ""
 
@@ -757,7 +757,7 @@ msgstr ""
 msgid "%s invited to the call of %s"
 msgstr ""
 
-#: internal/commands/notifications/text.go:78
+#: internal/commands/notifications/text.go:79
 msgid "%s invited you to an event"
 msgstr ""
 
@@ -1059,7 +1059,7 @@ msgstr ""
 msgid "%s is verified"
 msgstr ""
 
-#: internal/commands/notifications/text.go:89
+#: internal/commands/notifications/text.go:90
 msgid "%s is waiting in a call"
 msgstr ""
 
@@ -1094,11 +1094,11 @@ msgstr ""
 msgid "%s marked read"
 msgstr ""
 
-#: internal/commands/notifications/text.go:64
+#: internal/commands/notifications/text.go:65
 msgid "%s mentioned you in a comment on a task"
 msgstr ""
 
-#: internal/commands/notifications/text.go:31
+#: internal/commands/notifications/text.go:32
 msgid "%s mentioned you in a page"
 msgstr ""
 
@@ -1186,11 +1186,11 @@ msgstr ""
 msgid "%s reacted with %s to an earlier message"
 msgstr ""
 
-#: internal/commands/notifications/text.go:134
+#: internal/commands/notifications/text.go:135
 msgid "%s refused to join the call you invited it to"
 msgstr ""
 
-#: internal/commands/notifications/text.go:132
+#: internal/commands/notifications/text.go:133
 msgid "%s refused to join the call you invited it to: %s"
 msgstr ""
 
@@ -1225,7 +1225,7 @@ msgstr ""
 msgid "%s removed from the workspace"
 msgstr ""
 
-#: internal/commands/notifications/text.go:104
+#: internal/commands/notifications/text.go:105
 msgid "%s removed your profile picture"
 msgstr ""
 
@@ -1245,7 +1245,7 @@ msgstr ""
 msgid "%s repeats: give --occurrence with a day, or --scope all"
 msgstr ""
 
-#: internal/commands/notifications/text.go:70
+#: internal/commands/notifications/text.go:71
 msgid "%s replied in a thread you follow on a task"
 msgstr ""
 
@@ -1330,7 +1330,7 @@ msgstr ""
 #: internal/commands/licences/licences.go:53
 #: internal/commands/notifications/email.go:59
 #: internal/commands/notifications/email.go:95
-#: internal/commands/notifications/list.go:49
+#: internal/commands/notifications/list.go:50
 #: internal/commands/notifications/notifications.go:70
 #: internal/commands/notifications/watch.go:40
 #: internal/commands/reminders/list.go:52
@@ -1371,7 +1371,7 @@ msgstr ""
 msgid "%s unlinked"
 msgstr ""
 
-#: internal/commands/notifications/text.go:33
+#: internal/commands/notifications/text.go:34
 msgid "%s updated a page"
 msgstr ""
 
@@ -2727,7 +2727,7 @@ msgstr ""
 msgid "A guest gets a link by email to read the page, and to approve it with --can-approve. A guest is named by email or id."
 msgstr ""
 
-#: internal/commands/notifications/text.go:91
+#: internal/commands/notifications/text.go:92
 msgid "A guest is waiting in a call"
 msgstr ""
 
@@ -2775,7 +2775,7 @@ msgstr ""
 msgid "A node is named by its name or its id. Registering one gives its key and starts no server; deleting one stops none. To remove a node without cutting calls: bp adm nodes drain <node> --wait, stop its server, then bp adm nodes delete <node>."
 msgstr ""
 
-#: internal/commands/notifications/text.go:42
+#: internal/commands/notifications/text.go:43
 msgid "A page is due for review"
 msgstr ""
 
@@ -3547,7 +3547,7 @@ msgstr ""
 msgid "Can't open the browser (%v): open the link below."
 msgstr ""
 
-#: internal/commands/notifications/list.go:241
+#: internal/commands/notifications/list.go:243
 msgid "Can't open what it is about: %v"
 msgstr ""
 
@@ -5211,7 +5211,7 @@ msgstr ""
 #: internal/commands/members/members.go:134
 #: internal/commands/messages/list.go:169
 #: internal/commands/messages/read.go:250
-#: internal/commands/notifications/list.go:76
+#: internal/commands/notifications/list.go:77
 #: internal/commands/notifications/watch.go:51
 #: internal/commands/presence/presence.go:63
 #: internal/commands/projects/readfirst.go:53
@@ -5283,7 +5283,7 @@ msgstr ""
 msgid "In every workspace. bp auth logout ends the one of this bp."
 msgstr ""
 
-#: internal/commands/notifications/list.go:36
+#: internal/commands/notifications/list.go:37
 msgid "In interactive mode, Enter opens what a notification is about (a page, a task) and marks it read, q goes back to the list, and c copies the bp command that shows it."
 msgstr ""
 
@@ -5767,7 +5767,7 @@ msgstr ""
 msgid "List my favorite pages"
 msgstr ""
 
-#: internal/commands/notifications/list.go:35
+#: internal/commands/notifications/list.go:36
 msgid "List my notifications, newest first"
 msgstr ""
 
@@ -6679,7 +6679,7 @@ msgstr ""
 msgid "NAME:"
 msgstr ""
 
-#: internal/commands/notifications/list.go:76
+#: internal/commands/notifications/list.go:77
 msgid "NEW"
 msgstr ""
 
@@ -6962,7 +6962,7 @@ msgstr ""
 msgid "No node."
 msgstr ""
 
-#: internal/commands/notifications/list.go:80
+#: internal/commands/notifications/list.go:81
 msgid "No notification."
 msgstr ""
 
@@ -7203,7 +7203,7 @@ msgstr ""
 
 #: internal/commands/chats/mine.go:143
 #: internal/commands/chats/show.go:108
-#: internal/commands/notifications/list.go:116
+#: internal/commands/notifications/list.go:117
 msgid "Notifications"
 msgstr ""
 
@@ -8040,12 +8040,12 @@ msgstr ""
 msgid "Reminder"
 msgstr ""
 
-#: internal/commands/notifications/text.go:56
-msgid "Reminder about a message"
+#: internal/commands/notifications/text.go:45
+msgid "Reminder about a date"
 msgstr ""
 
-#: internal/commands/notifications/text.go:44
-msgid "Reminder about a page"
+#: internal/commands/notifications/text.go:57
+msgid "Reminder about a message"
 msgstr ""
 
 #: internal/commands/reminders/edit.go:281
@@ -8060,7 +8060,7 @@ msgstr ""
 msgid "Reminder set for %s"
 msgstr ""
 
-#: internal/commands/notifications/text.go:54
+#: internal/commands/notifications/text.go:55
 msgid "Reminder: %s"
 msgstr ""
 
@@ -9436,7 +9436,7 @@ msgstr ""
 msgid "The last resort, without a device nor the backup: my other devices are removed, and the people who verified me are told that my identity changed. Asks first (--yes in scripts)."
 msgstr ""
 
-#: internal/commands/notifications/text.go:115
+#: internal/commands/notifications/text.go:116
 msgid "The manifest of %s can't be read"
 msgstr ""
 
@@ -9629,7 +9629,7 @@ msgstr ""
 msgid "The web app must allow %s in its Content-Security-Policy (BUSYPEOPLE_SFU_URL): otherwise browsers block the calls of this SFU, even when it is connected."
 msgstr ""
 
-#: internal/commands/notifications/text.go:119
+#: internal/commands/notifications/text.go:120
 msgid "The webhook of %s failed for a day and was paused"
 msgstr ""
 
@@ -10122,7 +10122,7 @@ msgstr ""
 #: internal/commands/integrations/integrations.go:115
 #: internal/commands/integrations/log.go:231
 #: internal/commands/me/setup.go:108
-#: internal/commands/notifications/list.go:76
+#: internal/commands/notifications/list.go:77
 #: internal/commands/notifications/watch.go:51
 #: internal/commands/projects/activity.go:72
 #: internal/commands/projects/calendar.go:65
@@ -10137,7 +10137,7 @@ msgstr ""
 #: internal/commands/calendar/calendar.go:159
 #: internal/commands/events/answer.go:201
 #: internal/commands/events/events.go:165
-#: internal/commands/notifications/list.go:76
+#: internal/commands/notifications/list.go:77
 #: internal/commands/notifications/watch.go:51
 #: internal/commands/projects/activity.go:72
 #: internal/commands/projects/calendar.go:65
@@ -10419,11 +10419,11 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: internal/commands/notifications/text.go:111
+#: internal/commands/notifications/text.go:112
 msgid "Your data export failed"
 msgstr ""
 
-#: internal/commands/notifications/text.go:109
+#: internal/commands/notifications/text.go:110
 msgid "Your data export is ready"
 msgstr ""
 
@@ -11451,7 +11451,7 @@ msgstr ""
 msgid "copy"
 msgstr ""
 
-#: internal/commands/notifications/list.go:131
+#: internal/commands/notifications/list.go:132
 msgid "copy command"
 msgstr ""
 
@@ -11831,7 +11831,7 @@ msgstr ""
 msgid "expired"
 msgstr ""
 
-#: internal/conversation/action.go:319
+#: internal/conversation/action.go:335
 msgid "expired on %s"
 msgstr ""
 
@@ -13469,7 +13469,7 @@ msgstr ""
 msgid "not due yet"
 msgstr ""
 
-#: internal/conversation/action.go:321
+#: internal/conversation/action.go:337
 msgid "not https: bp doesn't open it"
 msgstr ""
 
@@ -13931,7 +13931,7 @@ msgstr ""
 msgid "only the tasks of this `sprint`: a number, repeatable, or current"
 msgstr ""
 
-#: internal/commands/notifications/list.go:40
+#: internal/commands/notifications/list.go:41
 msgid "only the unread ones"
 msgstr ""
 
@@ -16254,7 +16254,7 @@ msgstr ""
 msgid "unreadable answer: %v"
 msgstr ""
 
-#: internal/conversation/action.go:323
+#: internal/conversation/action.go:339
 msgid "until %s"
 msgstr ""
 
@@ -16308,15 +16308,15 @@ msgstr ""
 msgid "use it"
 msgstr ""
 
-#: internal/conversation/action.go:313
+#: internal/conversation/action.go:329
 msgid "used"
 msgstr ""
 
-#: internal/conversation/action.go:315
+#: internal/conversation/action.go:331
 msgid "used by %s"
 msgstr ""
 
-#: internal/conversation/action.go:317
+#: internal/conversation/action.go:333
 msgid "used by %s, %s"
 msgstr ""
 
@@ -16439,7 +16439,7 @@ msgstr ""
 msgid "working hours changed"
 msgstr ""
 
-#: internal/conversation/action.go:325
+#: internal/conversation/action.go:341
 msgid "works once"
 msgstr ""
 
