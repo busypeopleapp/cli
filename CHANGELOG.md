@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+<a name="v0.5.0"></a>
+
+## [v0.5.0] - 2026-12-31
+
 ### Build
 
 #### deps
@@ -33,7 +37,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 #### translations
 - fill in the forms of bots, and show their disabled buttons ([#22](https://github.com/busypeopleapp/cli/issues/22)) ([7b87c0c](https://github.com/busypeopleapp/cli/commit/7b87c0ceb38adfd9cd8af343e1195aa43f57f65d))
 - describe, show and edit reminders ([#20](https://github.com/busypeopleapp/cli/issues/20)) ([36962f9](https://github.com/busypeopleapp/cli/commit/36962f9db969b46dbe6975ee1540f7e2069592ea))
-
 
 <a name="v0.4.0"></a>
 
@@ -244,7 +247,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Feat
 - first version ([b0855ce](https://github.com/busypeopleapp/cli/commit/b0855ceb59bd6dc85980f2059b805df405942c92))
 
-[Unreleased]: https://github.com/busypeopleapp/cli/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/busypeopleapp/cli/compare/v0.5.0...HEAD
+[v0.5.0]: https://github.com/busypeopleapp/cli/compare/v0.4.0...v0.5.0
 [v0.4.0]: https://github.com/busypeopleapp/cli/compare/v0.3.2...v0.4.0
 [v0.3.2]: https://github.com/busypeopleapp/cli/compare/v0.3.1...v0.3.2
 [v0.3.1]: https://github.com/busypeopleapp/cli/compare/v0.3.0...v0.3.1
