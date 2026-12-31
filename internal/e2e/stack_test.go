@@ -44,9 +44,9 @@ const (
 	masterPassword = "Quiet-Otter-Paints-94-Lanterns"
 
 	// serverImage is the oldest server's release the API go.mod requires
-	// works with, v1.18.0, and webImage web's release of the same day, v1.19.1.
-	serverImage = "ghcr.io/busypeopleapp/server@sha256:766472fb9cec10aff606d9277124da9ecfbdf5be5470cf1f4ea27bf1436a02e9"
-	webImage    = "ghcr.io/busypeopleapp/web@sha256:dbe7504ef189f802b377a1c0f45d5d30a63caed4d9deb46ea0ab537f1a64f595"
+	// works with, v1.19.0, and webImage web's release of the same day, v1.20.0.
+	serverImage = "ghcr.io/busypeopleapp/server@sha256:d2a141a3a94cc0285beacc16bc408cfd7f24722d9e5dce1cb7e75481f31c8154"
+	webImage    = "ghcr.io/busypeopleapp/web@sha256:4eaff8dd2c571a747f733bb101781919e471c7c10f76f8ce3dae573ad9891f13"
 
 	// startTimeout is how long the stack has to answer once Docker started
 	// it.
