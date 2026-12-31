@@ -31,7 +31,7 @@ Guidance for AI coding agents working in this repository: `bp`, the BusyPeople c
 - **Output:** commands never write to stdout directly: they hand a result to `st.Printer`, which renders it in the mode the global flags chose (interactive, plain, JSON, JSON Lines). Plain and JSON modes never prompt.
 - **Declaration order:** in each Go file, exported declarations come before unexported ones. `make lint` enforces this in its "custom vet tools" step; plain golangci-lint does not.
 - **No `reflect`:** avoid the `reflect` package whenever a typed alternative exists. testify in tests is fine.
-- **Server code:** use the server's public modules (`busypeople.tech/server/pkg/api`, `pkg/realtime`, `pkg/e2ee`), never copy its `internal/` packages. A server or web change bp needs is made in that repository.
+- **Server code:** use the server's public modules (`busypeople.tech/server/pkg/api`, `pkg/realtime`, `pkg/e2ee`, `pkg/integration/forms`), never copy its `internal/` packages. A server or web change bp needs is made in that repository.
 - **Before finishing:** run `make lint` and `make test`, and update the package README when behavior it documents changes.
 
 ## Skills

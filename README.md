@@ -16,7 +16,7 @@ It covers:
 - **My day:** home, notifications, reminders, search, and my profile and sessions
 - **Work:** projects, kanban boards, milestones, sprints and tasks
 - **Pages:** pages with their folders, versions, comments and access, and files
-- **Chats:** channels and messages, full screen and live, polls and calls, end-to-end encrypted chats included
+- **Chats:** channels and messages, full screen and live, polls, calls and the forms of bots, end-to-end encrypted chats included
 - **Calendars:** my agenda, events, invitations and free time
 - **Administration:** a workspace (members, groups, guests, integrations) or a whole instance (workspaces, users, plans, storages, settings)
 - **Scripts and agents:** any route of the API, realtime events, and a skill for coding agents

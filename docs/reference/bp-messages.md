@@ -97,12 +97,15 @@ bp messages act [options] <chat> <message> <button>
 
 A button is named by its number, as bp messages ls shows it with where it leads. One that tells the bot something does so at once. The others lead to a page of BusyPeople or a site. In interactive mode, bp asks where to open what it can show itself: o in bp, w on the web; the rest opens in the browser, as everything does with --web. Otherwise the link is printed.
 
+One that opens a form of the bot asks its questions on a terminal, then waits for the bot. Leaving keeps the form open, and the same button opens it again. In the plain and JSON modes, the form is printed: bp forms submit sends it.
+
 **Flags**
 
 | Flag | Does |
 |---|---|
 | `--web, -W` | opens it in the browser rather than showing it |
 | `--no-browser` | Print the link rather than opening it |
+| `--wait <duration>` | waits for the bot to answer a form, for at most this duration; 0 doesn't wait (default: 1m10s) |
 
 ## bp messages react
 
