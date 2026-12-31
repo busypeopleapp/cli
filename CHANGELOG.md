@@ -19,15 +19,19 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Feat
 
 #### documentation
+- fill in the forms of bots, and show their disabled buttons ([#22](https://github.com/busypeopleapp/cli/issues/22)) ([7b87c0c](https://github.com/busypeopleapp/cli/commit/7b87c0ceb38adfd9cd8af343e1195aa43f57f65d))
 - describe, show and edit reminders ([#20](https://github.com/busypeopleapp/cli/issues/20)) ([36962f9](https://github.com/busypeopleapp/cli/commit/36962f9db969b46dbe6975ee1540f7e2069592ea))
 
 #### foundation
+- fill in the forms of bots, and show their disabled buttons ([#22](https://github.com/busypeopleapp/cli/issues/22)) ([7b87c0c](https://github.com/busypeopleapp/cli/commit/7b87c0ceb38adfd9cd8af343e1195aa43f57f65d))
 - describe, show and edit reminders ([#20](https://github.com/busypeopleapp/cli/issues/20)) ([36962f9](https://github.com/busypeopleapp/cli/commit/36962f9db969b46dbe6975ee1540f7e2069592ea))
 
 #### tooling
+- fill in the forms of bots, and show their disabled buttons ([#22](https://github.com/busypeopleapp/cli/issues/22)) ([7b87c0c](https://github.com/busypeopleapp/cli/commit/7b87c0ceb38adfd9cd8af343e1195aa43f57f65d))
 - describe, show and edit reminders ([#20](https://github.com/busypeopleapp/cli/issues/20)) ([36962f9](https://github.com/busypeopleapp/cli/commit/36962f9db969b46dbe6975ee1540f7e2069592ea))
 
 #### translations
+- fill in the forms of bots, and show their disabled buttons ([#22](https://github.com/busypeopleapp/cli/issues/22)) ([7b87c0c](https://github.com/busypeopleapp/cli/commit/7b87c0ceb38adfd9cd8af343e1195aa43f57f65d))
 - describe, show and edit reminders ([#20](https://github.com/busypeopleapp/cli/issues/20)) ([36962f9](https://github.com/busypeopleapp/cli/commit/36962f9db969b46dbe6975ee1540f7e2069592ea))
 
 
