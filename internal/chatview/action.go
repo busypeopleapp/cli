@@ -145,7 +145,7 @@ func (v *View) fill(m *api.ChatsMessageOutput, n int) tea.Cmd {
 		if s, err = c.Open(ctx, m.Chat, m.Id, a.Key); err != nil {
 			return err
 		}
-		s, err = (&formview.Filler{Forms: c, Env: env, Wait: botforms.DefaultWait}).Fill(ctx, s)
+		s, err = (&formview.Filler{Forms: c, Env: env, Wait: botforms.DefaultWait, Inside: true}).Fill(ctx, s)
 		return err
 	}, func(err error) tea.Msg {
 		if err != nil {

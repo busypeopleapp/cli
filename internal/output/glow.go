@@ -177,7 +177,8 @@ type readFile struct {
 func (f *readFile) write(ctx context.Context, markdown string) error {
 	f.blocks = nil
 	left, seen := sources(f.source), map[string]int{}
-	md := joinParts(splitPictures(markdown, f.prefixes), func(pt part) string {
+	// The reader renders the text itself, and dims nothing.
+	md := joinParts(splitPictures(undim(markdown), f.prefixes), func(pt part) string {
 		text := f.picture(ctx, pt)
 		if pt.source == "" || seen[pt.ref] >= left[pt.ref] {
 			return text

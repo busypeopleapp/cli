@@ -62,6 +62,8 @@ type server struct {
 	shown []string
 	// forms is the form of a button, once sent or not.
 	forms func(sent bool) any
+	// buttonGone refuses the forms sent.
+	buttonGone bool
 }
 
 func (s *server) add(n int, author, body string, more map[string]any) {

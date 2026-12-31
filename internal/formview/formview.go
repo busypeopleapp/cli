@@ -27,6 +27,9 @@ type Filler struct {
 	Env   tui.Env
 	// Wait is how long to wait for the bot before asking whether to go on.
 	Wait time.Duration
+	// Inside is that a view takes the terminal back after Fill: what must be
+	// read then waits for the person.
+	Inside bool
 
 	// lists are the items read for the pickers, by type and project.
 	lists map[string][]tui.Option[string]
@@ -305,11 +308,8 @@ func (f *Filler) press(
 	case err == nil:
 		return next, nil
 	case coded && code.ExitCode() == exitcode.Conflict:
-		if next, err = f.Forms.Read(ctx, s.Id); err != nil {
-			return nil, err
-		}
-		if next.Submission == s.Submission && next.State == s.State {
-			return nil, code
+		if next, err = f.Forms.Read(ctx, s.Id); err != nil || next.Submission == s.Submission {
+			return nil, f.over(ctx, step, code)
 		}
 		return next, f.warn(loc.Get(
 			"The form was already sent, maybe from somewhere else: this is where it is now.",
@@ -357,6 +357,53 @@ func (f *Filler) send(
 		return nil, err
 	}
 	return <-answered, nil
+}
+
+// over is the error of a form that can no longer be sent, why says the
+// server: its button was used, replaced or removed meanwhile, for instance.
+// What the person typed is shown for them to copy, as bp writes it nowhere.
+func (f *Filler) over(ctx context.Context, step *botforms.Step, why error) error {
+	loc := f.Env.Locale
+	err := exitcode.New(exitcode.Conflict, loc.Errorf("the form can no longer be sent: %s", why))
+	var typed []string
+	for _, it := range step.Inputs() {
+		if text := f.whole(ctx, step, &it); text != "" {
+			typed = append(typed, f.Env.Theme.Label().Render(label(loc, &it)+":")+" "+text)
+		}
+	}
+	if len(typed) == 0 {
+		return err
+	}
+	head := loc.Get("The form can no longer be sent. Here are your answers, to copy them: bp doesn't keep them.")
+	if errPrint := f.warn(head); errPrint != nil {
+		return errors.Join(err, errPrint)
+	}
+	if errPrint := f.Env.Print(strings.Join(typed, "\n")); errPrint != nil {
+		return errors.Join(err, errPrint)
+	}
+	if f.Inside {
+		back := []tui.Option[bool]{{Label: loc.Get("Go back"), Value: true}}
+		// Leaving it goes back too.
+		_, _ = tui.Pick(ctx, f.Env, loc.Get("Once you copied them:"), back)
+	}
+	return err
+}
+
+// whole is the answer to an input as it was typed: a long text keeps its lines, under
+// the label. Empty without one.
+func (f *Filler) whole(ctx context.Context, step *botforms.Step, it *forms.Item) string {
+	v := step.Value(it)
+	if v == nil {
+		return ""
+	}
+	if text, ok := v.(string); ok && it.Type == forms.TypeMultiline {
+		return "\n" + conversation.CleanLines(text)
+	}
+	text, err := f.shown(ctx, step, it)
+	if err != nil {
+		return conversation.Clean(strings.Join(ids(v), ", ")) // Their names can't be read.
+	}
+	return text
 }
 
 // refused says why nothing was sent, and has the answers to correct asked

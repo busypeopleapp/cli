@@ -2,6 +2,7 @@ package chatview_test
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"io"
 	"maps"
@@ -81,6 +82,35 @@ func TestButtons(t *testing.T) {
 		assert.Len(t, s.opened, 1)
 
 		u.press(tea.KeyUp, 'a')
+		assert.Contains(t, u.screen(), "this message has no button to use")
+	})
+}
+
+// A disabled button shows, and can't be chosen.
+func TestDisabledButton(t *testing.T) {
+	t.Parallel()
+	thanks := map[string]any{"name": map[string]any{"en_US": "Form filled, thanks"}, "disabled": true}
+	s := general()
+	s.add(5, bobID, "Ready", map[string]any{"payload": map[string]any{"actions": []any{
+		action("Go", map[string]any{"type": "callback", "key": "go"}, nil), thanks,
+		action("Site", map[string]any{"type": "url", "url": "https://example.com/a"}, nil),
+	}}})
+	with(t, s, func(u *user) {
+		assert.Contains(t, u.screen(), "[2] Form filled, thanks (disabled)")
+		s.calls = nil
+		u.press(tea.KeyEscape, 'a')
+		assert.Contains(t, u.screen(), "Button: 1 Go  3 Site")
+		u.press('2')
+		assert.Contains(t, u.screen(), "the button 2 is disabled")
+		assert.NotContains(t, strings.Join(s.calls, "\n"), "POST /messages/"+id(5))
+	})
+
+	s = general()
+	s.add(5, bobID, "Ready", map[string]any{"payload": map[string]any{"actions": []any{thanks}}})
+	with(t, s, func(u *user) {
+		u.press(tea.KeyEscape)
+		assert.NotContains(t, u.screen(), "press a to use a button")
+		u.press('a')
 		assert.Contains(t, u.screen(), "this message has no button to use")
 	})
 }
@@ -165,6 +195,19 @@ func TestButtonForm(t *testing.T) {
 		assert.Contains(t, u.screen(), "Lunch?")
 		u.press('o')
 		assert.NotContains(t, u.screen(), "Lunch?", "design is open")
+	})
+
+	// The answers stay on the screen until the person goes back.
+	s.buttonGone = true
+	with(t, s, func(u *user) {
+		u.press(tea.KeyEscape, 'a')
+		d := testhelpers.NewDialog(t)
+		played := d.Play(t, [2]string{"Name (optional)", "Ada\r"}, [2]string{"What next?", "\r"},
+			[2]string{"Here are your answers", ""}, [2]string{"Name: Ada", ""}, [2]string{"Go back", "\r"})
+		u.handOverTo('1', d.In, d.Out)
+		played()
+		assert.Contains(t, u.screen(), "the form can no longer be sent")
+		assert.Contains(t, u.screen(), "Lunch?", "back in the chat")
 	})
 }
 
@@ -288,8 +331,16 @@ func (s *server) serveActions(f *testhelpers.SignedIn) {
 		s.changing(http.StatusNoContent, func(*http.Request, map[string]any) any { return nil }))
 	f.Answer("POST /chats/"+generalID+"/messages/{id}/forms", http.StatusOK,
 		func(*http.Request) any { return s.forms(false) })
-	f.Answer("POST /forms/{id}/submissions", http.StatusAccepted,
-		func(*http.Request) any { return s.forms(true) })
+	f.Instance.Handle("POST /forms/{id}/submissions", func(w http.ResponseWriter, _ *http.Request) {
+		status, body := http.StatusAccepted, s.forms(true)
+		if s.buttonGone {
+			status, body = http.StatusConflict, map[string]any{"type": "Conflict", "message": "button over"}
+		}
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(status)
+		_ = json.NewEncoder(w).Encode(body)
+	})
+	f.Answer("GET /forms/{id}", http.StatusOK, func(*http.Request) any { return s.forms(false) })
 	f.Sys.OpenURL = func(link string) error {
 		s.opened = append(s.opened, link)
 		return nil

@@ -82,6 +82,10 @@ type bot struct {
 	posted []object
 	opened []string
 	shown  []string
+	// answer gives the state after a submission, and actions the buttons of
+	// the message.
+	answer  func(n int, body object) (int, object)
+	actions list
 }
 
 // newBot is bp on a terminal, on an instance whose form is first, then what
@@ -89,19 +93,23 @@ type bot struct {
 // the status of the submission.
 func newBot(t *testing.T, first object, answer func(n int, body object) (int, object)) *bot {
 	t.Helper()
-	b := &bot{dialog: testhelpers.NewDialog(t), now: first}
+	b := &bot{dialog: testhelpers.NewDialog(t), now: first, answer: answer}
+	b.actions = list{object{"name": says("Book"), "target": object{"type": "form", "key": "visit"}}}
 	b.SignedIn = testhelpers.SignIn(t, b.command(messages.Command), b.command(forms.Command), b.docs)
 	b.Env["TZ"] = "UTC"
 	b.Sys.OpenURL = func(link string) error {
 		b.opened = append(b.opened, link)
 		return nil
 	}
-	target := object{"type": "form", "key": "visit"}
-	b.Answer("GET /chats/{chat}/messages/{message}/thread", http.StatusOK, object{"replies": list{}, "root": object{
-		"id": messageID, "chat": chatID, "seq": 7, "kind": "message", "author": botID, "text": "Book",
-		"created_at": "2026-12-01T10:00:00Z", "updated_at": "2026-12-01T10:00:00Z", "replies_count": 0,
-		"payload": object{"actions": list{object{"name": says("Book"), "target": target}}},
-	}})
+	b.Answer("GET /chats/{chat}/messages/{message}/thread", http.StatusOK, func(*http.Request) any {
+		b.mu.Lock()
+		defer b.mu.Unlock()
+		return object{"replies": list{}, "root": object{
+			"id": messageID, "chat": chatID, "seq": 7, "kind": "message", "author": botID, "text": "Book",
+			"created_at": "2026-12-01T10:00:00Z", "updated_at": "2026-12-01T10:00:00Z", "replies_count": 0,
+			"payload": object{"actions": b.actions},
+		}}
+	})
 	b.Answer("GET /chats/"+chatID, http.StatusOK, chat(chatID, "general", "public"))
 	b.Answer("GET /workspaces/members_batch", http.StatusOK, object{"list": list{}})
 	b.Answer("POST /realtime/tickets", http.StatusNotImplemented, object{"type": "NoRealtime", "message": "none"})
@@ -118,7 +126,7 @@ func newBot(t *testing.T, first object, answer func(n int, body object) (int, ob
 		b.mu.Lock()
 		defer b.mu.Unlock()
 		b.posted = append(b.posted, body)
-		status, next := answer(len(b.posted), body)
+		status, next := b.answer(len(b.posted), body)
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(status)
 		if status != http.StatusAccepted {
@@ -404,6 +412,59 @@ func TestConflict(t *testing.T) {
 		{"Name (optional)", enter}, {"What next?", enter}, {"already sent", ""}, {"Done elsewhere", ""},
 	})
 	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Len(t, b.posted, 1)
+}
+
+// Someone else's answer had the bot replace its button: the form can't be
+// sent, and what was typed is shown whole.
+func TestButtonGone(t *testing.T) {
+	t.Parallel()
+	f := form("Visit", list{
+		input("text", "name", "Name", nil),
+		input("text", "city", "City", nil),
+		input("multiline", "note", "Note", object{"value": "First line\nSecond"}),
+		input("member", "who", "Who", nil),
+	}, send(nil))
+	b := newBot(t, state("open", 0, object{"form": f}), func(int, object) (int, object) {
+		return http.StatusConflict, object{"type": "Conflict", "message": "this button can no longer be used"}
+	})
+	b.Env["EDITOR"] = testhelpers.Editor(t, " line")
+	code, stderr := b.act(t, []step{
+		{"Name (optional)", "Ada" + enter},
+		{"City (optional)", enter},
+		{"write it in the editor", "e"},
+		{"Bob", down + enter},
+		{"What next?", enter},
+		{"Here are your answers", ""},
+		{"Name: Ada", ""},
+		{"First line", ""},
+		{"Second line", ""},
+		{"Who: ", ""},
+	})
+	assert.Equal(t, exitcode.Conflict, code)
+	assert.Contains(t, stderr, "the form can no longer be sent")
+	assert.Contains(t, stderr, "this button can no longer be used")
+	assert.NotContains(t, stderr, "Ada", "answers are no part of an error")
+	assert.Len(t, b.posted, 1, "never sent again")
+}
+
+// The bot replaces its button once the form is done: its person still gets
+// the end, and what it opens.
+func TestButtonReplaced(t *testing.T) {
+	t.Parallel()
+	b := newBot(t, state("open", 0, object{"form": form("Visit", nil, send(nil))}), nil)
+	done := ends(object{"open": object{"type": "page", "id": formID}})
+	b.answer = func(n int, body object) (int, object) {
+		b.actions = list{object{"name": says("Form filled, thanks"), "disabled": true}}
+		return done(n, body)
+	}
+	code, stderr := b.act(t, []step{{"What next?", enter}, {"Booked", ""}, {"open in bp", "o"}})
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Equal(t, []string{"show", formID}, b.shown)
+
+	code, stderr = b.act(t, nil)
+	assert.Equal(t, exitcode.Conflict, code)
+	assert.Contains(t, stderr, "the button 1 is disabled")
 	assert.Len(t, b.posted, 1)
 }
 

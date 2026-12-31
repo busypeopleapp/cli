@@ -17,6 +17,7 @@ import (
 
 	"busypeople.tech/cli/internal/exitcode"
 	"busypeople.tech/cli/internal/i18n"
+	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/refs"
 )
 
@@ -49,8 +50,12 @@ type Action struct {
 	// it: the ones left out count.
 	Number int
 	// Name is what it shows, on one line, safe for a terminal.
-	Name   string
+	Name string
+	// Target is empty for a Disabled button.
 	Target Target
+	// Disabled is that it only shows its name: it says what happened, in
+	// place of a button that was used.
+	Disabled bool
 	// Danger is that what it does can't be undone.
 	Danger bool
 	// ID is the item it opens, and Calendar the one of an event.
@@ -66,7 +71,8 @@ type Action struct {
 	// Once is that a callback works for one person only, or a form until
 	// someone completes it.
 	Once bool
-	// Used is who used it, nil when nobody did or it works again.
+	// Used is who used it, nil when nobody did. It stays when the bot gives
+	// the button again with the same key; another key makes it work again.
 	Used *ActionUse
 }
 
@@ -119,7 +125,7 @@ func (a *Action) Expired() bool {
 
 // Usable tells whether using a may work.
 func (a *Action) Usable() bool {
-	return !a.Expired() && a.Used == nil && (a.Target != TargetURL || a.secure())
+	return !a.Disabled && !a.Expired() && a.Used == nil && (a.Target != TargetURL || a.secure())
 }
 
 // Used tells whether someone used a button of m that works once.
@@ -165,6 +171,8 @@ func (c Client) Action(ctx context.Context, m *api.ChatsMessageOutput, n int) (*
 			}
 		}
 		switch {
+		case a.Disabled:
+			return nil, exitcode.New(exitcode.Conflict, loc.Errorf("the button %d is disabled", n))
 		case a.Used != nil:
 			return nil, exitcode.New(exitcode.Conflict, loc.Errorf("the button %d was already used", n))
 		case a.Expired():
@@ -375,6 +383,11 @@ func (t *Text) actions(m *api.ChatsMessageOutput) string {
 	lines := make([]string, len(shown))
 	for i := range shown {
 		a := &shown[i]
+		number := `\[` + strconv.Itoa(a.Number) + `\] `
+		if a.Disabled {
+			lines[i] = number + output.Dim(Escape(a.Name), " "+Escape(t.Locale.Get("(disabled)")))
+			continue
+		}
 		leads := Escape(t.Leads(a))
 		if a.Target == TargetURL {
 			leads = "`" + a.URL + "`"
@@ -383,7 +396,7 @@ func (t *Text) actions(m *api.ChatsMessageOutput) string {
 		if a.Danger {
 			name = "⚠ " + name
 		}
-		lines[i] = `\[` + strconv.Itoa(a.Number) + `\] ` + name + " → " + leads
+		lines[i] = number + name + " → " + leads
 		if state := t.state(a); state != "" {
 			lines[i] += " · *" + Escape(state) + "*"
 		}
@@ -405,6 +418,9 @@ func (t *Text) actionLines(m *api.ChatsMessageOutput) []string {
 		about := a.Name + " → " + t.Leads(a)
 		if state := t.state(a); state != "" {
 			about += ", " + state
+		}
+		if a.Disabled {
+			about = a.Name + " " + t.Locale.Get("(disabled)")
 		}
 		lines[i] = "[" + strconv.Itoa(a.Number) + ". " + about + "]"
 	}
@@ -432,7 +448,8 @@ func usedBy(m *api.ChatsMessageOutput) []uuid.UUID {
 }
 
 // readAction reads a button, as the server gives it; false when it lacks
-// something, or has a target bp doesn't know.
+// something, such as a target when it isn't disabled, or has one bp doesn't
+// know.
 func readAction(loc i18n.Locale, v any) (Action, bool) {
 	fields, _ := v.(map[string]any)
 	names, _ := fields["name"].(map[string]any)
@@ -440,6 +457,10 @@ func readAction(loc i18n.Locale, v any) (Action, bool) {
 	a := Action{Name: Clean(textOf(names, loc.Code()))}
 	if a.Name == "" {
 		a.Name = Clean(textOf(names, i18n.SourceLocale))
+	}
+	// Whatever its target: it does nothing.
+	if a.Disabled, _ = fields["disabled"].(bool); a.Disabled {
+		return a, a.Name != ""
 	}
 	if a.Name == "" || !a.readTarget(target) {
 		return Action{}, false

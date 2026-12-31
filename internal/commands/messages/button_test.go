@@ -172,6 +172,62 @@ func TestListButtonStates(t *testing.T) {
 	assert.Contains(t, stdout, "[5. Ouvrir → ")
 }
 
+// disabled is a button that only shows its name.
+func disabled(name string, more map[string]any) map[string]any {
+	b := map[string]any{"name": map[string]any{"en_US": name}, "disabled": true}
+	maps.Copy(b, more)
+	return b
+}
+
+// A disabled button shows its name to everyone and keeps its number; it
+// can't be used, and nothing is sent.
+func TestDisabledButton(t *testing.T) {
+	t.Parallel()
+	thanks := disabled("Form filled, thanks", map[string]any{"style": "info"})
+	thanks["name"] = map[string]any{"en_US": "Form filled, thanks", "fr_FR": "Formulaire rempli, merci"}
+	f, opened := withButtons(t, false, []any{
+		button("Go", to("callback", "key", "go"), nil),
+		thanks,
+		map[string]any{"name": map[string]any{"en_US": "Neither"}},
+		button("No", nil, map[string]any{"disabled": false}),
+		button("Site", to("url", "url", "https://example.com/a"), nil),
+	})
+	code, stdout, stderr := f.Run(t, "msg", "ls", "general")
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.True(t, strings.HasSuffix(stdout, "\tReady [1. Go → tells the bot] "+
+		"[2. Form filled, thanks (disabled)] [5. Site → https://example.com/a]\n"), stdout)
+	code, stdout, stderr = f.Run(t, "--lang", "fr_FR", "msg", "ls", "general")
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Contains(t, stdout, "[2. Formulaire rempli, merci (désactivé)]")
+
+	code, stdout, stderr = f.Run(t, "--jq", ".[0].payload.actions[1]", "msg", "ls", "general")
+	require.Equal(t, exitcode.OK, code, stderr)
+	want, err := json.Marshal(thanks)
+	require.NoError(t, err)
+	assert.JSONEq(t, string(want), stdout)
+
+	code, stdout, _ = f.Run(t, "msg", "act", "general", "7", "--generate-shell-completion")
+	require.Equal(t, exitcode.OK, code)
+	assert.NotContains(t, stdout, "2:")
+
+	for number, want := range map[string]string{
+		"2": "the button 2 is disabled",
+		"3": "doesn't know what the button 3 does",
+	} {
+		code, stdout, stderr = f.Run(t, "msg", "act", "general", "7", number)
+		assert.Contains(t, stderr, want)
+		assert.Empty(t, stdout)
+		assert.Equal(t, map[string]int{"2": exitcode.Conflict, "3": exitcode.Failure}[number], code)
+	}
+	for _, c := range f.Calls() {
+		assert.Equal(t, http.MethodGet, c.Method, "nothing is sent")
+	}
+	code, stdout, stderr = f.Run(t, "msg", "act", "general", "7", "5")
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Equal(t, "https://example.com/a\n", stdout)
+	assert.Empty(t, *opened)
+}
+
 // What is wrong is left out, and the numbers of the others stay.
 func TestMalformedButtons(t *testing.T) {
 	t.Parallel()

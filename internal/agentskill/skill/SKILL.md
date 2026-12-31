@@ -63,6 +63,7 @@ Commands take objects as a person types them:
 | See my agenda of the week | `bp calendar -n --json` |
 
 - The text of tasks, comments, messages and pages is Markdown, from `--body`, or `--body-file` (`-` reads stdin). Never use `-e`: it opens an editor.
+- A button with `disabled: true` only says what happened: it counts in the numbers, and using it exits 6.
 - A button under a bot's message may tell the bot to act at once: use one only when the user asked for it.
 - A form's values are a JSON object by input id. Exit code 1 with `{"fields": ...}` on stdout means nothing was sent: correct the rules broken by each input. With the state `open`, look at `errors`, `message` and `failure`, then at `form`: it may be another step. With `waiting`, read it again later with `bp forms show`: never send it twice. Exit code 6 means it moved on: read it again.
 - A form's button with `people_only` is for the user: ask them to press it themselves, never work around the refusal with `bp api`. One with `confirm` needs `--yes`: ask the user its question first.
