@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 13:07+0100\n"
+"POT-Creation-Date: 2026-12-31 08:41+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Locale: Nobody <nobody@nomail.com>\n"
 "Language-Team: LANGUAGE <i18n@busypeople.email>\n"
@@ -416,6 +416,7 @@ msgstr ""
 #: internal/commands/admin/names.go:227
 #: internal/commands/admin/planbody.go:369
 #: internal/commands/admin/planbody.go:422
+#: internal/formview/ask.go:190
 #: internal/commands/members/change.go:115
 msgid "%s (optional)"
 msgstr ""
@@ -672,6 +673,14 @@ msgstr ""
 #: internal/commands/files/view.go:149
 #: internal/commands/me/data.go:223
 msgid "%s downloaded to %s"
+msgstr ""
+
+#: internal/formview/formview.go:68
+msgid "%s gave no form: %s"
+msgstr ""
+
+#: internal/formview/formview.go:70
+msgid "%s gave no form: use the button again later"
 msgstr ""
 
 #: internal/commands/admin/nodestate.go:126
@@ -984,11 +993,15 @@ msgstr ""
 msgid "%s is not invited"
 msgstr ""
 
+#: internal/commands/forms/forms.go:195
+msgid "%s is not the id of a form: bp messages act gives it"
+msgstr ""
+
 #: internal/commands/events/events.go:82
 msgid "%s is not the id of an event: see bp events ls"
 msgstr ""
 
-#: internal/commands/messages/button.go:39
+#: internal/commands/messages/button.go:42
 msgid "%s is not the number of a button: see bp messages ls"
 msgstr ""
 
@@ -1168,6 +1181,22 @@ msgstr ""
 #: internal/commands/files/show.go:71
 #: internal/commands/files/view.go:156
 msgid "%s opened"
+msgstr ""
+
+#: internal/botforms/rules.go:118
+msgid "%s or earlier"
+msgstr ""
+
+#: internal/botforms/rules.go:105
+msgid "%s or later"
+msgstr ""
+
+#: internal/botforms/rules.go:120
+msgid "%s or less"
+msgstr ""
+
+#: internal/botforms/rules.go:107
+msgid "%s or more"
 msgstr ""
 
 #: internal/commands/docs/sharing.go:444
@@ -1558,6 +1587,10 @@ msgstr ""
 msgid "(encrypted)"
 msgstr ""
 
+#: internal/formview/formview.go:247
+msgid "(for people only)"
+msgstr ""
+
 #: internal/commands/admin/settingvalue.go:28
 msgid "(hidden)"
 msgstr ""
@@ -1575,6 +1608,7 @@ msgstr ""
 #: internal/commands/admin/change.go:397
 #: internal/commands/admin/change.go:431
 #: internal/commands/admin/storages.go:665
+#: internal/formview/ask.go:171
 msgid "(none)"
 msgstr ""
 
@@ -2086,7 +2120,7 @@ msgstr ""
 msgid "<chat> <message>"
 msgstr ""
 
-#: internal/commands/messages/button.go:28
+#: internal/commands/messages/button.go:30
 msgid "<chat> <message> <button>"
 msgstr ""
 
@@ -2192,6 +2226,15 @@ msgstr ""
 
 #: internal/commands/docs/folders.go:140
 msgid "<folder> <name>"
+msgstr ""
+
+#: internal/commands/forms/forms.go:49
+#: internal/commands/forms/forms.go:91
+msgid "<form>"
+msgstr ""
+
+#: internal/commands/forms/forms.go:67
+msgid "<form> <button>"
 msgstr ""
 
 #: internal/taskmeta/labels.go:57
@@ -2647,8 +2690,11 @@ msgstr ""
 msgid "A board is a kanban of the project's tasks: Todo (tasks without a status), its status columns, then Completed, with filters on assignees, milestones, sprints and labels. Boards are mine, or shared with every member by an admin. A board is named by its slug, name or id."
 msgstr ""
 
-#: internal/commands/messages/button.go:29
-msgid "A button is named by its number, as bp messages ls shows it with where it leads. One that tells the bot something does so at once. The others lead to a page of BusyPeople or a site. In interactive mode, bp asks where to open what it can show itself: o in bp, w on the web; the rest opens in the browser, as everything does with --web. Otherwise the link is printed."
+#: internal/commands/messages/button.go:31
+msgid ""
+"A button is named by its number, as bp messages ls shows it with where it leads. One that tells the bot something does so at once. The others lead to a page of BusyPeople or a site. In interactive mode, bp asks where to open what it can show itself: o in bp, w on the web; the rest opens in the browser, as everything does with --web. Otherwise the link is printed.\n"
+"\n"
+"One that opens a form of the bot asks its questions on a terminal, then waits for the bot. Leaving keeps the form open, and the same button opens it again. In the plain and JSON modes, the form is printed: bp forms submit sends it."
 msgstr ""
 
 #: internal/commands/me/setup.go:162
@@ -3363,6 +3409,7 @@ msgid "Body"
 msgstr ""
 
 #: internal/callbots/callbots.go:209
+#: internal/formview/print.go:49
 msgid "Bot"
 msgstr ""
 
@@ -3412,7 +3459,7 @@ msgstr ""
 msgid "BusyPeople %s, which doesn't match this bp (made for %s)"
 msgstr ""
 
-#: internal/chatview/action.go:170
+#: internal/chatview/action.go:251
 msgid "Button:"
 msgstr ""
 
@@ -3580,8 +3627,16 @@ msgstr ""
 msgid "Can't open what it is about: %v"
 msgstr ""
 
+#: internal/commands/forms/forms.go:90
+msgid "Cancel a form without sending it"
+msgstr ""
+
 #: internal/commands/reminders/edit.go:331
 msgid "Cancel a reminder I set for someone, before it is sent"
+msgstr ""
+
+#: internal/formview/formview.go:254
+msgid "Cancel the form"
 msgstr ""
 
 #: internal/commands/admin/nodeedit.go:257
@@ -3652,6 +3707,10 @@ msgstr ""
 
 #: internal/commands/admin/change.go:234
 msgid "Change a workspace: its name, its address, its language, its plan, what its members may do"
+msgstr ""
+
+#: internal/formview/formview.go:252
+msgid "Change an answer"
 msgstr ""
 
 #: internal/commands/events/edit.go:188
@@ -4156,6 +4215,7 @@ msgid "Daily at"
 msgstr ""
 
 #: internal/blocks/blocks.go:320
+#: internal/formview/formview.go:515
 msgid "Danger"
 msgstr ""
 
@@ -4459,6 +4519,7 @@ msgstr ""
 #: internal/commands/api/routes.go:190
 #: internal/commands/api/routes.go:214
 #: internal/commands/calendar/manage.go:79
+#: internal/formview/print.go:102
 #: internal/commands/chats/show.go:94
 #: internal/commands/events/show.go:130
 #: internal/commands/groups/groups.go:203
@@ -4856,6 +4917,10 @@ msgstr ""
 msgid "Factor"
 msgstr ""
 
+#: internal/formview/print.go:59
+msgid "Failure"
+msgstr ""
+
 #: internal/commands/docs/list.go:317
 msgid "Favorite pages"
 msgstr ""
@@ -5029,6 +5094,19 @@ msgstr ""
 
 #: internal/commands/e2ee/status.go:160
 msgid "Forget the passphrase of this machine's keys, given to bp e2ee unlock"
+msgstr ""
+
+#: internal/formview/print.go:47
+msgid "Form"
+msgstr ""
+
+#: internal/formview/formview.go:80
+#: internal/commands/forms/forms.go:96
+msgid "Form canceled"
+msgstr ""
+
+#: internal/formview/formview.go:82
+msgid "Form completed"
 msgstr ""
 
 #: internal/commands/notifications/notifications.go:187
@@ -5395,6 +5473,10 @@ msgstr ""
 msgid "Info"
 msgstr ""
 
+#: internal/formview/formview.go:509
+msgid "Information"
+msgstr ""
+
 #: internal/commands/skill/skill.go:369
 msgid "Install the bp skill for"
 msgstr ""
@@ -5594,12 +5676,20 @@ msgstr ""
 msgid "Keep shared backgrounds to who added them again"
 msgstr ""
 
+#: internal/formview/formview.go:410
+msgid "Keep waiting?"
+msgstr ""
+
 #: internal/commands/integrations/details.go:98
 msgid "Keeps data in"
 msgstr ""
 
 #: internal/commands/integrations/log.go:34
 msgid "Kept 7 days. The answer is the HTTP status of its server, or why it couldn't be reached."
+msgstr ""
+
+#: internal/formview/print.go:68
+msgid "Kept until"
 msgstr ""
 
 #: internal/commands/e2ee/backup.go:106
@@ -5739,6 +5829,10 @@ msgstr ""
 
 #: internal/output/blocks.go:188
 msgid "Leave without your changes"
+msgstr ""
+
+#: internal/formview/formview.go:255
+msgid "Leave, and continue later"
 msgstr ""
 
 #: internal/commands/chats/members.go:66
@@ -6516,6 +6610,7 @@ msgstr ""
 msgid "Mermaid diagram"
 msgstr ""
 
+#: internal/formview/print.go:57
 #: internal/commands/messages/send.go:55
 #: internal/commands/reminders/show.go:250
 #: internal/commands/reminders/show.go:252
@@ -6850,8 +6945,9 @@ msgstr ""
 msgid "Nickname"
 msgstr ""
 
-#: internal/tui/forms.go:91
-#: internal/tui/forms.go:519
+#: internal/tui/forms.go:98
+#: internal/tui/forms.go:563
+#: internal/formview/formview.go:476
 #: internal/chatview/poll.go:158
 #: internal/commands/poll/create.go:70
 msgid "No"
@@ -7506,6 +7602,7 @@ msgstr ""
 msgid "Opened %s"
 msgstr ""
 
+#: internal/formview/print.go:66
 #: internal/commands/events/call.go:47
 #: internal/commands/guests/guests.go:336
 msgid "Opens"
@@ -7804,7 +7901,7 @@ msgstr ""
 msgid "Print the config folder"
 msgstr ""
 
-#: internal/commands/messages/button.go:34
+#: internal/commands/messages/button.go:36
 #: internal/commands/open/open.go:30
 msgid "Print the link rather than opening it"
 msgstr ""
@@ -8031,6 +8128,10 @@ msgstr ""
 
 #: internal/commands/licences/view.go:135
 msgid "Reading the server's packages…"
+msgstr ""
+
+#: internal/formview/ask.go:224
+msgid "Reading what you can choose…"
 msgstr ""
 
 #: internal/commands/integrations/details.go:97
@@ -8668,6 +8769,10 @@ msgstr ""
 msgid "Send again the invitation of members who never chose a password"
 msgstr ""
 
+#: internal/commands/forms/forms.go:66
+msgid "Send the values of a form with one of its buttons"
+msgstr ""
+
 #: internal/chatview/draw.go:403
 msgid "Sending..."
 msgstr ""
@@ -8988,6 +9093,10 @@ msgstr ""
 msgid "Show when these emails are sent"
 msgstr ""
 
+#: internal/commands/forms/forms.go:48
+msgid "Show where a form is, and what it asks"
+msgstr ""
+
 #: internal/commands/workspace/encryption.go:44
 msgid "Show whether there are private chats, and how their keys are recovered"
 msgstr ""
@@ -9002,6 +9111,10 @@ msgstr ""
 
 #: internal/commands/docs/sharing.go:62
 msgid "Show who may open a page, and how"
+msgstr ""
+
+#: internal/commands/forms/forms.go:36
+msgid "Show, submit and cancel the forms that the buttons of bots open"
 msgstr ""
 
 #: internal/commands/me/mfa.go:93
@@ -9156,6 +9269,7 @@ msgstr ""
 #: internal/commands/admin/providers.go:418
 #: internal/commands/admin/workspaces.go:203
 #: internal/agenda/draw.go:236
+#: internal/formview/print.go:48
 #: internal/commands/chats/show.go:91
 #: internal/commands/events/call.go:46
 #: internal/commands/events/show.go:101
@@ -9229,7 +9343,12 @@ msgstr ""
 msgid "Sub-tasks"
 msgstr ""
 
+#: internal/formview/print.go:50
+msgid "Submission"
+msgstr ""
+
 #: internal/blocks/blocks.go:326
+#: internal/formview/formview.go:517
 msgid "Success"
 msgstr ""
 
@@ -9417,6 +9536,10 @@ msgstr ""
 msgid "Terms of service"
 msgstr ""
 
+#: internal/formview/print.go:113
+msgid "Text"
+msgstr ""
+
 #: internal/commands/admin/nodes.go:227
 msgid "The SFU inside the server gets all the calls: the other SFUs get none until SFU_EMBEDDED is turned off on the server."
 msgstr ""
@@ -9437,12 +9560,27 @@ msgstr ""
 msgid "The body was empty: nothing sent"
 msgstr ""
 
+#: internal/formview/formview.go:134
+msgid "The bot didn't answer in time. Your answers are kept: you can send them again."
+msgstr ""
+
+#: internal/formview/formview.go:410
+msgid "The bot hasn't answered yet."
+msgstr ""
+
 #: internal/callbots/callbots.go:62
 msgid "The bot of an integration, to transcribe a call for example: one at most in a call. It only hears the people who accept, each asked in the apps at every call."
 msgstr ""
 
 #: internal/commands/skill/skill.go:52
 msgid "The bp skill teaches a coding agent to use bp: run without prompts, check the session, ask before changing anything, call the API. Its command reference is written from this bp, so update it with bp skill update after upgrading bp. It goes in each agent's folder of skills, for every directory (--global) or for one (--dir, the current one by default). bp only updates and removes the copies it wrote."
+msgstr ""
+
+#: internal/commands/forms/forms.go:68
+msgid ""
+"The button is named by its id. The values are a JSON object, by the id of the input: a text, a number, true or false, the id of an option, or a list of ids; a date is 2027-01-04, a time 09:30, a moment 2027-01-04T09:30:00+01:00. What is left out is empty, even an input the form starts with a value. bp checks them first: when some are wrong, nothing is sent, and --json gives the rules broken by each input. It then waits for the bot, for as long as --wait, and shows the form as it is: still waiting without an answer, which bp forms show reads later. bp never sends a form again by itself.\n"
+"\n"
+"A button that asks to confirm needs --yes. One for people only is refused but on a terminal, where bp asks, whatever --yes says: it keeps an AI app from pressing it by mistake, not one that calls the API itself."
 msgstr ""
 
 #: internal/commands/me/setup.go:103
@@ -9487,6 +9625,10 @@ msgstr ""
 
 #: internal/commands/files/list.go:40
 msgid "The files uploaded to the workspace and those its pages show; the files of a chat are listed with --chat. In interactive mode, a view: Enter shows a file, w downloads it to the current folder, o opens it on this computer, d deletes it."
+msgstr ""
+
+#: internal/formview/formview.go:314
+msgid "The form was already sent, maybe from somewhere else: this is where it is now."
 msgstr ""
 
 #: internal/commands/admin/storages.go:526
@@ -9680,6 +9822,10 @@ msgstr ""
 msgid "The social sign-in of the instance: Google, Apple, Microsoft, LinkedIn, GitHub"
 msgstr ""
 
+#: internal/commands/forms/forms.go:50
+msgid "The state is open (to fill in), waiting (for the bot), done, canceled, or failed (the bot gave no form). --json gives the form with its inputs, rules and buttons, the values last sent and what the bot says is wrong with them."
+msgstr ""
+
 #: internal/commands/admin/storages.go:29
 msgid "The storages of the instance: where the files of the workspaces are kept"
 msgstr ""
@@ -9798,8 +9944,12 @@ msgstr ""
 msgid "This body can't be sent yet:"
 msgstr ""
 
-#: internal/chatview/action.go:196
+#: internal/chatview/action.go:277
 msgid "This bot only sends messages: you can read and react to them, and use their buttons."
+msgstr ""
+
+#: internal/formview/formview.go:91
+msgid "This button is for people, not for AI apps. Press it yourself?"
 msgstr ""
 
 #: internal/commands/chats/members.go:346
@@ -9881,6 +10031,7 @@ msgid "Time"
 msgstr ""
 
 #: internal/commands/admin/users.go:228
+#: internal/formview/print.go:104
 #: internal/commands/me/me.go:158
 #: internal/commands/members/members.go:150
 #: internal/commands/reminders/change.go:267
@@ -9895,10 +10046,12 @@ msgid "Time zone, such as Europe/Paris (optional)"
 msgstr ""
 
 #: internal/blocks/blocks.go:316
+#: internal/formview/formview.go:511
 msgid "Tip"
 msgstr ""
 
 #: internal/commands/admin/names.go:88
+#: internal/formview/print.go:100
 #: internal/commands/docs/edit.go:61
 #: internal/commands/events/edit.go:91
 #: internal/commands/events/show.go:77
@@ -10024,6 +10177,10 @@ msgstr ""
 msgid "USERS"
 msgstr ""
 
+#: internal/formview/formview.go:529
+msgid "Unavailable"
+msgstr ""
+
 #: internal/commands/me/apps.go:95
 msgid "Unlink %s (%s)? It no longer signs me in."
 msgstr ""
@@ -10090,7 +10247,7 @@ msgstr ""
 msgid "Uploading %s (%d of %d)"
 msgstr ""
 
-#: internal/commands/messages/button.go:27
+#: internal/commands/messages/button.go:29
 msgid "Use a button under the message of a bot"
 msgstr ""
 
@@ -10265,6 +10422,11 @@ msgstr ""
 msgid "Waiting for %s: %s"
 msgstr ""
 
+#: internal/formview/formview.go:300
+#: internal/formview/formview.go:396
+msgid "Waiting for %s…"
+msgstr ""
+
 #: internal/commands/notifications/watch.go:116
 msgid "Waiting for new notifications, until Ctrl+C."
 msgstr ""
@@ -10275,6 +10437,7 @@ msgstr ""
 
 #: internal/blocks/blocks.go:318
 #: internal/commands/admin/settings.go:220
+#: internal/formview/formview.go:513
 msgid "Warning"
 msgstr ""
 
@@ -10323,6 +10486,10 @@ msgstr ""
 msgid "What needs me, my tasks and my next events"
 msgstr ""
 
+#: internal/formview/formview.go:256
+msgid "What next?"
+msgstr ""
+
 #: internal/commands/workspace/encryption.go:32
 msgid "What the workspace allows of its private chats, end-to-end encrypted"
 msgstr ""
@@ -10354,6 +10521,10 @@ msgstr ""
 
 #: internal/commands/skill/skill.go:385
 msgid "Where?"
+msgstr ""
+
+#: internal/formview/formview.go:275
+msgid "Which answer?"
 msgstr ""
 
 #: internal/commands/events/occurrences.go:228
@@ -10500,8 +10671,9 @@ msgstr ""
 msgid "Wrong passphrase."
 msgstr ""
 
-#: internal/tui/forms.go:91
-#: internal/tui/forms.go:518
+#: internal/tui/forms.go:98
+#: internal/tui/forms.go:562
+#: internal/formview/formview.go:474
 #: internal/chatview/poll.go:158
 #: internal/commands/poll/create.go:70
 msgid "Yes"
@@ -10728,13 +10900,21 @@ msgstr ""
 msgid "a channel is private from the start, or never: create one with bp chats create --visibility private"
 msgstr ""
 
-#: internal/conversation/action.go:273
+#: internal/conversation/action.go:296
 #: internal/commands/search/search.go:336
 msgid "a chat"
 msgstr ""
 
 #: internal/commands/admin/settingvalue.go:177
 msgid "a date, such as 2026-12-24 or 2026-12-24T09:00:00Z"
+msgstr ""
+
+#: internal/botforms/answer.go:110
+msgid "a day and time: 2027-01-04 09:30, or tomorrow 9:30 (time zone: %s)"
+msgstr ""
+
+#: internal/botforms/answer.go:106
+msgid "a day: 2027-01-04, tomorrow or friday"
 msgstr ""
 
 #: internal/commands/reminders/change.go:355
@@ -10767,6 +10947,10 @@ msgstr ""
 msgid "a folder %s is already there"
 msgstr ""
 
+#: internal/conversation/action.go:312
+msgid "a form to fill in"
+msgstr ""
+
 #: internal/commands/projects/activity.go:104
 msgid "a former member"
 msgstr ""
@@ -10797,8 +10981,13 @@ msgstr ""
 msgid "a member's access: `member=level` (repeat it)"
 msgstr ""
 
+#: internal/botforms/rules.go:62
 #: internal/commands/workspace/settings.go:399
 msgid "a multiple of %s"
+msgstr ""
+
+#: internal/botforms/rules.go:60
+msgid "a multiple of %s, counted from %s"
 msgstr ""
 
 #: internal/commands/admin/nodeedit.go:192
@@ -10809,7 +10998,12 @@ msgstr ""
 msgid "a number"
 msgstr ""
 
-#: internal/conversation/action.go:269
+#: internal/botforms/answer.go:102
+#: internal/botforms/answer.go:104
+msgid "a number: %s"
+msgstr ""
+
+#: internal/conversation/action.go:292
 msgid "a page"
 msgstr ""
 
@@ -10825,6 +11019,10 @@ msgstr ""
 msgid "a page may have several of its values"
 msgstr ""
 
+#: internal/botforms/answer.go:99
+msgid "a phone number with its country: +33612345678"
+msgstr ""
+
 #: internal/chatview/poll.go:137
 msgid "a poll is a new message: Esc leaves the one being changed"
 msgstr ""
@@ -10833,7 +11031,7 @@ msgstr ""
 msgid "a poll takes %d to %d options"
 msgstr ""
 
-#: internal/conversation/action.go:277
+#: internal/conversation/action.go:300
 msgid "a project"
 msgstr ""
 
@@ -10880,6 +11078,14 @@ msgstr ""
 
 #: internal/commands/workspace/settings.go:411
 msgid "a time zone, such as Europe/Paris"
+msgstr ""
+
+#: internal/botforms/answer.go:108
+msgid "a time: 09:30"
+msgstr ""
+
+#: internal/botforms/answer.go:97
+msgid "a web address: https://example.com"
 msgstr ""
 
 #: internal/commands/admin/settingvalue.go:185
@@ -11033,6 +11239,14 @@ msgstr ""
 msgid "an administrator of the instance (=false: no longer)"
 msgstr ""
 
+#: internal/botforms/rules.go:36
+msgid "an answer is required"
+msgstr ""
+
+#: internal/botforms/answer.go:95
+msgid "an email address: name@example.com"
+msgstr ""
+
 #: internal/private/label.go:25
 msgid "an encrypted message"
 msgstr ""
@@ -11049,7 +11263,7 @@ msgstr ""
 msgid "an encrypted message, which this machine can't read"
 msgstr ""
 
-#: internal/conversation/action.go:275
+#: internal/conversation/action.go:298
 msgid "an event"
 msgstr ""
 
@@ -11164,13 +11378,19 @@ msgstr ""
 msgid "array of %s"
 msgstr ""
 
+#: internal/formview/print.go:146
+msgid "asks: %s"
+msgstr ""
+
 #: internal/apicmd/template.go:155
+#: internal/botforms/rules.go:44
 msgid "at least %d character"
 msgid_plural "at least %d characters"
 msgstr[0] ""
 msgstr[1] ""
 
 #: internal/apicmd/template.go:158
+#: internal/botforms/rules.go:50
 msgid "at most %d character"
 msgid_plural "at most %d characters"
 msgstr[0] ""
@@ -11197,10 +11417,10 @@ msgstr ""
 msgid "azblob: the `container`, which exists already"
 msgstr ""
 
-#: internal/tui/forms.go:495
-#: internal/tui/forms.go:499
-#: internal/tui/forms.go:504
-#: internal/tui/forms.go:516
+#: internal/tui/forms.go:539
+#: internal/tui/forms.go:543
+#: internal/tui/forms.go:548
+#: internal/tui/forms.go:560
 #: internal/tui/keys.go:43
 #: internal/tui/source.go:44
 #: internal/agenda/keys.go:27
@@ -11291,6 +11511,10 @@ msgstr ""
 msgid "bp fd access set changes it."
 msgstr ""
 
+#: internal/commands/forms/forms.go:37
+msgid "bp messages act opens a form, with the button of a message, and asks its questions on a terminal. These commands ask no answer: they are for scripts. A form is named by its id, which bp messages act gives in the plain and JSON modes. Only the person who opened it reads it, and it is deleted an hour after its last change."
+msgstr ""
+
 #: internal/commands/doctor/skill.go:42
 msgid "bp skill add installs it for your coding agents"
 msgstr ""
@@ -11317,8 +11541,8 @@ msgstr ""
 msgid "busy"
 msgstr ""
 
-#: internal/chatview/action.go:132
-#: internal/commands/messages/button.go:55
+#: internal/chatview/action.go:213
+#: internal/commands/messages/button.go:61
 msgid "button %d of the message %d used: %s"
 msgstr ""
 
@@ -11464,7 +11688,15 @@ msgstr ""
 msgid "checklist changed"
 msgstr ""
 
-#: internal/tui/forms.go:509
+#: internal/botforms/rules.go:65
+msgid "choose at least %d"
+msgstr ""
+
+#: internal/botforms/rules.go:71
+msgid "choose at most %d"
+msgstr ""
+
+#: internal/tui/forms.go:553
 msgid "clear filter"
 msgstr ""
 
@@ -11515,8 +11747,8 @@ msgstr ""
 msgid "comment added to %s"
 msgstr ""
 
-#: internal/tui/forms.go:241
-#: internal/tui/forms.go:496
+#: internal/tui/forms.go:285
+#: internal/tui/forms.go:540
 msgid "complete"
 msgstr ""
 
@@ -11524,7 +11756,7 @@ msgstr ""
 msgid "config and tokens `folder` (default ~/.config/busypeople)"
 msgstr ""
 
-#: internal/tui/forms.go:503
+#: internal/tui/forms.go:547
 msgid "confirm"
 msgstr ""
 
@@ -11661,6 +11893,10 @@ msgstr ""
 msgid "deliveries"
 msgstr ""
 
+#: internal/formview/print.go:139
+msgid "depends on %s"
+msgstr ""
+
 #: internal/commands/reminders/view.go:84
 msgid "details"
 msgstr ""
@@ -11733,7 +11969,7 @@ msgid "done, latest first"
 msgstr ""
 
 #: internal/tui/finder.go:118
-#: internal/tui/forms.go:506
+#: internal/tui/forms.go:550
 #: internal/tui/keys.go:30
 #: internal/agenda/keys.go:29
 #: internal/chatview/keys.go:40
@@ -11845,6 +12081,10 @@ msgstr ""
 msgid "ends at this `moment`: 15:30, friday 18:00; the last day of one of whole days"
 msgstr ""
 
+#: internal/formview/print.go:161
+msgid "error: %s"
+msgstr ""
+
 #: internal/agenda/words.go:52
 msgid "every day"
 msgstr ""
@@ -11897,6 +12137,10 @@ msgstr ""
 msgid "everything"
 msgstr ""
 
+#: internal/botforms/rules.go:39
+msgid "expected %s"
+msgstr ""
+
 #: internal/commands/admin/admin.go:116
 #: internal/commands/calendar/calendar.go:308
 #: internal/callbots/callbots.go:292
@@ -11911,6 +12155,7 @@ msgstr ""
 #: internal/commands/e2ee/e2ee.go:241
 #: internal/commands/events/events.go:267
 #: internal/commands/files/files.go:69
+#: internal/commands/forms/forms.go:191
 #: internal/commands/groups/groups.go:190
 #: internal/commands/guests/guests.go:137
 #: internal/commands/integrations/integrations.go:174
@@ -11938,7 +12183,7 @@ msgstr ""
 msgid "expired"
 msgstr ""
 
-#: internal/conversation/action.go:335
+#: internal/conversation/action.go:360
 msgid "expired on %s"
 msgstr ""
 
@@ -11998,7 +12243,7 @@ msgstr ""
 msgid "file %s deleted"
 msgstr ""
 
-#: internal/tui/forms.go:507
+#: internal/tui/forms.go:551
 #: internal/tui/keys.go:38
 #: internal/chatview/keys.go:48
 msgid "filter"
@@ -12065,12 +12310,28 @@ msgstr ""
 msgid "for every directory, in the home folder"
 msgstr ""
 
+#: internal/formview/print.go:136
+msgid "for people only"
+msgstr ""
+
 #: internal/commands/skill/skill.go:450
 msgid "for this `directory` (the current one by default)"
 msgstr ""
 
 #: internal/commands/calendar/time.go:129
 msgid "for this `long`: 30m, 1h30m, up to 24h; the workspace's setting by default"
+msgstr ""
+
+#: internal/formview/formview.go:352
+msgid "form left while it was being sent: use its button again to see whether it was"
+msgstr ""
+
+#: internal/formview/formview.go:430
+msgid "form left: it stays open, and its button opens it again"
+msgstr ""
+
+#: internal/formview/formview.go:427
+msgid "form left: it stays open, and its button opens it again, but the answers not sent yet are lost"
 msgstr ""
 
 #: internal/apicmd/template.go:161
@@ -12272,11 +12533,11 @@ msgstr ""
 msgid "gives it nothing until bp adm nodes activate, to check it first"
 msgstr ""
 
-#: internal/tui/forms.go:513
+#: internal/tui/forms.go:557
 msgid "go to end"
 msgstr ""
 
-#: internal/tui/forms.go:512
+#: internal/tui/forms.go:556
 msgid "go to start"
 msgstr ""
 
@@ -12632,6 +12893,10 @@ msgstr ""
 msgid "its token is lost"
 msgstr ""
 
+#: internal/formview/ask.go:114
+msgid "keep it as it is"
+msgstr ""
+
 #: internal/commands/me/password.go:28
 msgid "keeps my other sessions open"
 msgstr ""
@@ -12678,6 +12943,10 @@ msgstr ""
 
 #: internal/commands/events/edit.go:420
 msgid "lasts whole days (=false: has hours)"
+msgstr ""
+
+#: internal/formview/ask.go:112
+msgid "leave it empty"
 msgstr ""
 
 #: internal/commands/tasks/list.go:80
@@ -13046,7 +13315,7 @@ msgstr ""
 msgid "mutes it (on), until a `time`, or no more (off)"
 msgstr ""
 
-#: internal/conversation/action.go:279
+#: internal/conversation/action.go:302
 msgid "my reminders"
 msgstr ""
 
@@ -13084,7 +13353,7 @@ msgstr ""
 msgid "new"
 msgstr ""
 
-#: internal/tui/forms.go:500
+#: internal/tui/forms.go:544
 #: internal/chatview/keys.go:50
 msgid "new line"
 msgstr ""
@@ -13093,9 +13362,9 @@ msgstr ""
 msgid "new poll"
 msgstr ""
 
-#: internal/tui/forms.go:494
-#: internal/tui/forms.go:498
-#: internal/tui/forms.go:515
+#: internal/tui/forms.go:538
+#: internal/tui/forms.go:542
+#: internal/tui/forms.go:559
 #: internal/agenda/keys.go:31
 #: internal/agenda/keys.go:33
 msgid "next"
@@ -13169,7 +13438,7 @@ msgstr ""
 msgid "no browser"
 msgstr ""
 
-#: internal/conversation/action.go:148
+#: internal/conversation/action.go:151
 msgid "no button %d under the message %d"
 msgstr ""
 
@@ -13280,6 +13549,10 @@ msgstr ""
 msgid "no folder %s: give --parents to create it"
 msgstr ""
 
+#: internal/botforms/client.go:187
+msgid "no form %s: it is deleted an hour after its last change, and only the person who opened it reads it"
+msgstr ""
+
 #: internal/commands/calendar/time.go:166
 msgid "no free time of %d minutes before %s"
 msgstr ""
@@ -13351,7 +13624,7 @@ msgid "no message %s in this chat: see bp messages ls"
 msgstr ""
 
 #: internal/commands/messages/act.go:73
-#: internal/commands/messages/button.go:89
+#: internal/commands/messages/button.go:127
 msgid "no message %s in this chat; name a reply by its number"
 msgstr ""
 
@@ -13590,7 +13863,7 @@ msgstr ""
 msgid "not due yet"
 msgstr ""
 
-#: internal/conversation/action.go:337
+#: internal/conversation/action.go:362
 msgid "not https: bp doesn't open it"
 msgstr ""
 
@@ -13678,6 +13951,7 @@ msgstr ""
 
 #: internal/app/confirm.go:29
 #: internal/commands/e2ee/verify.go:161
+#: internal/commands/forms/forms.go:179
 msgid "nothing done"
 msgstr ""
 
@@ -13807,6 +14081,28 @@ msgstr ""
 msgid "nothing uses %s: stop its server, then delete it with bp adm nodes rm %s"
 msgstr ""
 
+#: internal/formview/print.go:89
+msgid ""
+"nothing was sent, the values are wrong:\n"
+"%s"
+msgstr ""
+
+#: internal/commands/forms/forms.go:157
+msgid "nothing was sent: the form is at the submission %d, see bp forms show %s"
+msgstr ""
+
+#: internal/commands/forms/forms.go:160
+msgid "nothing was sent: the form is not to fill in now, its state is %s"
+msgstr ""
+
+#: internal/botforms/rules.go:115
+msgid "now or earlier"
+msgstr ""
+
+#: internal/botforms/rules.go:102
+msgid "now or later"
+msgstr ""
+
 #: internal/apicmd/template.go:187
 msgid "object of %s"
 msgstr ""
@@ -13866,6 +14162,7 @@ msgstr ""
 
 #: internal/apicmd/template.go:152
 #: internal/commands/admin/settingvalue.go:167
+#: internal/formview/print.go:153
 msgid "one of: %s"
 msgstr ""
 
@@ -14128,7 +14425,7 @@ msgstr ""
 msgid "open"
 msgstr ""
 
-#: internal/conversation/action.go:235
+#: internal/conversation/action.go:258
 msgid "open in bp"
 msgstr ""
 
@@ -14137,11 +14434,11 @@ msgstr ""
 msgid "open in the browser"
 msgstr ""
 
-#: internal/conversation/action.go:236
+#: internal/conversation/action.go:259
 msgid "open on the web"
 msgstr ""
 
-#: internal/tui/forms.go:501
+#: internal/tui/forms.go:545
 msgid "open the editor"
 msgstr ""
 
@@ -14551,7 +14848,7 @@ msgstr ""
 
 #: internal/tui/choice.go:17
 #: internal/tui/finder.go:124
-#: internal/tui/forms.go:235
+#: internal/tui/forms.go:279
 #: internal/tui/keys.go:44
 #: internal/agenda/keys.go:25
 #: internal/agenda/keys.go:26
@@ -14577,6 +14874,7 @@ msgid "read its events"
 msgstr ""
 
 #: internal/commands/admin/workspaces.go:146
+#: internal/formview/print.go:135
 #: internal/commands/workspace/workspace.go:180
 msgid "read-only"
 msgstr ""
@@ -14628,6 +14926,10 @@ msgstr ""
 
 #: internal/commands/admin/settings.go:241
 msgid "reads the value from the standard input"
+msgstr ""
+
+#: internal/commands/forms/forms.go:74
+msgid "reads the values, a JSON object, from this `file`; - reads stdin"
 msgstr ""
 
 #: internal/commands/me/data.go:248
@@ -14720,8 +15022,9 @@ msgstr ""
 msgid "requests and answers with their headers, debug logs (stderr)"
 msgstr ""
 
-#: internal/tui/forms.go:178
+#: internal/tui/forms.go:221
 #: internal/apicmd/template.go:170
+#: internal/formview/print.go:133
 #: internal/commands/docs/folders_view.go:364
 msgid "required"
 msgstr ""
@@ -14874,6 +15177,14 @@ msgstr ""
 msgid "send a file"
 msgstr ""
 
+#: internal/commands/forms/forms.go:78
+msgid "sends only if the form is still at this submission `number`, as bp forms show gave it"
+msgstr ""
+
+#: internal/formview/print.go:137
+msgid "sends without checking"
+msgstr ""
+
 #: internal/commands/reminders/reminders.go:106
 #: internal/commands/reminders/view.go:220
 msgid "sent"
@@ -14908,7 +15219,7 @@ msgstr ""
 msgid "set editor in %s, or $VISUAL or $EDITOR, to write pages, tasks and messages"
 msgstr ""
 
-#: internal/tui/forms.go:508
+#: internal/tui/forms.go:552
 msgid "set filter"
 msgstr ""
 
@@ -14927,6 +15238,10 @@ msgstr ""
 
 #: internal/commands/integrations/integrations.go:242
 msgid "setup to finish"
+msgstr ""
+
+#: internal/formview/print.go:134
+msgid "several"
 msgstr ""
 
 #: internal/conversation/poll.go:176
@@ -15176,10 +15491,10 @@ msgstr ""
 msgid "storage %s deleted"
 msgstr ""
 
-#: internal/tui/forms.go:493
-#: internal/tui/forms.go:497
-#: internal/tui/forms.go:502
-#: internal/tui/forms.go:514
+#: internal/tui/forms.go:537
+#: internal/tui/forms.go:541
+#: internal/tui/forms.go:546
+#: internal/tui/forms.go:558
 msgid "submit"
 msgstr ""
 
@@ -15306,7 +15621,7 @@ msgstr ""
 msgid "tasks with this `status` (repeat it): a name or an id; todo for none, alone or with others"
 msgstr ""
 
-#: internal/conversation/action.go:287
+#: internal/conversation/action.go:310
 msgid "tells the bot"
 msgstr ""
 
@@ -15499,6 +15814,10 @@ msgstr ""
 msgid "the body is not valid JSON"
 msgstr ""
 
+#: internal/botforms/rules.go:20
+msgid "the bot can't see what is chosen: choose something else"
+msgstr ""
+
 #: internal/commands/admin/users.go:82
 #: internal/commands/members/list.go:55
 msgid "the bots of the integrations, instead of people"
@@ -15508,20 +15827,32 @@ msgstr ""
 msgid "the built-in pager"
 msgstr ""
 
-#: internal/conversation/action.go:169
+#: internal/conversation/action.go:172
 msgid "the button %d expired on %s"
 msgstr ""
 
-#: internal/conversation/action.go:161
+#: internal/conversation/action.go:164
 msgid "the button %d is for the admins of the workspace"
 msgstr ""
 
-#: internal/conversation/action.go:171
+#: internal/conversation/action.go:174
 msgid "the button %d leads to %s, which is not https: bp doesn't open it"
 msgstr ""
 
-#: internal/conversation/action.go:166
+#: internal/conversation/action.go:226
+msgid "the button %d opens a form"
+msgstr ""
+
+#: internal/conversation/action.go:169
 msgid "the button %d was already used"
+msgstr ""
+
+#: internal/commands/forms/forms.go:125
+msgid "the button %s is for people only: press it on a terminal, or in the web app"
+msgstr ""
+
+#: internal/commands/forms/forms.go:173
+msgid "the button asks: %s Add --yes to go ahead"
 msgstr ""
 
 #: internal/commands/guests/guests.go:259
@@ -15626,6 +15957,14 @@ msgstr ""
 msgid "the first day of sprint 1 (`YYYY-MM-DD`), on the start day"
 msgstr ""
 
+#: internal/commands/forms/forms.go:237
+msgid "the form has no button %s with these values: see bp forms show %s"
+msgstr ""
+
+#: internal/botforms/rules.go:22
+msgid "the form has no such input"
+msgstr ""
+
 #: internal/commands/skill/skill.go:219
 msgid "the global copies and those of the directory"
 msgstr ""
@@ -15654,11 +15993,11 @@ msgstr ""
 msgid "the instance doesn't accept %s: its type is %s"
 msgstr ""
 
-#: internal/conversation/action.go:212
+#: internal/conversation/action.go:235
 msgid "the integration that wrote the message %d is gone"
 msgstr ""
 
-#: internal/conversation/action.go:283
+#: internal/conversation/action.go:306
 msgid "the integration's own settings"
 msgstr ""
 
@@ -15666,7 +16005,7 @@ msgstr ""
 msgid "the integration's own settings are open in the browser"
 msgstr ""
 
-#: internal/conversation/action.go:285
+#: internal/conversation/action.go:308
 msgid "the integration's page"
 msgstr ""
 
@@ -15920,6 +16259,10 @@ msgstr ""
 msgid "the server can't reach %s over TLS"
 msgstr ""
 
+#: internal/botforms/client.go:117
+msgid "the server didn't answer, and the form may have been sent: see bp forms show %s before sending it again (%w)"
+msgstr ""
+
 #: internal/commands/doctor/remote.go:150
 msgid "the server didn't tell its time"
 msgstr ""
@@ -15973,7 +16316,7 @@ msgstr ""
 msgid "the system's keychain protects the keys of this machine: there is no passphrase"
 msgstr ""
 
-#: internal/conversation/action.go:271
+#: internal/conversation/action.go:294
 msgid "the task #%d"
 msgstr ""
 
@@ -16009,6 +16352,10 @@ msgstr ""
 
 #: internal/commands/api/request.go:181
 msgid "the value of %s is not JSON: quote a string as key=value"
+msgstr ""
+
+#: internal/botforms/step.go:237
+msgid "the values must be a JSON object, by input, of at most %d KiB"
 msgstr ""
 
 #: internal/commands/docs/properties.go:331
@@ -16089,6 +16436,10 @@ msgstr ""
 msgid "there is no workspace at %s"
 msgstr ""
 
+#: internal/formview/ask.go:147
+msgid "there is nothing you can choose"
+msgstr ""
+
 #: internal/commands/e2ee/status.go:316
 msgid "there is one, that this machine doesn't open"
 msgstr ""
@@ -16125,7 +16476,15 @@ msgstr ""
 msgid "this bot only sends messages: you can't write to it"
 msgstr ""
 
-#: internal/conversation/action.go:175
+#: internal/botforms/step.go:61
+msgid "this bp can't show this form: update bp to open it, or use the web app"
+msgstr ""
+
+#: internal/botforms/step.go:65
+msgid "this bp doesn't know the time zone %s of the form: update bp"
+msgstr ""
+
+#: internal/conversation/action.go:178
 msgid "this bp doesn't know what the button %d does: update it, or use the web app"
 msgstr ""
 
@@ -16191,6 +16550,10 @@ msgstr ""
 msgid "this is not a recovery key"
 msgstr ""
 
+#: internal/botforms/rules.go:41
+msgid "this is not a value it takes"
+msgstr ""
+
 #: internal/private/explain.go:34
 msgid "this is not the code bp e2ee link, or the apps, show"
 msgstr ""
@@ -16201,6 +16564,10 @@ msgstr ""
 
 #: internal/commands/admin/members.go:494
 msgid "this is not the email of the member, %s"
+msgstr ""
+
+#: internal/botforms/rules.go:52
+msgid "this is not written as expected"
 msgstr ""
 
 #: internal/commands/me/sessions.go:105
@@ -16243,7 +16610,7 @@ msgstr ""
 msgid "this master password is too easy to guess: make it longer, a few words for example"
 msgstr ""
 
-#: internal/chatview/action.go:43
+#: internal/chatview/action.go:53
 msgid "this message has no button to use"
 msgstr ""
 
@@ -16289,6 +16656,10 @@ msgstr ""
 
 #: internal/commands/doctor/terminal.go:98
 msgid "this terminal shows no sharp pictures: kitty, Ghostty, WezTerm, iTerm2, foot and Windows Terminal do"
+msgstr ""
+
+#: internal/botforms/rules.go:73
+msgid "this value is refused (%s)"
 msgstr ""
 
 #: internal/commands/events/answer.go:132
@@ -16346,7 +16717,15 @@ msgstr ""
 msgid "today"
 msgstr ""
 
-#: internal/tui/forms.go:517
+#: internal/botforms/rules.go:113
+msgid "today or earlier"
+msgstr ""
+
+#: internal/botforms/rules.go:100
+msgid "today or later"
+msgstr ""
+
+#: internal/tui/forms.go:561
 msgid "toggle"
 msgstr ""
 
@@ -16437,12 +16816,12 @@ msgstr ""
 msgid "unreadable answer: %v"
 msgstr ""
 
-#: internal/conversation/action.go:339
+#: internal/conversation/action.go:364
 msgid "until %s"
 msgstr ""
 
 #: internal/tui/finder.go:117
-#: internal/tui/forms.go:505
+#: internal/tui/forms.go:549
 #: internal/tui/keys.go:29
 #: internal/agenda/keys.go:28
 #: internal/chatview/keys.go:39
@@ -16491,15 +16870,15 @@ msgstr ""
 msgid "use it"
 msgstr ""
 
-#: internal/conversation/action.go:329
+#: internal/conversation/action.go:354
 msgid "used"
 msgstr ""
 
-#: internal/conversation/action.go:331
+#: internal/conversation/action.go:356
 msgid "used by %s"
 msgstr ""
 
-#: internal/conversation/action.go:333
+#: internal/conversation/action.go:358
 msgid "used by %s, %s"
 msgstr ""
 
@@ -16523,6 +16902,10 @@ msgstr ""
 
 #: internal/app/help.go:157
 msgid "value"
+msgstr ""
+
+#: internal/formview/print.go:157
+msgid "value: %s"
 msgstr ""
 
 #: internal/commands/workspace/domains.go:180
@@ -16566,6 +16949,10 @@ msgstr ""
 msgid "waiting"
 msgstr ""
 
+#: internal/formview/print.go:27
+msgid "waits for the bot to answer a form, for at most this `duration`; 0 doesn't wait"
+msgstr ""
+
 #: internal/commands/admin/nodestate.go:45
 msgid "waits until nothing uses it"
 msgstr ""
@@ -16588,6 +16975,10 @@ msgstr ""
 
 #: internal/commands/admin/change.go:254
 msgid "what its members may do: a `state`, active, read-only or locked"
+msgstr ""
+
+#: internal/formview/ask.go:156
+msgid "what was chosen is unavailable: choose again"
 msgstr ""
 
 #: internal/commands/reminders/edit.go:33
@@ -16622,7 +17013,7 @@ msgstr ""
 msgid "working hours changed"
 msgstr ""
 
-#: internal/conversation/action.go:341
+#: internal/conversation/action.go:366
 msgid "works once"
 msgstr ""
 
@@ -16675,6 +17066,10 @@ msgstr ""
 
 #: internal/chatview/keys.go:55
 msgid "write"
+msgstr ""
+
+#: internal/formview/ask.go:120
+msgid "write it in the editor"
 msgstr ""
 
 #: internal/commands/api/api.go:109
@@ -16733,6 +17128,10 @@ msgstr ""
 msgid "yes"
 msgstr ""
 
+#: internal/botforms/rules.go:34
+msgid "yes is needed to go on"
+msgstr ""
+
 #: internal/commands/admin/storages.go:201
 msgid "yes, for the new workspaces"
 msgstr ""
@@ -16744,6 +17143,10 @@ msgstr ""
 
 #: internal/commands/chats/mine.go:139
 msgid "you are not a member of %s: join it with bp chats join"
+msgstr ""
+
+#: internal/botforms/rules.go:18
+msgid "you can't see what is chosen, or it is gone: choose again"
 msgstr ""
 
 #: internal/refs/chats.go:222
@@ -16766,11 +17169,11 @@ msgstr ""
 msgid "zsh, oh-my-zsh plugin in %s"
 msgstr ""
 
-#: internal/tui/forms.go:511
+#: internal/tui/forms.go:555
 msgid "½ page down"
 msgstr ""
 
-#: internal/tui/forms.go:510
+#: internal/tui/forms.go:554
 msgid "½ page up"
 msgstr ""
 
@@ -16778,7 +17181,7 @@ msgstr ""
 msgid "… %d more: %s"
 msgstr ""
 
-#: internal/tui/forms.go:436
+#: internal/tui/forms.go:480
 #: internal/commands/chats/show.go:137
 msgid "… and %d more"
 msgid_plural "… and %d more"
