@@ -31,6 +31,8 @@ type FormField struct {
 	Title string
 	// Description says more under the title: what the answer changes.
 	Description string
+	// Placeholder shows in a line of text while it is empty.
+	Placeholder string
 	// Value holds the answer; the field starts with its value.
 	Value *string
 	// Required refuses an empty answer.
@@ -86,8 +88,13 @@ func Form(ctx context.Context, env Env, fields []FormField) error {
 
 // Confirm asks a yes or no question; def is the answer Enter gives.
 func Confirm(ctx context.Context, env Env, title string, def bool) (bool, error) {
+	return YesNo(ctx, env, title, "", def)
+}
+
+// YesNo is Confirm with a description under the question.
+func YesNo(ctx context.Context, env Env, title, description string, def bool) (bool, error) {
 	answer := def
-	field := huh.NewConfirm().Title(title).Value(&answer).
+	field := huh.NewConfirm().Title(title).Description(description).Value(&answer).
 		Affirmative(env.Locale.Get("Yes")).Negative(env.Locale.Get("No"))
 	if err := runForm(ctx, env, field); err != nil {
 		return false, err
@@ -122,23 +129,8 @@ func Password(ctx context.Context, env Env, title string) (string, error) {
 // Pick asks to choose one of options, filtered as the user types after /;
 // it is the picker of a missing argument.
 func Pick[T comparable](ctx context.Context, env Env, title string, options []Option[T]) (T, error) {
-	var answer T
-	if len(options) == 0 {
-		return answer, errors.New("nothing to pick from")
-	}
-	choices := make([]huh.Option[T], len(options))
-	for i, o := range options {
-		choices[i] = huh.NewOption(o.Label, o.Value)
-	}
-	height := len(options) + 2
-	if env.Height > 0 {
-		height = min(height, max(env.Height-4, 5))
-	}
-	field := huh.NewSelect[T]().Title(title).Options(choices...).Value(&answer).Height(height)
-	if err := runForm(ctx, env, field); err != nil {
-		return answer, err
-	}
-	return answer, nil
+	var none T
+	return Choices[T]{Title: title, Options: options}.One(ctx, env, none)
 }
 
 // PickMany asks to choose some of options, those in selected checked at
@@ -150,23 +142,74 @@ func PickMany[T comparable](
 	options []Option[T],
 	selected []T,
 ) ([]T, error) {
-	if len(options) == 0 {
-		return nil, errors.New("nothing to pick from")
+	return Choices[T]{Title: title, Options: options}.Many(ctx, env, selected)
+}
+
+// Choices is a question answered by one or some of its options.
+type Choices[T comparable] struct {
+	Title string
+	// Description says more under the title.
+	Description string
+	Options     []Option[T]
+	// Search starts by filtering the options as the user types.
+	Search bool
+}
+
+// One asks for one option; the cursor starts on current when it is one of
+// them.
+func (c Choices[T]) One(ctx context.Context, env Env, current T) (T, error) {
+	answer := current
+	if len(c.Options) == 0 {
+		return answer, errNoOptions
 	}
-	choices := make([]huh.Option[T], len(options))
-	for i, o := range options {
-		choices[i] = huh.NewOption(o.Label, o.Value).Selected(slices.Contains(selected, o.Value))
+	// The value comes after the options: it puts the cursor on its own.
+	field := huh.NewSelect[T]().Title(c.Title).Description(c.Description).Options(c.options(nil)...).
+		Value(&answer).Height(c.height(env))
+	if c.Search {
+		field = field.Filtering(true)
 	}
-	height := len(options) + 2
-	if env.Height > 0 {
-		height = min(height, max(env.Height-4, 5))
+	err := runForm(ctx, env, field)
+	return answer, err
+}
+
+// Many asks for some of the options, those of current checked at first.
+func (c Choices[T]) Many(ctx context.Context, env Env, current []T) ([]T, error) {
+	if len(c.Options) == 0 {
+		return nil, errNoOptions
 	}
 	var answer []T
-	field := huh.NewMultiSelect[T]().Title(title).Options(choices...).Value(&answer).Height(height)
+	field := huh.NewMultiSelect[T]().Title(c.Title).Description(c.Description).Options(c.options(current)...).
+		Value(&answer).Height(c.height(env))
+	if c.Search {
+		field = field.Filtering(true)
+	}
 	if err := runForm(ctx, env, field); err != nil {
 		return nil, err
 	}
 	return answer, nil
+}
+
+// errNoOptions is a question without an answer to pick.
+var errNoOptions = errors.New("nothing to pick from")
+
+func (c Choices[T]) options(selected []T) []huh.Option[T] {
+	choices := make([]huh.Option[T], len(c.Options))
+	for i, o := range c.Options {
+		choices[i] = huh.NewOption(o.Label, o.Value).Selected(slices.Contains(selected, o.Value))
+	}
+	return choices
+}
+
+// height is the rows of the question: all its options when they fit.
+func (c Choices[T]) height(env Env) int {
+	height := len(c.Options) + 2
+	if c.Description != "" {
+		height += lipgloss.Height(lipgloss.NewStyle().Width(max(env.Width-2, 20)).Render(c.Description))
+	}
+	if env.Height > 0 {
+		height = min(height, max(env.Height-4, 5))
+	}
+	return height
 }
 
 // buildField is the Huh field of f.
@@ -194,7 +237,8 @@ func buildField(env Env, f FormField) huh.Field {
 	case f.Long || f.Lines:
 		return huh.NewText().Title(f.Title).Description(f.Description).Value(f.Value).Lines(5).Validate(validate)
 	default:
-		return huh.NewInput().Title(f.Title).Description(f.Description).Value(f.Value).Validate(validate)
+		return huh.NewInput().Title(f.Title).Description(f.Description).Placeholder(f.Placeholder).Value(f.Value).
+			Validate(validate)
 	}
 }
 

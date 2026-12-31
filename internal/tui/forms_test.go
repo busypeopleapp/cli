@@ -50,6 +50,36 @@ func TestPick(t *testing.T) {
 	require.Error(t, err)
 }
 
+// The cursor starts on the current choice, the choices of several checked.
+func TestChoices(t *testing.T) {
+	t.Parallel()
+	c := tui.Choices[string]{Title: "Project", Description: "Where", Options: []tui.Option[string]{
+		{Label: "Store", Value: "store"}, {Label: "Server", Value: "server"}, {Label: "Site", Value: "site"},
+	}}
+	got, err := c.One(t.Context(), formEnv(t, "\r"), "server")
+	require.NoError(t, err)
+	assert.Equal(t, "server", got)
+	many, err := c.Many(t.Context(), formEnv(t, "\r"), []string{"store", "site"})
+	require.NoError(t, err)
+	assert.Equal(t, []string{"store", "site"}, many)
+
+	c.Search = true
+	env := formEnv(t, "")
+	env.In = testhelpers.Keys("ser", "\r", "\r")
+	got, err = c.One(t.Context(), env, "store")
+	require.NoError(t, err)
+	assert.Equal(t, "server", got)
+}
+
+func TestPrint(t *testing.T) {
+	t.Parallel()
+	env := testhelpers.TUIEnv(t)
+	var out bytes.Buffer
+	env.Out = &out
+	require.NoError(t, env.Print(env.Theme.Heading().Render("Name:")+" Ada"))
+	assert.Equal(t, "\x1b[1mName:\x1b[m Ada\n", out.String(), "no color where there is none")
+}
+
 func TestForm(t *testing.T) {
 	t.Parallel()
 	var name, description, status string
