@@ -53,6 +53,9 @@ Commands take objects as a person types them:
 | Read the latest messages of a chat | `bp messages ls general -n --json` |
 | Post a message | `bp messages send general "The build is ready" -n --json` |
 | Use a button under a bot's message | `bp messages act general 42 1 -n --json` (the message, then the number of the button in `payload.actions`, from 1) |
+| Open the form of a bot's button | `bp messages act general 42 1 -n --json` (prints the form: `id`, `state`, `submission`, `form` with its inputs and buttons, `time_zone`) |
+| Send a form | `bp forms submit <form> <button> --values-file values.json --submission 0 -n --json` (`-` reads stdin; the `submission` last read) |
+| Read or cancel a form | `bp forms show <form> -n --json`, `bp forms cancel <form> -n` |
 | Read a page as Markdown | `bp docs show "Specs/Roadmap" --raw -n` |
 | Create a page | `bp docs create "Roadmap" --folder Specs --body-file roadmap.md -n --json` |
 | Replace the text of a page | `bp docs edit "Specs/Roadmap" --body-file roadmap.md -n --json` |
@@ -60,7 +63,11 @@ Commands take objects as a person types them:
 | See my agenda of the week | `bp calendar -n --json` |
 
 - The text of tasks, comments, messages and pages is Markdown, from `--body`, or `--body-file` (`-` reads stdin). Never use `-e`: it opens an editor.
+- A button with `disabled: true` only says what happened: it counts in the numbers, and using it exits 6.
 - A button under a bot's message may tell the bot to act at once: use one only when the user asked for it.
+- Exit code 6 on a button or a form: read the error. The bot may not answer for now (tell the user, try again later), the form may have moved on (`bp forms show`), or it can no longer be sent (stop).
+- A form's values are a JSON object by input id. Exit code 1 with `{"fields": ...}` on stdout means nothing was sent: correct the rules broken by each input. With the state `open`, look at `errors`, `message` and `failure`, then at `form`: it may be another step. With `waiting`, read it again later with `bp forms show`: never send it twice. Exit code 6 means it moved on: read it again.
+- A form's button with `people_only` is for the user: ask them to press it themselves, never work around the refusal with `bp api`. One with `confirm` needs `--yes`: ask the user its question first.
 - `bp docs edit` and `bp tasks update --body` replace the whole text: read it first, and send it back whole with your change. Exit code 6 means someone changed it meanwhile: read it again.
 - Lists stop at 30 items: `--limit` changes that, `--all` reads everything.
 - `--jq` filters the JSON of any command: `bp tasks mine --all -n --jq '.[] | {number, name}'`.

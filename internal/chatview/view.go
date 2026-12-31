@@ -217,6 +217,8 @@ func (v *View) update(msg tea.Msg) tea.Cmd {
 		v.edited(msg)
 	case tui.StatusMsg:
 		v.status = msg
+	case filledMsg:
+		return v.filled(msg)
 	case doneMsg:
 		v.say(msg.status, msg.err)
 		return v.refresh()

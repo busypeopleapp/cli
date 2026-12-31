@@ -60,6 +60,10 @@ type server struct {
 	opened []string
 	// shown are the arguments of the bp docs run from the view.
 	shown []string
+	// forms is the form of a button, once sent or not.
+	forms func(sent bool) any
+	// refusal is the type of the 409 that buttons and forms sent get, if any.
+	refusal string
 }
 
 func (s *server) add(n int, author, body string, more map[string]any) {

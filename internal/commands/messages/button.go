@@ -9,9 +9,11 @@ import (
 	"github.com/urfave/cli/v3"
 
 	"busypeople.tech/cli/internal/app"
+	"busypeople.tech/cli/internal/botforms"
 	"busypeople.tech/cli/internal/complete"
 	"busypeople.tech/cli/internal/conversation"
 	"busypeople.tech/cli/internal/exitcode"
+	"busypeople.tech/cli/internal/formview"
 	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/tui"
@@ -27,11 +29,12 @@ func actCommand(st *app.State) *cli.Command {
 		Usage:     loc.Get("Use a button under the message of a bot"),
 		ArgsUsage: loc.Get("<chat> <message> <button>"),
 		Description: loc.Get(
-			"A button is named by its number, as bp messages ls shows it with where it leads. One that tells the bot something does so at once. The others lead to a page of BusyPeople or a site. In interactive mode, bp asks where to open what it can show itself: o in bp, w on the web; the rest opens in the browser, as everything does with --web. Otherwise the link is printed.",
+			"A button is named by its number, as bp messages ls shows it with where it leads. One that tells the bot something does so at once. The others lead to a page of BusyPeople or a site. In interactive mode, bp asks where to open what it can show itself: o in bp, w on the web; the rest opens in the browser, as everything does with --web. Otherwise the link is printed.\n\nOne that opens a form of the bot asks its questions on a terminal, then waits for the bot. Leaving keeps the form open, and the same button opens it again. In the plain and JSON modes, the form is printed: bp forms submit sends it.",
 		),
 		Flags: []cli.Flag{
 			refs.WebFlag(st),
 			&cli.BoolFlag{Name: flagNoBrowser, Usage: loc.Get("Print the link rather than opening it")},
+			formview.WaitFlag(st),
 		},
 	}, 3, 3, func(ctx context.Context, cmd *cli.Command, o *opened, t target) error {
 		n, err := strconv.Atoi(cmd.Args().Get(2))
@@ -47,6 +50,9 @@ func actCommand(st *app.State) *cli.Command {
 		if err != nil {
 			return err
 		}
+		if a.Target == conversation.TargetForm {
+			return o.fill(ctx, cmd, m, a)
+		}
 		link, err := o.calls.Use(ctx, m, a)
 		if err != nil {
 			return err
@@ -59,6 +65,38 @@ func actCommand(st *app.State) *cli.Command {
 	return complete.Set(cmd, complete.Spec{Args: []complete.Func{
 		refs.CompleteChats(st), refs.CompleteActions(st, argChat), completeButtons(st),
 	}})
+}
+
+// fill opens the form of the button a of m, or goes on with it: its
+// questions on a terminal, as it is otherwise.
+func (o *opened) fill(ctx context.Context, cmd *cli.Command, m *api.ChatsMessageOutput, a *conversation.Action) error {
+	loc := o.st.Locale
+	c := botforms.Client{St: o.st, WS: o.ws, R: o.r}
+	s, err := c.Open(ctx, m.Chat, m.Id, a.Key)
+	if err != nil {
+		return err
+	}
+	limit := cmd.Duration(formview.FlagWait)
+	env, views := o.st.Printer.Views()
+	if !views {
+		return formview.WaitAndPrint(ctx, c, s, limit)
+	}
+	if s, err = (&formview.Filler{Forms: c, Env: env, Wait: limit}).Fill(ctx, s); err != nil {
+		return err
+	}
+	if err = o.st.Printer.Message(nil, formview.Ending(loc, s)); err != nil {
+		return err
+	}
+	opens, ok := conversation.Opens(s.Open)
+	if !ok {
+		return nil
+	}
+	opens.Name = o.text.Leads(opens)
+	link, err := o.calls.Use(ctx, m, opens)
+	if err != nil {
+		return err
+	}
+	return show(ctx, o.st, cmd, opens, link)
 }
 
 // show opens link, where a leads: in bp or on the web, asked in the

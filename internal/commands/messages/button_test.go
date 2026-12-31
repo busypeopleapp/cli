@@ -172,6 +172,62 @@ func TestListButtonStates(t *testing.T) {
 	assert.Contains(t, stdout, "[5. Ouvrir → ")
 }
 
+// disabled is a button that only shows its name.
+func disabled(name string, more map[string]any) map[string]any {
+	b := map[string]any{"name": map[string]any{"en_US": name}, "disabled": true}
+	maps.Copy(b, more)
+	return b
+}
+
+// A disabled button shows its name to everyone and keeps its number; it
+// can't be used, and nothing is sent.
+func TestDisabledButton(t *testing.T) {
+	t.Parallel()
+	thanks := disabled("Form filled, thanks", map[string]any{"style": "info"})
+	thanks["name"] = map[string]any{"en_US": "Form filled, thanks", "fr_FR": "Formulaire rempli, merci"}
+	f, opened := withButtons(t, false, []any{
+		button("Go", to("callback", "key", "go"), nil),
+		thanks,
+		map[string]any{"name": map[string]any{"en_US": "Neither"}},
+		button("No", nil, map[string]any{"disabled": false}),
+		button("Site", to("url", "url", "https://example.com/a"), nil),
+	})
+	code, stdout, stderr := f.Run(t, "msg", "ls", "general")
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.True(t, strings.HasSuffix(stdout, "\tReady [1. Go → tells the bot] "+
+		"[2. Form filled, thanks (disabled)] [5. Site → https://example.com/a]\n"), stdout)
+	code, stdout, stderr = f.Run(t, "--lang", "fr_FR", "msg", "ls", "general")
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Contains(t, stdout, "[2. Formulaire rempli, merci (désactivé)]")
+
+	code, stdout, stderr = f.Run(t, "--jq", ".[0].payload.actions[1]", "msg", "ls", "general")
+	require.Equal(t, exitcode.OK, code, stderr)
+	want, err := json.Marshal(thanks)
+	require.NoError(t, err)
+	assert.JSONEq(t, string(want), stdout)
+
+	code, stdout, _ = f.Run(t, "msg", "act", "general", "7", "--generate-shell-completion")
+	require.Equal(t, exitcode.OK, code)
+	assert.NotContains(t, stdout, "2:")
+
+	for number, want := range map[string]string{
+		"2": "the button 2 is disabled",
+		"3": "doesn't know what the button 3 does",
+	} {
+		code, stdout, stderr = f.Run(t, "msg", "act", "general", "7", number)
+		assert.Contains(t, stderr, want)
+		assert.Empty(t, stdout)
+		assert.Equal(t, map[string]int{"2": exitcode.Conflict, "3": exitcode.Failure}[number], code)
+	}
+	for _, c := range f.Calls() {
+		assert.Equal(t, http.MethodGet, c.Method, "nothing is sent")
+	}
+	code, stdout, stderr = f.Run(t, "msg", "act", "general", "7", "5")
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Equal(t, "https://example.com/a\n", stdout)
+	assert.Empty(t, *opened)
+}
+
 // What is wrong is left out, and the numbers of the others stay.
 func TestMalformedButtons(t *testing.T) {
 	t.Parallel()
@@ -337,6 +393,50 @@ func onTerminal(t *testing.T, keys string) app.CommandFunc {
 	}
 }
 
+// A form is opened, waited for and printed, without asking anything: it is
+// no button to tell the bot with.
+func TestActForm(t *testing.T) {
+	t.Parallel()
+	form := to("form", "key", "visit")
+	f, _ := withButtons(t, false, []any{
+		button("Book", form, nil),
+		button("Taken", form, map[string]any{"once": true, "used": map[string]any{
+			"by": bobID, "at": "2026-12-20T10:00:00Z",
+		}}),
+	})
+	state := func(name string) map[string]any {
+		return map[string]any{
+			"id": itemID, "state": name, "submission": 0, "time_zone": "UTC", "expires_at": "2027-01-04T10:30:00Z",
+			"integration": map[string]any{"id": integrationID, "name": "Acme"},
+		}
+	}
+	f.Answer("POST "+route+"/"+id(7)+"/forms", http.StatusCreated, state("waiting"))
+	f.Answer("GET /forms/"+itemID, http.StatusOK, state("done"))
+	f.Answer(
+		"POST /realtime/tickets",
+		http.StatusNotImplemented,
+		map[string]any{"type": "NoRealtime", "message": "none"},
+	)
+	code, stdout, stderr := f.Run(t, "msg", "ls", "general")
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Contains(t, stdout, "[1. Book → a form to fill in] [2. Taken → a form to fill in, used by Bob Martin")
+
+	code, stdout, stderr = f.Run(t, "--jq", ".state", "msg", "act", "general", "7", "1")
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Equal(t, "\"done\"\n", stdout)
+	code, stdout, stderr = f.Run(t, "msg", "act", "general", "7", "1", "--wait", "0")
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Contains(t, stdout, "Form: "+itemID+"\nState: waiting\nBot: Acme\n")
+	for _, c := range f.Calls() {
+		if strings.HasSuffix(c.Path, "/forms") {
+			assert.Equal(t, map[string]any{"key": "visit"}, c.Body)
+		}
+	}
+	code, _, stderr = f.Run(t, "msg", "act", "general", "7", "2")
+	assert.Equal(t, exitcode.Conflict, code)
+	assert.Contains(t, stderr, "already used")
+}
+
 func TestActRefused(t *testing.T) {
 	t.Parallel()
 	callback := to("callback", "key", "k")
@@ -389,6 +489,36 @@ func TestActAnswers(t *testing.T) {
 		code, _, stderr := f.Run(t, "msg", "act", "general", "7", "1")
 		assert.Equal(t, want, code)
 		assert.Contains(t, stderr, "not now")
+	}
+}
+
+// The type of a 409 says why, not its text; an older server only says
+// Conflict.
+func TestActRefusedByType(t *testing.T) {
+	t.Parallel()
+	for kind, want := range map[string]string{
+		"ButtonOver":     "the button can no longer be used",
+		"FormOver":       "the form is over",
+		"BotUnavailable": "the bot doesn't answer right now: try again later",
+		"Conflict":       "in the server's words",
+		"SomethingNew":   "in the server's words",
+	} {
+		for _, target := range []string{"callback", "form"} {
+			t.Run(kind+" "+target, func(t *testing.T) {
+				t.Parallel()
+				f, _ := withButtons(t, false, []any{button("Go", to(target, "key", "k"), nil)})
+				refusal := map[string]any{"type": kind, "message": "in the server's words"}
+				f.Answer("POST "+route+"/"+id(7)+"/actions", http.StatusConflict, refusal)
+				f.Answer("POST "+route+"/"+id(7)+"/forms", http.StatusConflict, refusal)
+				code, stdout, stderr := f.Run(t, "msg", "act", "general", "7", "1")
+				assert.Equal(t, exitcode.Conflict, code)
+				assert.Empty(t, stdout)
+				assert.Contains(t, stderr, want)
+				if kind != "ButtonOver" {
+					assert.NotContains(t, stderr, "no longer")
+				}
+			})
+		}
 	}
 }
 
