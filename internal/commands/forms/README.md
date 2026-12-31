@@ -25,6 +25,7 @@ bp forms cancel 0199f300-0000-7000-8000-000000000001
 - **The values** are a JSON object by input id, from a file or stdin only: a command line stays in the shell's history. What is left out is empty.
 - **Rules broken** by the values are found before sending; those only the server knows come from its answer. Either way: exit code 1, `{"fields": {"day": ["required"]}}` on stdout in the JSON modes, and a line for each input on stderr. The values are never written there.
 - **Waiting:** the form still `waiting` after `--wait` is printed as it is, with exit code 0. bp never sends a form again by itself. `--submission` refuses to send (exit code 6) once the form moved on.
+- **Refused by the server** (409, exit code 6), told by the type of its error: the form can no longer be sent (`ButtonOver`, `FormOver`), or the bot doesn't answer for now and the form stays open (`BotUnavailable`). For any other type the form is read again: the error says where it is now, or what the server says when it didn't move.
 - **`confirm`** needs `--yes` where nothing can be asked. **`people_only`** is refused there (exit code 5), and asked on a terminal even with `--yes`: a guard against mistakes, not a security boundary, as `bp api` reaches the route.
 
 ## Dependencies

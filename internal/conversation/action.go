@@ -213,7 +213,7 @@ func (c Client) Use(ctx context.Context, m *api.ChatsMessageOutput, a *Action) (
 			&api.ChatsIdMessagesMessageIdActionsPostParams{XBusypeopleWorkspace: c.R.Workspace()},
 			api.ChatsPostActionInput{Key: a.Key})
 		if err != nil {
-			return nil, c.St.APIError(c.WS, err)
+			return nil, c.Refused(err)
 		}
 		return nil, nil //nolint:nilnil // Nothing to open.
 	case TargetPage:

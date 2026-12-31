@@ -15,6 +15,7 @@ import (
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/botforms"
 	"busypeople.tech/cli/internal/complete"
+	"busypeople.tech/cli/internal/conversation"
 	"busypeople.tech/cli/internal/exitcode"
 	"busypeople.tech/cli/internal/formview"
 	"busypeople.tech/cli/internal/refs"
@@ -138,14 +139,35 @@ func submit(ctx context.Context, cmd *cli.Command, c botforms.Client, id uuid.UU
 	if err = agree(ctx, st, button); err != nil {
 		return err
 	}
-	s, err = c.Submit(ctx, s, button.ID, values)
+	before := s
+	s, err = c.Submit(ctx, before, button.ID, values)
 	if broken, ok := errors.AsType[*botforms.BrokenError](err); ok {
 		return formview.Refuse(c, step, broken)
 	}
 	if err != nil {
-		return err
+		return refused(ctx, c, before, err)
 	}
 	return formview.WaitAndPrint(ctx, c, s, cmd.Duration(formview.FlagWait))
+}
+
+// refused is err, of the form s that was not taken; where it is now when it
+// moved meanwhile.
+func refused(ctx context.Context, c botforms.Client, s *botforms.State, err error) error {
+	code, coded := errors.AsType[*exitcode.Error](err)
+	_, told := errors.AsType[*conversation.RefusedError](err)
+	if told || !coded || code.ExitCode() != exitcode.Conflict {
+		return err
+	}
+	now, errRead := c.Read(ctx, s.Id)
+	if errRead != nil || !botforms.Moved(s, now) {
+		return err
+	}
+	return exitcode.New(exitcode.Conflict, c.St.Locale.Errorf(
+		"nothing was sent: the form changed meanwhile, it is now at the submission %d and its state is %s, see bp forms show %s",
+		now.Submission,
+		now.State,
+		now.Id,
+	))
 }
 
 // ready refuses to send a form that is not to fill in, or no longer the one

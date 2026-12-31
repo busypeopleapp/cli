@@ -86,6 +86,23 @@ func TestButtons(t *testing.T) {
 	})
 }
 
+// The chat says why the server refused a button.
+func TestButtonRefused(t *testing.T) {
+	t.Parallel()
+	for kind, want := range map[string]string{
+		"ButtonOver":     "the button can no longer be used",
+		"BotUnavailable": "the bot doesn't answer right now: try again later",
+		"Conflict":       "in the server's words",
+	} {
+		s := withActions(false)
+		s.refusal = kind
+		with(t, s, func(u *user) {
+			u.press(tea.KeyEscape, 'a', '1')
+			assert.Contains(t, u.screen(), want)
+		})
+	}
+}
+
 // A disabled button shows, and can't be chosen.
 func TestDisabledButton(t *testing.T) {
 	t.Parallel()
@@ -198,7 +215,7 @@ func TestButtonForm(t *testing.T) {
 	})
 
 	// The answers stay on the screen until the person goes back.
-	s.buttonGone = true
+	s.refusal = "ButtonOver"
 	with(t, s, func(u *user) {
 		u.press(tea.KeyEscape, 'a')
 		d := testhelpers.NewDialog(t)
@@ -327,18 +344,30 @@ func (h *handing) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 // serveActions answers the buttons of the messages of general.
 func (s *server) serveActions(f *testhelpers.SignedIn) {
-	f.Instance.Handle("POST /chats/"+generalID+"/messages/{id}/actions",
-		s.changing(http.StatusNoContent, func(*http.Request, map[string]any) any { return nil }))
+	refused := func(w http.ResponseWriter) bool {
+		if s.refusal == "" {
+			return false
+		}
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusConflict)
+		_ = json.NewEncoder(w).Encode(map[string]any{"type": s.refusal, "message": "in the server's words"})
+		return true
+	}
+	use := s.changing(http.StatusNoContent, func(*http.Request, map[string]any) any { return nil })
+	f.Instance.Handle("POST /chats/"+generalID+"/messages/{id}/actions", func(w http.ResponseWriter, r *http.Request) {
+		if !refused(w) {
+			use(w, r)
+		}
+	})
 	f.Answer("POST /chats/"+generalID+"/messages/{id}/forms", http.StatusOK,
 		func(*http.Request) any { return s.forms(false) })
 	f.Instance.Handle("POST /forms/{id}/submissions", func(w http.ResponseWriter, _ *http.Request) {
-		status, body := http.StatusAccepted, s.forms(true)
-		if s.buttonGone {
-			status, body = http.StatusConflict, map[string]any{"type": "Conflict", "message": "button over"}
+		if refused(w) {
+			return
 		}
 		w.Header().Set("Content-Type", "application/json")
-		w.WriteHeader(status)
-		_ = json.NewEncoder(w).Encode(body)
+		w.WriteHeader(http.StatusAccepted)
+		_ = json.NewEncoder(w).Encode(s.forms(true))
 	})
 	f.Answer("GET /forms/{id}", http.StatusOK, func(*http.Request) any { return s.forms(false) })
 	f.Sys.OpenURL = func(link string) error {

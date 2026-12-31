@@ -426,7 +426,7 @@ func TestButtonGone(t *testing.T) {
 		input("member", "who", "Who", nil),
 	}, send(nil))
 	b := newBot(t, state("open", 0, object{"form": f}), func(int, object) (int, object) {
-		return http.StatusConflict, object{"type": "Conflict", "message": "this button can no longer be used"}
+		return http.StatusConflict, object{"type": "ButtonOver", "message": "in the server's words"}
 	})
 	b.Env["EDITOR"] = testhelpers.Editor(t, " line")
 	code, stderr := b.act(t, []step{
@@ -443,9 +443,76 @@ func TestButtonGone(t *testing.T) {
 	})
 	assert.Equal(t, exitcode.Conflict, code)
 	assert.Contains(t, stderr, "the form can no longer be sent")
-	assert.Contains(t, stderr, "this button can no longer be used")
+	assert.Contains(t, stderr, "the button can no longer be used")
 	assert.NotContains(t, stderr, "Ada", "answers are no part of an error")
 	assert.Len(t, b.posted, 1, "never sent again")
+}
+
+// The other forms that can no longer be sent: over for the server, ended by
+// something else than a submission, or gone.
+func TestFormOver(t *testing.T) {
+	t.Parallel()
+	f := form("Visit", list{input("text", "name", "Name", nil)}, send(nil))
+	for name, c := range map[string]struct {
+		kind string
+		now  object
+		gone bool
+	}{
+		"over":     {kind: "FormOver"},
+		"canceled": {kind: "Conflict", now: state("canceled", 0, nil)},
+		"gone":     {kind: "Conflict", gone: true},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			var b *bot
+			b = newBot(t, state("open", 0, object{"form": f}), func(int, object) (int, object) {
+				if c.now != nil {
+					b.now = c.now
+				}
+				if c.gone {
+					b.Answer("GET /forms/"+formID, http.StatusNotFound, object{"type": "NotFound", "message": "none"})
+				}
+				return http.StatusConflict, object{"type": c.kind, "message": "in the server's words"}
+			})
+			code, stderr := b.act(t, []step{
+				{"Name (optional)", "Ada" + enter}, {"What next?", enter},
+				{"Here are your answers", ""}, {"Name: Ada", ""},
+			})
+			assert.Equal(t, exitcode.Conflict, code)
+			assert.Contains(t, stderr, "the form can no longer be sent")
+			assert.Len(t, b.posted, 1)
+		})
+	}
+}
+
+// What is refused for now only, or by a server that doesn't say why, keeps
+// the form and the answers: the person sends them again.
+func TestRefusedForNow(t *testing.T) {
+	t.Parallel()
+	f := form("Visit", list{input("text", "name", "Name", nil)}, send(nil))
+	for kind, said := range map[string]string{
+		"BotUnavailable": "your answers are kept: try again later",
+		"Conflict":       "in the server's words",
+		"SomethingNew":   "in the server's words",
+	} {
+		t.Run(kind, func(t *testing.T) {
+			t.Parallel()
+			b := newBot(t, state("open", 0, object{"form": f}), func(n int, _ object) (int, object) {
+				if n == 1 {
+					return http.StatusConflict, object{"type": kind, "message": "in the server's words"}
+				}
+				return ends(nil)(1, nil)
+			})
+			code, stderr := b.act(t, []step{
+				{"Name (optional)", "Ada" + enter}, {"What next?", enter},
+				{said, ""}, {"What next?", enter}, {"Booked", ""},
+			})
+			require.Equal(t, exitcode.OK, code, stderr)
+			assert.NotContains(t, b.dialog.Text(), "no longer")
+			require.Len(t, b.posted, 2)
+			assert.Equal(t, b.posted[0], b.posted[1], "the same number and answers")
+		})
+	}
 }
 
 // The bot replaces its button once the form is done: its person still gets

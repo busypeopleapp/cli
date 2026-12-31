@@ -20,7 +20,9 @@ import (
 	"github.com/google/uuid"
 
 	"busypeople.tech/cli/internal/app"
+	"busypeople.tech/cli/internal/conversation"
 	"busypeople.tech/cli/internal/exitcode"
+	"busypeople.tech/cli/internal/i18n"
 	"busypeople.tech/cli/internal/live"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/session"
@@ -76,7 +78,7 @@ func (c Client) Open(ctx context.Context, chat, message uuid.UUID, key string) (
 		&api.ChatsIdMessagesMessageIdFormsPostParams{XBusypeopleWorkspace: c.R.Workspace()},
 		api.ChatsPostFormInput{Key: key})
 	if err != nil {
-		return nil, c.St.APIError(c.WS, err)
+		return nil, c.refused(err)
 	}
 	if res.JSON201 != nil {
 		return res.JSON201, nil
@@ -91,8 +93,8 @@ func (c Client) Read(ctx context.Context, id uuid.UUID) (*State, error) {
 }
 
 // Submit presses a button of the form s with values, as its next submission.
-// Values the server finds wrong are a *BrokenError. It never sends twice:
-// without an answer, the error says that the form may have been sent.
+// Values the server finds wrong are a *BrokenError, a form that can't be sent
+// now, or any more, a *conversation.RefusedError. It never sends twice: without an answer, the error says that the form may have been sent.
 func (c Client) Submit(ctx context.Context, s *State, button string, values map[string]any) (*State, error) {
 	res, err := c.R.Client().FormsIdSubmissionsPostWithResponse(ctx, s.Id,
 		&api.FormsIdSubmissionsPostParams{XBusypeopleWorkspace: c.R.Workspace()},
@@ -111,6 +113,12 @@ func (c Client) Submit(ctx context.Context, s *State, button string, values map[
 			}
 		}
 		return nil, broken
+	case isRefused && !errors.Is(err, api.ErrNotFound):
+		err = c.refused(err)
+		if why, ok := errors.AsType[*conversation.RefusedError](err); ok && why.Over {
+			return nil, Over(c.St.Locale, why)
+		}
+		return nil, err
 	case isRefused, isVersion, errors.Is(err, api.ErrUnauthorized):
 		return nil, c.explain(s.Id, err)
 	}
@@ -118,6 +126,19 @@ func (c Client) Submit(ctx context.Context, s *State, button string, values map[
 		"the server didn't answer, and the form may have been sent: see bp forms show %s before sending it again (%s)",
 		s.Id, err,
 	)
+}
+
+// Over is the error of a form that can no longer be sent, and why.
+func Over(loc i18n.Locale, why error) error {
+	return exitcode.New(exitcode.Conflict, &conversation.RefusedError{
+		Over: true, Text: loc.Get("the form can no longer be sent: %s", why),
+	})
+}
+
+// Moved tells whether the form now isn't where before was: sent, answered or
+// ended meanwhile.
+func Moved(before, now *State) bool {
+	return now.Submission != before.Submission || now.State != before.State
 }
 
 // Cancel ends a form without sending it. Nothing changes for one that is
@@ -176,6 +197,10 @@ func (c Client) read(ctx context.Context, id uuid.UUID) (*State, error) {
 		return nil, err //nolint:wrapcheck // Told by the callers.
 	}
 	return res.JSON200, nil
+}
+
+func (c Client) refused(err error) error {
+	return conversation.Client{St: c.St, WS: c.WS, R: c.R}.Refused(err) //nolint:wrapcheck // Says what it is about.
 }
 
 // explain is an error of the API about the form id, as the user reads it.

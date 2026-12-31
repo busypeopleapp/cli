@@ -308,12 +308,7 @@ func (f *Filler) press(
 	case err == nil:
 		return next, nil
 	case coded && code.ExitCode() == exitcode.Conflict:
-		if next, err = f.Forms.Read(ctx, s.Id); err != nil || next.Submission == s.Submission {
-			return nil, f.over(ctx, step, code)
-		}
-		return next, f.warn(loc.Get(
-			"The form was already sent, maybe from somewhere else: this is where it is now.",
-		))
+		return f.conflict(ctx, step, s, err)
 	case isLeft(err), coded && (code.ExitCode() == exitcode.NotFound || code.ExitCode() == exitcode.Unauthenticated):
 		return nil, err
 	case step.Unsent:
@@ -359,12 +354,37 @@ func (f *Filler) send(
 	return <-answered, nil
 }
 
-// over is the error of a form that can no longer be sent, why says the
-// server: its button was used, replaced or removed meanwhile, for instance.
-// What the person typed is shown for them to copy, as bp writes it nowhere.
-func (f *Filler) over(ctx context.Context, step *botforms.Step, why error) error {
+// conflict is what to do of a form the server refused to take, err says why:
+// what was typed is kept, to send it again unless the form is over.
+func (f *Filler) conflict(
+	ctx context.Context, step *botforms.Step, s *botforms.State, err error,
+) (*botforms.State, error) {
 	loc := f.Env.Locale
-	err := exitcode.New(exitcode.Conflict, loc.Errorf("the form can no longer be sent: %s", why))
+	if why, ok := errors.AsType[*conversation.RefusedError](err); ok {
+		if why.Over {
+			return nil, f.over(ctx, step, err)
+		}
+		return nil, errors.Join(errMenu, f.warn(loc.Get(
+			"The bot doesn't answer right now. The form is still open and your answers are kept: try again later.")))
+	}
+	next, errRead := f.Forms.Read(ctx, s.Id)
+	switch code, _ := errors.AsType[*exitcode.Error](errRead); {
+	case code != nil && code.ExitCode() == exitcode.NotFound:
+		return nil, f.over(ctx, step, botforms.Over(loc, errRead))
+	case errRead != nil || !botforms.Moved(s, next):
+		return nil, errors.Join(errMenu, f.warn(err.Error()))
+	case next.Submission == s.Submission && next.State != botforms.StateWaiting:
+		return nil, f.over(ctx, step, botforms.Over(loc, err)) // Ended, not sent.
+	}
+	return next, f.warn(loc.Get(
+		"The form was already sent, maybe from somewhere else: this is where it is now.",
+	))
+}
+
+// over is err, of a form that can no longer be sent. What the person typed is
+// shown for them to copy, as bp writes it nowhere.
+func (f *Filler) over(ctx context.Context, step *botforms.Step, err error) error {
+	loc := f.Env.Locale
 	var typed []string
 	for _, it := range step.Inputs() {
 		if text := f.whole(ctx, step, &it); text != "" {

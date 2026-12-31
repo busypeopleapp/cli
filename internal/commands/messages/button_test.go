@@ -492,6 +492,36 @@ func TestActAnswers(t *testing.T) {
 	}
 }
 
+// The type of a 409 says why, not its text; an older server only says
+// Conflict.
+func TestActRefusedByType(t *testing.T) {
+	t.Parallel()
+	for kind, want := range map[string]string{
+		"ButtonOver":     "the button can no longer be used",
+		"FormOver":       "the form is over",
+		"BotUnavailable": "the bot doesn't answer right now: try again later",
+		"Conflict":       "in the server's words",
+		"SomethingNew":   "in the server's words",
+	} {
+		for _, target := range []string{"callback", "form"} {
+			t.Run(kind+" "+target, func(t *testing.T) {
+				t.Parallel()
+				f, _ := withButtons(t, false, []any{button("Go", to(target, "key", "k"), nil)})
+				refusal := map[string]any{"type": kind, "message": "in the server's words"}
+				f.Answer("POST "+route+"/"+id(7)+"/actions", http.StatusConflict, refusal)
+				f.Answer("POST "+route+"/"+id(7)+"/forms", http.StatusConflict, refusal)
+				code, stdout, stderr := f.Run(t, "msg", "act", "general", "7", "1")
+				assert.Equal(t, exitcode.Conflict, code)
+				assert.Empty(t, stdout)
+				assert.Contains(t, stderr, want)
+				if kind != "ButtonOver" {
+					assert.NotContains(t, stderr, "no longer")
+				}
+			})
+		}
+	}
+}
+
 func TestCompleteButtons(t *testing.T) {
 	t.Parallel()
 	buttons := append(

@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -324,6 +325,50 @@ func TestSubmitErrors(t *testing.T) {
 			assert.Contains(t, stderr, c.text)
 			assert.Empty(t, stdout)
 			assert.Len(t, posts(f), c.posted)
+		})
+	}
+}
+
+// The type of a 409 says why. The others have the form read again: where it
+// is when it moved, else what the server says.
+func TestSubmitRefusedByType(t *testing.T) {
+	t.Parallel()
+	const final, words = "the form can no longer be sent", "in the server's words"
+	for name, c := range map[string]struct {
+		kind string
+		now  object
+		want string
+	}{
+		"button over":     {"ButtonOver", nil, final + ": the button can no longer be used"},
+		"form over":       {"FormOver", nil, final + ": the form is over"},
+		"bot away":        {"BotUnavailable", nil, "the bot doesn't answer right now: try again later"},
+		"sent elsewhere":  {"Conflict", state("waiting", 1, nil), "at the submission 1 and its state is waiting"},
+		"canceled":        {"Conflict", state("canceled", 0, nil), "its state is canceled"},
+		"an older server": {"Conflict", nil, words},
+		"a newer server":  {"SomethingNew", nil, words},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			f := signIn(t, state("open", 0, nil))
+			var sent atomic.Int32
+			f.Answer("GET "+route, http.StatusOK, func(*http.Request) any {
+				if sent.Load() > 0 && c.now != nil {
+					return c.now
+				}
+				return state("open", 0, nil)
+			})
+			f.Answer("POST "+route+"/submissions", http.StatusConflict, func(*http.Request) any {
+				sent.Add(1)
+				return object{"type": c.kind, "message": words}
+			})
+			code, stdout, stderr := f.Run(t, "forms", "submit", formID, "back")
+			assert.Equal(t, exitcode.Conflict, code)
+			assert.Empty(t, stdout)
+			assert.Contains(t, stderr, c.want)
+			if !strings.HasPrefix(c.want, final) {
+				assert.NotContains(t, stderr, "no longer")
+			}
+			assert.EqualValues(t, 1, sent.Load(), "never sent again")
 		})
 	}
 }

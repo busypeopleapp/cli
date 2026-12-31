@@ -19,7 +19,8 @@ s, err := filler.Fill(ctx, s) // Until the form is done or canceled.
 | `WaitFlag`, `FlagWait`  | `--wait`                                                                                                   |
 
 - **Buttons come last**, in a menu that also changes an answer, cancels the form, or leaves it. Esc and Ctrl+C leave: the form stays open, and what wasn't sent is lost, as bp writes it nowhere.
-- **A form that can no longer be sent**, its button used, replaced or removed meanwhile (409), shows the answers whole, to copy them; `Inside` a view, it waits for the person before giving the terminal back. The error exits 6 and never holds an answer.
+- **A form refused for now** (`BotUnavailable`), or by a server that doesn't say why while the form didn't move, goes back to the buttons with the answers kept. One that moved goes on from where it is.
+- **A form that can no longer be sent**, over or its button used, replaced or removed meanwhile, shows the answers whole, to copy them; `Inside` a view, it waits for the person before giving the terminal back. The error exits 6 and never holds an answer.
 - **A long text** is written in the user's editor, through a temporary file deleted when it quits.
 - **Pickers** list what the person sees. The chat picker leaves out the end-to-end encrypted chats, and the label picker lists the labels of the input's project.
 

@@ -21,6 +21,7 @@ s, err = c.Submit(ctx, s, "send", values)
 |----------------------------------|-------------------------------------------------------------------------------------------------------------------------|
 | `Client.Open`, `Read`, `Cancel`  | The routes of a form                                                                                                    |
 | `Client.Submit`                  | Sends values once, as the next submission; without an answer of the server, the error says that they may have been sent |
+| `Over`, `Moved`                  | The error of a form that can no longer be sent; whether a form read again isn't where it was                            |
 | `Client.Wait`                    | Waits for the bot with the realtime socket, or reads every second; the form as it is once the time is up                |
 | `BrokenError`                    | The rules broken, by input, never the values                                                                            |
 | `Step`, `NewStep`                | A step being filled in: starts with the values last sent, else those of the form                                        |
