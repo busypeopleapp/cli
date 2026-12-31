@@ -17,8 +17,8 @@ const dialogWait = 10 * time.Second
 
 // Dialog is a terminal for a command that runs several forms and views, one
 // after the other: Expect waits for a text to show, Type types keys. Its
-// keys go to the program that reads last, where Keys would lose them to one
-// that quit.
+// keys go to the program that runs, where Keys would lose them to one that
+// quit.
 type Dialog struct {
 	In  io.Reader
 	Out io.Writer
@@ -51,10 +51,12 @@ func (d *Dialog) Play(t *testing.T, steps ...[2]string) func() {
 		for _, step := range steps {
 			if !d.expect(step[0]) {
 				failed <- step[0]
-				d.keys.typed("\x03\x03\x03") // Let the command end.
+				d.keys.write("\x03\x03\x03") // Let the command end.
 				return
 			}
-			d.keys.typed(step[1])
+			if step[1] != "" {
+				d.keys.write(step[1])
+			}
 		}
 	}()
 	return func() {
@@ -87,14 +89,15 @@ func (d *Dialog) expect(text string) bool {
 	return false
 }
 
-// dialogIn gives the keys to the last Read. A program that quits can't cancel
-// the one it waits in, unless it reads a terminal or, except on Windows, a
-// pipe: that Read ends without a key once the next program reads.
+// dialogIn gives keys only to a Read that starts once they are typed; those
+// already waiting end without any. A program that quit can't cancel its last
+// Read, unless it reads a terminal or, except on Windows, a pipe: that Read
+// would take the keys meant for the next program. One that runs reads again.
 type dialogIn struct {
 	mu    sync.Mutex
 	wake  *sync.Cond
 	keys  bytes.Buffer
-	last  int
+	typed int
 	ended bool
 }
 
@@ -107,22 +110,21 @@ func newDialogIn() *dialogIn {
 func (in *dialogIn) Read(p []byte) (int, error) {
 	in.mu.Lock()
 	defer in.mu.Unlock()
-	in.last++
-	mine := in.last
-	in.wake.Broadcast()
-	for mine == in.last && in.keys.Len() == 0 && !in.ended {
+	typed := in.typed
+	for typed == in.typed && in.keys.Len() == 0 && !in.ended {
 		in.wake.Wait()
 	}
-	if mine != in.last {
+	if typed != in.typed {
 		return 0, nil
 	}
 	return in.keys.Read(p) // io.EOF once ended.
 }
 
-func (in *dialogIn) typed(keys string) {
+func (in *dialogIn) write(keys string) {
 	in.mu.Lock()
 	defer in.mu.Unlock()
 	in.keys.WriteString(keys)
+	in.typed++
 	in.wake.Broadcast()
 }
 
