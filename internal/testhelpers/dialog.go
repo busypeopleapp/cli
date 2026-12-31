@@ -1,8 +1,8 @@
 package testhelpers
 
 import (
+	"bytes"
 	"io"
-	"os"
 	"strings"
 	"sync"
 	"testing"
@@ -16,14 +16,14 @@ import (
 const dialogWait = 10 * time.Second
 
 // Dialog is a terminal for a command that runs several forms and views, one
-// after the other: Expect waits for a text to show, Type types keys. In is a
-// pipe, which a program that quits stops reading, where Keys would lose the
-// keys of the next one.
+// after the other: Expect waits for a text to show, Type types keys. Its
+// keys go to the program that reads last, where Keys would lose them to one
+// that quit.
 type Dialog struct {
 	In  io.Reader
 	Out io.Writer
 
-	keys *os.File
+	keys *dialogIn
 	mu   sync.Mutex
 	text strings.Builder
 	seen int
@@ -32,14 +32,10 @@ type Dialog struct {
 // NewDialog returns a Dialog, closed with the test.
 func NewDialog(t *testing.T) *Dialog {
 	t.Helper()
-	r, w, err := os.Pipe()
-	require.NoError(t, err)
-	d := &Dialog{In: r, keys: w}
+	in := newDialogIn()
+	d := &Dialog{In: in, keys: in}
 	d.Out = dialogOut{d}
-	t.Cleanup(func() {
-		_ = w.Close()
-		_ = r.Close()
-	})
+	t.Cleanup(in.end)
 	return d
 }
 
@@ -55,10 +51,10 @@ func (d *Dialog) Play(t *testing.T, steps ...[2]string) func() {
 		for _, step := range steps {
 			if !d.expect(step[0]) {
 				failed <- step[0]
-				_, _ = d.keys.WriteString("\x03\x03\x03") // Let the command end.
+				d.keys.typed("\x03\x03\x03") // Let the command end.
 				return
 			}
-			_, _ = d.keys.WriteString(step[1])
+			d.keys.typed(step[1])
 		}
 	}()
 	return func() {
@@ -89,6 +85,52 @@ func (d *Dialog) expect(text string) bool {
 		}
 	}
 	return false
+}
+
+// dialogIn gives the keys to the last Read. A program that quits can't cancel
+// the one it waits in, unless it reads a terminal or, except on Windows, a
+// pipe: that Read ends without a key once the next program reads.
+type dialogIn struct {
+	mu    sync.Mutex
+	wake  *sync.Cond
+	keys  bytes.Buffer
+	last  int
+	ended bool
+}
+
+func newDialogIn() *dialogIn {
+	in := &dialogIn{}
+	in.wake = sync.NewCond(&in.mu)
+	return in
+}
+
+func (in *dialogIn) Read(p []byte) (int, error) {
+	in.mu.Lock()
+	defer in.mu.Unlock()
+	in.last++
+	mine := in.last
+	in.wake.Broadcast()
+	for mine == in.last && in.keys.Len() == 0 && !in.ended {
+		in.wake.Wait()
+	}
+	if mine != in.last {
+		return 0, nil
+	}
+	return in.keys.Read(p) // io.EOF once ended.
+}
+
+func (in *dialogIn) typed(keys string) {
+	in.mu.Lock()
+	defer in.mu.Unlock()
+	in.keys.WriteString(keys)
+	in.wake.Broadcast()
+}
+
+func (in *dialogIn) end() {
+	in.mu.Lock()
+	defer in.mu.Unlock()
+	in.ended = true
+	in.wake.Broadcast()
 }
 
 type dialogOut struct{ d *Dialog }
