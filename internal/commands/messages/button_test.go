@@ -337,6 +337,50 @@ func onTerminal(t *testing.T, keys string) app.CommandFunc {
 	}
 }
 
+// A form is opened, waited for and printed, without asking anything: it is
+// no button to tell the bot with.
+func TestActForm(t *testing.T) {
+	t.Parallel()
+	form := to("form", "key", "visit")
+	f, _ := withButtons(t, false, []any{
+		button("Book", form, nil),
+		button("Taken", form, map[string]any{"once": true, "used": map[string]any{
+			"by": bobID, "at": "2026-12-20T10:00:00Z",
+		}}),
+	})
+	state := func(name string) map[string]any {
+		return map[string]any{
+			"id": itemID, "state": name, "submission": 0, "time_zone": "UTC", "expires_at": "2027-01-04T10:30:00Z",
+			"integration": map[string]any{"id": integrationID, "name": "Acme"},
+		}
+	}
+	f.Answer("POST "+route+"/"+id(7)+"/forms", http.StatusCreated, state("waiting"))
+	f.Answer("GET /forms/"+itemID, http.StatusOK, state("done"))
+	f.Answer(
+		"POST /realtime/tickets",
+		http.StatusNotImplemented,
+		map[string]any{"type": "NoRealtime", "message": "none"},
+	)
+	code, stdout, stderr := f.Run(t, "msg", "ls", "general")
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Contains(t, stdout, "[1. Book → a form to fill in] [2. Taken → a form to fill in, used by Bob Martin")
+
+	code, stdout, stderr = f.Run(t, "--jq", ".state", "msg", "act", "general", "7", "1")
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Equal(t, "\"done\"\n", stdout)
+	code, stdout, stderr = f.Run(t, "msg", "act", "general", "7", "1", "--wait", "0")
+	require.Equal(t, exitcode.OK, code, stderr)
+	assert.Contains(t, stdout, "Form: "+itemID+"\nState: waiting\nBot: Acme\n")
+	for _, c := range f.Calls() {
+		if strings.HasSuffix(c.Path, "/forms") {
+			assert.Equal(t, map[string]any{"key": "visit"}, c.Body)
+		}
+	}
+	code, _, stderr = f.Run(t, "msg", "act", "general", "7", "2")
+	assert.Equal(t, exitcode.Conflict, code)
+	assert.Contains(t, stderr, "already used")
+}
+
 func TestActRefused(t *testing.T) {
 	t.Parallel()
 	callback := to("callback", "key", "k")

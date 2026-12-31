@@ -121,6 +121,53 @@ func TestButtonPlaces(t *testing.T) {
 	})
 }
 
+// The form of a button is filled in on the terminal, then what its end
+// opens is asked as for a button.
+func TestButtonForm(t *testing.T) {
+	t.Parallel()
+	s := general()
+	s.add(5, bobID, "Ready", map[string]any{"payload": map[string]any{"actions": []any{
+		action("Book", map[string]any{"type": "form", "key": "visit"}, nil),
+	}}})
+	text := func(text string) map[string]any { return map[string]any{"en_US": text} }
+	form := map[string]any{
+		"id": id(600), "state": "open", "submission": 0, "time_zone": "UTC", "expires_at": "2027-01-04T10:30:00Z",
+		"integration": map[string]any{"id": id(601), "name": "Acme"},
+		"form": map[string]any{"version": 1, "title": text("Visit"), "groups": []any{
+			map[string]any{"items": []any{map[string]any{"type": "text", "id": "name", "label": text("Name")}}},
+			map[string]any{"items": []any{map[string]any{"type": "submit", "id": "send", "label": text("Send")}}},
+		}},
+	}
+	s.forms = func(sent bool) any {
+		if sent {
+			return map[string]any{
+				"id": id(600), "state": "done", "submission": 1, "message": text("Booked"),
+				"open": map[string]any{"type": "chat", "id": designID}, "expires_at": "2027-01-04T10:30:00Z",
+			}
+		}
+		return form
+	}
+	with(t, s, func(u *user) {
+		assert.Contains(t, u.screen(), "[1] Book → a form to fill in")
+		u.press(tea.KeyEscape, 'a')
+		d := testhelpers.NewDialog(t)
+		played := d.Play(t, [2]string{"Name (optional)", "\x1b"})
+		u.handOverTo('1', d.In, d.Out)
+		played()
+		assert.Contains(t, u.screen(), "it stays open")
+
+		u.press('a')
+		d = testhelpers.NewDialog(t)
+		played = d.Play(t, [2]string{"Name (optional)", "Ada\r"}, [2]string{"What next?", "\r"})
+		u.handOverTo('1', d.In, d.Out)
+		played()
+		assert.Contains(t, u.screen(), "Booked: o open in bp  w open on the web")
+		assert.Contains(t, u.screen(), "Lunch?")
+		u.press('o')
+		assert.NotContains(t, u.screen(), "Lunch?", "design is open")
+	})
+}
+
 // o opens in bp and w in the browser, in every part of the view.
 func TestOpenKeys(t *testing.T) {
 	t.Parallel()
@@ -202,9 +249,14 @@ func (s *server) docs(st *app.State) *cli.Command {
 // handOver presses a key that hands the terminal over: a program runs what
 // it starts, then gives the view what follows.
 func (u *user) handOver(code rune) {
+	u.handOverTo(code, strings.NewReader(""), io.Discard)
+}
+
+// handOverTo is handOver with a terminal, for what asks something.
+func (u *user) handOverTo(code rune, in io.Reader, out io.Writer) {
 	_, cmd := u.v.Update(tea.KeyPressMsg{Code: code, Text: string(code)})
 	h := &handing{cmd: cmd}
-	_, err := tea.NewProgram(h, tea.WithInput(strings.NewReader("")), tea.WithOutput(io.Discard),
+	_, err := tea.NewProgram(h, tea.WithInput(in), tea.WithOutput(out),
 		tea.WithContext(u.t.Context())).Run()
 	require.NoError(u.t, err)
 	u.run(func() tea.Msg { return h.done })
@@ -221,7 +273,9 @@ func (h *handing) Init() tea.Cmd { return h.cmd }
 func (*handing) View() tea.View { return tea.NewView("") }
 
 func (h *handing) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
-	if fmt.Sprintf("%T", msg) != "chatview.doneMsg" {
+	switch fmt.Sprintf("%T", msg) {
+	case "chatview.doneMsg", "chatview.filledMsg":
+	default:
 		return h, nil
 	}
 	h.done = msg
@@ -232,6 +286,10 @@ func (h *handing) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 func (s *server) serveActions(f *testhelpers.SignedIn) {
 	f.Instance.Handle("POST /chats/"+generalID+"/messages/{id}/actions",
 		s.changing(http.StatusNoContent, func(*http.Request, map[string]any) any { return nil }))
+	f.Answer("POST /chats/"+generalID+"/messages/{id}/forms", http.StatusOK,
+		func(*http.Request) any { return s.forms(false) })
+	f.Answer("POST /forms/{id}/submissions", http.StatusAccepted,
+		func(*http.Request) any { return s.forms(true) })
 	f.Sys.OpenURL = func(link string) error {
 		s.opened = append(s.opened, link)
 		return nil

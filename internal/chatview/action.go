@@ -11,7 +11,9 @@ import (
 	tea "charm.land/bubbletea/v2"
 	"github.com/charmbracelet/x/ansi"
 
+	"busypeople.tech/cli/internal/botforms"
 	"busypeople.tech/cli/internal/conversation"
+	"busypeople.tech/cli/internal/formview"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/tui"
 )
@@ -20,6 +22,14 @@ import (
 type opening struct {
 	message *api.ChatsMessageOutput
 	action  conversation.Action
+	// form is that the end of a form leads there, not the button itself.
+	form bool
+}
+
+// filledMsg is a form that is over, opened by a button of message.
+type filledMsg struct {
+	message *api.ChatsMessageOutput
+	form    *botforms.State
 }
 
 // foundMsg is the chat a button leads to, read.
@@ -57,6 +67,9 @@ func (v *View) pressKey(msg tea.KeyPressMsg) tea.Cmd {
 		return nil
 	}
 	for _, a := range v.usable(m) {
+		if a.Number == n && a.Target == conversation.TargetForm {
+			return v.fill(m, n)
+		}
 		if a.Number == n && a.Viewable() {
 			v.opening = &opening{message: m, action: a}
 			return nil
@@ -73,7 +86,7 @@ func (v *View) openKey(msg tea.KeyPressMsg) tea.Cmd {
 	places := conversation.Places(v.env.Locale)
 	switch {
 	case key.Matches(msg, places[1]):
-		return v.use(o.message, o.action.Number)
+		return v.openWeb(o)
 	case !key.Matches(msg, places[0]):
 		return nil
 	case o.action.Target == conversation.TargetChat:
@@ -81,7 +94,7 @@ func (v *View) openKey(msg tea.KeyPressMsg) tea.Cmd {
 	}
 	said := ""
 	return tui.Exec(v.ctx, v.env, func(ctx context.Context, _ tui.Env) error {
-		a, link, err := v.leads(ctx, o.message, o.action.Number)
+		a, link, err := v.opens(ctx, o)
 		if err != nil {
 			return err
 		}
@@ -95,12 +108,80 @@ func (v *View) openKey(msg tea.KeyPressMsg) tea.Cmd {
 	})
 }
 
-// goTo reads the chat a button leads to, for the view to open it.
-func (v *View) goTo(o *opening) tea.Cmd {
-	return func() tea.Msg {
-		a, err := v.calls.Action(v.ctx, o.message, o.action.Number)
+// opens gives where o leads. A button is used again, as it is now; the end
+// of a form was just read.
+func (v *View) opens(ctx context.Context, o *opening) (*conversation.Action, *refs.Link, error) {
+	if !o.form {
+		return v.leads(ctx, o.message, o.action.Number)
+	}
+	link, err := v.calls.Use(ctx, o.message, &o.action)
+	return &o.action, link, err
+}
+
+// openWeb opens where o leads in the browser.
+func (v *View) openWeb(o *opening) tea.Cmd {
+	if !o.form {
+		return v.use(o.message, o.action.Number)
+	}
+	return v.act(func(ctx context.Context) (string, error) {
+		_, link, err := v.opens(ctx, o)
+		if err != nil {
+			return "", err
+		}
+		return v.opened(*link)
+	})
+}
+
+// fill hands the terminal to the form of the button n of m, until it is
+// over or left.
+func (v *View) fill(m *api.ChatsMessageOutput, n int) tea.Cmd {
+	var s *botforms.State
+	return tui.Exec(v.ctx, v.env, func(ctx context.Context, env tui.Env) error {
+		a, err := v.calls.Action(ctx, m, n)
+		if err != nil {
+			return err
+		}
+		c := botforms.Client{St: v.calls.St, WS: v.calls.WS, R: v.calls.R}
+		if s, err = c.Open(ctx, m.Chat, m.Id, a.Key); err != nil {
+			return err
+		}
+		s, err = (&formview.Filler{Forms: c, Env: env, Wait: botforms.DefaultWait}).Fill(ctx, s)
+		return err
+	}, func(err error) tea.Msg {
 		if err != nil {
 			return doneMsg{err: err}
+		}
+		return filledMsg{message: m, form: s}
+	})
+}
+
+// filled says how a form ended, then opens what it leads to as a button
+// does.
+func (v *View) filled(msg filledMsg) tea.Cmd {
+	said := formview.Ending(v.env.Locale, msg.form)
+	v.say(said, nil)
+	a, ok := conversation.Opens(msg.form.Open)
+	if !ok {
+		return v.refresh()
+	}
+	a.Name = said
+	o := &opening{message: msg.message, action: *a, form: true}
+	if a.Viewable() {
+		v.opening = o
+		return v.refresh()
+	}
+	return v.openWeb(o)
+}
+
+// goTo reads the chat o leads to, for the view to open it.
+func (v *View) goTo(o *opening) tea.Cmd {
+	return func() tea.Msg {
+		a := &o.action
+		if !o.form {
+			var err error
+			if a, err = v.calls.Action(v.ctx, o.message, o.action.Number); err != nil {
+				return doneMsg{err: err}
+			}
 		}
 		c, err := v.calls.R.Chat(v.ctx, a.ID.String())
 		if err != nil {

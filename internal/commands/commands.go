@@ -19,6 +19,7 @@ import (
 	"busypeople.tech/cli/internal/commands/e2ee"
 	"busypeople.tech/cli/internal/commands/events"
 	"busypeople.tech/cli/internal/commands/files"
+	"busypeople.tech/cli/internal/commands/forms"
 	"busypeople.tech/cli/internal/commands/groups"
 	"busypeople.tech/cli/internal/commands/guests"
 	"busypeople.tech/cli/internal/commands/home"
@@ -62,6 +63,7 @@ func All() []app.CommandFunc {
 		chats.Command,
 		messages.Command,
 		poll.Command,
+		forms.Command,
 		calls.Command,
 		presence.Command,
 		calendar.Command,
