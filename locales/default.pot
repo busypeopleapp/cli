@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 09:15+0100\n"
+"POT-Creation-Date: 2026-12-31 10:21+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Locale: Nobody <nobody@nomail.com>\n"
 "Language-Team: LANGUAGE <i18n@busypeople.email>\n"
@@ -993,7 +993,7 @@ msgstr ""
 msgid "%s is not invited"
 msgstr ""
 
-#: internal/commands/forms/forms.go:195
+#: internal/commands/forms/forms.go:217
 msgid "%s is not the id of a form: bp messages act gives it"
 msgstr ""
 
@@ -2233,12 +2233,12 @@ msgstr ""
 msgid "<folder> <name>"
 msgstr ""
 
-#: internal/commands/forms/forms.go:49
-#: internal/commands/forms/forms.go:91
+#: internal/commands/forms/forms.go:50
+#: internal/commands/forms/forms.go:92
 msgid "<form>"
 msgstr ""
 
-#: internal/commands/forms/forms.go:67
+#: internal/commands/forms/forms.go:68
 msgid "<form> <button>"
 msgstr ""
 
@@ -3632,7 +3632,7 @@ msgstr ""
 msgid "Can't open what it is about: %v"
 msgstr ""
 
-#: internal/commands/forms/forms.go:90
+#: internal/commands/forms/forms.go:91
 msgid "Cancel a form without sending it"
 msgstr ""
 
@@ -4220,7 +4220,7 @@ msgid "Daily at"
 msgstr ""
 
 #: internal/blocks/blocks.go:320
-#: internal/formview/formview.go:562
+#: internal/formview/formview.go:582
 msgid "Danger"
 msgstr ""
 
@@ -5106,7 +5106,7 @@ msgid "Form"
 msgstr ""
 
 #: internal/formview/formview.go:83
-#: internal/commands/forms/forms.go:96
+#: internal/commands/forms/forms.go:97
 msgid "Form canceled"
 msgstr ""
 
@@ -5179,7 +5179,7 @@ msgstr ""
 msgid "Go"
 msgstr ""
 
-#: internal/formview/formview.go:385
+#: internal/formview/formview.go:405
 msgid "Go back"
 msgstr ""
 
@@ -5482,7 +5482,7 @@ msgstr ""
 msgid "Info"
 msgstr ""
 
-#: internal/formview/formview.go:556
+#: internal/formview/formview.go:576
 msgid "Information"
 msgstr ""
 
@@ -5685,7 +5685,7 @@ msgstr ""
 msgid "Keep shared backgrounds to who added them again"
 msgstr ""
 
-#: internal/formview/formview.go:457
+#: internal/formview/formview.go:477
 msgid "Keep waiting?"
 msgstr ""
 
@@ -6956,7 +6956,7 @@ msgstr ""
 
 #: internal/tui/forms.go:98
 #: internal/tui/forms.go:563
-#: internal/formview/formview.go:523
+#: internal/formview/formview.go:543
 #: internal/chatview/poll.go:158
 #: internal/commands/poll/create.go:70
 msgid "No"
@@ -7462,7 +7462,7 @@ msgstr ""
 msgid "Once it is connected"
 msgstr ""
 
-#: internal/formview/formview.go:387
+#: internal/formview/formview.go:407
 msgid "Once you copied them:"
 msgstr ""
 
@@ -8782,7 +8782,7 @@ msgstr ""
 msgid "Send again the invitation of members who never chose a password"
 msgstr ""
 
-#: internal/commands/forms/forms.go:66
+#: internal/commands/forms/forms.go:67
 msgid "Send the values of a form with one of its buttons"
 msgstr ""
 
@@ -9106,7 +9106,7 @@ msgstr ""
 msgid "Show when these emails are sent"
 msgstr ""
 
-#: internal/commands/forms/forms.go:48
+#: internal/commands/forms/forms.go:49
 msgid "Show where a form is, and what it asks"
 msgstr ""
 
@@ -9126,7 +9126,7 @@ msgstr ""
 msgid "Show who may open a page, and how"
 msgstr ""
 
-#: internal/commands/forms/forms.go:36
+#: internal/commands/forms/forms.go:37
 msgid "Show, submit and cancel the forms that the buttons of bots open"
 msgstr ""
 
@@ -9361,7 +9361,7 @@ msgid "Submission"
 msgstr ""
 
 #: internal/blocks/blocks.go:326
-#: internal/formview/formview.go:564
+#: internal/formview/formview.go:584
 msgid "Success"
 msgstr ""
 
@@ -9577,7 +9577,11 @@ msgstr ""
 msgid "The bot didn't answer in time. Your answers are kept: you can send them again."
 msgstr ""
 
-#: internal/formview/formview.go:457
+#: internal/formview/formview.go:367
+msgid "The bot doesn't answer right now. The form is still open and your answers are kept: try again later."
+msgstr ""
+
+#: internal/formview/formview.go:477
 msgid "The bot hasn't answered yet."
 msgstr ""
 
@@ -9589,7 +9593,7 @@ msgstr ""
 msgid "The bp skill teaches a coding agent to use bp: run without prompts, check the session, ask before changing anything, call the API. Its command reference is written from this bp, so update it with bp skill update after upgrading bp. It goes in each agent's folder of skills, for every directory (--global) or for one (--dir, the current one by default). bp only updates and removes the copies it wrote."
 msgstr ""
 
-#: internal/commands/forms/forms.go:68
+#: internal/commands/forms/forms.go:69
 msgid ""
 "The button is named by its id. The values are a JSON object, by the id of the input: a text, a number, true or false, the id of an option, or a list of ids; a date is 2027-01-04, a time 09:30, a moment 2027-01-04T09:30:00+01:00. What is left out is empty, even an input the form starts with a value. bp checks them first: when some are wrong, nothing is sent, and --json gives the rules broken by each input. It then waits for the bot, for as long as --wait, and shows the form as it is: still waiting without an answer, which bp forms show reads later. bp never sends a form again by itself.\n"
 "\n"
@@ -9640,11 +9644,11 @@ msgstr ""
 msgid "The files uploaded to the workspace and those its pages show; the files of a chat are listed with --chat. In interactive mode, a view: Enter shows a file, w downloads it to the current folder, o opens it on this computer, d deletes it."
 msgstr ""
 
-#: internal/formview/formview.go:377
+#: internal/formview/formview.go:397
 msgid "The form can no longer be sent. Here are your answers, to copy them: bp doesn't keep them."
 msgstr ""
 
-#: internal/formview/formview.go:314
+#: internal/formview/formview.go:379
 msgid "The form was already sent, maybe from somewhere else: this is where it is now."
 msgstr ""
 
@@ -9839,7 +9843,7 @@ msgstr ""
 msgid "The social sign-in of the instance: Google, Apple, Microsoft, LinkedIn, GitHub"
 msgstr ""
 
-#: internal/commands/forms/forms.go:50
+#: internal/commands/forms/forms.go:51
 msgid "The state is open (to fill in), waiting (for the bot), done, canceled, or failed (the bot gave no form). --json gives the form with its inputs, rules and buttons, the values last sent and what the bot says is wrong with them."
 msgstr ""
 
@@ -10063,7 +10067,7 @@ msgid "Time zone, such as Europe/Paris (optional)"
 msgstr ""
 
 #: internal/blocks/blocks.go:316
-#: internal/formview/formview.go:558
+#: internal/formview/formview.go:578
 msgid "Tip"
 msgstr ""
 
@@ -10194,7 +10198,7 @@ msgstr ""
 msgid "USERS"
 msgstr ""
 
-#: internal/formview/formview.go:576
+#: internal/formview/formview.go:596
 msgid "Unavailable"
 msgstr ""
 
@@ -10440,7 +10444,7 @@ msgid "Waiting for %s: %s"
 msgstr ""
 
 #: internal/formview/formview.go:303
-#: internal/formview/formview.go:443
+#: internal/formview/formview.go:463
 msgid "Waiting for %s…"
 msgstr ""
 
@@ -10454,7 +10458,7 @@ msgstr ""
 
 #: internal/blocks/blocks.go:318
 #: internal/commands/admin/settings.go:220
-#: internal/formview/formview.go:560
+#: internal/formview/formview.go:580
 msgid "Warning"
 msgstr ""
 
@@ -10690,7 +10694,7 @@ msgstr ""
 
 #: internal/tui/forms.go:98
 #: internal/tui/forms.go:562
-#: internal/formview/formview.go:521
+#: internal/formview/formview.go:541
 #: internal/chatview/poll.go:158
 #: internal/commands/poll/create.go:70
 msgid "Yes"
@@ -11528,7 +11532,7 @@ msgstr ""
 msgid "bp fd access set changes it."
 msgstr ""
 
-#: internal/commands/forms/forms.go:37
+#: internal/commands/forms/forms.go:38
 msgid "bp messages act opens a form, with the button of a message, and asks its questions on a terminal. These commands ask no answer: they are for scripts. A form is named by its id, which bp messages act gives in the plain and JSON modes. Only the person who opened it reads it, and it is deleted an hour after its last change."
 msgstr ""
 
@@ -12172,7 +12176,7 @@ msgstr ""
 #: internal/commands/e2ee/e2ee.go:241
 #: internal/commands/events/events.go:267
 #: internal/commands/files/files.go:69
-#: internal/commands/forms/forms.go:191
+#: internal/commands/forms/forms.go:213
 #: internal/commands/groups/groups.go:190
 #: internal/commands/guests/guests.go:137
 #: internal/commands/integrations/integrations.go:174
@@ -12339,15 +12343,15 @@ msgstr ""
 msgid "for this `long`: 30m, 1h30m, up to 24h; the workspace's setting by default"
 msgstr ""
 
-#: internal/formview/formview.go:352
+#: internal/formview/formview.go:347
 msgid "form left while it was being sent: use its button again to see whether it was"
 msgstr ""
 
-#: internal/formview/formview.go:477
+#: internal/formview/formview.go:497
 msgid "form left: it stays open, and its button opens it again"
 msgstr ""
 
-#: internal/formview/formview.go:474
+#: internal/formview/formview.go:494
 msgid "form left: it stays open, and its button opens it again, but the answers not sent yet are lost"
 msgstr ""
 
@@ -13566,7 +13570,7 @@ msgstr ""
 msgid "no folder %s: give --parents to create it"
 msgstr ""
 
-#: internal/botforms/client.go:187
+#: internal/botforms/client.go:212
 msgid "no form %s: it is deleted an hour after its last change, and only the person who opened it reads it"
 msgstr ""
 
@@ -13968,7 +13972,7 @@ msgstr ""
 
 #: internal/app/confirm.go:29
 #: internal/commands/e2ee/verify.go:161
-#: internal/commands/forms/forms.go:179
+#: internal/commands/forms/forms.go:201
 msgid "nothing done"
 msgstr ""
 
@@ -14104,11 +14108,15 @@ msgid ""
 "%s"
 msgstr ""
 
-#: internal/commands/forms/forms.go:157
+#: internal/commands/forms/forms.go:165
+msgid "nothing was sent: the form changed meanwhile, it is now at the submission %d and its state is %s, see bp forms show %s"
+msgstr ""
+
+#: internal/commands/forms/forms.go:179
 msgid "nothing was sent: the form is at the submission %d, see bp forms show %s"
 msgstr ""
 
-#: internal/commands/forms/forms.go:160
+#: internal/commands/forms/forms.go:182
 msgid "nothing was sent: the form is not to fill in now, its state is %s"
 msgstr ""
 
@@ -14945,7 +14953,7 @@ msgstr ""
 msgid "reads the value from the standard input"
 msgstr ""
 
-#: internal/commands/forms/forms.go:74
+#: internal/commands/forms/forms.go:75
 msgid "reads the values, a JSON object, from this `file`; - reads stdin"
 msgstr ""
 
@@ -15194,7 +15202,7 @@ msgstr ""
 msgid "send a file"
 msgstr ""
 
-#: internal/commands/forms/forms.go:78
+#: internal/commands/forms/forms.go:79
 msgid "sends only if the form is still at this submission `number`, as bp forms show gave it"
 msgstr ""
 
@@ -15835,6 +15843,10 @@ msgstr ""
 msgid "the bot can't see what is chosen: choose something else"
 msgstr ""
 
+#: internal/conversation/refused.go:41
+msgid "the bot doesn't answer right now: try again later"
+msgstr ""
+
 #: internal/commands/admin/users.go:82
 #: internal/commands/members/list.go:55
 msgid "the bots of the integrations, instead of people"
@@ -15868,12 +15880,16 @@ msgstr ""
 msgid "the button %d was already used"
 msgstr ""
 
-#: internal/commands/forms/forms.go:125
+#: internal/commands/forms/forms.go:126
 msgid "the button %s is for people only: press it on a terminal, or in the web app"
 msgstr ""
 
-#: internal/commands/forms/forms.go:173
+#: internal/commands/forms/forms.go:195
 msgid "the button asks: %s Add --yes to go ahead"
+msgstr ""
+
+#: internal/conversation/refused.go:36
+msgid "the button can no longer be used: it expired, was used, or is gone"
 msgstr ""
 
 #: internal/commands/guests/guests.go:259
@@ -15978,16 +15994,20 @@ msgstr ""
 msgid "the first day of sprint 1 (`YYYY-MM-DD`), on the start day"
 msgstr ""
 
-#: internal/formview/formview.go:367
+#: internal/botforms/client.go:134
 msgid "the form can no longer be sent: %s"
 msgstr ""
 
-#: internal/commands/forms/forms.go:237
+#: internal/commands/forms/forms.go:259
 msgid "the form has no button %s with these values: see bp forms show %s"
 msgstr ""
 
 #: internal/botforms/rules.go:22
 msgid "the form has no such input"
+msgstr ""
+
+#: internal/conversation/refused.go:38
+msgid "the form is over: it ended, or was sent too many times"
 msgstr ""
 
 #: internal/commands/skill/skill.go:219
@@ -16284,7 +16304,7 @@ msgstr ""
 msgid "the server can't reach %s over TLS"
 msgstr ""
 
-#: internal/botforms/client.go:117
+#: internal/botforms/client.go:125
 msgid "the server didn't answer, and the form may have been sent: see bp forms show %s before sending it again (%s)"
 msgstr ""
 
