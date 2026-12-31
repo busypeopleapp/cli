@@ -341,6 +341,7 @@ func TestSubmitUnknown(t *testing.T) {
 	assert.Equal(t, exitcode.Failure, code)
 	assert.Empty(t, stdout)
 	assert.Contains(t, stderr, "may have been sent: see bp forms show "+formID)
+	assert.NotContains(t, stderr, "%!")
 	assert.EqualValues(t, 1, sent.Load())
 }
 

@@ -115,7 +115,7 @@ func (c Client) Submit(ctx context.Context, s *State, button string, values map[
 		return nil, c.explain(s.Id, err)
 	}
 	return nil, c.St.Locale.Errorf(
-		"the server didn't answer, and the form may have been sent: see bp forms show %s before sending it again (%w)",
+		"the server didn't answer, and the form may have been sent: see bp forms show %s before sending it again (%s)",
 		s.Id, err,
 	)
 }
