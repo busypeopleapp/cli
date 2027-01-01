@@ -114,9 +114,18 @@ func (l *loop) start(cmd tea.Cmd) {
 // until handles what comes until the direct chat shows mark.
 func (l *loop) until(mark string) {
 	l.t.Helper()
+	l.wait(mark, func() bool {
+		line := direct(l.screen())
+		require.NotContains(l.t, line, "○", "of another workspace")
+		return strings.Contains(line, mark)
+	})
+}
+
+// wait handles what comes until done, which what names.
+func (l *loop) wait(what string, done func() bool) {
+	l.t.Helper()
 	limit := time.After(10 * time.Second)
-	for !strings.Contains(direct(l.screen()), mark) {
-		require.NotContains(l.t, direct(l.screen()), "○", "of another workspace")
+	for !done() {
 		select {
 		case msg := <-l.msgs:
 			if batch, ok := msg.(tea.BatchMsg); ok {
@@ -128,7 +137,7 @@ func (l *loop) until(mark string) {
 			_, next := l.v.Update(msg)
 			l.start(next)
 		case <-limit:
-			require.Fail(l.t, "never shown", mark)
+			require.Fail(l.t, "never shown", what)
 		}
 	}
 }

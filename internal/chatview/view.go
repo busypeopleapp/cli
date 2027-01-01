@@ -103,6 +103,7 @@ func New(ctx context.Context, env tui.Env, calls conversation.Client, opts Optio
 		names: map[string]uuid.UUID{}, change: make(chan struct{}, 1), follow: true,
 		moves: make(chan presenceMsg, moved),
 	}
+	v.text.Bot = calls.R.Bot
 	v.text.Hint = loc.Get("press a to use a button")
 	v.me, _ = uuid.Parse(calls.WS.UserID)
 	v.help.Styles.ShortKey = env.Theme.Heading()

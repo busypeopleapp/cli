@@ -13,6 +13,7 @@ import (
 	"github.com/google/uuid"
 
 	"busypeople.tech/cli/internal/i18n"
+	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/private"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/tui"
@@ -117,7 +118,7 @@ func (v *View) render() tea.Cmd {
 	var jobs, drawn []job
 	for i := range v.room.list {
 		m := &v.room.list[i]
-		markdown := strings.Join(v.text.Blocks(m), "\n\n")
+		markdown := v.markdown(m)
 		k := strconv.Itoa(width) + "\n" + markdown
 		if v.asked[m.Id] == k {
 			continue
@@ -138,7 +139,7 @@ func (v *View) render() tea.Cmd {
 		for _, j := range jobs {
 			lines, _, err := printer.Piece(v.ctx, j.markdown, width, []string{refs.ShortFilePrefix}, nil)
 			if err != nil {
-				lines = strings.Split(ansi.Wrap(j.markdown, width, ""), "\n")
+				lines = strings.Split(ansi.Wrap(output.Undim(j.markdown), width, ""), "\n")
 			}
 			msg[j.id] = piece{key: j.key, lines: lines}
 		}
@@ -154,6 +155,15 @@ func (v *View) render() tea.Cmd {
 		})
 	}
 	return tea.Batch(cmds...)
+}
+
+// markdown is the text of m under its title, in Markdown.
+func (v *View) markdown(m *api.ChatsMessageOutput) string {
+	markdown := strings.Join(v.text.Blocks(m), "\n\n")
+	if v.dimmed(m) {
+		return output.DimBlock(markdown)
+	}
+	return markdown
 }
 
 // hint has the message selected say how to use its buttons.
@@ -226,7 +236,7 @@ func (v *View) lay() page {
 		p.lines = append(p.lines, bar+v.title(m, width))
 		body, ok := v.pieces[m.Id]
 		if !ok {
-			body.lines = strings.Split(ansi.Wrap("  "+v.text.Line(m, 1000), width, ""), "\n")
+			body.lines = v.unrendered(m, width)
 		}
 		for _, pic := range body.pictures {
 			pic.Row += len(p.lines)
@@ -245,6 +255,12 @@ func (v *View) lay() page {
 	return p
 }
 
+// dimmed tells whether m is drawn dimmed: never the message selected, which
+// stays easy to read.
+func (v *View) dimmed(m *api.ChatsMessageOutput) bool {
+	return v.text.Dimmed(m) && (v.focus != onMessages || m.Id != v.room.selected)
+}
+
 // title is the first line of a message: who, when, its number.
 func (v *View) title(m *api.ChatsMessageOutput, width int) string {
 	faint := append(
@@ -254,7 +270,22 @@ func (v *View) title(m *api.ChatsMessageOutput, width int) string {
 	if author := v.text.Author(m); author != "" {
 		text = v.env.Theme.Heading().Render(oneLine(author)) + "  " + text
 	}
-	return ansi.Truncate(" "+text, width, "…")
+	return v.toned(m, ansi.Truncate(" "+text, width, "…"))[0]
+}
+
+// unrendered are the lines of m until its text is rendered.
+func (v *View) unrendered(m *api.ChatsMessageOutput, width int) []string {
+	return v.toned(m, strings.Split(ansi.Wrap("  "+v.text.Line(m, 1000), width, ""), "\n")...)
+}
+
+// toned are lines of m, dimmed when it is.
+func (v *View) toned(m *api.ChatsMessageOutput, lines ...string) []string {
+	if v.dimmed(m) {
+		for i := range lines {
+			lines[i] = v.calls.St.Printer.DimLine(lines[i])
+		}
+	}
+	return lines
 }
 
 // scroll moves the messages by rows, and reads older ones past the first.

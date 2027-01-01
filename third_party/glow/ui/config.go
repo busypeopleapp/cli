@@ -49,6 +49,10 @@ type Config struct {
 	// label. It isn't shown (a bp change).
 	BlockMark string
 
+	// Restyle, when set, changes a document once rendered with glamour,
+	// before it is laid out (a bp change).
+	Restyle func(rendered string) string
+
 	// ReadOnly turns e off and leaves it out of the help (a bp change).
 	ReadOnly bool
 

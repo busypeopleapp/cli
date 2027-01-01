@@ -80,9 +80,11 @@ func open(ctx context.Context, st *app.State) (*opened, error) {
 	}
 	st.Printer.KeepBreaks()
 	r := refs.New(st, ws, c)
+	text := conversation.NewText(st.Locale)
+	text.Bot = r.Bot
 	return &opened{
 		st: st, ws: ws, r: r,
-		text: conversation.NewText(st.Locale), calls: conversation.Client{St: st, WS: ws, R: r},
+		text: text, calls: conversation.Client{St: st, WS: ws, R: r},
 	}, nil
 }
 

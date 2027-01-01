@@ -11,6 +11,7 @@ import (
 
 	"busypeople.tech/cli/internal/blocks"
 	"busypeople.tech/cli/internal/i18n"
+	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/private"
 	"busypeople.tech/cli/internal/refs"
 )
@@ -32,6 +33,9 @@ type Text struct {
 	// Admin is that the reader is an admin of the workspace, who has more
 	// buttons.
 	Admin bool
+	// Bot tells whether a member is a bot (refs.Resolver.Bot): only bots dim
+	// their messages. None is when nil.
+	Bot func(id uuid.UUID) bool
 	// Hint is said under the buttons of the message Hinted, when one works:
 	// how to use them.
 	Hint   string
@@ -117,9 +121,17 @@ func (t *Text) Line(m *api.ChatsMessageOutput, most int) string {
 	return refs.MessageLine(strings.Join(parts, " "), most)
 }
 
+// Dimmed tells whether m is shown dimmed: its bot did it, once what it asks
+// for is done.
+func (t *Text) Dimmed(m *api.ChatsMessageOutput) bool {
+	dimmed, _ := deref(m.Payload)["dimmed"].(bool)
+	return dimmed && m.DeletedAt == nil && m.Author != nil && t.Bot != nil && t.Bot(*m.Author)
+}
+
 // Markdown writes messages for reading: who, when and the number of each,
 // its text, files and reactions. head, when not nil, adds to who wrote it.
-// The numbers of the messages written are kept for those that answer them.
+// Those dimmed are marked so (output.DimBlock). The numbers of the messages
+// written are kept for those that answer them.
 func (t *Text) Markdown(messages []api.ChatsMessageOutput, head func(i int) string) string {
 	var b strings.Builder
 	for i := range messages {
@@ -135,11 +147,12 @@ func (t *Text) Markdown(messages []api.ChatsMessageOutput, head func(i int) stri
 		if head != nil {
 			title = append(title, head(i))
 		}
-		b.WriteString(strings.Join(append(title, escaped(t.Marks(m))...), " · "))
-		for _, block := range t.Blocks(m) {
-			b.WriteString("\n\n")
-			b.WriteString(block)
+		blocks := append([]string{strings.Join(append(title, escaped(t.Marks(m))...), " · ")}, t.Blocks(m)...)
+		text := strings.Join(blocks, "\n\n")
+		if t.Dimmed(m) {
+			text = output.DimBlock(text)
 		}
+		b.WriteString(text)
 		b.WriteString("\n")
 	}
 	return b.String()
