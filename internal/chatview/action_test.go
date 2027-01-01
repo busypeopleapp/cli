@@ -91,7 +91,7 @@ func TestButtonRefused(t *testing.T) {
 	t.Parallel()
 	for kind, want := range map[string]string{
 		"ButtonOver":     "the button can no longer be used",
-		"BotUnavailable": "the bot doesn't answer right now: try again later",
+		"BotUnavailable": "the bot doesn't answer right now, or was removed from the channel",
 		"Conflict":       "in the server's words",
 	} {
 		s := withActions(false)

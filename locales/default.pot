@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 12:59+0100\n"
+"POT-Creation-Date: 2027-01-01 18:01+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Locale: Nobody <nobody@nomail.com>\n"
 "Language-Team: LANGUAGE <i18n@busypeople.email>\n"
@@ -4220,7 +4220,7 @@ msgid "Daily at"
 msgstr ""
 
 #: internal/blocks/blocks.go:320
-#: internal/formview/formview.go:582
+#: internal/formview/formview.go:583
 msgid "Danger"
 msgstr ""
 
@@ -5179,7 +5179,7 @@ msgstr ""
 msgid "Go"
 msgstr ""
 
-#: internal/formview/formview.go:405
+#: internal/formview/formview.go:406
 msgid "Go back"
 msgstr ""
 
@@ -5482,7 +5482,7 @@ msgstr ""
 msgid "Info"
 msgstr ""
 
-#: internal/formview/formview.go:576
+#: internal/formview/formview.go:577
 msgid "Information"
 msgstr ""
 
@@ -5685,7 +5685,7 @@ msgstr ""
 msgid "Keep shared backgrounds to who added them again"
 msgstr ""
 
-#: internal/formview/formview.go:477
+#: internal/formview/formview.go:478
 msgid "Keep waiting?"
 msgstr ""
 
@@ -6956,7 +6956,7 @@ msgstr ""
 
 #: internal/tui/forms.go:98
 #: internal/tui/forms.go:563
-#: internal/formview/formview.go:543
+#: internal/formview/formview.go:544
 #: internal/chatview/poll.go:158
 #: internal/commands/poll/create.go:70
 msgid "No"
@@ -7462,7 +7462,7 @@ msgstr ""
 msgid "Once it is connected"
 msgstr ""
 
-#: internal/formview/formview.go:407
+#: internal/formview/formview.go:408
 msgid "Once you copied them:"
 msgstr ""
 
@@ -9361,7 +9361,7 @@ msgid "Submission"
 msgstr ""
 
 #: internal/blocks/blocks.go:326
-#: internal/formview/formview.go:584
+#: internal/formview/formview.go:585
 msgid "Success"
 msgstr ""
 
@@ -9578,10 +9578,10 @@ msgid "The bot didn't answer in time. Your answers are kept: you can send them a
 msgstr ""
 
 #: internal/formview/formview.go:367
-msgid "The bot doesn't answer right now. The form is still open and your answers are kept: try again later."
+msgid "The bot doesn't answer right now, or was removed from the channel. The form is still open and your answers are kept."
 msgstr ""
 
-#: internal/formview/formview.go:477
+#: internal/formview/formview.go:478
 msgid "The bot hasn't answered yet."
 msgstr ""
 
@@ -9644,11 +9644,11 @@ msgstr ""
 msgid "The files uploaded to the workspace and those its pages show; the files of a chat are listed with --chat. In interactive mode, a view: Enter shows a file, w downloads it to the current folder, o opens it on this computer, d deletes it."
 msgstr ""
 
-#: internal/formview/formview.go:397
+#: internal/formview/formview.go:398
 msgid "The form can no longer be sent. Here are your answers, to copy them: bp doesn't keep them."
 msgstr ""
 
-#: internal/formview/formview.go:379
+#: internal/formview/formview.go:380
 msgid "The form was already sent, maybe from somewhere else: this is where it is now."
 msgstr ""
 
@@ -10067,7 +10067,7 @@ msgid "Time zone, such as Europe/Paris (optional)"
 msgstr ""
 
 #: internal/blocks/blocks.go:316
-#: internal/formview/formview.go:578
+#: internal/formview/formview.go:579
 msgid "Tip"
 msgstr ""
 
@@ -10198,7 +10198,7 @@ msgstr ""
 msgid "USERS"
 msgstr ""
 
-#: internal/formview/formview.go:596
+#: internal/formview/formview.go:597
 msgid "Unavailable"
 msgstr ""
 
@@ -10444,7 +10444,7 @@ msgid "Waiting for %s: %s"
 msgstr ""
 
 #: internal/formview/formview.go:303
-#: internal/formview/formview.go:463
+#: internal/formview/formview.go:464
 msgid "Waiting for %s…"
 msgstr ""
 
@@ -10458,7 +10458,7 @@ msgstr ""
 
 #: internal/blocks/blocks.go:318
 #: internal/commands/admin/settings.go:220
-#: internal/formview/formview.go:580
+#: internal/formview/formview.go:581
 msgid "Warning"
 msgstr ""
 
@@ -10694,7 +10694,7 @@ msgstr ""
 
 #: internal/tui/forms.go:98
 #: internal/tui/forms.go:562
-#: internal/formview/formview.go:541
+#: internal/formview/formview.go:542
 #: internal/chatview/poll.go:158
 #: internal/commands/poll/create.go:70
 msgid "Yes"
@@ -12347,11 +12347,11 @@ msgstr ""
 msgid "form left while it was being sent: use its button again to see whether it was"
 msgstr ""
 
-#: internal/formview/formview.go:497
+#: internal/formview/formview.go:498
 msgid "form left: it stays open, and its button opens it again"
 msgstr ""
 
-#: internal/formview/formview.go:494
+#: internal/formview/formview.go:495
 msgid "form left: it stays open, and its button opens it again, but the answers not sent yet are lost"
 msgstr ""
 
@@ -15844,7 +15844,7 @@ msgid "the bot can't see what is chosen: choose something else"
 msgstr ""
 
 #: internal/conversation/refused.go:41
-msgid "the bot doesn't answer right now: try again later"
+msgid "the bot doesn't answer right now, or was removed from the channel"
 msgstr ""
 
 #: internal/commands/admin/users.go:82

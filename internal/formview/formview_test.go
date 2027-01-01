@@ -491,7 +491,7 @@ func TestRefusedForNow(t *testing.T) {
 	t.Parallel()
 	f := form("Visit", list{input("text", "name", "Name", nil)}, send(nil))
 	for kind, said := range map[string]string{
-		"BotUnavailable": "your answers are kept: try again later",
+		"BotUnavailable": "or was removed from the channel",
 		"Conflict":       "in the server's words",
 		"SomethingNew":   "in the server's words",
 	} {

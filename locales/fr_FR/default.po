@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: bp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2027-01-01 11:58+0100\n"
+"POT-Creation-Date: 2027-01-01 18:00+0100\n"
 "PO-Revision-Date: 2026-12-20 07:48+0000\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -4099,7 +4099,7 @@ msgstr "ÉCHÉANCE"
 msgid "Daily at"
 msgstr "Chaque jour à"
 
-#: internal/blocks/blocks.go:320 internal/formview/formview.go:582
+#: internal/blocks/blocks.go:320 internal/formview/formview.go:583
 msgid "Danger"
 msgstr "Danger"
 
@@ -5035,7 +5035,7 @@ msgstr "Donner les identifiants d'un fournisseur"
 msgid "Go"
 msgstr "Go"
 
-#: internal/formview/formview.go:405
+#: internal/formview/formview.go:406
 msgid "Go back"
 msgstr "Revenir"
 
@@ -5309,7 +5309,7 @@ msgstr "Inclus dans"
 msgid "Info"
 msgstr "Info"
 
-#: internal/formview/formview.go:576
+#: internal/formview/formview.go:577
 msgid "Information"
 msgstr "Information"
 
@@ -5504,7 +5504,7 @@ msgstr "TYPE"
 msgid "Keep shared backgrounds to who added them again"
 msgstr "Réserver à nouveau des arrière-plans partagés à qui les a ajoutés"
 
-#: internal/formview/formview.go:477
+#: internal/formview/formview.go:478
 msgid "Keep waiting?"
 msgstr "Continuer d'attendre ?"
 
@@ -6715,7 +6715,7 @@ msgid "Nickname"
 msgstr "Surnom"
 
 #: internal/tui/forms.go:98 internal/tui/forms.go:563
-#: internal/formview/formview.go:543 internal/chatview/poll.go:158
+#: internal/formview/formview.go:544 internal/chatview/poll.go:158
 #: internal/commands/poll/create.go:70
 msgid "No"
 msgstr "Non"
@@ -7205,7 +7205,7 @@ msgstr "Avec on, les propres statuts du projet disparaissent et ses tâches qui 
 msgid "Once it is connected"
 msgstr "Une fois connecté"
 
-#: internal/formview/formview.go:407
+#: internal/formview/formview.go:408
 msgid "Once you copied them:"
 msgstr "Une fois copiées :"
 
@@ -9059,7 +9059,7 @@ msgstr "Sous-tâches"
 msgid "Submission"
 msgstr "Envoi"
 
-#: internal/blocks/blocks.go:326 internal/formview/formview.go:584
+#: internal/blocks/blocks.go:326 internal/formview/formview.go:585
 msgid "Success"
 msgstr "Succès"
 
@@ -9270,10 +9270,10 @@ msgid "The bot didn't answer in time. Your answers are kept: you can send them a
 msgstr "Le bot n'a pas répondu à temps. Vos réponses sont gardées : vous pouvez les renvoyer."
 
 #: internal/formview/formview.go:367
-msgid "The bot doesn't answer right now. The form is still open and your answers are kept: try again later."
-msgstr "Le bot ne répond pas pour le moment. Le formulaire reste ouvert et vos réponses sont gardées : réessayez plus tard."
+msgid "The bot doesn't answer right now, or was removed from the channel. The form is still open and your answers are kept."
+msgstr "Le bot ne répond pas pour le moment ou a été retiré du canal. Le formulaire reste ouvert et vos réponses sont gardées."
 
-#: internal/formview/formview.go:477
+#: internal/formview/formview.go:478
 msgid "The bot hasn't answered yet."
 msgstr "Le bot n'a pas encore répondu."
 
@@ -9339,11 +9339,11 @@ msgstr "Les événements en attente sont renvoyés aussitôt. bp int deliveries 
 msgid "The files uploaded to the workspace and those its pages show; the files of a chat are listed with --chat. In interactive mode, a view: Enter shows a file, w downloads it to the current folder, o opens it on this computer, d deletes it."
 msgstr "Les fichiers envoyés dans l'espace et ceux que montrent ses pages ; ceux d'une discussion se listent avec --chat. En mode interactif, une vue : Entrée affiche un fichier, w le télécharge dans le dossier courant, o l'ouvre sur cet ordinateur, d le supprime."
 
-#: internal/formview/formview.go:397
+#: internal/formview/formview.go:398
 msgid "The form can no longer be sent. Here are your answers, to copy them: bp doesn't keep them."
 msgstr "Le formulaire ne peut plus être envoyé. Voici vos réponses, pour les copier : bp ne les garde pas."
 
-#: internal/formview/formview.go:379
+#: internal/formview/formview.go:380
 msgid "The form was already sent, maybe from somewhere else: this is where it is now."
 msgstr "Le formulaire a déjà été envoyé, peut-être d'ailleurs : voici où il en est."
 
@@ -9761,7 +9761,7 @@ msgstr "Fuseau horaire"
 msgid "Time zone, such as Europe/Paris (optional)"
 msgstr "Fuseau horaire, comme Europe/Paris (facultatif)"
 
-#: internal/blocks/blocks.go:316 internal/formview/formview.go:578
+#: internal/blocks/blocks.go:316 internal/formview/formview.go:579
 msgid "Tip"
 msgstr "Astuce"
 
@@ -9885,7 +9885,7 @@ msgstr "UTILISATEUR"
 msgid "USERS"
 msgstr "UTILISATEURS"
 
-#: internal/formview/formview.go:596
+#: internal/formview/formview.go:597
 msgid "Unavailable"
 msgstr "Indisponible"
 
@@ -10119,7 +10119,7 @@ msgstr "ESPACES"
 msgid "Waiting for %s: %s"
 msgstr "En attente de %s : %s"
 
-#: internal/formview/formview.go:303 internal/formview/formview.go:463
+#: internal/formview/formview.go:303 internal/formview/formview.go:464
 msgid "Waiting for %s…"
 msgstr "En attente de %s…"
 
@@ -10132,7 +10132,7 @@ msgid "Waiting for the approval, until %s."
 msgstr "En attente de l'approbation, jusqu'au %s."
 
 #: internal/blocks/blocks.go:318 internal/commands/admin/settings.go:220
-#: internal/formview/formview.go:580
+#: internal/formview/formview.go:581
 msgid "Warning"
 msgstr "Avertissement"
 
@@ -10361,7 +10361,7 @@ msgid "Wrong passphrase."
 msgstr "Phrase secrète incorrecte."
 
 #: internal/tui/forms.go:98 internal/tui/forms.go:562
-#: internal/formview/formview.go:541 internal/chatview/poll.go:158
+#: internal/formview/formview.go:542 internal/chatview/poll.go:158
 #: internal/commands/poll/create.go:70
 msgid "Yes"
 msgstr "Oui"
@@ -11943,11 +11943,11 @@ msgstr "pour cette `durée` : 30m, 1h30m, jusqu'à 24h ; le réglage de l'espace
 msgid "form left while it was being sent: use its button again to see whether it was"
 msgstr "formulaire quitté pendant son envoi : réutilisez son bouton pour voir s'il est parti"
 
-#: internal/formview/formview.go:497
+#: internal/formview/formview.go:498
 msgid "form left: it stays open, and its button opens it again"
 msgstr "formulaire quitté : il reste ouvert, et son bouton l'ouvre à nouveau"
 
-#: internal/formview/formview.go:494
+#: internal/formview/formview.go:495
 msgid "form left: it stays open, and its button opens it again, but the answers not sent yet are lost"
 msgstr "formulaire quitté : il reste ouvert, et son bouton l'ouvre à nouveau, mais les réponses pas encore envoyées sont perdues"
 
@@ -15359,8 +15359,8 @@ msgid "the bot can't see what is chosen: choose something else"
 msgstr "le bot ne voit pas ce qui est choisi : choisissez autre chose"
 
 #: internal/conversation/refused.go:41
-msgid "the bot doesn't answer right now: try again later"
-msgstr "le bot ne répond pas pour le moment : réessayez plus tard"
+msgid "the bot doesn't answer right now, or was removed from the channel"
+msgstr "le bot ne répond pas pour le moment ou a été retiré du canal"
 
 #: internal/commands/admin/users.go:82 internal/commands/members/list.go:55
 msgid "the bots of the integrations, instead of people"
