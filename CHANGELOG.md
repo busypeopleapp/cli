@@ -24,6 +24,17 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 #### translations
 - show the dimmed messages of bots ([#23](https://github.com/busypeopleapp/cli/issues/23)) ([588b3d6](https://github.com/busypeopleapp/cli/commit/588b3d69387cb4aff827c1e4a4a993dfdfd48990))
 
+### Fix
+
+#### documentation
+- say that a bot that doesn't answer may have been removed ([#25](https://github.com/busypeopleapp/cli/issues/25)) ([81c46ce](https://github.com/busypeopleapp/cli/commit/81c46ce9a3d09314b6ab480821b1c2a5be28b4e4))
+
+#### foundation
+- say that a bot that doesn't answer may have been removed ([#25](https://github.com/busypeopleapp/cli/issues/25)) ([81c46ce](https://github.com/busypeopleapp/cli/commit/81c46ce9a3d09314b6ab480821b1c2a5be28b4e4))
+
+#### translations
+- say that a bot that doesn't answer may have been removed ([#25](https://github.com/busypeopleapp/cli/issues/25)) ([81c46ce](https://github.com/busypeopleapp/cli/commit/81c46ce9a3d09314b6ab480821b1c2a5be28b4e4))
+
 
 <a name="v0.5.0"></a>
 
