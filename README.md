@@ -1,5 +1,8 @@
 <p align="center">
-  <img src=".github/assets/logo.svg" alt="BusyPeople" width="96">
+  <picture>
+    <source media="(max-width: 600px)" srcset=".github/assets/banner-mobile.gif">
+    <img src=".github/assets/banner.gif" alt="bp in a terminal: move a task on the Kanban board, complete it, and chat with the team, live">
+  </picture>
 </p>
 
 # bp, the BusyPeople command line app
