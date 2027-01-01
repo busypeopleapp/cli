@@ -365,7 +365,8 @@ func (f *Filler) conflict(
 			return nil, f.over(ctx, step, err)
 		}
 		return nil, errors.Join(errMenu, f.warn(loc.Get(
-			"The bot doesn't answer right now. The form is still open and your answers are kept: try again later.")))
+			"The bot doesn't answer right now, or was removed from the channel. The form is still open and your answers are kept.",
+		)))
 	}
 	next, errRead := f.Forms.Read(ctx, s.Id)
 	switch code, _ := errors.AsType[*exitcode.Error](errRead); {

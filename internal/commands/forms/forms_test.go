@@ -341,7 +341,7 @@ func TestSubmitRefusedByType(t *testing.T) {
 	}{
 		"button over":     {"ButtonOver", nil, final + ": the button can no longer be used"},
 		"form over":       {"FormOver", nil, final + ": the form is over"},
-		"bot away":        {"BotUnavailable", nil, "the bot doesn't answer right now: try again later"},
+		"bot away":        {"BotUnavailable", nil, "the bot doesn't answer right now, or was removed from the channel"},
 		"sent elsewhere":  {"Conflict", state("waiting", 1, nil), "at the submission 1 and its state is waiting"},
 		"canceled":        {"Conflict", state("canceled", 0, nil), "its state is canceled"},
 		"an older server": {"Conflict", nil, words},
