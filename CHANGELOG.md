@@ -8,6 +8,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Feat
+
+#### documentation
+- show the dimmed messages of bots ([#23](https://github.com/busypeopleapp/cli/issues/23)) ([588b3d6](https://github.com/busypeopleapp/cli/commit/588b3d69387cb4aff827c1e4a4a993dfdfd48990))
+
+#### foundation
+- show the dimmed messages of bots ([#23](https://github.com/busypeopleapp/cli/issues/23)) ([588b3d6](https://github.com/busypeopleapp/cli/commit/588b3d69387cb4aff827c1e4a4a993dfdfd48990))
+
+#### translations
+- show the dimmed messages of bots ([#23](https://github.com/busypeopleapp/cli/issues/23)) ([588b3d6](https://github.com/busypeopleapp/cli/commit/588b3d69387cb4aff827c1e4a4a993dfdfd48990))
+
+
 <a name="v0.5.0"></a>
 
 ## [v0.5.0] - 2026-12-31
