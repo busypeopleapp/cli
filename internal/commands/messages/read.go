@@ -12,6 +12,7 @@ import (
 	"busypeople.tech/cli/internal/app"
 	"busypeople.tech/cli/internal/complete"
 	"busypeople.tech/cli/internal/conversation"
+	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/refs"
 )
 
@@ -52,7 +53,12 @@ func historyCommand(st *app.State) *cli.Command {
 			b.WriteString("\n---\n\n")
 			b.WriteString(loc.Get("Version %d, until %s", e.Version, conversation.Moment(loc, e.EditedAt)))
 			b.WriteString("\n\n")
-			b.WriteString(o.text.Body(versionOf(now, &e)))
+			version := versionOf(now, &e)
+			text := o.text.Body(version)
+			if o.text.Dimmed(version) {
+				text = output.DimBlock(text)
+			}
+			b.WriteString(text)
 			b.WriteString("\n")
 		}
 		return st.Printer.MarkdownPictures(ctx, h, b.String(), pictures(), o.r.Picture)
@@ -64,6 +70,7 @@ func versionOf(m *api.ChatsMessageOutput, e *api.ChatsMessageEditOutput) *api.Ch
 	return &api.ChatsMessageOutput{
 		Id: m.Id, Chat: m.Chat, Author: m.Author, Kind: api.ChatsMessageOutputKindText,
 		Body: e.Body, Ciphertext: e.Ciphertext, Generation: e.Generation, Epoch: e.Epoch,
+		Payload: e.Payload,
 	}
 }
 

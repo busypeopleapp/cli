@@ -49,13 +49,13 @@ func (p *Printer) KeepBreaks() {
 }
 
 // rewritten is markdown rewritten for the terminal, when a rewrite is set,
-// with the notes of Dim where nothing can be dimmed.
+// without the marks of Dim and DimBlock where nothing can be dimmed.
 func (p *Printer) rewritten(ctx context.Context, markdown string) string {
 	if p.rewrite != nil {
 		markdown = p.rewrite(ctx, markdown)
 	}
 	if !p.colors() {
-		return undim(markdown)
+		return Undim(markdown)
 	}
 	return markdown
 }
@@ -134,7 +134,7 @@ func (p *Printer) renderMarkdown(markdown string, width int) (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("failed to render the text: %w", err)
 	}
-	return p.dim(out), nil
+	return p.dimBlocks(p.dim(out)), nil
 }
 
 // runPager pipes text to the pager command argv, with LESS=FRX when LESS

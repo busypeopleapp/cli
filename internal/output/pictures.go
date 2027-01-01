@@ -214,7 +214,7 @@ func (p *Printer) pageParts(
 			}
 			markdown = p.instead(pt, err)
 		}
-		if strings.TrimSpace(markdown) == "" {
+		if strings.TrimSpace(Undim(markdown)) == "" {
 			continue
 		}
 		rendered, err := p.renderMarkdown(markdown, width)
@@ -250,6 +250,9 @@ type part struct {
 	alt    string
 	width  int
 	source string
+	// dimmed is that a picture is in a block to dim (DimBlock): the text
+	// shown instead is.
+	dimmed bool
 }
 
 // splitPictures cuts markdown around the pictures alone on their line
@@ -309,7 +312,28 @@ func splitPictures(markdown string, prefixes []string) []part {
 	if len(parts) == 0 {
 		parts = append(parts, part{})
 	}
+	splitDim(parts)
 	return parts
+}
+
+// splitDim has each of parts hold whole blocks to dim: those a picture cuts
+// end before it, and start again after it.
+func splitDim(parts []part) {
+	open := false
+	for i := range parts {
+		pt := &parts[i]
+		if pt.ref != "" {
+			pt.dimmed = open
+			continue
+		}
+		if open {
+			pt.text = blockStart + "\n\n" + pt.text
+		}
+		open = strings.LastIndex(pt.text, blockStart) > strings.LastIndex(pt.text, blockEnd)
+		if open && i < len(parts)-1 {
+			pt.text += "\n\n" + blockEnd + "\n\n"
+		}
+	}
 }
 
 // drawnPart is the picture of a Mermaid or math block, its Markdown
@@ -351,6 +375,10 @@ func joinParts(parts []part, text func(part) string) string {
 // placeholder is the text of a picture not drawn: a diagram's or
 // formula's source, else [image: name].
 func (p *Printer) placeholder(pt part) string {
+	if pt.dimmed {
+		pt.dimmed = false
+		return DimBlock(p.placeholder(pt)) + "\n"
+	}
 	if pt.source != "" {
 		return pt.source
 	}
@@ -428,7 +456,7 @@ func (p *Printer) picture(
 
 // printMarkdown renders markdown with Glamour and prints it, unpaged.
 func (p *Printer) printMarkdown(markdown string) error {
-	if strings.TrimSpace(markdown) == "" {
+	if strings.TrimSpace(Undim(markdown)) == "" {
 		return nil
 	}
 	rendered, err := p.RenderMarkdown(markdown)

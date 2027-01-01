@@ -65,6 +65,19 @@ func withButtons(t *testing.T, admin bool, buttons any, refused ...int) (*testhe
 		*opened = append(*opened, link)
 		return nil
 	}
+	serveBot(f, admin, buttons)
+	if len(refused) > 0 {
+		f.Answer("POST "+route+"/"+id(7)+"/actions", refused[0], map[string]any{"type": "Any", "message": "not now"})
+	} else {
+		f.Answer("POST "+route+"/"+id(7)+"/actions", http.StatusNoContent, nil)
+	}
+	f.Answer("POST /integrations/"+integrationID+"/settings", http.StatusOK,
+		map[string]any{"settings_redirect": "https://acme.example.com/settings?code=C1"})
+	return f, opened
+}
+
+// serveBot answers the routes of general, its message 7 and its people.
+func serveBot(f *testhelpers.SignedIn, admin bool, buttons any) {
 	f.Answer("GET /chats/", http.StatusOK, map[string]any{"list": []any{map[string]any{
 		"id": generalID, "kind": "channel", "visibility": "public", "state": "open", "name": "general",
 		"members_can_invite": true, "is_default": false, "last_seq": 7, "messages_count": 1, "members_count": 2,
@@ -87,14 +100,6 @@ func withButtons(t *testing.T, admin bool, buttons any, refused ...int) (*testhe
 			"bot": map[string]any{"integration": integrationID, "handle": "acme"},
 		},
 	}})
-	if len(refused) > 0 {
-		f.Answer("POST "+route+"/"+id(7)+"/actions", refused[0], map[string]any{"type": "Any", "message": "not now"})
-	} else {
-		f.Answer("POST "+route+"/"+id(7)+"/actions", http.StatusNoContent, nil)
-	}
-	f.Answer("POST /integrations/"+integrationID+"/settings", http.StatusOK,
-		map[string]any{"settings_redirect": "https://acme.example.com/settings?code=C1"})
-	return f, opened
 }
 
 // everything is a button of each target, 11 is none bp knows.

@@ -48,6 +48,12 @@ func (r *Resolver) Known(id uuid.UUID) (Profile, bool) {
 	return p, known
 }
 
+// Bot tells whether a member is a bot, as last read with their name.
+func (r *Resolver) Bot(id uuid.UUID) bool {
+	p, _ := r.Known(id)
+	return p.Integration != uuid.Nil
+}
+
 // Administers tells whether the user is an admin of the workspace.
 func (r *Resolver) Administers(ctx context.Context) (bool, error) {
 	m, err := r.me(ctx)

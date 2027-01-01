@@ -32,6 +32,8 @@ type Reading struct {
 	// Pictures is the protocol to draw the pictures the file links to with
 	// (kitty, iTerm2 or sixel); they show as text when it is empty.
 	Pictures images.Protocol
+	// Restyle changes the text once rendered: it dims the blocks of DimBlock.
+	Restyle func(rendered string) string
 	// Root is the folder Path is shown relative to (the title's folders
 	// under it), all of Path when empty.
 	Root string
@@ -68,6 +70,7 @@ func Glow(ctx context.Context, r Reading) error {
 		ImageProtocol:    glowProtocol(r.Pictures),
 		ImageMaxRows:     glowPictureRows,
 		ReadOnly:         r.Edit == nil,
+		Restyle:          r.Restyle,
 	}
 	if r.Edit != nil {
 		cfg.Edit = func(string) tea.ExecCommand { return editRun(func() error { return r.Edit(ctx) }) }
@@ -141,6 +144,8 @@ func (p *Printer) read(
 		Width:  maxTextWidth,
 		Breaks: p.breaks,
 		Root:   dir,
+
+		Restyle: p.dimBlocks,
 	}
 	// A diagram that can't be drawn may be once edited.
 	if f.saved > 0 || (f.draws && len(f.blocks) > 0) {
@@ -177,7 +182,7 @@ type readFile struct {
 func (f *readFile) write(ctx context.Context, markdown string) error {
 	f.blocks = nil
 	left, seen := sources(f.source), map[string]int{}
-	// The reader renders the text itself, and dims nothing.
+	// The reader renders the text itself, and dims whole blocks only.
 	md := joinParts(splitPictures(undim(markdown), f.prefixes), func(pt part) string {
 		text := f.picture(ctx, pt)
 		if pt.source == "" || seen[pt.ref] >= left[pt.ref] {

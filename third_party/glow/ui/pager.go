@@ -805,6 +805,9 @@ func glamourRender(m pagerModel, markdown string, loadRemoteImages bool) (string
 	} else {
 		out = utils.ApplyTextSizing(out)
 	}
+	if restyle := m.common.cfg.Restyle; restyle != nil && !isCode {
+		out = restyle(out)
+	}
 
 	// trim lines
 	lines := strings.Split(out, "\n")

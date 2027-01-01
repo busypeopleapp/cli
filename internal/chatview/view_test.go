@@ -5,6 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"io"
 	"maps"
 	"net/http"
 	"slices"
@@ -14,6 +15,7 @@ import (
 	"testing"
 
 	tea "charm.land/bubbletea/v2"
+	"github.com/charmbracelet/colorprofile"
 	"github.com/charmbracelet/x/ansi"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -23,6 +25,7 @@ import (
 	"busypeople.tech/cli/internal/chatview"
 	"busypeople.tech/cli/internal/conversation"
 	"busypeople.tech/cli/internal/exitcode"
+	"busypeople.tech/cli/internal/output"
 	"busypeople.tech/cli/internal/refs"
 	"busypeople.tech/cli/internal/testhelpers"
 )
@@ -64,6 +67,10 @@ type server struct {
 	forms func(sent bool) any
 	// refusal is the type of the 409 that buttons and forms sent get, if any.
 	refusal string
+	// bot is that Bob is a bot.
+	bot bool
+	// colors is that the terminal shows colors.
+	colors bool
 }
 
 func (s *server) add(n int, author, body string, more map[string]any) {
@@ -226,8 +233,8 @@ func (s *server) serve(f *testhelpers.SignedIn) {
 }
 
 // probe is a command that runs do on a view of the chats, whose socket is
-// at the address socket, if any.
-func probe(t *testing.T, socket string, do func(u *user)) app.CommandFunc {
+// at the address socket, if any. Its printer is of options, if given.
+func probe(t *testing.T, socket string, do func(u *user), options ...output.Options) app.CommandFunc {
 	t.Helper()
 	return func(st *app.State) *cli.Command {
 		return &cli.Command{Name: "probe", Action: func(ctx context.Context, _ *cli.Command) error {
@@ -237,6 +244,11 @@ func probe(t *testing.T, socket string, do func(u *user)) app.CommandFunc {
 			}
 			if socket != "" {
 				ws.APIURL = socket
+			}
+			for _, o := range options {
+				if st.Printer, err = output.New(io.Discard, o); err != nil {
+					return err
+				}
 			}
 			v := chatview.New(ctx, testhelpers.TUIEnv(t),
 				conversation.Client{St: st, WS: ws, R: refs.New(st, ws, c)}, chatview.Options{Watch: socket != ""})
@@ -254,7 +266,11 @@ func probe(t *testing.T, socket string, do func(u *user)) app.CommandFunc {
 // messages are s's, design and a direct chat.
 func with(t *testing.T, s *server, do func(u *user)) {
 	t.Helper()
-	f := testhelpers.SignIn(t, probe(t, s.socket, do), s.docs)
+	var options []output.Options
+	if s.colors {
+		options = append(options, output.Options{Terminal: true, Profile: colorprofile.TrueColor})
+	}
+	f := testhelpers.SignIn(t, probe(t, s.socket, do, options...), s.docs)
 	chat := func(id, kind, visibility string, name any, more map[string]any) map[string]any {
 		c := map[string]any{
 			"id": id, "kind": kind, "visibility": visibility, "state": "open", "name": name,
@@ -285,8 +301,8 @@ func with(t *testing.T, s *server, do func(u *user)) {
 		map[string]any{"chat": designID, "last_read_seq": 0, "last_seq": 9, "unread": 7, "mentions": 2, "threads": 0},
 	}})
 	bob := map[string]any{"user_id": bobID, "email": "bob@example.com", "first_name": "Bob", "last_name": "Martin"}
-	if s.onlySends {
-		bob["bot"] = map[string]any{"integration": id(900), "direct_chats_read_only": true}
+	if s.onlySends || s.bot {
+		bob["bot"] = map[string]any{"integration": id(900), "direct_chats_read_only": s.onlySends}
 	}
 	people := map[string]any{"list": []any{
 		map[string]any{

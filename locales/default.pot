@@ -1,13 +1,13 @@
 # BusyPeople gettext template.
-# Copyright (C) 2026 BusyPeople
+# Copyright (C) 2027 BusyPeople
 # This file is distributed under the same license as the busypeople.tech/cli package.
-# BusyPeople <contact@busypeople.email>, 2026.
+# BusyPeople <contact@busypeople.email>, 2027.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: bp\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-31 10:21+0100\n"
+"POT-Creation-Date: 2027-01-01 12:59+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Locale: Nobody <nobody@nomail.com>\n"
 "Language-Team: LANGUAGE <i18n@busypeople.email>\n"
@@ -254,7 +254,7 @@ msgid_plural "%d relays"
 msgstr[0] ""
 msgstr[1] ""
 
-#: internal/conversation/text.go:207
+#: internal/conversation/text.go:220
 msgid "%d reply in its thread"
 msgid_plural "%d replies in its thread"
 msgstr[0] ""
@@ -439,7 +439,7 @@ msgstr ""
 msgid "%s added"
 msgstr ""
 
-#: internal/conversation/text.go:225
+#: internal/conversation/text.go:238
 msgid "%s added %s"
 msgstr ""
 
@@ -503,7 +503,7 @@ msgstr ""
 msgid "%s approved a page"
 msgstr ""
 
-#: internal/conversation/text.go:235
+#: internal/conversation/text.go:248
 msgid "%s archived the chat"
 msgstr ""
 
@@ -598,7 +598,7 @@ msgstr ""
 msgid "%s changed: %s (%s)"
 msgstr ""
 
-#: internal/conversation/text.go:239
+#: internal/conversation/text.go:252
 msgid "%s closed a poll"
 msgstr ""
 
@@ -1084,7 +1084,7 @@ msgstr ""
 msgid "%s isn't opened from bp, only documents, pictures, sounds and videos are: download it with bp f download %s"
 msgstr ""
 
-#: internal/conversation/text.go:227
+#: internal/conversation/text.go:240
 #: internal/commands/chats/mine.go:52
 msgid "%s joined"
 msgstr ""
@@ -1093,7 +1093,7 @@ msgstr ""
 msgid "%s keeps the secret of the TURN servers, which the setting calls.turn_secret sets: it works until you change that setting."
 msgstr ""
 
-#: internal/conversation/text.go:229
+#: internal/conversation/text.go:242
 #: internal/commands/chats/mine.go:86
 msgid "%s left"
 msgstr ""
@@ -1203,7 +1203,7 @@ msgstr ""
 msgid "%s owns page %s"
 msgstr ""
 
-#: internal/conversation/text.go:241
+#: internal/conversation/text.go:254
 msgid "%s pinned a message"
 msgstr ""
 
@@ -1232,7 +1232,7 @@ msgstr ""
 msgid "%s removed"
 msgstr ""
 
-#: internal/conversation/text.go:231
+#: internal/conversation/text.go:244
 msgid "%s removed %s"
 msgstr ""
 
@@ -1258,11 +1258,11 @@ msgstr ""
 msgid "%s removed your profile picture"
 msgstr ""
 
-#: internal/conversation/text.go:233
+#: internal/conversation/text.go:246
 msgid "%s renamed the chat: %s"
 msgstr ""
 
-#: internal/conversation/text.go:237
+#: internal/conversation/text.go:250
 msgid "%s reopened the chat"
 msgstr ""
 
@@ -2098,7 +2098,7 @@ msgstr ""
 #: internal/commands/chats/mine.go:221
 #: internal/commands/chats/show.go:39
 #: internal/commands/messages/list.go:27
-#: internal/commands/messages/read.go:100
+#: internal/commands/messages/read.go:107
 msgid "<chat>"
 msgstr ""
 
@@ -2121,7 +2121,7 @@ msgstr ""
 
 #: internal/commands/messages/act.go:21
 #: internal/commands/messages/act.go:87
-#: internal/commands/messages/read.go:24
+#: internal/commands/messages/read.go:25
 msgid "<chat> <message>"
 msgstr ""
 
@@ -2648,7 +2648,7 @@ msgid "<when> [note...]"
 msgstr ""
 
 #: internal/commands/docs/list.go:174
-#: internal/commands/messages/read.go:131
+#: internal/commands/messages/read.go:138
 #: internal/commands/search/search.go:49
 #: internal/commands/tasks/list.go:412
 msgid "<words...>"
@@ -3017,7 +3017,7 @@ msgid "ATTEMPTS"
 msgstr ""
 
 #: internal/commands/messages/list.go:169
-#: internal/commands/messages/read.go:251
+#: internal/commands/messages/read.go:258
 msgid "AUTHOR"
 msgstr ""
 
@@ -3265,7 +3265,7 @@ msgstr ""
 msgid "Answer an invitation"
 msgstr ""
 
-#: internal/chatview/draw.go:407
+#: internal/chatview/draw.go:438
 msgid "Answering %s"
 msgstr ""
 
@@ -3501,7 +3501,7 @@ msgstr ""
 msgid "CHANGES"
 msgstr ""
 
-#: internal/commands/messages/read.go:250
+#: internal/commands/messages/read.go:257
 msgid "CHAT"
 msgstr ""
 
@@ -3836,7 +3836,7 @@ msgstr ""
 msgid "Changes only what the flags give. A label is category::value, from bp d labels ls; none clears the status or the review date."
 msgstr ""
 
-#: internal/chatview/draw.go:405
+#: internal/chatview/draw.go:436
 msgid "Changing %d"
 msgstr ""
 
@@ -3845,7 +3845,7 @@ msgstr ""
 #: internal/commands/calls/calls.go:164
 #: internal/commands/chats/chats.go:111
 #: internal/commands/chats/mine.go:142
-#: internal/commands/messages/messages.go:126
+#: internal/commands/messages/messages.go:128
 #: internal/commands/poll/create.go:82
 #: internal/commands/reminders/show.go:243
 msgid "Chat"
@@ -3855,7 +3855,7 @@ msgstr ""
 msgid "Chat full screen: my chats, their messages and threads, live"
 msgstr ""
 
-#: internal/chatview/draw.go:424
+#: internal/chatview/draw.go:455
 #: internal/commands/chats/view.go:47
 msgid "Chats"
 msgstr ""
@@ -4154,7 +4154,7 @@ msgstr ""
 #: internal/commands/docs/properties.go:352
 #: internal/commands/me/apps.go:184
 #: internal/commands/messages/list.go:169
-#: internal/commands/messages/read.go:250
+#: internal/commands/messages/read.go:257
 msgid "DATE"
 msgstr ""
 
@@ -4758,7 +4758,7 @@ msgstr ""
 msgid "Emails"
 msgstr ""
 
-#: internal/chatview/view.go:118
+#: internal/chatview/view.go:119
 msgid "Emoji:"
 msgstr ""
 
@@ -4966,7 +4966,7 @@ msgstr ""
 msgid "Find the next time a member and I are both free"
 msgstr ""
 
-#: internal/commands/messages/read.go:132
+#: internal/commands/messages/read.go:139
 msgid "Finds the messages holding words that start with each word given, case and accents ignored, in the public channels, and the closed channels and topics I am in. Private chats are never searched."
 msgstr ""
 
@@ -5343,7 +5343,7 @@ msgstr ""
 #: internal/commands/me/sessions.go:54
 #: internal/commands/members/members.go:134
 #: internal/commands/messages/list.go:169
-#: internal/commands/messages/read.go:250
+#: internal/commands/messages/read.go:257
 #: internal/commands/notifications/list.go:77
 #: internal/commands/notifications/watch.go:51
 #: internal/commands/presence/presence.go:63
@@ -6118,7 +6118,7 @@ msgstr ""
 msgid "List the people I verified, and those whose identity changed since"
 msgstr ""
 
-#: internal/commands/messages/read.go:99
+#: internal/commands/messages/read.go:106
 msgid "List the pinned messages of a chat, the latest pinned first"
 msgstr ""
 
@@ -6262,7 +6262,7 @@ msgstr ""
 msgid "Loading the pictures"
 msgstr ""
 
-#: internal/chatview/draw.go:352
+#: internal/chatview/draw.go:383
 msgid "Loading..."
 msgstr ""
 
@@ -6300,7 +6300,7 @@ msgid "MENTIONS"
 msgstr ""
 
 #: internal/commands/messages/list.go:169
-#: internal/commands/messages/read.go:251
+#: internal/commands/messages/read.go:258
 msgid "MESSAGE"
 msgstr ""
 
@@ -6852,7 +6852,7 @@ msgid "NOTE"
 msgstr ""
 
 #: internal/commands/messages/list.go:169
-#: internal/commands/messages/read.go:250
+#: internal/commands/messages/read.go:257
 msgid "NUMBER"
 msgstr ""
 
@@ -7000,7 +7000,7 @@ msgstr ""
 msgid "No call."
 msgstr ""
 
-#: internal/chatview/draw.go:436
+#: internal/chatview/draw.go:467
 #: internal/commands/chats/list.go:107
 msgid "No chat."
 msgstr ""
@@ -7099,13 +7099,13 @@ msgstr ""
 msgid "No member."
 msgstr ""
 
-#: internal/commands/messages/read.go:246
+#: internal/commands/messages/read.go:253
 msgid "No message found."
 msgstr ""
 
-#: internal/chatview/draw.go:243
+#: internal/chatview/draw.go:253
 #: internal/commands/messages/list.go:150
-#: internal/commands/messages/read.go:210
+#: internal/commands/messages/read.go:217
 msgid "No message."
 msgstr ""
 
@@ -7406,7 +7406,7 @@ msgstr ""
 msgid "Of"
 msgstr ""
 
-#: internal/commands/messages/read.go:25
+#: internal/commands/messages/read.go:26
 msgid "Of a message of yours, or anyone's for an admin of the channel or of the workspace."
 msgstr ""
 
@@ -8724,7 +8724,7 @@ msgstr ""
 msgid "Search tasks, pages and messages together"
 msgstr ""
 
-#: internal/commands/messages/read.go:130
+#: internal/commands/messages/read.go:137
 msgid "Search the messages of the chats, the latest first"
 msgstr ""
 
@@ -8786,7 +8786,7 @@ msgstr ""
 msgid "Send the values of a form with one of its buttons"
 msgstr ""
 
-#: internal/chatview/draw.go:403
+#: internal/chatview/draw.go:434
 msgid "Sending..."
 msgstr ""
 
@@ -9054,7 +9054,7 @@ msgstr ""
 msgid "Show the key backup"
 msgstr ""
 
-#: internal/commands/messages/read.go:23
+#: internal/commands/messages/read.go:24
 msgid "Show the previous texts of a message"
 msgstr ""
 
@@ -10035,7 +10035,7 @@ msgstr ""
 msgid "Those of the coming year without --from and --to; an event that repeats shows once, at its next occurrence with that answer. In the interactive mode, y, m and n answer yes, maybe or no to all of the event selected."
 msgstr ""
 
-#: internal/chatview/draw.go:356
+#: internal/chatview/draw.go:387
 msgid "Thread of %d in %s"
 msgstr ""
 
@@ -10353,7 +10353,7 @@ msgstr ""
 msgid "Version %d changed no block."
 msgstr ""
 
-#: internal/commands/messages/read.go:53
+#: internal/commands/messages/read.go:54
 msgid "Version %d, until %s"
 msgstr ""
 
@@ -10643,7 +10643,7 @@ msgid "Without folder, the root. --tree lists the folders under it too, as deep 
 msgstr ""
 
 #: internal/commands/docs/list.go:189
-#: internal/commands/messages/read.go:154
+#: internal/commands/messages/read.go:161
 msgid "Words"
 msgstr ""
 
@@ -10724,7 +10724,7 @@ msgstr ""
 msgid "Yours, or anyone's for an admin of the channel or of the workspace. It can't be opened again."
 msgstr ""
 
-#: internal/output/glow.go:188
+#: internal/output/glow.go:193
 msgid "[ Edit ]"
 msgstr ""
 
@@ -10757,7 +10757,7 @@ msgstr ""
 msgid "[folder]"
 msgstr ""
 
-#: internal/output/pictures.go:364
+#: internal/output/pictures.go:392
 msgid "[image: %s]"
 msgstr ""
 
@@ -10905,7 +10905,7 @@ msgid "a `workspace` they join, needed; repeatable"
 msgstr ""
 
 #: internal/refs/messages.go:445
-#: internal/conversation/text.go:90
+#: internal/conversation/text.go:94
 msgid "a call"
 msgstr ""
 
@@ -11319,11 +11319,11 @@ msgstr ""
 msgid "answer yes, no or maybe"
 msgstr ""
 
-#: internal/conversation/text.go:161
+#: internal/conversation/text.go:174
 msgid "answers %d"
 msgstr ""
 
-#: internal/conversation/text.go:163
+#: internal/conversation/text.go:176
 msgid "answers an earlier message"
 msgstr ""
 
@@ -11888,7 +11888,7 @@ msgstr ""
 msgid "delete for good"
 msgstr ""
 
-#: internal/conversation/text.go:84
+#: internal/conversation/text.go:88
 #: internal/commands/docs/comments.go:464
 #: internal/commands/tasks/comments.go:389
 msgid "deleted"
@@ -12050,7 +12050,7 @@ msgstr ""
 msgid "edit"
 msgstr ""
 
-#: internal/conversation/text.go:167
+#: internal/conversation/text.go:180
 msgid "edited"
 msgstr ""
 
@@ -12074,7 +12074,7 @@ msgstr ""
 msgid "emoji :%s: deleted"
 msgstr ""
 
-#: internal/chatview/draw.go:362
+#: internal/chatview/draw.go:393
 msgid "encrypted, closed here"
 msgstr ""
 
@@ -12090,7 +12090,7 @@ msgstr ""
 msgid "encryption is set up on my other devices: add this machine with bp e2ee link, or bp e2ee restore without them"
 msgstr ""
 
-#: internal/chatview/draw.go:364
+#: internal/chatview/draw.go:395
 msgid "end-to-end encrypted"
 msgstr ""
 
@@ -12183,7 +12183,7 @@ msgstr ""
 #: internal/commands/me/data.go:135
 #: internal/commands/me/me.go:201
 #: internal/commands/members/members.go:127
-#: internal/commands/messages/messages.go:188
+#: internal/commands/messages/messages.go:190
 #: internal/commands/planning/milestones.go:374
 #: internal/commands/poll/poll.go:123
 #: internal/commands/presence/presence.go:99
@@ -12637,11 +12637,11 @@ msgstr ""
 msgid "in VS Code, turn on terminal.integrated.enableImages, and GPU acceleration (terminal.integrated.gpuAcceleration not off), then open a new terminal"
 msgstr ""
 
-#: internal/conversation/text.go:156
+#: internal/conversation/text.go:169
 msgid "in a thread"
 msgstr ""
 
-#: internal/conversation/text.go:154
+#: internal/conversation/text.go:167
 msgid "in the thread of %d"
 msgstr ""
 
@@ -13354,7 +13354,7 @@ msgstr ""
 msgid "never"
 msgstr ""
 
-#: internal/commands/messages/read.go:47
+#: internal/commands/messages/read.go:48
 msgid "never changed"
 msgstr ""
 
@@ -13367,7 +13367,7 @@ msgstr ""
 #: internal/commands/admin/storages.go:593
 #: internal/commands/admin/view.go:49
 #: internal/commands/admin/view.go:246
-#: internal/chatview/draw.go:219
+#: internal/chatview/draw.go:229
 #: internal/commands/docs/folders_view.go:133
 #: internal/commands/groups/view.go:28
 #: internal/commands/integrations/view.go:52
@@ -14212,7 +14212,7 @@ msgstr ""
 msgid "only a reminder I set for myself can be changed"
 msgstr ""
 
-#: internal/commands/messages/read.go:136
+#: internal/commands/messages/read.go:143
 msgid "only in this `chat`"
 msgstr ""
 
@@ -14306,7 +14306,7 @@ msgstr ""
 msgid "only the members whose names or email hold these `words` (3 characters or more)"
 msgstr ""
 
-#: internal/commands/messages/read.go:139
+#: internal/commands/messages/read.go:146
 msgid "only the messages of this `member`: me, an email or a name"
 msgstr ""
 
@@ -14659,7 +14659,7 @@ msgstr ""
 msgid "people are invited to the whole event: give --scope all"
 msgstr ""
 
-#: internal/output/pictures.go:362
+#: internal/output/pictures.go:390
 msgid "picture"
 msgstr ""
 
@@ -14683,12 +14683,12 @@ msgstr ""
 msgid "pin"
 msgstr ""
 
-#: internal/conversation/text.go:170
-#: internal/commands/messages/read.go:214
+#: internal/conversation/text.go:183
+#: internal/commands/messages/read.go:221
 msgid "pinned"
 msgstr ""
 
-#: internal/commands/messages/read.go:216
+#: internal/commands/messages/read.go:223
 msgid "pinned by %s"
 msgstr ""
 
@@ -14720,7 +14720,7 @@ msgstr ""
 msgid "posts it in the thread of this `message`: its number or id"
 msgstr ""
 
-#: internal/chatview/view.go:106
+#: internal/chatview/view.go:107
 msgid "press a to use a button"
 msgstr ""
 
@@ -16098,7 +16098,7 @@ msgstr ""
 msgid "the message is empty: nothing sent"
 msgstr ""
 
-#: internal/commands/messages/read.go:173
+#: internal/commands/messages/read.go:180
 msgid "the messages of this chat are end-to-end encrypted: they can't be searched"
 msgstr ""
 
@@ -17038,7 +17038,7 @@ msgstr ""
 msgid "where it is, as a `text` for the administrators"
 msgstr ""
 
-#: internal/conversation/text.go:173
+#: internal/conversation/text.go:186
 msgid "with %s"
 msgstr ""
 
@@ -17233,7 +17233,7 @@ msgid_plural "… and %d more"
 msgstr[0] ""
 msgstr[1] ""
 
-#: internal/chatview/draw.go:409
+#: internal/chatview/draw.go:440
 msgid "↓ more below"
 msgstr ""
 
