@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+### Docs
+
+#### documentation
+- add a banner to the README ([#24](https://github.com/busypeopleapp/cli/issues/24)) ([7430a04](https://github.com/busypeopleapp/cli/commit/7430a0421d5b7ed9622d65e5c8005753f700d741))
+
 ### Feat
 
 #### documentation
