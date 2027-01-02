@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 #### foundation
 - show the dimmed messages of bots ([#23](https://github.com/busypeopleapp/cli/issues/23)) ([588b3d6](https://github.com/busypeopleapp/cli/commit/588b3d69387cb4aff827c1e4a4a993dfdfd48990))
+- require server v1.21, and open the forms whose buttons have icons ([#26](https://github.com/busypeopleapp/cli/issues/26)) ([597fc6c](https://github.com/busypeopleapp/cli/commit/597fc6c7ae9078d12e72992fbc80863cb9f594c7))
 
 #### translations
 - show the dimmed messages of bots ([#23](https://github.com/busypeopleapp/cli/issues/23)) ([588b3d6](https://github.com/busypeopleapp/cli/commit/588b3d69387cb4aff827c1e4a4a993dfdfd48990))
