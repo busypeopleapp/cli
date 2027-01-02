@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## [Unreleased]
 
+<a name="v0.6.0"></a>
+
+## [v0.6.0] - 2027-01-02
+
 ### Docs
 
 #### documentation
@@ -35,7 +39,6 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 #### translations
 - say that a bot that doesn't answer may have been removed ([#25](https://github.com/busypeopleapp/cli/issues/25)) ([81c46ce](https://github.com/busypeopleapp/cli/commit/81c46ce9a3d09314b6ab480821b1c2a5be28b4e4))
-
 
 <a name="v0.5.0"></a>
 
@@ -276,7 +279,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 ### Feat
 - first version ([b0855ce](https://github.com/busypeopleapp/cli/commit/b0855ceb59bd6dc85980f2059b805df405942c92))
 
-[Unreleased]: https://github.com/busypeopleapp/cli/compare/v0.5.0...HEAD
+[Unreleased]: https://github.com/busypeopleapp/cli/compare/v0.6.0...HEAD
+[v0.6.0]: https://github.com/busypeopleapp/cli/compare/v0.5.0...v0.6.0
 [v0.5.0]: https://github.com/busypeopleapp/cli/compare/v0.4.0...v0.5.0
 [v0.4.0]: https://github.com/busypeopleapp/cli/compare/v0.3.2...v0.4.0
 [v0.3.2]: https://github.com/busypeopleapp/cli/compare/v0.3.1...v0.3.2
